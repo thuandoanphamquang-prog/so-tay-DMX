@@ -475,10 +475,17 @@
 
 
     /* === S24 ULTRA & MOBILE-FIRST UX/UI OPTIMIZATIONS === */
-    html, body {
-      overflow-x: hidden;
+    html {
       -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: contain;
+      overflow-y: auto;
+    }
+    body {
+      overflow-x: clip;
+      overflow-y: visible;
+      touch-action: pan-y;
+    }
+    .container {
+      overflow-x: clip;
     }
     /* Sticky employee column on wide comparison tables */
     #leaderboardTable th:nth-child(2),
@@ -690,7 +697,7 @@
         <select id="empSelect" class="emp-select" aria-label="Chọn nhân viên"></select>
         <button class="btn btn-yellow" id="btnSync">↻ Đồng bộ ngay</button>
         <button class="btn btn-ghost" id="btnSettings">⚙ Cài đặt</button>
-        <button class="btn btn-yellow" id="btnInstallApp" style="display:none;">📲 Cài App</button>
+        
       </div>
     </div>
   </header>
@@ -702,6 +709,7 @@
         <span id="syncStatusText">Đang tải dữ liệu...</span>
       </div>
       <div id="timeProgressText">Tiến độ tháng: --/-- ngày</div>
+      <button class="btn btn-yellow" id="btnInstallApp" style="padding:5px 10px;font-size:12px;min-height:32px;display:none;">📲 Cài App lên màn hình</button>
     </div>
 
     <div class="tabs">
@@ -1910,6 +1918,12 @@
 
     // === PWA SERVICE WORKER & INSTALL PROMPT (S24 ULTRA STANDALONE APP) ===
     let deferredInstallPrompt = null;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const installBtn = document.getElementById('btnInstallApp');
+    if (installBtn && !isStandalone) {
+      installBtn.style.display = 'inline-flex';
+    }
+
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1918,21 +1932,52 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      const btn = document.getElementById('btnInstallApp');
-      if (btn) btn.style.display = 'inline-flex';
-    });
-    document.getElementById('btnInstallApp').addEventListener('click', async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice;
-      if (choice && choice.outcome === 'accepted') {
-        showToast('Đang cài đặt ứng dụng Sổ Tay ĐMX lên điện thoại!');
+      if (installBtn) {
+        installBtn.style.display = 'inline-flex';
+        installBtn.textContent = '📲 Cài App ngay (1 chạm)';
       }
-      deferredInstallPrompt = null;
-      document.getElementById('btnInstallApp').style.display = 'none';
     });
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            showToast('Đang cài đặt ứng dụng Sổ Tay ĐMX lên điện thoại!');
+            installBtn.style.display = 'none';
+          }
+          deferredInstallPrompt = null;
+          return;
+        }
+        // Nếu trình duyệt chưa bật prompt tự động, kiểm tra nhanh file PWA trên server
+        try {
+          const [mRes, iRes] = await Promise.all([
+            fetch('./manifest.json', { cache: 'no-store' }),
+            fetch('./icon-192.png', { cache: 'no-store' })
+          ]);
+          const hasSw = ('serviceWorker' in navigator) && !!(await navigator.serviceWorker.getRegistration('./'));
+          if (!mRes.ok || !iRes.ok || !hasSw) {
+            alert(
+              'Chưa đủ điều kiện cài App độc lập:\n' +
+              `- manifest.json: ${mRes.ok ? 'OK' : 'Thiếu (404)'}\n` +
+              `- icon-192.png: ${iRes.ok ? 'OK' : 'Thiếu (404)'}\n` +
+              `- Service Worker (sw.js): ${hasSw ? 'OK' : 'Chưa kích hoạt'}\n\n` +
+              'Hãy đảm bảo bạn đã tải đủ 5 file (index.html, manifest.json, sw.js, icon-192.png, icon-512.png) lên cùng thư mục GitHub Pages rồi tải lại trang.'
+            );
+          } else {
+            alert(
+              'Các file PWA đã sẵn sàng! Để cài thành App không thanh tìm kiếm trên S24 Ultra:\n' +
+              '1. Mở link bằng Chrome (không mở trong trình duyệt xem trước của Zalo/Messenger).\n' +
+              '2. Bấm dấu 3 chấm (⋮) góc trên phải Chrome -> chọn "Thêm vào màn hình chính" -> "Cài đặt" (Install app).'
+            );
+          }
+        } catch (err) {
+          alert('Hãy mở link GitHub Pages bằng trình duyệt Chrome, bấm dấu 3 chấm (⋮) -> Cài đặt ứng dụng / Thêm vào màn hình chính.');
+        }
+      });
+    }
     window.addEventListener('appinstalled', () => {
-      document.getElementById('btnInstallApp').style.display = 'none';
+      if (installBtn) installBtn.style.display = 'none';
       showToast('Đã cài đặt Sổ Tay ĐMX thành công!');
     });
 
