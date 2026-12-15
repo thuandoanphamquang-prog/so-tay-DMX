@@ -7,6 +7,9 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>Đổ Số ĐMX — Cá Nhân, Siêu Thị & Đồng Đội</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -687,6 +690,7 @@
         <select id="empSelect" class="emp-select" aria-label="Chọn nhân viên"></select>
         <button class="btn btn-yellow" id="btnSync">↻ Đồng bộ ngay</button>
         <button class="btn btn-ghost" id="btnSettings">⚙ Cài đặt</button>
+        <button class="btn btn-yellow" id="btnInstallApp" style="display:none;">📲 Cài App</button>
       </div>
     </div>
   </header>
@@ -1902,6 +1906,35 @@
         showToast('Lỗi copy text: ' + e.message);
       }
     }
+
+
+    // === PWA SERVICE WORKER & INSTALL PROMPT (S24 ULTRA STANDALONE APP) ===
+    let deferredInstallPrompt = null;
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('btnInstallApp');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+    document.getElementById('btnInstallApp').addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        showToast('Đang cài đặt ứng dụng Đổ Số ĐMX lên điện thoại!');
+      }
+      deferredInstallPrompt = null;
+      document.getElementById('btnInstallApp').style.display = 'none';
+    });
+    window.addEventListener('appinstalled', () => {
+      document.getElementById('btnInstallApp').style.display = 'none';
+      showToast('Đã cài đặt Đổ Số ĐMX thành công!');
+    });
 
     init();
   </script>

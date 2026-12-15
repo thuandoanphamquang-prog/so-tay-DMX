@@ -1,0 +1,25 @@
+{
+  "name": "Đổ Số ĐMX — Cá Nhân & Siêu Thị",
+  "short_name": "Đổ Số ĐMX",
+  "description": "Theo dõi số cá nhân, siêu thị, gợi ý chạy ngành hàng, so sánh đồng đội và Push Sale Điện máy XANH.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f5f9",
+  "theme_color": "#004494",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
