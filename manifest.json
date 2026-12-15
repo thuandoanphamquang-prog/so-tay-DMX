@@ -1,7 +1,7 @@
 {
-  "name": "Đổ Số ĐMX — Cá Nhân & Siêu Thị",
-  "short_name": "Đổ Số ĐMX",
-  "description": "Theo dõi số cá nhân, siêu thị, gợi ý chạy ngành hàng, so sánh đồng đội và Push Sale Điện máy XANH.",
+  "name": "Sổ Tay ĐMX",
+  "short_name": "Sổ Tay ĐMX",
+  "description": "Sổ Tay ĐMX — Theo dõi số cá nhân, siêu thị, gợi ý chạy ngành hàng, so sánh đồng đội, Push Sale và các công cụ hỗ trợ bán hàng.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

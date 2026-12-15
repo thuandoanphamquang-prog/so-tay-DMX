@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Đổ Số ĐMX — Cá Nhân, Siêu Thị & Đồng Đội</title>
+  <title>Sổ Tay ĐMX</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
@@ -683,7 +683,7 @@
         <div class="brand-badge">ĐMX</div>
         <div class="brand-title">
           <h1 id="appTitle">THI ĐUA THÁNG 12 - 2026</h1>
-          <p id="appSub">Đổ số Cá nhân • Siêu thị • So sánh Đồng đội</p>
+          <p id="appSub">Sổ Tay ĐMX • Cá nhân • Siêu thị • Push Sale</p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -1926,14 +1926,14 @@
       deferredInstallPrompt.prompt();
       const choice = await deferredInstallPrompt.userChoice;
       if (choice && choice.outcome === 'accepted') {
-        showToast('Đang cài đặt ứng dụng Đổ Số ĐMX lên điện thoại!');
+        showToast('Đang cài đặt ứng dụng Sổ Tay ĐMX lên điện thoại!');
       }
       deferredInstallPrompt = null;
       document.getElementById('btnInstallApp').style.display = 'none';
     });
     window.addEventListener('appinstalled', () => {
       document.getElementById('btnInstallApp').style.display = 'none';
-      showToast('Đã cài đặt Đổ Số ĐMX thành công!');
+      showToast('Đã cài đặt Sổ Tay ĐMX thành công!');
     });
 
     init();
