@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#004494" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Đổ Số ĐMX — Cá Nhân, Siêu Thị & Đồng Đội</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --dmx-blue: #0066cc;
+      --dmx-dark: #004494;
+      --dmx-yellow: #ffd400;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --blue-bg: #dbeafe;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 72px;
+    }
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--dmx-dark), var(--dmx-blue));
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 50, 120, 0.2);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: var(--dmx-yellow);
+      color: #003366;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+    }
+    .brand-title h1 { font-size: 16px; font-weight: 700; }
+    .brand-title p { font-size: 11px; opacity: 0.85; }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    select, input[type="text"], input[type="url"] {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+    .emp-select {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      font-weight: 600;
+    }
+    .emp-select option { color: var(--text); background: #fff; }
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-yellow { background: var(--dmx-yellow); color: #003366; }
+    .btn-ghost { background: rgba(255,255,255,0.18); color: #fff; }
+    .btn-primary { background: var(--dmx-blue); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+
+    /* Container */
+    .container { max-width: 1200px; margin: 14px auto; padding: 0 12px; }
+
+    /* Sync status bar */
+    .sync-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sync-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+      background: var(--green);
+    }
+    .sync-dot.demo { background: var(--amber); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+      white-space: nowrap;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--dmx-blue);
+      color: #fff;
+      border-color: var(--dmx-blue);
+      box-shadow: 0 2px 6px rgba(0,102,204,0.25);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .kpi-value { font-size: 22px; font-weight: 800; color: var(--text); }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .b-green { background: var(--green-bg); color: var(--green); }
+    .b-amber { background: var(--amber-bg); color: var(--amber); }
+    .b-red { background: var(--red-bg); color: var(--red); }
+    .b-blue { background: var(--blue-bg); color: var(--dmx-blue); }
+
+    /* Section Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+
+    /* Coach / Recommendation Grid */
+    .coach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+    }
+    .coach-box {
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+    .coach-box.urgent { background: #fffbeb; border-color: #fde68a; }
+    .coach-box.danger { background: #fef2f2; border-color: #fecaca; }
+    .coach-box.done { background: #f0fdf4; border-color: #bbf7d0; }
+    .coach-box h3 { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .coach-item {
+      background: #fff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      border: 1px solid rgba(0,0,0,0.06);
+      font-size: 12.5px;
+    }
+    .coach-item:last-child { margin-bottom: 0; }
+    .coach-item-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 3px; gap: 6px; }
+    .coach-item-sub { font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; }
+
+    /* Category Cards */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pill.active { background: var(--dmx-blue); color: #fff; border-color: var(--dmx-blue); }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 10px;
+    }
+    .cat-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: #fff;
+    }
+    .cat-name { font-size: 13px; font-weight: 700; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 6px; align-items: flex-start; }
+    .progress-wrap {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.3s; }
+    .cat-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .cat-metrics b { color: var(--text); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 700; cursor: pointer; user-select: none; position: sticky; top: 0; }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+    tr.me-row { background: #eff6ff; font-weight: 700; }
+    tr.me-row td:nth-child(2) { color: var(--dmx-blue); }
+    tr:hover { background: #f8fafc; }
+
+    /* Head to Head */
+    .h2h-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .win-a { color: var(--green); font-weight: 700; }
+    .win-b { color: var(--red); font-weight: 700; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+    .modal h2 { font-size: 16px; margin-bottom: 8px; }
+    .modal p { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+    .modal input[type="url"] { width: 100%; margin-bottom: 12px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+    .toast.show { display: block; }
+
+    .chart-box { position: relative; height: 280px; width: 100%; }
+
+    /* Push Sale */
+    .ps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .ps-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+    .ps-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ps-box-head h3 { font-size: 13.5px; font-weight: 700; }
+    .ps-checklist {
+      max-height: 220px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 6px;
+      padding-right: 4px;
+    }
+    .ps-check-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .ps-check-item input { accent-color: var(--dmx-blue); cursor: pointer; }
+    .ps-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    /* Exportable Push Sale Poster */
+    .ps-poster-wrap {
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+    .ps-poster {
+      background: #ffffff;
+      border: 2px solid var(--dmx-blue);
+      border-radius: 14px;
+      overflow: hidden;
+      min-width: 560px;
+      max-width: 820px;
+      margin: 0 auto;
+      box-shadow: 0 6px 20px rgba(0, 80, 170, 0.12);
+    }
+    .ps-poster-header {
+      background: linear-gradient(135deg, #004494, #0066cc);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .ps-poster-header h2 { font-size: 16px; font-weight: 800; letter-spacing: 0.3px; }
+    .ps-poster-header p { font-size: 11.5px; opacity: 0.9; margin-top: 2px; }
+    .ps-poster-badge {
+      background: var(--dmx-yellow);
+      color: #003366;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .ps-poster-body { padding: 14px 16px; }
+    .ps-cat-block { margin-bottom: 14px; }
+    .ps-cat-block:last-child { margin-bottom: 0; }
+    .ps-cat-title {
+      background: #eff6ff;
+      border-left: 4px solid var(--dmx-blue);
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--dmx-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      border-radius: 0 6px 6px 0;
+    }
+    .ps-poster table { font-size: 12px; }
+    .ps-poster th { background: #f1f5f9; font-size: 11px; padding: 6px 8px; }
+    .ps-poster td { padding: 6px 8px; }
+    .ps-poster-footer {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 8px 16px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+
+    /* === S24 ULTRA & MOBILE-FIRST UX/UI OPTIMIZATIONS === */
+    html, body {
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    /* Sticky employee column on wide comparison tables */
+    #leaderboardTable th:nth-child(2),
+    #leaderboardTable td:nth-child(2),
+    #catCompareTable th:nth-child(2),
+    #catCompareTable td:nth-child(2) {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #fff;
+      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.06);
+    }
+    #leaderboardTable th:nth-child(2),
+    #catCompareTable th:nth-child(2) {
+      background: #f8fafc;
+      z-index: 3;
+    }
+    #leaderboardTable tr.me-row td:nth-child(2),
+    #catCompareTable tr.me-row td:nth-child(2) {
+      background: #eff6ff;
+    }
+
+    /* Bottom Navigation Bar (hidden on desktop, shown on mobile) */
+    .bottom-nav { display: none; }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom));
+      }
+      .topbar {
+        padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+      }
+      .topbar-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .brand-title h1 { font-size: 15px; }
+      .brand-title p { font-size: 11px; }
+      .topbar-actions {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 6px;
+        width: 100%;
+      }
+      .emp-select {
+        width: 100%;
+        min-height: 42px;
+        font-size: 14px;
+      }
+      .btn {
+        min-height: 42px;
+        padding: 8px 12px;
+        font-size: 13px;
+        justify-content: center;
+      }
+      .container {
+        margin: 10px auto;
+        padding: 0 10px;
+      }
+      .sync-bar {
+        padding: 8px 11px;
+        font-size: 11.5px;
+        margin-bottom: 10px;
+      }
+      /* Hide top desktop tabs on mobile, use bottom thumb bar instead */
+      .tabs { display: none; }
+
+      .bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 90;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      }
+      .bnav-btn {
+        border: none;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 5px 2px;
+        color: var(--muted);
+        font-size: 10.5px;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 10px;
+        transition: color 0.15s, background 0.15s;
+      }
+      .bnav-btn .bnav-ico {
+        font-size: 18px;
+        line-height: 1.1;
+      }
+      .bnav-btn.active {
+        color: var(--dmx-blue);
+        background: #eff6ff;
+        font-weight: 700;
+      }
+
+      /* 2x2 KPI Grid fits cleanly on S24 Ultra above the fold */
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .kpi-card {
+        padding: 10px 11px;
+        border-radius: 12px;
+      }
+      .kpi-label { font-size: 11px; }
+      .kpi-value { font-size: 18px; }
+      .kpi-sub { font-size: 11px; flex-wrap: wrap; }
+
+      .card {
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+      }
+      .card-title { font-size: 14px; }
+
+      /* Single-row horizontal scrollable filter pills */
+      .filter-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .filter-bar::-webkit-scrollbar { display: none; }
+      .pill {
+        white-space: nowrap;
+        padding: 7px 12px;
+        font-size: 12px;
+        min-height: 34px;
+      }
+      #catSearch {
+        min-width: 140px;
+        font-size: 14px;
+        min-height: 34px;
+      }
+
+      /* Single column category cards on mobile */
+      .cat-grid, .coach-grid, .ps-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .ps-checklist {
+        grid-template-columns: 1fr 1fr;
+        max-height: 200px;
+      }
+      .ps-check-item {
+        min-height: 40px;
+        font-size: 12px;
+        padding: 6px 8px;
+      }
+      .ps-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .ps-actions .btn-share-zalo {
+        grid-column: 1 / -1;
+      }
+      select, input[type="text"], input[type="url"] {
+        font-size: 15px;
+        min-height: 42px;
+      }
+      .h2h-controls {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 6px;
+        align-items: center;
+      }
+      .h2h-controls select { width: 100%; }
+      .chart-box { height: 230px; }
+      .toast {
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        width: max-content;
+        max-width: 90vw;
+        text-align: center;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">ĐMX</div>
+        <div class="brand-title">
+          <h1 id="appTitle">THI ĐUA THÁNG 12 - 2026</h1>
+          <p id="appSub">Đổ số Cá nhân • Siêu thị • So sánh Đồng đội</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <select id="empSelect" class="emp-select" aria-label="Chọn nhân viên"></select>
+        <button class="btn btn-yellow" id="btnSync">↻ Đồng bộ ngay</button>
+        <button class="btn btn-ghost" id="btnSettings">⚙ Cài đặt</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="sync-bar">
+      <div>
+        <span class="sync-dot" id="syncDot"></span>
+        <span id="syncStatusText">Đang tải dữ liệu...</span>
+      </div>
+      <div id="timeProgressText">Tiến độ tháng: --/-- ngày</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="personal">👤 Cá nhân & Gợi ý</button>
+      <button class="tab-btn" data-tab="store">🏪 Toàn Siêu thị</button>
+      <button class="tab-btn" data-tab="team">🏆 So sánh Đồng đội</button>
+      <button class="tab-btn" data-tab="pushsale">📣 Push Sale</button>
+      <button class="tab-btn" data-tab="history">📈 Lịch sử Auto-Sync</button>
+    </div>
+
+    <!-- TAB 1: CÁ NHÂN & GỢI Ý -->
+    <section id="tab-personal" class="tab-panel active">
+      <div class="kpi-grid" id="personalKpis"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">💡 Gợi ý chạy ngành hàng hôm nay</div>
+          <span class="badge b-blue" id="remainingDaysBadge">Còn -- ngày</span>
+        </div>
+        <div class="coach-grid" id="coachGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📊 Chi tiết 21 Ngành hàng cá nhân</div>
+          <div class="filter-bar">
+            <button class="pill active" data-filter="all">Tất cả</button>
+            <button class="pill" data-filter="urgent">Cần đẩy (40–99%)</button>
+            <button class="pill" data-filter="danger">Báo động (&lt;40%)</button>
+            <button class="pill" data-filter="done">Đạt &ge;100%</button>
+            <input type="text" id="catSearch" placeholder="Tìm ngành hàng..." style="width: 150px;" />
+          </div>
+        </div>
+        <div class="cat-grid" id="personalCatGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TOÀN SIÊU THỊ -->
+    <section id="tab-store" class="tab-panel">
+      <div class="kpi-grid" id="storeKpis"></div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🏪 Tiến độ 21 Ngành hàng Toàn Siêu Thị (Sắp xếp từ yếu đến mạnh)</div>
+        </div>
+        <div class="cat-grid" id="storeCatGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SO SÁNH ĐỒNG ĐỘI -->
+    <section id="tab-team" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🏆 Bảng xếp hạng Đồng đội — Tất cả chỉ số (Bấm tiêu đề cột để sắp xếp)</div>
+        </div>
+        <div class="table-wrap">
+          <table id="leaderboardTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-sort="name">Nhân viên</th>
+                <th data-sort="actual">DT QĐ (Tr)</th>
+                <th data-sort="target">Mục tiêu</th>
+                <th data-sort="projected">Dự kiến</th>
+                <th data-sort="rate">Tỷ lệ %</th>
+                <th data-sort="over100Count">Ngành &ge;100%</th>
+                <th data-sort="catRank">Hạng NH</th>
+                <th data-sort="instRev">DT Trả chậm</th>
+                <th data-sort="instRate">% Trả chậm</th>
+                <th data-sort="instRank">Hạng TC</th>
+                <th data-sort="qty">SL Bán</th>
+                <th data-sort="dtCash">Trả thẳng</th>
+                <th data-sort="dtInstallment">Trả góp</th>
+                <th data-sort="dtReturn">Nhập trả</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔍 So sánh từng ngành hàng trong đội</div>
+          <select id="catCompareSelect"></select>
+        </div>
+        <div class="table-wrap">
+          <table id="catCompareTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nhân viên</th>
+                <th>Lũy kế</th>
+                <th>Mục tiêu</th>
+                <th>Hôm nay</th>
+                <th>Dự kiến</th>
+                <th>Tỷ lệ %</th>
+                <th>Chênh lệch Top 1</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚔️ So sánh đối đầu 1-1 (Tất cả chỉ số &amp; 21 ngành hàng)</div>
+        </div>
+        <div class="h2h-controls">
+          <select id="h2hEmpA"></select>
+          <strong>VS</strong>
+          <select id="h2hEmpB"></select>
+        </div>
+        <div class="table-wrap">
+          <table id="h2hTable">
+            <thead>
+              <tr>
+                <th>Chỉ số / Ngành hàng</th>
+                <th id="h2hHeadA">NV A</th>
+                <th id="h2hHeadB">NV B</th>
+                <th>Chênh lệch (A - B)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3.5: PUSH SALE -->
+    <section id="tab-pushsale" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📣 Cấu hình Nhóm Push Sale (Tự động lưu cho lần sau)</div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input type="text" id="psCustomTitle" placeholder="Tiêu đề báo cáo (vd: PUSH SALE NHÓM ĐIỆN LẠNH)" style="min-width:240px;" />
+            <select id="psSortSelect">
+              <option value="rateDesc">Xếp theo Tỷ lệ % (Cao → Thấp)</option>
+              <option value="rateAsc">Xếp theo Tỷ lệ % (Thấp → Cao)</option>
+              <option value="actualDesc">Xếp theo Lũy kế (Cao → Thấp)</option>
+              <option value="gapDesc">Xếp theo Còn thiếu (Nhiều → Ít)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ps-grid">
+          <div class="ps-box">
+            <div class="ps-box-head">
+              <h3>1. Chọn Ngành hàng quản lý giao</h3>
+              <div style="display:flex;gap:4px;">
+                <button class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" id="psCatAll">Chọn hết</button>
+                <button class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" id="psCatNone">Bỏ chọn</button>
+              </div>
+            </div>
+            <div class="ps-checklist" id="psCatChecklist"></div>
+          </div>
+
+          <div class="ps-box">
+            <div class="ps-box-head">
+              <h3>2. Chọn Nhân viên trong nhóm Push Sale</h3>
+              <div style="display:flex;gap:4px;">
+                <button class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" id="psEmpAll">Chọn hết</button>
+                <button class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" id="psEmpNone">Bỏ chọn</button>
+              </div>
+            </div>
+            <div class="ps-checklist" id="psEmpChecklist"></div>
+          </div>
+        </div>
+
+        <div class="ps-actions">
+          <button class="btn btn-primary btn-share-zalo" id="btnPsShareImg">📤 Chia sẻ thẳng sang Zalo</button>
+          <button class="btn btn-primary" id="btnPsDownloadImg">📸 Tải Ảnh PNG để gửi</button>
+          <button class="btn btn-yellow" id="btnPsCopyImg">📋 Copy Ảnh vào Bộ nhớ tạm</button>
+          <button class="btn btn-outline" id="btnPsCopyText">💬 Copy Số (Text gửi Zalo)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🖼️ Xem trước Ảnh Báo Cáo Push Sale</div>
+          <span class="badge b-blue" id="psSummaryBadge">-- ngành • -- NV</span>
+        </div>
+        <div class="ps-poster-wrap">
+          <div class="ps-poster" id="psPoster"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LỊCH SỬ AUTO-SYNC -->
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📈 Biểu đồ xu hướng 45 ngày (Tự động lưu mỗi ngày)</div>
+        </div>
+        <div class="chart-box">
+          <canvas id="historyChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🗓️ Nhật ký đồng bộ theo ngày</div>
+        </div>
+        <div class="table-wrap">
+          <table id="historyTable">
+            <thead>
+              <tr>
+                <th>Ngày</th>
+                <th>DT QĐ Lũy kế</th>
+                <th>Mục tiêu</th>
+                <th>Dự kiến %</th>
+                <th>Ngành &ge;100%</th>
+                <th>Hạng NH</th>
+                <th>% Trả chậm</th>
+                <th>Hạng TC</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation Bar for S24 Ultra / Mobile -->
+  <nav class="bottom-nav" aria-label="Điều hướng chính">
+    <button class="bnav-btn active" data-tab="personal">
+      <span class="bnav-ico">👤</span>
+      <span>Cá nhân</span>
+    </button>
+    <button class="bnav-btn" data-tab="store">
+      <span class="bnav-ico">🏪</span>
+      <span>Siêu thị</span>
+    </button>
+    <button class="bnav-btn" data-tab="team">
+      <span class="bnav-ico">🏆</span>
+      <span>Đồng đội</span>
+    </button>
+    <button class="bnav-btn" data-tab="pushsale">
+      <span class="bnav-ico">📣</span>
+      <span>Push Sale</span>
+    </button>
+    <button class="bnav-btn" data-tab="history">
+      <span class="bnav-ico">📈</span>
+      <span>Lịch sử</span>
+    </button>
+  </nav>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2>⚙ Cài đặt Đồng bộ Google Apps Script</h2>
+      <p>Dán đường dẫn <strong>Web App URL</strong> (kết thúc bằng <code>/exec</code>) sau khi bạn triển khai file <code>Code.gs</code> trên Google Apps Script để app tự động đồng bộ số mới mỗi ngày.</p>
+      <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="btnCloseModal">Đóng</button>
+        <button class="btn btn-primary" id="btnSaveSettings">Lưu &amp; Đồng bộ ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SEED_DATA = {"ok": true, "syncedAt": "15/12/2026 14:40:00 (Dữ liệu mẫu từ Sheet)", "todayStr": "2026-12-15", "meta": {"title": "THI ĐUA THÁNG 12 - 2026", "totalDays": 31, "elapsedDays": 14, "remainingDays": 17, "totalCategories": 21}, "store": {"summary": {"target": 16632, "actual": 5902.88, "projected": 13070.67, "rate": 0.7859, "installmentRevenue": 3077.92, "installmentRate": 0.5205}, "categories": [{"name": "T12 - Tablet & Điện thoại Android", "store": {"actual": 608.69, "target": 1989.0, "today": 81.19, "projected": 1347.81, "rate": 0.6776}}, {"name": "T12 - Điện thoại OPPO", "store": {"actual": 293.05, "target": 459.0, "today": 9.76, "projected": 648.9, "rate": 1.4137}}, {"name": "T12 - Điện thoại Vivo & Realme", "store": {"actual": 47.77, "target": 513.0, "today": 27.37, "projected": 105.78, "rate": 0.2062}}, {"name": "T12 - Laptop", "store": {"actual": 159.46, "target": 477.0, "today": 18.68, "projected": 353.09, "rate": 0.7402}}, {"name": "T12 - Đồng hồ & Smartwatch", "store": {"actual": 25.19, "target": 72.0, "today": 2.75, "projected": 55.78, "rate": 0.7747}}, {"name": "T12 - Loa", "store": {"actual": 0.32, "target": 36.0, "today": 2.1, "projected": 0.71, "rate": 0.0197}}, {"name": "T12 - Đèn NLMT", "store": {"actual": 56.0, "target": 36.0, "today": -1.18, "projected": 124.0, "rate": 3.4444}}, {"name": "T12 - CE Samsung", "store": {"actual": 223.13, "target": 594.0, "today": 21.82, "projected": 494.07, "rate": 0.8318}}, {"name": "T12 - Điện tử", "store": {"actual": 317.33, "target": 1017.0, "today": 41.16, "projected": 702.66, "rate": 0.6909}}, {"name": "T12 - Tivi TCL", "store": {"actual": 11.49, "target": 135.0, "today": 7.27, "projected": 25.44, "rate": 0.1885}}, {"name": "T12 - Máy Lạnh", "store": {"actual": 44.0, "target": 45.0, "today": 0.06, "projected": 97.43, "rate": 2.1651}}, {"name": "T12 - Máy giặt, Máy sấy, Máy rửa chén", "store": {"actual": 315.62, "target": 1071.0, "today": 44.43, "projected": 698.87, "rate": 0.6525}}, {"name": "T12 - Tủ lạnh, Tủ đông, Tủ mát", "store": {"actual": 423.65, "target": 828.0, "today": 23.79, "projected": 938.08, "rate": 1.1329}}, {"name": "T12 - Máy lọc nước", "store": {"actual": 202.29, "target": 459.0, "today": 15.1, "projected": 447.93, "rate": 0.9759}}, {"name": "T12 - Hút bụi / Máy Lọc KK / Hút Ẩm / Tạo Ẩm", "store": {"actual": 52.85, "target": 135.0, "today": 4.83, "projected": 117.03, "rate": 0.8669}}, {"name": "T12 - Sim + VAS", "store": {"actual": 19.0, "target": 72.0, "today": 3.12, "projected": 42.07, "rate": 0.5843}}, {"name": "T12 - Bảo hiểm NCC", "store": {"actual": 143.67, "target": 225.0, "today": 4.78, "projected": 318.13, "rate": 1.4139}}, {"name": "T12 - Bảo hiểm tổng", "store": {"actual": 605.71, "target": 1512.0, "today": 53.31, "projected": 1341.21, "rate": 0.887}}, {"name": "T12 - Trả chậm (Không tính HC) & Ví trả sau", "store": {"actual": 828.22, "target": 2232.0, "today": 82.58, "projected": 1833.92, "rate": 0.8216}}, {"name": "T12 - Trả chậm Home Credit", "store": {"actual": 1153.5, "target": 2925.0, "today": 104.21, "projected": 2554.18, "rate": 0.8732}}, {"name": "T12 - Vay tiền mặt & Mở thẻ", "store": {"actual": 129.4, "target": 594.0, "today": 27.33, "projected": 286.53, "rate": 0.4824}}]}, "employees": [{"id": "101804", "name": "Phạm Hiền Diệu", "label": "Phạm Hiền Diệu - 101804", "categories": {"T12 - Tablet & Điện thoại Android": {"actual": 86.26, "target": 221.0, "today": 7.93, "projected": 191.0, "rate": 0.8643}, "T12 - Điện thoại OPPO": {"actual": 51.17, "target": 51.0, "today": -0.01, "projected": 113.31, "rate": 2.2217}, "T12 - Điện thoại Vivo & Realme": {"actual": 7.4, "target": 57.0, "today": 2.92, "projected": 16.39, "rate": 0.2875}, "T12 - Laptop": {"actual": 70.99, "target": 53.0, "today": -1.06, "projected": 157.19, "rate": 2.9659}, "T12 - Đồng hồ & Smartwatch": {"actual": 0.23, "target": 8.0, "today": 0.46, "projected": 0.51, "rate": 0.0637}, "T12 - Loa": {"actual": 3.68, "target": 4.0, "today": 0.02, "projected": 8.15, "rate": 2.0371}, "T12 - Đèn NLMT": {"actual": 8.0, "target": 4.0, "today": -0.24, "projected": 17.71, "rate": 4.4286}, "T12 - CE Samsung": {"actual": 22.98, "target": 66.0, "today": 2.53, "projected": 50.88, "rate": 0.771}, "T12 - Điện tử": {"actual": 21.66, "target": 113.0, "today": 5.37, "projected": 47.96, "rate": 0.4244}, "T12 - Tivi TCL": {"actual": 4.83, "target": 15.0, "today": 0.6, "projected": 10.7, "rate": 0.713}, "T12 - Máy Lạnh": {"actual": 6.0, "target": 5.0, "today": -0.06, "projected": 13.29, "rate": 2.6571}, "T12 - Máy giặt, Máy sấy, Máy rửa chén": {"actual": 50.24, "target": 119.0, "today": 4.04, "projected": 111.25, "rate": 0.9348}, "T12 - Tủ lạnh, Tủ đông, Tủ mát": {"actual": 7.38, "target": 92.0, "today": 4.98, "projected": 16.34, "rate": 0.1776}, "T12 - Máy lọc nước": {"actual": 9.03, "target": 51.0, "today": 2.47, "projected": 20.0, "rate": 0.3921}, "T12 - Hút bụi / Máy Lọc KK / Hút Ẩm / Tạo Ẩm": {"actual": 0.0, "target": 15.0, "today": 0.88, "projected": 0.0, "rate": 0.0}, "T12 - Sim + VAS": {"actual": 2.41, "target": 8.0, "today": 0.33, "projected": 5.34, "rate": 0.6671}, "T12 - Bảo hiểm NCC": {"actual": 25.62, "target": 25.0, "today": -0.04, "projected": 56.73, "rate": 2.2692}, "T12 - Bảo hiểm tổng": {"actual": 77.95, "target": 168.0, "today": 5.3, "projected": 172.6, "rate": 1.0274}, "T12 - Trả chậm (Không tính HC) & Ví trả sau": {"actual": 120.3, "target": 248.0, "today": 7.51, "projected": 266.38, "rate": 1.0741}, "T12 - Trả chậm Home Credit": {"actual": 121.06, "target": 325.0, "today": 12.0, "projected": 268.06, "rate": 0.8248}, "T12 - Vay tiền mặt & Mở thẻ": {"actual": 40.0, "target": 66.0, "today": 1.53, "projected": 88.57, "rate": 1.342}}, "targetTotal": {"target": 1848.0, "actual": 741.69, "projected": 1642.31, "rate": 0.8887}, "installment": {"revenue": 428.04, "rate": 0.5771, "rank": 3, "over100Count": 8, "over100Rate": 0.4, "catRank": 4}, "lkNv": {"qty": 187.0, "dtQd": 741.69, "dtLoan": 6.0, "dtCash": 314.81, "dtInstallment": 428.04, "dtReturn": 1.16}}, {"id": "193603", "name": "Trịnh Thị Oanh Oanh", "label": "Trịnh Thị Oanh Oanh - 193603", "categories": {"T12 - Tablet & Điện thoại Android": {"actual": 46.19, "target": 221.0, "today": 10.28, "projected": 102.28, "rate": 0.4628}, "T12 - Điện thoại OPPO": {"actual": 28.46, "target": 51.0, "today": 1.33, "projected": 63.02, "rate": 1.2357}, "T12 - Điện thoại Vivo & Realme": {"actual": 0.0, "target": 57.0, "today": 3.35, "projected": 0.0, "rate": 0.0}, "T12 - Laptop": {"actual": 0.0, "target": 53.0, "today": 3.12, "projected": 0.0, "rate": 0.0}, "T12 - Đồng hồ & Smartwatch": {"actual": 3.25, "target": 8.0, "today": 0.28, "projected": 7.2, "rate": 0.8996}, "T12 - Loa": {"actual": 0.73, "target": 4.0, "today": 0.19, "projected": 1.62, "rate": 0.4041}, "T12 - Đèn NLMT": {"actual": 5.0, "target": 4.0, "today": -0.06, "projected": 11.07, "rate": 2.7679}, "T12 - CE Samsung": {"actual": 8.09, "target": 66.0, "today": 3.41, "projected": 17.91, "rate": 0.2714}, "T12 - Điện tử": {"actual": 24.61, "target": 113.0, "today": 5.2, "projected": 54.49, "rate": 0.4822}, "T12 - Tivi TCL": {"actual": 0.0, "target": 15.0, "today": 0.88, "projected": 0.0, "rate": 0.0}, "T12 - Máy Lạnh": {"actual": 2.0, "target": 5.0, "today": 0.18, "projected": 4.43, "rate": 0.8857}, "T12 - Máy giặt, Máy sấy, Máy rửa chén": {"actual": 13.14, "target": 119.0, "today": 6.23, "projected": 29.1, "rate": 0.2445}, "T12 - Tủ lạnh, Tủ đông, Tủ mát": {"actual": 64.63, "target": 92.0, "today": 1.61, "projected": 143.11, "rate": 1.5555}, "T12 - Máy lọc nước": {"actual": 34.74, "target": 51.0, "today": 0.96, "projected": 76.92, "rate": 1.5083}, "T12 - Hút bụi / Máy Lọc KK / Hút Ẩm / Tạo Ẩm": {"actual": 7.49, "target": 15.0, "today": 0.44, "projected": 16.59, "rate": 1.1057}, "T12 - Sim + VAS": {"actual": 1.25, "target": 8.0, "today": 0.4, "projected": 2.77, "rate": 0.346}, "T12 - Bảo hiểm NCC": {"actual": 11.54, "target": 25.0, "today": 0.79, "projected": 25.55, "rate": 1.0221}, "T12 - Bảo hiểm tổng": {"actual": 109.04, "target": 168.0, "today": 3.47, "projected": 241.45, "rate": 1.4372}, "T12 - Trả chậm (Không tính HC) & Ví trả sau": {"actual": 86.65, "target": 248.0, "today": 9.49, "projected": 191.87, "rate": 0.7737}, "T12 - Trả chậm Home Credit": {"actual": 44.29, "target": 325.0, "today": 16.51, "projected": 98.07, "rate": 0.3018}, "T12 - Vay tiền mặt & Mở thẻ": {"actual": 21.4, "target": 66.0, "today": 2.62, "projected": 47.39, "rate": 0.718}}, "targetTotal": {"target": 1848.0, "actual": 453.88, "projected": 1005.03, "rate": 0.5438}, "installment": {"revenue": 210.68, "rate": 0.4642, "rank": 7, "over100Count": 7, "over100Rate": 0.35, "catRank": 5}, "lkNv": {"qty": 125.0, "dtQd": 453.88, "dtLoan": 3.21, "dtCash": 263.61, "dtInstallment": 210.68, "dtReturn": 20.41}}, {"id": "168806", "name": "Đoàn Phạm Quang Thuận", "label": "Đoàn Phạm Quang Thuận - 168806", "categories": {"T12 - Tablet & Điện thoại Android": {"actual": 44.22, "target": 221.0, "today": 10.4, "projected": 97.92, "rate": 0.4431}, "T12 - Điện thoại OPPO": {"actual": 0.0, "target": 51.0, "today": 3.0, "projected": 0.0, "rate": 0.0}, "T12 - Điện thoại Vivo & Realme": {"actual": 0.0, "target": 57.0, "today": 3.35, "projected": 0.0, "rate": 0.0}, "T12 - Laptop": {"actual": 19.99, "target": 53.0, "today": 1.94, "projected": 44.26, "rate": 0.8352}, "T12 - Đồng hồ & Smartwatch": {"actual": 1.84, "target": 8.0, "today": 0.36, "projected": 4.07, "rate": 0.5093}, "T12 - Loa": {"actual": 0.5, "target": 4.0, "today": 0.21, "projected": 1.11, "rate": 0.2768}, "T12 - Đèn NLMT": {"actual": 4.0, "target": 4.0, "today": 0.0, "projected": 8.86, "rate": 2.2143}, "T12 - CE Samsung": {"actual": 7.77, "target": 66.0, "today": 3.43, "projected": 17.2, "rate": 0.2607}, "T12 - Điện tử": {"actual": 38.98, "target": 113.0, "today": 4.35, "projected": 86.31, "rate": 0.7638}, "T12 - Tivi TCL": {"actual": 0.0, "target": 15.0, "today": 0.88, "projected": 0.0, "rate": 0.0}, "T12 - Máy Lạnh": {"actual": 2.0, "target": 5.0, "today": 0.18, "projected": 4.43, "rate": 0.8857}, "T12 - Máy giặt, Máy sấy, Máy rửa chén": {"actual": 18.41, "target": 119.0, "today": 5.92, "projected": 40.77, "rate": 0.3426}, "T12 - Tủ lạnh, Tủ đông, Tủ mát": {"actual": 7.93, "target": 92.0, "today": 4.95, "projected": 17.56, "rate": 0.1909}, "T12 - Máy lọc nước": {"actual": 48.26, "target": 51.0, "today": 0.16, "projected": 106.86, "rate": 2.0953}, "T12 - Hút bụi / Máy Lọc KK / Hút Ẩm / Tạo Ẩm": {"actual": 9.16, "target": 15.0, "today": 0.34, "projected": 20.28, "rate": 1.3522}, "T12 - Sim + VAS": {"actual": 2.27, "target": 8.0, "today": 0.34, "projected": 5.03, "rate": 0.6283}, "T12 - Bảo hiểm NCC": {"actual": 24.81, "target": 25.0, "today": 0.01, "projected": 54.94, "rate": 2.1975}, "T12 - Bảo hiểm tổng": {"actual": 52.06, "target": 168.0, "today": 6.82, "projected": 115.28, "rate": 0.6862}, "T12 - Trả chậm (Không tính HC) & Ví trả sau": {"actual": 26.18, "target": 248.0, "today": 13.05, "projected": 57.97, "rate": 0.2338}, "T12 - Trả chậm Home Credit": {"actual": 85.38, "target": 325.0, "today": 14.1, "projected": 189.06, "rate": 0.5817}, "T12 - Vay tiền mặt & Mở thẻ": {"actual": 0.0, "target": 66.0, "today": 3.88, "projected": 0.0, "rate": 0.0}}, "targetTotal": {"target": 1848.0, "actual": 515.71, "projected": 1141.94, "rate": 0.6179}, "installment": {"revenue": 254.34, "rate": 0.4932, "rank": 6, "over100Count": 4, "over100Rate": 0.2, "catRank": 9}, "lkNv": {"qty": 158.0, "dtQd": 515.71, "dtLoan": 0.0, "dtCash": 262.75, "dtInstallment": 254.34, "dtReturn": 1.38}}, {"id": "77233", "name": "Huỳnh Hà Thanh Tú", "label": "Huỳnh Hà Thanh Tú - 77233", "categories": {"T12 - Tablet & Điện thoại Android": {"actual": 114.57, "target": 221.0, "today": 6.26, "projected": 253.69, "rate": 1.1479}, "T12 - Điện thoại OPPO": {"actual": 76.4, "target": 51.0, "today": -1.49, "projected": 169.17, "rate": 3.3171}, "T12 - Điện thoại Vivo & Realme": {"actual": 0.0, "target": 57.0, "today": 3.35, "projected": 0.0, "rate": 0.0}, "T12 - Laptop": {"actual": 21.81, "target": 53.0, "today": 1.83, "projected": 48.29, "rate": 0.9112}, "T12 - Đồng hồ & Smartwatch": {"actual": 2.2, "target": 8.0, "today": 0.34, "projected": 4.87, "rate": 0.6089}, "T12 - Loa": {"actual": 2.86, "target": 4.0, "today": 0.07, "projected": 6.33, "rate": 1.5832}, "T12 - Đèn NLMT": {"actual": 6.0, "target": 4.0, "today": -0.12, "projected": 13.29, "rate": 3.3214}, "T12 - CE Samsung": {"actual": 61.63, "target": 66.0, "today": 0.26, "projected": 136.47, "rate": 2.0677}, "T12 - Điện tử": {"actual": 55.96, "target": 113.0, "today": 3.36, "projected": 123.91, "rate": 1.0966}, "T12 - Tivi TCL": {"actual": 0.0, "target": 15.0, "today": 0.88, "projected": 0.0, "rate": 0.0}, "T12 - Máy Lạnh": {"actual": 7.0, "target": 5.0, "today": -0.12, "projected": 15.5, "rate": 3.1}, "T12 - Máy giặt, Máy sấy, Máy rửa chén": {"actual": 54.29, "target": 119.0, "today": 3.81, "projected": 120.21, "rate": 1.0102}, "T12 - Tủ lạnh, Tủ đông, Tủ mát": {"actual": 105.71, "target": 92.0, "today": -0.81, "projected": 234.07, "rate": 2.5443}, "T12 - Máy lọc nước": {"actual": 20.12, "target": 51.0, "today": 1.82, "projected": 44.55, "rate": 0.8736}, "T12 - Hút bụi / Máy Lọc KK / Hút Ẩm / Tạo Ẩm": {"actual": 0.0, "target": 15.0, "today": 0.88, "projected": 0.0, "rate": 0.0}, "T12 - Sim + VAS": {"actual": 1.7, "target": 8.0, "today": 0.37, "projected": 3.76, "rate": 0.4705}, "T12 - Bảo hiểm NCC": {"actual": 9.03, "target": 25.0, "today": 0.94, "projected": 20.0, "rate": 0.7998}, "T12 - Bảo hiểm tổng": {"actual": 71.2, "target": 168.0, "today": 5.69, "projected": 157.66, "rate": 0.9384}, "T12 - Trả chậm (Không tính HC) & Ví trả sau": {"actual": 107.44, "target": 248.0, "today": 8.27, "projected": 237.9, "rate": 0.9593}, "T12 - Trả chậm Home Credit": {"actual": 133.78, "target": 325.0, "today": 11.25, "projected": 296.23, "rate": 0.9115}, "T12 - Vay tiền mặt & Mở thẻ": {"actual": 0.0, "target": 66.0, "today": 3.88, "projected": 0.0, "rate": 0.0}}, "targetTotal": {"target": 1848.0, "actual": 861.67, "projected": 1907.99, "rate": 1.0325}, "installment": {"revenue": 346.76, "rate": 0.4024, "rank": 8, "over100Count": 9, "over100Rate": 0.45, "catRank": 3}, "lkNv": {"qty": 185.0, "dtQd": 861.67, "dtLoan": 0.0, "dtCash": 526.53, "dtInstallment": 346.76, "dtReturn": 11.62}}, {"id": "62668", "name": "Phạm Thị Thanh Hòa", "label": "Phạm Thị Thanh Hòa - 62668", "categories": {"T12 - Tablet & Điện thoại Android": {"actual": 53.58, "target": 221.0, "today": 9.85, "projected": 118.64, "rate": 0.5368}, "T12 - Điện thoại OPPO": {"actual": 12.24, "target": 51.0, "today": 2.28, "projected": 27.1, "rate": 0.5314}, "T12 - Điện thoại Vivo & Realme": {"actual": 0.0, "target": 57.0, "today": 3.35, "projected": 0.0, "rate": 0.0}, "T12 - Laptop": {"actual": 0.0, "target": 53.0, "today": 3.12, "projected": 0.0, "rate": 0.0}, "T12 - Đồng hồ & Smartwatch": {"actual": 4.17, "target": 8.0, "today": 0.23, "projected": 9.23, "rate": 1.1542}, "T12 - Loa": {"actual": 0.46, "target": 4.0, "today": 0.21, "projected": 1.02, "rate": 0.2546}, "T12 - Đèn NLMT": {"actual": 7.0, "target": 4.0, "today": -0.18, "projected": 15.5, "rate": 3.875}, "T12 - CE Samsung": {"actual": 21.34, "target": 66.0, "today": 2.63, "projected": 47.25, "rate": 0.716}, "T12 - Điện tử": {"actual": 44.5, "target": 113.0, "today": 4.03, "projected": 98.54, "rate": 0.872}, "T12 - Tivi TCL": {"actual": 6.66, "target": 15.0, "today": 0.49, "projected": 14.75, "rate": 0.9831}, "T12 - Máy Lạnh": {"actual": 3.0, "target": 5.0, "today": 0.12, "projected": 6.64, "rate": 1.3286}, "T12 - Máy giặt, Máy sấy, Máy rửa chén": {"actual": 43.93, "target": 119.0, "today": 4.42, "projected": 97.27, "rate": 0.8174}, "T12 - Tủ lạnh, Tủ đông, Tủ mát": {"actual": 15.99, "target": 92.0, "today": 4.47, "projected": 35.41, "rate": 0.3849}, "T12 - Máy lọc nước": {"actual": 19.83, "target": 51.0, "today": 1.83, "projected": 43.91, "rate": 0.861}, "T12 - Hút bụi / Máy Lọc KK / Hút Ẩm / Tạo Ẩm": {"actual": 15.57, "target": 15.0, "today": -0.03, "projected": 34.48, "rate": 2.2984}, "T12 - Sim + VAS": {"actual": 2.22, "target": 8.0, "today": 0.34, "projected": 4.92, "rate": 0.6145}, "T12 - Bảo hiểm NCC": {"actual": 3.39, "target": 25.0, "today": 1.27, "projected": 7.51, "rate": 0.3003}, "T12 - Bảo hiểm tổng": {"actual": 73.65, "target": 168.0, "today": 5.55, "projected": 163.08, "rate": 0.9707}, "T12 - Trả chậm (Không tính HC) & Ví trả sau": {"actual": 161.85, "target": 248.0, "today": 5.07, "projected": 358.38, "rate": 1.4451}, "T12 - Trả chậm Home Credit": {"actual": 103.07, "target": 325.0, "today": 13.05, "projected": 228.23, "rate": 0.7022}, "T12 - Vay tiền mặt & Mở thẻ": {"actual": 0.0, "target": 66.0, "today": 3.88, "projected": 0.0, "rate": 0.0}}, "targetTotal": {"target": 1848.0, "actual": 692.95, "projected": 1534.39, "rate": 0.8303}, "installment": {"revenue": 392.79, "rate": 0.5668, "rank": 4, "over100Count": 5, "over100Rate": 0.25, "catRank": 6}, "lkNv": {"qty": 160.0, "dtQd": 692.95, "dtLoan": 0.0, "dtCash": 323.84, "dtInstallment": 392.79, "dtReturn": 23.68}}, {"id": "46251", "name": "Lê Văn Vũ", "label": "Lê Văn Vũ - 46251", "categories": {"T12 - Tablet & Điện thoại Android": {"actual": 76.62, "target": 221.0, "today": 8.49, "projected": 169.66, "rate": 0.7677}, "T12 - Điện thoại OPPO": {"actual": 35.03, "target": 51.0, "today": 0.94, "projected": 77.57, "rate": 1.5209}, "T12 - Điện thoại Vivo & Realme": {"actual": 0.0, "target": 57.0, "today": 3.35, "projected": 0.0, "rate": 0.0}, "T12 - Laptop": {"actual": 22.58, "target": 53.0, "today": 1.79, "projected": 50.0, "rate": 0.9434}, "T12 - Đồng hồ & Smartwatch": {"actual": 5.06, "target": 8.0, "today": 0.17, "projected": 11.2, "rate": 1.4005}, "T12 - Loa": {"actual": 0.46, "target": 4.0, "today": 0.21, "projected": 1.02, "rate": 0.2546}, "T12 - Đèn NLMT": {"actual": 10.0, "target": 4.0, "today": -0.35, "projected": 22.14, "rate": 5.5357}, "T12 - CE Samsung": {"actual": 45.82, "target": 66.0, "today": 1.19, "projected": 101.46, "rate": 1.5373}, "T12 - Điện tử": {"actual": 12.03, "target": 113.0, "today": 5.94, "projected": 26.64, "rate": 0.2357}, "T12 - Tivi TCL": {"actual": 0.0, "target": 15.0, "today": 0.88, "projected": 0.0, "rate": 0.0}, "T12 - Máy Lạnh": {"actual": 9.0, "target": 5.0, "today": -0.24, "projected": 19.93, "rate": 3.9857}, "T12 - Máy giặt, Máy sấy, Máy rửa chén": {"actual": 25.91, "target": 119.0, "today": 5.48, "projected": 57.37, "rate": 0.4821}, "T12 - Tủ lạnh, Tủ đông, Tủ mát": {"actual": 109.42, "target": 92.0, "today": -1.02, "projected": 242.29, "rate": 2.6336}, "T12 - Máy lọc nước": {"actual": 34.8, "target": 51.0, "today": 0.95, "projected": 77.06, "rate": 1.5109}, "T12 - Hút bụi / Máy Lọc KK / Hút Ẩm / Tạo Ẩm": {"actual": 3.0, "target": 15.0, "today": 0.71, "projected": 6.64, "rate": 0.4429}, "T12 - Sim + VAS": {"actual": 5.47, "target": 8.0, "today": 0.15, "projected": 12.11, "rate": 1.514}, "T12 - Bảo hiểm NCC": {"actual": 40.14, "target": 25.0, "today": -0.89, "projected": 88.88, "rate": 3.5553}, "T12 - Bảo hiểm tổng": {"actual": 86.81, "target": 168.0, "today": 4.78, "projected": 192.22, "rate": 1.1442}, "T12 - Trả chậm (Không tính HC) & Ví trả sau": {"actual": 145.39, "target": 248.0, "today": 6.04, "projected": 321.94, "rate": 1.2981}, "T12 - Trả chậm Home Credit": {"actual": 212.86, "target": 325.0, "today": 6.6, "projected": 471.33, "rate": 1.4503}, "T12 - Vay tiền mặt & Mở thẻ": {"actual": 30.0, "target": 66.0, "today": 2.12, "projected": 66.43, "rate": 1.0065}}, "targetTotal": {"target": 1848.0, "actual": 888.49, "projected": 1967.37, "rate": 1.0646}, "installment": {"revenue": 529.78, "rate": 0.5963, "rank": 2, "over100Count": 12, "over100Rate": 0.6, "catRank": 1}, "lkNv": {"qty": 213.0, "dtQd": 888.49, "dtLoan": 4.5, "dtCash": 387.82, "dtInstallment": 529.78, "dtReturn": 29.12}}, {"id": "156790", "name": "Phạm Minh Toàn", "label": "Phạm Minh Toàn - 156790", "categories": {"T12 - Tablet & Điện thoại Android": {"actual": 74.57, "target": 221.0, "today": 8.61, "projected": 165.12, "rate": 0.7471}, "T12 - Điện thoại OPPO": {"actual": 12.24, "target": 51.0, "today": 2.28, "projected": 27.1, "rate": 0.5314}, "T12 - Điện thoại Vivo & Realme": {"actual": 40.37, "target": 57.0, "today": 0.98, "projected": 89.39, "rate": 1.5683}, "T12 - Laptop": {"actual": 0.0, "target": 53.0, "today": 3.12, "projected": 0.0, "rate": 0.0}, "T12 - Đồng hồ & Smartwatch": {"actual": 3.92, "target": 8.0, "today": 0.24, "projected": 8.68, "rate": 1.085}, "T12 - Loa": {"actual": -11.68, "target": 4.0, "today": 0.92, "projected": -25.86, "rate": -6.4657}, "T12 - Đèn NLMT": {"actual": 5.0, "target": 4.0, "today": -0.06, "projected": 11.07, "rate": 2.7679}, "T12 - CE Samsung": {"actual": 10.24, "target": 66.0, "today": 3.28, "projected": 22.67, "rate": 0.3435}, "T12 - Điện tử": {"actual": 47.79, "target": 113.0, "today": 3.84, "projected": 105.82, "rate": 0.9365}, "T12 - Tivi TCL": {"actual": 0.0, "target": 15.0, "today": 0.88, "projected": 0.0, "rate": 0.0}, "T12 - Máy Lạnh": {"actual": 8.0, "target": 5.0, "today": -0.18, "projected": 17.71, "rate": 3.5429}, "T12 - Máy giặt, Máy sấy, Máy rửa chén": {"actual": 18.18, "target": 119.0, "today": 5.93, "projected": 40.26, "rate": 0.3383}, "T12 - Tủ lạnh, Tủ đông, Tủ mát": {"actual": 41.6, "target": 92.0, "today": 2.96, "projected": 92.11, "rate": 1.0012}, "T12 - Máy lọc nước": {"actual": 9.7, "target": 51.0, "today": 2.43, "projected": 21.48, "rate": 0.4211}, "T12 - Hút bụi / Máy Lọc KK / Hút Ẩm / Tạo Ẩm": {"actual": 0.0, "target": 15.0, "today": 0.88, "projected": 0.0, "rate": 0.0}, "T12 - Sim + VAS": {"actual": 0.77, "target": 8.0, "today": 0.43, "projected": 1.71, "rate": 0.2131}, "T12 - Bảo hiểm NCC": {"actual": 8.28, "target": 25.0, "today": 0.98, "projected": 18.33, "rate": 0.7334}, "T12 - Bảo hiểm tổng": {"actual": 28.97, "target": 168.0, "today": 8.18, "projected": 64.15, "rate": 0.3818}, "T12 - Trả chậm (Không tính HC) & Ví trả sau": {"actual": 30.35, "target": 248.0, "today": 12.8, "projected": 67.2, "rate": 0.271}, "T12 - Trả chậm Home Credit": {"actual": 103.45, "target": 325.0, "today": 13.03, "projected": 229.07, "rate": 0.7048}, "T12 - Vay tiền mặt & Mở thẻ": {"actual": 5.9, "target": 66.0, "today": 3.54, "projected": 13.06, "rate": 0.1979}}, "targetTotal": {"target": 1848.0, "actual": 574.56, "projected": 1272.24, "rate": 0.6884}, "installment": {"revenue": 230.45, "rate": 0.4011, "rank": 9, "over100Count": 5, "over100Rate": 0.25, "catRank": 6}, "lkNv": {"qty": 147.0, "dtQd": 574.56, "dtLoan": 0.89, "dtCash": 345.68, "dtInstallment": 230.45, "dtReturn": 1.56}}, {"id": "267144", "name": "Nguyễn Hoàng Vũ", "label": "Nguyễn Hoàng Vũ - 267144", "categories": {"T12 - Tablet & Điện thoại Android": {"actual": 42.8, "target": 221.0, "today": 10.48, "projected": 94.77, "rate": 0.4288}, "T12 - Điện thoại OPPO": {"actual": 45.06, "target": 51.0, "today": 0.35, "projected": 99.78, "rate": 1.9564}, "T12 - Điện thoại Vivo & Realme": {"actual": 0.0, "target": 57.0, "today": 3.35, "projected": 0.0, "rate": 0.0}, "T12 - Laptop": {"actual": 0.0, "target": 53.0, "today": 3.12, "projected": 0.0, "rate": 0.0}, "T12 - Đồng hồ & Smartwatch": {"actual": 0.0, "target": 8.0, "today": 0.47, "projected": 0.0, "rate": 0.0}, "T12 - Loa": {"actual": 0.41, "target": 4.0, "today": 0.21, "projected": 0.91, "rate": 0.227}, "T12 - Đèn NLMT": {"actual": 5.0, "target": 4.0, "today": -0.06, "projected": 11.07, "rate": 2.7679}, "T12 - CE Samsung": {"actual": 0.81, "target": 66.0, "today": 3.83, "projected": 1.79, "rate": 0.0272}, "T12 - Điện tử": {"actual": 14.31, "target": 113.0, "today": 5.81, "projected": 31.69, "rate": 0.2804}, "T12 - Tivi TCL": {"actual": 0.0, "target": 15.0, "today": 0.88, "projected": 0.0, "rate": 0.0}, "T12 - Máy Lạnh": {"actual": 1.0, "target": 5.0, "today": 0.24, "projected": 2.21, "rate": 0.4429}, "T12 - Máy giặt, Máy sấy, Máy rửa chén": {"actual": 18.72, "target": 119.0, "today": 5.9, "projected": 41.45, "rate": 0.3483}, "T12 - Tủ lạnh, Tủ đông, Tủ mát": {"actual": 45.48, "target": 92.0, "today": 2.74, "projected": 100.71, "rate": 1.0946}, "T12 - Máy lọc nước": {"actual": 19.44, "target": 51.0, "today": 1.86, "projected": 43.05, "rate": 0.844}, "T12 - Hút bụi / Máy Lọc KK / Hút Ẩm / Tạo Ẩm": {"actual": 2.1, "target": 15.0, "today": 0.76, "projected": 4.65, "rate": 0.31}, "T12 - Sim + VAS": {"actual": 1.37, "target": 8.0, "today": 0.39, "projected": 3.03, "rate": 0.3792}, "T12 - Bảo hiểm NCC": {"actual": 11.84, "target": 25.0, "today": 0.77, "projected": 26.22, "rate": 1.0487}, "T12 - Bảo hiểm tổng": {"actual": 46.18, "target": 168.0, "today": 7.17, "projected": 102.26, "rate": 0.6087}, "T12 - Trả chậm (Không tính HC) & Ví trả sau": {"actual": 27.97, "target": 248.0, "today": 12.94, "projected": 61.93, "rate": 0.2497}, "T12 - Trả chậm Home Credit": {"actual": 152.72, "target": 325.0, "today": 10.13, "projected": 338.17, "rate": 1.0405}, "T12 - Vay tiền mặt & Mở thẻ": {"actual": 0.0, "target": 66.0, "today": 3.88, "projected": 0.0, "rate": 0.0}}, "targetTotal": {"target": 1848.0, "actual": 411.25, "projected": 910.62, "rate": 0.4928}, "installment": {"revenue": 254.4, "rate": 0.6186, "rank": 1, "over100Count": 5, "over100Rate": 0.25, "catRank": 6}, "lkNv": {"qty": 126.0, "dtQd": 411.25, "dtLoan": 0.0, "dtCash": 186.15, "dtInstallment": 254.4, "dtReturn": 29.31}}, {"id": "199775", "name": "Nguyễn Tấn Đạt", "label": "Nguyễn Tấn Đạt - 199775", "categories": {"T12 - Tablet & Điện thoại Android": {"actual": 69.88, "target": 221.0, "today": 8.89, "projected": 154.73, "rate": 0.7002}, "T12 - Điện thoại OPPO": {"actual": 32.45, "target": 51.0, "today": 1.09, "projected": 71.85, "rate": 1.4089}, "T12 - Điện thoại Vivo & Realme": {"actual": 0.0, "target": 57.0, "today": 3.35, "projected": 0.0, "rate": 0.0}, "T12 - Laptop": {"actual": 24.09, "target": 53.0, "today": 1.7, "projected": 53.34, "rate": 1.0065}, "T12 - Đồng hồ & Smartwatch": {"actual": 4.52, "target": 8.0, "today": 0.2, "projected": 10.01, "rate": 1.2511}, "T12 - Loa": {"actual": 2.9, "target": 4.0, "today": 0.06, "projected": 6.42, "rate": 1.6054}, "T12 - Đèn NLMT": {"actual": 6.0, "target": 4.0, "today": -0.12, "projected": 13.29, "rate": 3.3214}, "T12 - CE Samsung": {"actual": 44.45, "target": 66.0, "today": 1.27, "projected": 98.42, "rate": 1.4913}, "T12 - Điện tử": {"actual": 57.49, "target": 113.0, "today": 3.27, "projected": 127.3, "rate": 1.1265}, "T12 - Tivi TCL": {"actual": 0.0, "target": 15.0, "today": 0.88, "projected": 0.0, "rate": 0.0}, "T12 - Máy Lạnh": {"actual": 6.0, "target": 5.0, "today": -0.06, "projected": 13.29, "rate": 2.6571}, "T12 - Máy giặt, Máy sấy, Máy rửa chén": {"actual": 72.8, "target": 119.0, "today": 2.72, "projected": 161.2, "rate": 1.3546}, "T12 - Tủ lạnh, Tủ đông, Tủ mát": {"actual": 25.51, "target": 92.0, "today": 3.91, "projected": 56.49, "rate": 0.614}, "T12 - Máy lọc nước": {"actual": 6.37, "target": 51.0, "today": 2.63, "projected": 14.11, "rate": 0.2766}, "T12 - Hút bụi / Máy Lọc KK / Hút Ẩm / Tạo Ẩm": {"actual": 15.53, "target": 15.0, "today": -0.03, "projected": 34.39, "rate": 2.2925}, "T12 - Sim + VAS": {"actual": 1.54, "target": 8.0, "today": 0.38, "projected": 3.41, "rate": 0.4263}, "T12 - Bảo hiểm NCC": {"actual": 9.02, "target": 25.0, "today": 0.94, "projected": 19.97, "rate": 0.7989}, "T12 - Bảo hiểm tổng": {"actual": 59.85, "target": 168.0, "today": 6.36, "projected": 132.53, "rate": 0.7888}, "T12 - Trả chậm (Không tính HC) & Ví trả sau": {"actual": 122.09, "target": 248.0, "today": 7.41, "projected": 270.34, "rate": 1.0901}, "T12 - Trả chậm Home Credit": {"actual": 196.89, "target": 325.0, "today": 7.54, "projected": 435.97, "rate": 1.3414}, "T12 - Vay tiền mặt & Mở thẻ": {"actual": 32.1, "target": 66.0, "today": 1.99, "projected": 71.08, "rate": 1.0769}}, "targetTotal": {"target": 1848.0, "actual": 762.67, "projected": 1688.78, "rate": 0.9138}, "installment": {"revenue": 430.68, "rate": 0.5647, "rank": 5, "over100Count": 12, "over100Rate": 0.6, "catRank": 1}, "lkNv": {"qty": 193.0, "dtQd": 762.67, "dtLoan": 4.82, "dtCash": 332.53, "dtInstallment": 430.68, "dtReturn": 0.53}}], "history": {}};
+    const LS_URL_KEY = 'dmx_gas_webapp_url_v1';
+    const LS_DATA_KEY = 'dmx_cached_payload_v1';
+    const LS_EMP_KEY = 'dmx_selected_emp_id_v1';
+    const DEFAULT_EMP_ID = '168806';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwck0CTfY8_oZGhY02Q42f9KmmnK0bKBTGN05J99Rrr-kbDEBuMInGWHBMIbp4lN390/exec';
+    const getGasUrl = () => localStorage.getItem(LS_URL_KEY) || DEFAULT_GAS_URL;
+    const LS_PS_CATS_KEY = 'dmx_ps_cats_v1';
+    const LS_PS_EMPS_KEY = 'dmx_ps_emps_v1';
+    const LS_PS_TITLE_KEY = 'dmx_ps_title_v1';
+    let psSelectedCats = [];
+    let psSelectedEmps = [];
+
+    let appData = SEED_DATA;
+    let selectedEmpId = localStorage.getItem(LS_EMP_KEY) || DEFAULT_EMP_ID;
+    let activeFilter = 'all';
+    let sortCol = 'rate';
+    let sortDesc = true;
+    let historyChartInstance = null;
+
+    // Utils
+    const fmt = (n, d = 2) => Number(n || 0).toLocaleString('vi-VN', { minimumFractionDigits: 0, maximumFractionDigits: d });
+    const pct = (r) => Math.round((Number(r || 0)) * 1000) / 10;
+    const rateBadgeClass = (r) => r >= 1 ? 'b-green' : (r >= 0.7 ? 'b-amber' : 'b-red');
+    const rateBarColor = (r) => r >= 1 ? '#16a34a' : (r >= 0.7 ? '#d97706' : '#dc2626');
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function getSelectedEmp() {
+      return appData.employees.find(e => e.id === selectedEmpId) || appData.employees[0];
+    }
+
+    // Init & Auto-Sync
+    async function init() {
+      const cached = localStorage.getItem(LS_DATA_KEY);
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          if (parsed && parsed.employees && parsed.employees.length) {
+            appData = parsed;
+          }
+        } catch (e) {}
+      }
+
+      bindEvents();
+      renderAll();
+
+      const gasUrl = getGasUrl();
+      const todayIso = new Date().toISOString().slice(0, 10);
+      if (gasUrl) {
+        const needAutoSync = !appData.todayStr || appData.todayStr !== todayIso || String(appData.syncedAt).includes('Dữ liệu mẫu');
+        if (needAutoSync) {
+          await fetchFromGas(false);
+        }
+      }
+    }
+
+    async function fetchFromGas(forceSync) {
+      const gasUrl = getGasUrl();
+      if (!gasUrl) {
+        document.getElementById('settingsModal').classList.add('open');
+        showToast('Hãy dán Web App URL từ Apps Script để đồng bộ trực tiếp');
+        return;
+      }
+
+      const btn = document.getElementById('btnSync');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang đồng bộ...';
+
+      try {
+        const sep = gasUrl.includes('?') ? '&' : '?';
+        const url = `${gasUrl}${sep}action=${forceSync ? 'syncNow' : 'getData'}&empId=${encodeURIComponent(selectedEmpId)}`;
+        const res = await fetch(url);
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Lỗi không xác định từ Apps Script');
+
+        appData = json;
+        localStorage.setItem(LS_DATA_KEY, JSON.stringify(json));
+        renderAll();
+        showToast('Đồng bộ thành công lúc ' + json.syncedAt);
+      } catch (err) {
+        showToast('Lỗi đồng bộ: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '↻ Đồng bộ ngay';
+      }
+    }
+
+    function bindEvents() {
+      function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn, .bnav-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === tabName);
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.getElementById('tab-' + tabName).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (tabName === 'history') renderHistory();
+      }
+      document.querySelectorAll('.tab-btn, .bnav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('empSelect').addEventListener('change', (e) => {
+        selectedEmpId = e.target.value;
+        localStorage.setItem(LS_EMP_KEY, selectedEmpId);
+        renderAll();
+      });
+
+      document.querySelectorAll('.pill[data-filter]').forEach(p => {
+        p.addEventListener('click', () => {
+          document.querySelectorAll('.pill[data-filter]').forEach(x => x.classList.remove('active'));
+          p.classList.add('active');
+          activeFilter = p.dataset.filter;
+          renderPersonalCategories();
+        });
+      });
+
+      document.getElementById('catSearch').addEventListener('input', renderPersonalCategories);
+      document.getElementById('btnSync').addEventListener('click', () => fetchFromGas(true));
+
+      document.getElementById('btnSettings').addEventListener('click', () => {
+        document.getElementById('gasUrlInput').value = getGasUrl();
+        document.getElementById('settingsModal').classList.add('open');
+      });
+      document.getElementById('btnCloseModal').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.remove('open');
+      });
+      document.getElementById('btnSaveSettings').addEventListener('click', async () => {
+        const val = document.getElementById('gasUrlInput').value.trim();
+        if (val) localStorage.setItem(LS_URL_KEY, val);
+        else localStorage.removeItem(LS_URL_KEY);
+        document.getElementById('settingsModal').classList.remove('open');
+        if (val) await fetchFromGas(true);
+        else renderSyncBar();
+      });
+
+      document.querySelectorAll('#leaderboardTable th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const col = th.dataset.sort;
+          if (sortCol === col) sortDesc = !sortDesc;
+          else { sortCol = col; sortDesc = true; }
+          renderLeaderboard();
+        });
+      });
+
+      document.getElementById('catCompareSelect').addEventListener('change', renderCategoryComparison);
+      document.getElementById('h2hEmpA').addEventListener('change', renderHeadToHead);
+      document.getElementById('h2hEmpB').addEventListener('change', renderHeadToHead);
+
+      document.getElementById('psCustomTitle').addEventListener('input', (e) => {
+        localStorage.setItem(LS_PS_TITLE_KEY, e.target.value);
+        renderPushSalePoster();
+      });
+      document.getElementById('psSortSelect').addEventListener('change', renderPushSalePoster);
+      document.getElementById('psCatAll').addEventListener('click', () => {
+        psSelectedCats = appData.store.categories.map(c => c.name);
+        savePsState(); renderPushSale();
+      });
+      document.getElementById('psCatNone').addEventListener('click', () => {
+        psSelectedCats = [];
+        savePsState(); renderPushSale();
+      });
+      document.getElementById('psEmpAll').addEventListener('click', () => {
+        psSelectedEmps = appData.employees.map(e => e.id);
+        savePsState(); renderPushSale();
+      });
+      document.getElementById('psEmpNone').addEventListener('click', () => {
+        psSelectedEmps = [];
+        savePsState(); renderPushSale();
+      });
+      document.getElementById('btnPsShareImg').addEventListener('click', sharePushSaleImage);
+      document.getElementById('btnPsDownloadImg').addEventListener('click', downloadPushSaleImage);
+      document.getElementById('btnPsCopyImg').addEventListener('click', copyPushSaleImage);
+      document.getElementById('btnPsCopyText').addEventListener('click', copyPushSaleText);
+    }
+
+    function renderAll() {
+      document.getElementById('appTitle').textContent = appData.meta.title;
+      populateSelectors();
+      renderSyncBar();
+      renderPersonal();
+      renderStore();
+      renderLeaderboard();
+      renderCategoryComparison();
+      renderHeadToHead();
+      renderHistory();
+      initPsState();
+      renderPushSale();
+    }
+
+    function renderSyncBar() {
+      const hasUrl = Boolean(getGasUrl());
+      const dot = document.getElementById('syncDot');
+      dot.className = 'sync-dot' + (hasUrl ? '' : ' demo');
+      document.getElementById('syncStatusText').textContent =
+        (hasUrl ? 'Live Auto-Sync • Cập nhật: ' : 'Chế độ dữ liệu mẫu • ') + appData.syncedAt;
+      const m = appData.meta;
+      document.getElementById('timeProgressText').textContent =
+        `Tiến độ tháng: ${m.elapsedDays}/${m.totalDays} ngày (Còn ${m.remainingDays} ngày)`;
+      document.getElementById('remainingDaysBadge').textContent = `Còn ${m.remainingDays} ngày`;
+    }
+
+    function populateSelectors() {
+      const empSelect = document.getElementById('empSelect');
+      const h2hA = document.getElementById('h2hEmpA');
+      const h2hB = document.getElementById('h2hEmpB');
+      const prevA = h2hA.value || selectedEmpId;
+      const prevB = h2hB.value || (appData.employees.find(e => e.id !== selectedEmpId)?.id || '');
+
+      empSelect.innerHTML = '';
+      h2hA.innerHTML = '';
+      h2hB.innerHTML = '';
+
+      appData.employees.forEach(emp => {
+        const opt = new Option(`${emp.name} (${emp.id})`, emp.id);
+        empSelect.add(opt);
+        h2hA.add(new Option(emp.name, emp.id));
+        h2hB.add(new Option(emp.name, emp.id));
+      });
+      empSelect.value = selectedEmpId;
+      h2hA.value = prevA;
+      h2hB.value = prevB;
+
+      const catSel = document.getElementById('catCompareSelect');
+      const prevCat = catSel.value;
+      catSel.innerHTML = '';
+      appData.store.categories.forEach(c => catSel.add(new Option(c.name, c.name)));
+      if (prevCat) catSel.value = prevCat;
+    }
+
+    // TAB 1: PERSONAL
+    function renderPersonal() {
+      const emp = getSelectedEmp();
+      const t = emp.targetTotal;
+      const inst = emp.installment;
+      const lk = emp.lkNv;
+      const totalCats = appData.store.categories.length;
+
+      document.getElementById('personalKpis').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Doanh thu QĐ Lũy kế / Mục tiêu</div>
+          <div class="kpi-value">${fmt(t.actual)} <span style="font-size:13px;font-weight:600;color:var(--muted)">/ ${fmt(t.target,0)} Tr</span></div>
+          <div class="kpi-sub">
+            <span>Dự kiến: <b>${fmt(t.projected)} Tr</b></span>
+            <span class="badge ${rateBadgeClass(t.rate)}">${pct(t.rate)}%</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ngành hàng đạt &ge; 100%</div>
+          <div class="kpi-value">${inst.over100Count} <span style="font-size:13px;font-weight:600;color:var(--muted)">/ ${totalCats} ngành</span></div>
+          <div class="kpi-sub">
+            <span>Tỷ lệ đạt: <b>${pct(inst.over100Rate)}%</b></span>
+            <span class="badge b-blue">Hạng ${inst.catRank}/${appData.employees.length}</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Trả chậm &amp; Tỷ trọng</div>
+          <div class="kpi-value">${pct(inst.rate)}%</div>
+          <div class="kpi-sub">
+            <span>DT Trả góp: <b>${fmt(inst.revenue)} Tr</b></span>
+            <span class="badge b-blue">Hạng ${inst.rank}/${appData.employees.length}</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cơ cấu bán (LK NV)</div>
+          <div class="kpi-value">${fmt(lk.qty, 0)} <span style="font-size:13px;font-weight:600;color:var(--muted)">SP</span></div>
+          <div class="kpi-sub">
+            <span>Thẳng: <b>${fmt(lk.dtCash,1)}</b> | Góp: <b>${fmt(lk.dtInstallment,1)}</b></span>
+            <span style="color:var(--red)">Trả: ${fmt(lk.dtReturn,1)}</span>
+          </div>
+        </div>
+      `;
+
+      renderCoach();
+      renderPersonalCategories();
+    }
+
+    function renderCoach() {
+      const emp = getSelectedEmp();
+      const remDays = Math.max(1, appData.meta.remainingDays);
+      const list = appData.store.categories.map(sc => {
+        const c = emp.categories[sc.name] || { actual: 0, target: 0, today: 0, projected: 0, rate: 0 };
+        const gap = Math.max(0, c.target - c.actual);
+        const dailyNeed = gap / remDays;
+        return { name: sc.name, ...c, gap, dailyNeed, storeRate: sc.store.rate };
+      });
+
+      const nearDone = list.filter(x => x.rate >= 0.7 && x.rate < 1).sort((a, b) => b.rate - a.rate);
+      const midPush = list.filter(x => x.rate >= 0.4 && x.rate < 0.7).sort((a, b) => b.rate - a.rate);
+      const urgentList = [...nearDone, ...midPush];
+      const dangerList = list.filter(x => x.rate < 0.4).sort((a, b) => a.rate - b.rate);
+      const doneList = list.filter(x => x.rate >= 1).sort((a, b) => b.rate - a.rate);
+
+      const renderItems = (arr, emptyMsg) => {
+        if (!arr.length) return `<div class="coach-item">${emptyMsg}</div>`;
+        return arr.slice(0, 6).map(x => `
+          <div class="coach-item">
+            <div class="coach-item-top">
+              <span>${x.name}</span>
+              <span class="badge ${rateBadgeClass(x.rate)}">${pct(x.rate)}%</span>
+            </div>
+            <div class="coach-item-sub">
+              <span>Lũy kế: <b>${fmt(x.actual)}</b>/${fmt(x.target,0)}</span>
+              <span>${x.gap > 0 ? `Thiếu <b>${fmt(x.gap)}</b> → Cần <b>${fmt(x.dailyNeed)}/ngày</b>` : 'Đã vượt chỉ tiêu!'}</span>
+            </div>
+          </div>
+        `).join('');
+      };
+
+      document.getElementById('coachGrid').innerHTML = `
+        <div class="coach-box urgent">
+          <h3>🔥 Ưu tiên đẩy ngay (Cận đích 40%–99% • ${urgentList.length} ngành)</h3>
+          ${renderItems(urgentList, 'Không có ngành nào trong nhóm 40–99%.')}
+        </div>
+        <div class="coach-box danger">
+          <h3>🚨 Báo động đỏ (&lt;40% hoặc chưa có số • ${dangerList.length} ngành)</h3>
+          ${renderItems(dangerList, 'Tuyệt vời! Không có ngành nào dưới 40%.')}
+        </div>
+        <div class="coach-box done">
+          <h3>✅ Đã về đích (&ge;100% • ${doneList.length} ngành)</h3>
+          ${renderItems(doneList, 'Chưa có ngành nào đạt 100%, cố lên!')}
+        </div>
+      `;
+    }
+
+    function renderPersonalCategories() {
+      const emp = getSelectedEmp();
+      const remDays = Math.max(1, appData.meta.remainingDays);
+      const q = document.getElementById('catSearch').value.trim().toLowerCase();
+
+      const items = appData.store.categories
+        .map(sc => {
+          const c = emp.categories[sc.name] || { actual: 0, target: 0, today: 0, projected: 0, rate: 0 };
+          return { name: sc.name, ...c, storeRate: sc.store.rate };
+        })
+        .filter(x => {
+          if (q && !x.name.toLowerCase().includes(q)) return false;
+          if (activeFilter === 'urgent') return x.rate >= 0.4 && x.rate < 1;
+          if (activeFilter === 'danger') return x.rate < 0.4;
+          if (activeFilter === 'done') return x.rate >= 1;
+          return true;
+        });
+
+      document.getElementById('personalCatGrid').innerHTML = items.map(x => {
+        const w = Math.min(100, Math.max(0, x.rate * 100));
+        const gap = Math.max(0, x.target - x.actual);
+        const daily = gap / remDays;
+        return `
+          <div class="cat-card">
+            <div class="cat-name">
+              <span>${x.name}</span>
+              <span class="badge ${rateBadgeClass(x.rate)}">${pct(x.rate)}%</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-fill" style="width:${w}%;background:${rateBarColor(x.rate)}"></div>
+            </div>
+            <div class="cat-metrics">
+              <div>Lũy kế: <b>${fmt(x.actual)}</b></div>
+              <div>Mục tiêu: <b>${fmt(x.target, 0)}</b></div>
+              <div>Hôm nay: <b>${fmt(x.today)}</b></div>
+              <div>Dự kiến: <b>${fmt(x.projected)}</b></div>
+              <div>Cần/ngày: <b style="color:${gap > 0 ? 'var(--red)' : 'var(--green)'}">${gap > 0 ? fmt(daily) : 'Đạt'}</b></div>
+              <div>Siêu thị: <b>${pct(x.storeRate)}%</b></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // TAB 2: STORE
+    function renderStore() {
+      const s = appData.store.summary;
+      const doneCats = appData.store.categories.filter(c => c.store.rate >= 1).length;
+      document.getElementById('storeKpis').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">DT QĐ Toàn Siêu Thị</div>
+          <div class="kpi-value">${fmt(s.actual)} <span style="font-size:13px;color:var(--muted)">/ ${fmt(s.target,0)} Tr</span></div>
+          <div class="kpi-sub"><span>Dự kiến: <b>${fmt(s.projected)} Tr</b></span><span class="badge ${rateBadgeClass(s.rate)}">${pct(s.rate)}%</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Trả chậm Toàn Siêu Thị</div>
+          <div class="kpi-value">${pct(s.installmentRate)}%</div>
+          <div class="kpi-sub"><span>DT Trả chậm: <b>${fmt(s.installmentRevenue)} Tr</b></span><span class="badge b-blue">Toàn ST</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ngành hàng Siêu thị &ge; 100%</div>
+          <div class="kpi-value">${doneCats} / ${appData.store.categories.length}</div>
+          <div class="kpi-sub"><span>Đang yếu (&lt;70%): <b>${appData.store.categories.filter(c => c.store.rate < 0.7).length} ngành</b></span></div>
+        </div>
+      `;
+
+      const sorted = [...appData.store.categories].sort((a, b) => a.store.rate - b.store.rate);
+      const remDays = Math.max(1, appData.meta.remainingDays);
+      document.getElementById('storeCatGrid').innerHTML = sorted.map(sc => {
+        const x = sc.store;
+        const w = Math.min(100, Math.max(0, x.rate * 100));
+        const gap = Math.max(0, x.target - x.actual);
+        return `
+          <div class="cat-card">
+            <div class="cat-name">
+              <span>${sc.name}</span>
+              <span class="badge ${rateBadgeClass(x.rate)}">${pct(x.rate)}%</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-fill" style="width:${w}%;background:${rateBarColor(x.rate)}"></div>
+            </div>
+            <div class="cat-metrics">
+              <div>Lũy kế ST: <b>${fmt(x.actual)}</b></div>
+              <div>Mục tiêu ST: <b>${fmt(x.target, 0)}</b></div>
+              <div>Dự kiến ST: <b>${fmt(x.projected)}</b></div>
+              <div>Cần ST/ngày: <b>${gap > 0 ? fmt(gap / remDays) : 'Đạt'}</b></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // TAB 3: TEAM LEADERBOARD
+    function renderLeaderboard() {
+      const getVal = (e, col) => {
+        switch (col) {
+          case 'name': return e.name;
+          case 'actual': return e.targetTotal.actual;
+          case 'target': return e.targetTotal.target;
+          case 'projected': return e.targetTotal.projected;
+          case 'rate': return e.targetTotal.rate;
+          case 'over100Count': return e.installment.over100Count;
+          case 'catRank': return e.installment.catRank;
+          case 'instRev': return e.installment.revenue;
+          case 'instRate': return e.installment.rate;
+          case 'instRank': return e.installment.rank;
+          case 'qty': return e.lkNv.qty;
+          case 'dtCash': return e.lkNv.dtCash;
+          case 'dtInstallment': return e.lkNv.dtInstallment;
+          case 'dtReturn': return e.lkNv.dtReturn;
+          default: return e.targetTotal.rate;
+        }
+      };
+
+      const sorted = [...appData.employees].sort((a, b) => {
+        const va = getVal(a, sortCol);
+        const vb = getVal(b, sortCol);
+        if (typeof va === 'string') return sortDesc ? vb.localeCompare(va) : va.localeCompare(vb);
+        return sortDesc ? vb - va : va - vb;
+      });
+
+      const tbody = document.querySelector('#leaderboardTable tbody');
+      tbody.innerHTML = sorted.map((e, idx) => `
+        <tr class="${e.id === selectedEmpId ? 'me-row' : ''}">
+          <td>${idx + 1}</td>
+          <td>${e.name} <span style="color:var(--muted);font-weight:400">(${e.id})</span></td>
+          <td>${fmt(e.targetTotal.actual)}</td>
+          <td>${fmt(e.targetTotal.target, 0)}</td>
+          <td>${fmt(e.targetTotal.projected)}</td>
+          <td><span class="badge ${rateBadgeClass(e.targetTotal.rate)}">${pct(e.targetTotal.rate)}%</span></td>
+          <td><b>${e.installment.over100Count}</b></td>
+          <td>#${e.installment.catRank}</td>
+          <td>${fmt(e.installment.revenue)}</td>
+          <td>${pct(e.installment.rate)}%</td>
+          <td>#${e.installment.rank}</td>
+          <td>${fmt(e.lkNv.qty, 0)}</td>
+          <td>${fmt(e.lkNv.dtCash)}</td>
+          <td>${fmt(e.lkNv.dtInstallment)}</td>
+          <td style="color:var(--red)">${fmt(e.lkNv.dtReturn)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderCategoryComparison() {
+      const catName = document.getElementById('catCompareSelect').value;
+      const rows = appData.employees.map(e => {
+        const c = e.categories[catName] || { actual: 0, target: 0, today: 0, projected: 0, rate: 0 };
+        return { id: e.id, name: e.name, ...c };
+      }).sort((a, b) => b.rate - a.rate);
+
+      const topRate = rows.length ? rows[0].rate : 0;
+      const tbody = document.querySelector('#catCompareTable tbody');
+      tbody.innerHTML = rows.map((r, i) => `
+        <tr class="${r.id === selectedEmpId ? 'me-row' : ''}">
+          <td>${i + 1}</td>
+          <td>${r.name}</td>
+          <td>${fmt(r.actual)}</td>
+          <td>${fmt(r.target, 0)}</td>
+          <td>${fmt(r.today)}</td>
+          <td>${fmt(r.projected)}</td>
+          <td><span class="badge ${rateBadgeClass(r.rate)}">${pct(r.rate)}%</span></td>
+          <td>${i === 0 ? 'Top 1' : fmt((r.rate - topRate) * 100, 1) + '%'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderHeadToHead() {
+      const idA = document.getElementById('h2hEmpA').value;
+      const idB = document.getElementById('h2hEmpB').value;
+      const empA = appData.employees.find(e => e.id === idA) || appData.employees[0];
+      const empB = appData.employees.find(e => e.id === idB) || appData.employees[1];
+      if (!empA || !empB) return;
+
+      document.getElementById('h2hHeadA').textContent = empA.name;
+      document.getElementById('h2hHeadB').textContent = empB.name;
+
+      const summaryRows = [
+        ['DT QĐ Lũy kế (Tr)', empA.targetTotal.actual, empB.targetTotal.actual, false],
+        ['Dự kiến tháng (%)', empA.targetTotal.rate * 100, empB.targetTotal.rate * 100, true],
+        ['Số ngành đạt >= 100%', empA.installment.over100Count, empB.installment.over100Count, false],
+        ['Tỷ trọng Trả chậm (%)', empA.installment.rate * 100, empB.installment.rate * 100, true],
+        ['Số lượng bán (LK NV)', empA.lkNv.qty, empB.lkNv.qty, false],
+        ['DT Trả thẳng QĐ', empA.lkNv.dtCash, empB.lkNv.dtCash, false],
+        ['DT Trả góp QĐ', empA.lkNv.dtInstallment, empB.lkNv.dtInstallment, false]
+      ];
+
+      const catRows = appData.store.categories.map(sc => {
+        const a = (empA.categories[sc.name] || {}).rate || 0;
+        const b = (empB.categories[sc.name] || {}).rate || 0;
+        return [sc.name + ' (%)', a * 100, b * 100, true];
+      });
+
+      const allRows = [...summaryRows, ...catRows];
+      document.querySelector('#h2hTable tbody').innerHTML = allRows.map(([label, va, vb, isPct]) => {
+        const diff = va - vb;
+        const unit = isPct ? '%' : '';
+        const cls = diff > 0.001 ? 'win-a' : (diff < -0.001 ? 'win-b' : '');
+        const sign = diff > 0 ? '+' : '';
+        return `
+          <tr>
+            <td>${label}</td>
+            <td>${fmt(va, isPct ? 1 : 2)}${unit}</td>
+            <td>${fmt(vb, isPct ? 1 : 2)}${unit}</td>
+            <td class="${cls}">${sign}${fmt(diff, isPct ? 1 : 2)}${unit}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // TAB 4: HISTORY
+    function renderHistory() {
+      const emp = getSelectedEmp();
+      const hist = (appData.history && appData.history[emp.id]) ? appData.history[emp.id] : [
+        {
+          date: appData.todayStr || '2026-12-15',
+          actualQd: emp.targetTotal.actual,
+          targetQd: emp.targetTotal.target,
+          projectedRate: emp.targetTotal.rate,
+          over100Count: emp.installment.over100Count,
+          catRank: emp.installment.catRank,
+          installmentRate: emp.installment.rate,
+          installmentRank: emp.installment.rank
+        }
+      ];
+
+      document.querySelector('#historyTable tbody').innerHTML = [...hist].reverse().map(h => `
+        <tr>
+          <td>${h.date}</td>
+          <td><b>${fmt(h.actualQd)}</b></td>
+          <td>${fmt(h.targetQd, 0)}</td>
+          <td><span class="badge ${rateBadgeClass(h.projectedRate)}">${pct(h.projectedRate)}%</span></td>
+          <td>${h.over100Count}</td>
+          <td>#${h.catRank}</td>
+          <td>${pct(h.installmentRate)}%</td>
+          <td>#${h.installmentRank}</td>
+        </tr>
+      `).join('');
+
+      const ctx = document.getElementById('historyChart').getContext('2d');
+      if (historyChartInstance) historyChartInstance.destroy();
+      historyChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: hist.map(h => h.date),
+          datasets: [
+            {
+              label: 'Dự kiến đạt Target (%)',
+              data: hist.map(h => pct(h.projectedRate)),
+              borderColor: '#0066cc',
+              backgroundColor: 'rgba(0,102,204,0.12)',
+              tension: 0.3,
+              fill: true
+            },
+            {
+              label: 'Tỷ trọng Trả chậm (%)',
+              data: hist.map(h => pct(h.installmentRate)),
+              borderColor: '#d97706',
+              tension: 0.3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+
+    // TAB 3.5: PUSH SALE
+    function initPsState() {
+      const allCatNames = appData.store.categories.map(c => c.name);
+      const allEmpIds = appData.employees.map(e => e.id);
+
+      try {
+        const savedCats = JSON.parse(localStorage.getItem(LS_PS_CATS_KEY) || 'null');
+        if (Array.isArray(savedCats)) {
+          psSelectedCats = savedCats.filter(c => allCatNames.includes(c));
+        } else {
+          psSelectedCats = allCatNames.slice(0, 3);
+        }
+      } catch (e) { psSelectedCats = allCatNames.slice(0, 3); }
+
+      try {
+        const savedEmps = JSON.parse(localStorage.getItem(LS_PS_EMPS_KEY) || 'null');
+        if (Array.isArray(savedEmps)) {
+          psSelectedEmps = savedEmps.filter(id => allEmpIds.includes(id));
+        } else {
+          psSelectedEmps = allEmpIds;
+        }
+      } catch (e) { psSelectedEmps = allEmpIds; }
+
+      const savedTitle = localStorage.getItem(LS_PS_TITLE_KEY);
+      if (savedTitle !== null) {
+        document.getElementById('psCustomTitle').value = savedTitle;
+      }
+    }
+
+    function savePsState() {
+      localStorage.setItem(LS_PS_CATS_KEY, JSON.stringify(psSelectedCats));
+      localStorage.setItem(LS_PS_EMPS_KEY, JSON.stringify(psSelectedEmps));
+    }
+
+    function renderPushSale() {
+      const catWrap = document.getElementById('psCatChecklist');
+      catWrap.innerHTML = appData.store.categories.map(c => {
+        const checked = psSelectedCats.includes(c.name) ? 'checked' : '';
+        return `<label class="ps-check-item"><input type="checkbox" value="${c.name.replace(/"/g, '&quot;')}" ${checked} /><span>${c.name}</span></label>`;
+      }).join('');
+      catWrap.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) {
+            if (!psSelectedCats.includes(cb.value)) psSelectedCats.push(cb.value);
+          } else {
+            psSelectedCats = psSelectedCats.filter(x => x !== cb.value);
+          }
+          savePsState();
+          renderPushSalePoster();
+        });
+      });
+
+      const empWrap = document.getElementById('psEmpChecklist');
+      empWrap.innerHTML = appData.employees.map(e => {
+        const checked = psSelectedEmps.includes(e.id) ? 'checked' : '';
+        return `<label class="ps-check-item"><input type="checkbox" value="${e.id}" ${checked} /><span>${e.name} (${e.id})</span></label>`;
+      }).join('');
+      empWrap.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) {
+            if (!psSelectedEmps.includes(cb.value)) psSelectedEmps.push(cb.value);
+          } else {
+            psSelectedEmps = psSelectedEmps.filter(x => x !== cb.value);
+          }
+          savePsState();
+          renderPushSalePoster();
+        });
+      });
+
+      renderPushSalePoster();
+    }
+
+    function getSortedPsEmployeesForCat(catName, emps) {
+      const sortMode = document.getElementById('psSortSelect').value;
+      const rows = emps.map(e => {
+        const c = e.categories[catName] || { actual: 0, target: 0, today: 0, projected: 0, rate: 0 };
+        const gap = Math.max(0, c.target - c.actual);
+        return { id: e.id, name: e.name, ...c, gap };
+      });
+      rows.sort((a, b) => {
+        if (sortMode === 'rateAsc') return a.rate - b.rate;
+        if (sortMode === 'actualDesc') return b.actual - a.actual;
+        if (sortMode === 'gapDesc') return b.gap - a.gap;
+        return b.rate - a.rate;
+      });
+      return rows;
+    }
+
+    function renderPushSalePoster() {
+      const cats = appData.store.categories.filter(c => psSelectedCats.includes(c.name));
+      const emps = appData.employees.filter(e => psSelectedEmps.includes(e.id));
+      document.getElementById('psSummaryBadge').textContent = `${cats.length} ngành • ${emps.length} NV`;
+
+      const customTitle = document.getElementById('psCustomTitle').value.trim() || 'BÁO CÁO PUSH SALE NHÓM HÀNG';
+      const m = appData.meta;
+      const remDays = Math.max(1, m.remainingDays);
+      const poster = document.getElementById('psPoster');
+
+      if (!cats.length || !emps.length) {
+        poster.innerHTML = `<div style="padding:32px;text-align:center;color:var(--muted);">Hãy tích chọn ít nhất <strong>1 ngành hàng</strong> và <strong>1 nhân viên</strong> ở trên để tạo bảng Push Sale.</div>`;
+        return;
+      }
+
+      let blocksHtml = '';
+
+      // Nếu chọn từ 2 ngành hàng trở lên, hiển thị bảng Tổng hợp nhóm Push Sale
+      if (cats.length > 1) {
+        const sumRows = emps.map(e => {
+          let actual = 0, target = 0, today = 0, projected = 0;
+          cats.forEach(c => {
+            const d = e.categories[c.name] || {};
+            actual += (d.actual || 0);
+            target += (d.target || 0);
+            today += (d.today || 0);
+            projected += (d.projected || 0);
+          });
+          const rate = target > 0 ? (projected / target) : 0;
+          const gap = Math.max(0, target - actual);
+          return { id: e.id, name: e.name, actual, target, today, projected, rate, gap };
+        }).sort((a, b) => b.rate - a.rate);
+
+        blocksHtml += `
+          <div class="ps-cat-block">
+            <div class="ps-cat-title">
+              <span>📌 TỔNG HỢP ${cats.length} NGÀNH HÀNG PUSH SALE</span>
+              <span class="badge b-blue">Nhóm ${emps.length} NV</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nhân viên</th>
+                  <th>Lũy kế</th>
+                  <th>Mục tiêu</th>
+                  <th>Hôm nay</th>
+                  <th>Dự kiến</th>
+                  <th>Tỷ lệ %</th>
+                  <th>Cần/ngày</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sumRows.map((r, i) => `
+                  <tr class="${r.id === selectedEmpId ? 'me-row' : ''}">
+                    <td>${i + 1}</td>
+                    <td>${r.name}</td>
+                    <td><b>${fmt(r.actual)}</b></td>
+                    <td>${fmt(r.target, 0)}</td>
+                    <td>${fmt(r.today)}</td>
+                    <td>${fmt(r.projected)}</td>
+                    <td><span class="badge ${rateBadgeClass(r.rate)}">${pct(r.rate)}%</span></td>
+                    <td style="color:${r.gap > 0 ? 'var(--red)' : 'var(--green)'}">${r.gap > 0 ? fmt(r.gap / remDays) : 'Đạt'}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // Bảng chi tiết từng ngành hàng đã chọn
+      cats.forEach(sc => {
+        const rows = getSortedPsEmployeesForCat(sc.name, emps);
+        const st = sc.store;
+        blocksHtml += `
+          <div class="ps-cat-block">
+            <div class="ps-cat-title">
+              <span>${sc.name}</span>
+              <span style="font-size:11.5px;font-weight:600;">Siêu thị: <b>${fmt(st.actual)}/${fmt(st.target,0)}</b> (${pct(st.rate)}%)</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nhân viên</th>
+                  <th>Lũy kế</th>
+                  <th>Mục tiêu</th>
+                  <th>Hôm nay</th>
+                  <th>Dự kiến</th>
+                  <th>Tỷ lệ %</th>
+                  <th>Còn thiếu</th>
+                  <th>Cần/ngày</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map((r, i) => `
+                  <tr class="${r.id === selectedEmpId ? 'me-row' : ''}">
+                    <td>${i + 1}</td>
+                    <td>${r.name}</td>
+                    <td><b>${fmt(r.actual)}</b></td>
+                    <td>${fmt(r.target, 0)}</td>
+                    <td>${fmt(r.today)}</td>
+                    <td>${fmt(r.projected)}</td>
+                    <td><span class="badge ${rateBadgeClass(r.rate)}">${pct(r.rate)}%</span></td>
+                    <td>${r.gap > 0 ? fmt(r.gap) : '0'}</td>
+                    <td style="color:${r.gap > 0 ? 'var(--red)' : 'var(--green)'}">${r.gap > 0 ? fmt(r.gap / remDays) : 'Đạt'}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      });
+
+      poster.innerHTML = `
+        <div class="ps-poster-header">
+          <div>
+            <h2>${customTitle}</h2>
+            <p>${m.title} • Tiến độ ${m.elapsedDays}/${m.totalDays} ngày (Còn ${m.remainingDays} ngày)</p>
+          </div>
+          <div class="ps-poster-badge">ĐMX PUSH SALE</div>
+        </div>
+        <div class="ps-poster-body">${blocksHtml}</div>
+        <div class="ps-poster-footer">
+          <span>Cập nhật: ${appData.syncedAt}</span>
+          <span>Đơn vị: Triệu đồng (QĐ)</span>
+        </div>
+      `;
+    }
+
+    async function renderPosterCanvas() {
+      const poster = document.getElementById('psPoster');
+      if (typeof html2canvas === 'undefined') {
+        throw new Error('Thư viện xuất ảnh đang tải, vui lòng thử lại sau vài giây.');
+      }
+      return await html2canvas(poster, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+    }
+
+    async function sharePushSaleImage() {
+      if (!psSelectedCats.length || !psSelectedEmps.length) {
+        showToast('Hãy chọn ít nhất 1 ngành hàng và 1 nhân viên');
+        return;
+      }
+      const btn = document.getElementById('btnPsShareImg');
+      btn.disabled = true; btn.textContent = '⏳ Đang chuẩn bị ảnh...';
+      try {
+        const canvas = await renderPosterCanvas();
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        const fileName = `push_sale_dmx_${appData.todayStr || 'today'}.png`;
+        const file = new File([blob], fileName, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: document.getElementById('psCustomTitle').value.trim() || 'Báo cáo Push Sale ĐMX'
+          });
+          showToast('Đã mở bảng chia sẻ!');
+        } else {
+          const link = document.createElement('a');
+          link.download = fileName;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          showToast('Trình duyệt chưa hỗ trợ chia sẻ trực tiếp, đã tải ảnh PNG về máy.');
+        }
+      } catch (e) {
+        if (e.name !== 'AbortError') showToast('Lỗi chia sẻ: ' + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = '📤 Chia sẻ thẳng sang Zalo';
+      }
+    }
+
+    async function downloadPushSaleImage() {
+      if (!psSelectedCats.length || !psSelectedEmps.length) {
+        showToast('Hãy chọn ít nhất 1 ngành hàng và 1 nhân viên');
+        return;
+      }
+      const btn = document.getElementById('btnPsDownloadImg');
+      btn.disabled = true; btn.textContent = '⏳ Đang tạo ảnh...';
+      try {
+        const canvas = await renderPosterCanvas();
+        const link = document.createElement('a');
+        link.download = `push_sale_dmx_${appData.todayStr || 'today'}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Đã tải ảnh PNG Push Sale!');
+      } catch (e) {
+        showToast('Lỗi tạo ảnh: ' + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = '📸 Tải Ảnh PNG để gửi';
+      }
+    }
+
+    async function copyPushSaleImage() {
+      if (!psSelectedCats.length || !psSelectedEmps.length) {
+        showToast('Hãy chọn ít nhất 1 ngành hàng và 1 nhân viên');
+        return;
+      }
+      const btn = document.getElementById('btnPsCopyImg');
+      btn.disabled = true; btn.textContent = '⏳ Đang copy ảnh...';
+      try {
+        const canvas = await renderPosterCanvas();
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          showToast('Đã copy ảnh vào bộ nhớ tạm! Dán (Ctrl+V) vào Zalo ngay.');
+        } else {
+          const link = document.createElement('a');
+          link.download = `push_sale_dmx_${appData.todayStr || 'today'}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          showToast('Trình duyệt không hỗ trợ copy ảnh trực tiếp, đã tải file PNG về máy.');
+        }
+      } catch (e) {
+        showToast('Không thể copy ảnh, hãy dùng nút Tải Ảnh PNG: ' + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = '📋 Copy Ảnh vào Bộ nhớ tạm';
+      }
+    }
+
+    async function copyPushSaleText() {
+      const cats = appData.store.categories.filter(c => psSelectedCats.includes(c.name));
+      const emps = appData.employees.filter(e => psSelectedEmps.includes(e.id));
+      if (!cats.length || !emps.length) {
+        showToast('Hãy chọn ít nhất 1 ngành hàng và 1 nhân viên');
+        return;
+      }
+      const title = document.getElementById('psCustomTitle').value.trim() || 'BÁO CÁO PUSH SALE NHÓM HÀNG';
+      const m = appData.meta;
+      const remDays = Math.max(1, m.remainingDays);
+      let lines = [
+        `📣 ${title}`,
+        `📅 Tiến độ: ${m.elapsedDays}/${m.totalDays} ngày (Còn ${m.remainingDays} ngày)`,
+        ''
+      ];
+      cats.forEach(sc => {
+        lines.push(`🔹 ${sc.name} (ST: ${fmt(sc.store.actual)}/${fmt(sc.store.target,0)} - ${pct(sc.store.rate)}%)`);
+        const rows = getSortedPsEmployeesForCat(sc.name, emps);
+        rows.forEach((r, i) => {
+          const icon = r.rate >= 1 ? '✅' : (r.rate >= 0.7 ? '🔥' : '🚨');
+          const needStr = r.gap > 0 ? ` | Thiếu ${fmt(r.gap)} (${fmt(r.gap / remDays)}/ng)` : ' | Đạt';
+          lines.push(`${i + 1}. ${r.name}: ${fmt(r.actual)}/${fmt(r.target,0)} (${pct(r.rate)}%) ${icon}${needStr}`);
+        });
+        lines.push('');
+      });
+      const text = lines.join('\n').trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Đã copy tin nhắn Push Sale! Dán vào Zalo để gửi.');
+      } catch (e) {
+        showToast('Lỗi copy text: ' + e.message);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
