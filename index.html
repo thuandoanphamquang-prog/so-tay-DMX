@@ -847,6 +847,449 @@
       .topbar-actions { grid-template-columns: 1fr auto auto auto; }
     }
 
+
+    /* === MODULE SWITCHER & TRA CỨU NHANH === */
+    .mod-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 4px;
+      border-radius: 11px;
+      margin-top: 8px;
+      width: 100%;
+    }
+    .mod-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mod-btn.active {
+      background: var(--dmx-yellow);
+      color: #003366;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .mod-panel { display: none; }
+    .mod-panel.active { display: block; }
+
+    .lk-result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .lk-result-card {
+      background: var(--blue-bg);
+      border: 1px solid rgba(0, 102, 204, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .lk-result-card .lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .lk-result-card .val { font-size: 17px; font-weight: 800; color: var(--dmx-blue); margin-top: 3px; }
+    .lk-result-card { position: relative; }
+    .bh-disc-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .lk-result-card .val-promo { color: #dc2626; font-size: 18px; }
+    body.dark-mode .lk-result-card .val-promo { color: #f87171; }
+    .lk-result-card .val-old {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+    .bh-promo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fef2f2, #fffbeb);
+      border: 1px solid #fecaca;
+    }
+    body.dark-mode .bh-promo-bar {
+      background: linear-gradient(135deg, rgba(127,29,29,0.35), rgba(120,53,15,0.28));
+      border-color: rgba(248,113,113,0.35);
+    }
+    .bh-promo-bar-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #b91c1c;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    body.dark-mode .bh-promo-bar-title { color: #fca5a5; }
+    .bh-promo-bar-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .bh-switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .bh-switch input { opacity: 0; width: 0; height: 0; }
+    .bh-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: .2s;
+    }
+    .bh-slider:before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: .2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .bh-switch input:checked + .bh-slider { background: #dc2626; }
+    .bh-switch input:checked + .bh-slider:before { transform: translateX(20px); }
+    .bh-promo-summary {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      background: var(--bg);
+      font-size: 12px;
+    }
+    .bh-promo-summary summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #b91c1c;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    body.dark-mode .bh-promo-summary summary { color: #fca5a5; }
+    .bh-promo-list { margin-top: 8px; display: grid; gap: 5px; }
+    .bh-promo-item { display: flex; align-items: flex-start; gap: 8px; line-height: 1.35; }
+    .bh-promo-tag {
+      background: #dc2626;
+      color: #fef08a;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tbl-promo-new { color: #dc2626; font-weight: 800; display: block; }
+    body.dark-mode .tbl-promo-new { color: #f87171; }
+    .tbl-promo-old { font-size: 10px; color: var(--muted); text-decoration: line-through; display: block; font-weight: 400; }
+    body.dark-mode .lk-result-card .val { color: #60a5fa; }
+
+    .full-table-title {
+      background: #ffd400;
+      color: #003366;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 8px 8px 0 0;
+      text-align: center;
+    }
+    .full-tbl th { background: #dbeafe; color: #003366; text-align: center; font-size: 11.5px; }
+    body.dark-mode .full-tbl th { background: #1e3a8a; color: #e2e8f0; }
+    .full-tbl td:first-child, .full-tbl th:first-child {
+      position: sticky; left: 0; z-index: 2;
+      background: #fed7aa; color: #7c2d12; font-weight: 700; text-align: left;
+    }
+    body.dark-mode .full-tbl td:first-child, body.dark-mode .full-tbl th:first-child {
+      background: #431407; color: #fdba74;
+    }
+
+    .pvi-banner {
+      background: linear-gradient(135deg, #004494, #0077cc);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .pvi-note {
+      background: #fef9c3;
+      border: 1px solid #facc15;
+      color: #713f12;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      text-align: center;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* QR Pages */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .qr-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .qr-thumb-wrap {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+      border: 1px solid #e2e8f0;
+    }
+    .qr-thumb-wrap img { max-width: 100%; max-height: 160px; object-fit: contain; }
+    .qr-batch-row {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .qr-batch-row img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 6px; padding: 2px; }
+
+
+    /* === REDESIGNED TRA CỨU NHANH (MATCHING S24 ULTRA REFERENCE UI) === */
+    #lookupTabsBar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+      scrollbar-width: none;
+    }
+    #lookupTabsBar::-webkit-scrollbar { display: none; }
+    #lookupTabsBar .tab-btn {
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    #lookupTabsBar .tab-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    body.dark-mode #lookupTabsBar .tab-btn.active {
+      background: var(--dmx-yellow);
+      color: #003366;
+      border-color: var(--dmx-yellow);
+    }
+
+    .seg-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+    body.dark-mode .seg-control { background: #1e293b; }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: #ffffff;
+      color: #b45309;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    body.dark-mode .seg-btn.active { background: #0f172a; color: var(--dmx-yellow); }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .ui-pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .ui-pill.active-amber { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+    .ui-pill.active-dark { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .ui-pill.active-teal { background: #0284c7; color: #fff; border-color: #0284c7; }
+    .ui-pill.active-purple { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+    .ui-pill.active-pink { background: #db2777; color: #fff; border-color: #db2777; }
+    body.dark-mode .ui-pill.active-dark { background: var(--dmx-blue); border-color: var(--dmx-blue); }
+
+    .price-input-box {
+      width: 100%;
+      padding: 13px 16px !important;
+      border-radius: 14px !important;
+      background: #f1f5f9 !important;
+      border: 1px solid var(--border) !important;
+      font-size: 15px !important;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    body.dark-mode .price-input-box { background: #1e293b !important; }
+
+    .price-chips-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .price-chips-row::-webkit-scrollbar { display: none; }
+    .price-chip {
+      white-space: nowrap;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #fbbf24;
+      background: var(--card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .price-chip.active { background: #fef3c7; color: #92400e; }
+
+    /* 2x2 Thay Lõi Cards */
+    .tl-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tl-pkg-card {
+      background: #f8fafc;
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    body.dark-mode .tl-pkg-card { background: #131c31; border-color: #1e3a8a; }
+    .tl-pkg-card .tl-yr { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .tl-pkg-card .tl-price { font-size: 21px; font-weight: 900; color: #0284c7; margin: 3px 0; }
+    body.dark-mode .tl-pkg-card .tl-price { color: #38bdf8; }
+    .tl-pkg-card .tl-old { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+
+    /* PMH Action Row & Cards */
+    .pmh-top-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .btn-purple-grad {
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #fff;
+      border-radius: 14px;
+      min-height: 44px;
+      font-weight: 700;
+    }
+    .pmh-item-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pmh-item-card:last-child { border-bottom: none; }
+    .pmh-val-red { font-size: 17px; font-weight: 800; color: #dc2626; }
+    .pmh-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .pmh-qty-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .qty-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+      background: #f1f5f9; font-weight: 800; font-size: 15px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    body.dark-mode .qty-btn { background: #1e293b; color: #fff; }
+
+    /* QR Single Tab View */
+    .qr-top-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .btn-indigo { background: linear-gradient(135deg, #4f46e5, #3b82f6); color: #fff; border-radius: 14px; min-height: 44px; }
+    .btn-pink { background: #db2777; color: #fff; border-radius: 14px; min-height: 44px; }
+    .qr-tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .qr-tabs-scroll::-webkit-scrollbar { display: none; }
+    .qr-drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .qr-desc-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      white-space: pre-line;
+    }
+
   </style>
 </head>
 <body>
@@ -867,6 +1310,10 @@
         <button class="btn btn-ghost" id="btnSettings">⚙ Cài đặt</button>
         
       </div>
+      <div class="mod-switcher">
+        <button class="mod-btn active" data-mod="sales">📊 Đổ Số &amp; Thi Đua</button>
+        <button class="mod-btn" data-mod="lookup">🔎 Tra Cứu Nhanh</button>
+      </div>
     </div>
   </header>
 
@@ -880,6 +1327,8 @@
       <button class="btn btn-yellow" id="btnInstallApp" style="padding:5px 10px;font-size:12px;min-height:32px;display:none;">📲 Cài App lên màn hình</button>
     </div>
 
+    <!-- MODULE 1: ĐỔ SỐ & THI ĐUA -->
+    <div id="mod-sales" class="mod-panel active">
     <div class="tabs">
       <button class="tab-btn active" data-tab="personal">👤 Cá nhân & Gợi ý</button>
       <button class="tab-btn" data-tab="store">🏪 Toàn Siêu thị</button>
@@ -1169,34 +1618,216 @@
         </div>
       </div>
     </section>
+    </div><!-- END MODULE 1 -->
+
+    <!-- MODULE 2: TRA CỨU NHANH -->
+    <div id="mod-lookup" class="mod-panel">
+      <div class="tabs" id="lookupTabsBar" style="display:flex;">
+        <button class="tab-btn active" data-ltab="bhdmx">🛡️ BH Thợ ĐMX</button>
+        <button class="tab-btn" data-ltab="bhpvi">📄 BH PVI</button>
+        <button class="tab-btn" data-ltab="pmh">🎟️ Tra PMH</button>
+        <button class="tab-btn" data-ltab="qr">📱 Mã QR</button>
+        <button class="tab-btn" data-ltab="thayloi">💧 Thay Lõi</button>
+      </div>
+
+      <!-- LK TAB 1: BH THỢ ĐMX -->
+      <section id="ltab-bhdmx" class="tab-panel active">
+        <div class="seg-control">
+          <button class="seg-btn active" data-bhview="quick">Tra Cứu Nhanh</button>
+          <button class="seg-btn" data-bhview="full">Bảng Full Đầy Đủ</button>
+        </div>
+
+        <div class="bh-promo-bar">
+          <div>
+            <div class="bh-promo-bar-title">🏷️ CTKM Giảm giá BH Thợ ĐMX (15% – 25%)</div>
+            <div class="bh-promo-bar-sub">Tự động trừ KM cho BHMR &amp; Sửa chữa Rơi vỡ</div>
+          </div>
+          <label class="bh-switch" title="Bật/tắt giá sau giảm CTKM">
+            <input type="checkbox" id="bhPromoToggle" checked />
+            <span class="bh-slider"></span>
+          </label>
+        </div>
+
+        <div id="bhViewQuick">
+          <div class="card">
+            <div class="pill-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button class="ui-pill active-amber" data-bhgrp="CE">Nhóm CE</button>
+              <button class="ui-pill" data-bhgrp="ICT">Nhóm ICT</button>
+            </div>
+            <div class="pill-wrap" id="bhProductPills"></div>
+            <input type="number" id="bhPriceInput" class="price-input-box" placeholder="Nhập hoặc chọn nhanh mốc giá chẵn" step="0.1" />
+            <div class="price-chips-row" id="bhPriceChips">
+              <button class="price-chip" data-price="3">3 Tr</button>
+              <button class="price-chip" data-price="5">5 Tr</button>
+              <button class="price-chip" data-price="7">7 Tr</button>
+              <button class="price-chip" data-price="10">10 Tr</button>
+              <button class="price-chip" data-price="12">12 Tr</button>
+              <button class="price-chip" data-price="15">15 Tr</button>
+              <button class="price-chip" data-price="20">20 Tr</button>
+              <button class="price-chip" data-price="25">25 Tr</button>
+              <button class="price-chip" data-price="30">30 Tr</button>
+              <button class="price-chip" data-price="40">40 Tr</button>
+              <button class="price-chip" data-price="50">50 Tr</button>
+            </div>
+            <div class="lk-result-grid" id="bhQuickResult"></div>
+            <details class="bh-promo-summary">
+              <summary><span>📋 Xem chi tiết mức giảm CTKM Thợ ĐMX</span><span>▾</span></summary>
+              <div class="bh-promo-list">
+                <div style="font-weight:800;color:var(--dmx-blue);margin-top:2px;">🛡️ BẢO HÀNH MỞ RỘNG (BHMR)</div>
+                <div class="bh-promo-item"><span class="bh-promo-tag">-15%</span><span>ICT (trừ iPhone 18 Pro/Pro Max) – Gói 12T</span></div>
+                <div class="bh-promo-item"><span class="bh-promo-tag">-25%</span><span>iPhone 18 Pro/Pro Max – Gói 12T</span></div>
+                <div class="bh-promo-item"><span class="bh-promo-tag">-20%</span><span>CE: Tivi / Tủ lạnh, Tủ đông, Tủ mát – Gói 12T, 24T, 36T</span></div>
+                <div class="bh-promo-item"><span class="bh-promo-tag">-15%</span><span>CE: Máy lạnh / Máy lọc nước / Máy giặt, máy sấy, máy rửa chén – Gói 12T, 24T, 36T</span></div>
+                <div style="font-weight:800;color:var(--dmx-blue);margin-top:6px;">🛠️ SỬA CHỮA RƠI VỠ</div>
+                <div class="bh-promo-item"><span class="bh-promo-tag">-15%</span><span>ICT – Gói 6T</span></div>
+                <div class="bh-promo-item"><span class="bh-promo-tag">-15%</span><span>ICT (trừ iPhone 18 Pro/Pro Max) – Gói 12T</span></div>
+                <div class="bh-promo-item"><span class="bh-promo-tag">-25%</span><span>iPhone 18 Pro/Pro Max – Gói 12T</span></div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div id="bhViewFull" style="display:none;">
+          <div class="card">
+            <div class="pill-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button class="ui-pill active-dark" data-bhtbl="CE">Bảng Nhóm CE</button>
+              <button class="ui-pill" data-bhtbl="ICT">Bảng Nhóm ICT</button>
+            </div>
+            <div id="bhFullTablesWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LK TAB 2: BH PVI -->
+      <section id="ltab-bhpvi" class="tab-panel">
+        <div class="seg-control">
+          <button class="seg-btn active" data-pviview="quick">Tra Cứu Nhanh</button>
+          <button class="seg-btn" data-pviview="full">Bảng Full Đầy Đủ</button>
+        </div>
+
+        <div id="pviViewQuick">
+          <div class="card">
+            <input type="number" id="pviPriceInput" class="price-input-box" placeholder="Nhập giá SP Gia dụng (vd: 3.5 hoặc 3500000)" step="0.1" />
+            <div class="price-chips-row" id="pviPriceChips">
+              <button class="price-chip" data-pviprice="1.5">≤ 2 Tr</button>
+              <button class="price-chip" data-pviprice="3.5">2 – 5 Tr</button>
+              <button class="price-chip" data-pviprice="7.5">5 – 10 Tr</button>
+              <button class="price-chip" data-pviprice="12">&gt; 10 Tr</button>
+            </div>
+            <div class="lk-result-grid" id="pviQuickResult"></div>
+          </div>
+        </div>
+
+        <div id="pviViewFull" style="display:none;">
+          <div class="card">
+            <div class="pvi-banner">CTKM TẶNG PMH VÀ ĐIỀU CHỈNH PHÍ GÓI BH — ĐIỆN GIA DỤNG / GIA DỤNG LẮP ĐẶT (TRỪ QUẠT ĐIỀU HÒA)</div>
+            <div class="table-wrap">
+              <table class="full-tbl" id="pviFullTable">
+                <thead>
+                  <tr>
+                    <th>Khung giá SP</th>
+                    <th>Giá bán gói BH 1 đổi 1 PVI</th>
+                    <th>CTKM tặng PMH mua BH PVI T10</th>
+                    <th>Giá gói BH sau KM</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="pvi-note">
+              Áp dụng từ ngày 05/10/2026 • Hạn sử dụng PMH: BH 1 Đổi 1 - 14 ngày • Áp dụng cho SĐT nhận được ưu đãi • <span style="color:var(--red)">KHÔNG được cộng gộp PMH</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LK TAB 3: TRA CỨU PMH -->
+      <section id="ltab-pmh" class="tab-panel">
+        <div class="pmh-top-actions">
+          <button class="btn btn-purple-grad" id="btnOpenPmhScanModal" style="justify-content:center;">
+            🪄 Quét Ảnh PMH (Sheet OCR) / JSON
+          </button>
+          <button class="btn btn-outline" id="btnPmhAddManual" style="border-radius:14px;min-height:44px;font-weight:700;">+ Thêm Lẻ</button>
+        </div>
+        <div class="price-chips-row" id="pmhGroupPills"></div>
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+          <input type="text" id="pmhSearchInput" class="price-input-box" style="margin-bottom:0;flex:1;" placeholder="Tìm điều kiện, trị giá PMH..." />
+          <button class="btn btn-outline" id="btnPmhSyncSheet" style="border-radius:14px;" title="Tải từ Google Sheet">↻</button>
+        </div>
+        <div id="pmhCardsContainer"></div>
+      </section>
+
+      <!-- LK TAB 4: MÃ QR -->
+      <section id="ltab-qr" class="tab-panel">
+        <div class="qr-top-actions">
+          <label class="btn btn-indigo" style="cursor:pointer;justify-content:center;">
+            🖼️ Up Nhiều Ảnh QR
+            <input type="file" id="qrMultiInput" accept="image/*" multiple style="display:none;" />
+          </label>
+          <button class="btn btn-pink" id="btnQrNewPage">+ Tạo Tab</button>
+        </div>
+        <div class="qr-tabs-scroll" id="qrTabsBar"></div>
+        <div class="card" id="qrSingleView"></div>
+      </section>
+
+      <!-- LK TAB 5: THAY LÕI LỌC -->
+      <section id="ltab-thayloi" class="tab-panel">
+        <div class="seg-control">
+          <button class="seg-btn active" data-tlview="quick">Tra Cứu Nhanh</button>
+          <button class="seg-btn" data-tlview="full">Bảng Full Đầy Đủ</button>
+        </div>
+
+        <div id="tlViewQuick">
+          <div class="card">
+            <div class="pill-wrap" id="tlBrandPills"></div>
+            <div class="pill-wrap" id="tlPkgPills" style="margin-top:4px;"></div>
+            <div class="tl-cards-grid" id="tlQuickCards"></div>
+          </div>
+        </div>
+
+        <div id="tlViewFull" style="display:none;">
+          <div class="card">
+            <div class="sim-row">
+              <select id="tlBrandSelect" style="min-width:140px;"><option value="ALL">Tất cả hãng (8 hãng)</option></select>
+              <select id="tlYearSelect" style="min-width:120px;">
+                <option value="ALL">Tất cả số năm</option>
+                <option value="1 năm">1 năm (KM 10%)</option>
+                <option value="2 năm">2 năm (KM 15%)</option>
+                <option value="3 năm">3 năm (KM 20%)</option>
+                <option value="4 năm">4 năm (KM 25%)</option>
+              </select>
+              <input type="text" id="tlSearchInput" placeholder="Tìm tên gói, số lõi..." style="flex:1;min-width:140px;" />
+            </div>
+            <div class="full-table-title">GÓI BẢO DƯỠNG THAY LÕI LỌC NƯỚC — BẢNG GIÁ ĐẦY ĐỦ</div>
+            <div class="table-wrap">
+              <table class="full-tbl" id="thayloiTable">
+                <thead>
+                  <tr><th>Tên gói</th><th>Năm</th><th>Chi tiết gói DV</th><th>Giá niêm yết</th><th>% KM</th><th>Giá sau KM</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div><!-- END MODULE 2 -->
   </main>
 
-  <!-- Bottom Navigation Bar for S24 Ultra / Mobile -->
-  <nav class="bottom-nav" aria-label="Điều hướng chính">
-    <button class="bnav-btn active" data-tab="personal">
-      <span class="bnav-ico">👤</span>
-      <span>Cá nhân</span>
-    </button>
-    <button class="bnav-btn" data-tab="store">
-      <span class="bnav-ico">🏪</span>
-      <span>Siêu thị</span>
-    </button>
-    <button class="bnav-btn" data-tab="team">
-      <span class="bnav-ico">🏆</span>
-      <span>Đồng đội</span>
-    </button>
-    <button class="bnav-btn" data-tab="pushsale">
-      <span class="bnav-ico">📣</span>
-      <span>Push Sale</span>
-    </button>
-    <button class="bnav-btn" data-tab="notebook">
-      <span class="bnav-ico">📝</span>
-      <span>Sổ tay</span>
-    </button>
-    <button class="bnav-btn" data-tab="history">
-      <span class="bnav-ico">📈</span>
-      <span>Lịch sử</span>
-    </button>
+  <!-- Bottom Navigation Bars for S24 Ultra / Mobile -->
+  <nav class="bottom-nav" id="bnav-sales" aria-label="Điều hướng Đổ Số">
+    <button class="bnav-btn active" data-tab="personal"><span class="bnav-ico">👤</span><span>Cá nhân</span></button>
+    <button class="bnav-btn" data-tab="store"><span class="bnav-ico">🏪</span><span>Siêu thị</span></button>
+    <button class="bnav-btn" data-tab="team"><span class="bnav-ico">🏆</span><span>Đồng đội</span></button>
+    <button class="bnav-btn" data-tab="pushsale"><span class="bnav-ico">📣</span><span>Push Sale</span></button>
+    <button class="bnav-btn" data-tab="notebook"><span class="bnav-ico">📝</span><span>Sổ tay</span></button>
+    <button class="bnav-btn" data-tab="history"><span class="bnav-ico">📈</span><span>Lịch sử</span></button>
+  </nav>
+  <nav class="bottom-nav" id="bnav-lookup" style="display:none;grid-template-columns:repeat(5,1fr);" aria-label="Điều hướng Tra Cứu">
+    <button class="bnav-btn active" data-ltab="bhdmx"><span class="bnav-ico">🛡️</span><span>BH ĐMX</span></button>
+    <button class="bnav-btn" data-ltab="bhpvi"><span class="bnav-ico">📄</span><span>BH PVI</span></button>
+    <button class="bnav-btn" data-ltab="pmh"><span class="bnav-ico">🎟️</span><span>PMH</span></button>
+    <button class="bnav-btn" data-ltab="qr"><span class="bnav-ico">📱</span><span>Mã QR</span></button>
+    <button class="bnav-btn" data-ltab="thayloi"><span class="bnav-ico">💧</span><span>Thay lõi</span></button>
   </nav>
 
   <!-- Settings Modal -->
@@ -1208,6 +1839,80 @@
       <div class="modal-actions">
         <button class="btn btn-outline" id="btnCloseModal">Đóng</button>
         <button class="btn btn-primary" id="btnSaveSettings">Lưu &amp; Đồng bộ ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Detail / Edit Modal -->
+  <div class="modal-backdrop" id="qrViewModal">
+    <div class="modal" style="max-width:460px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 id="qrModalHeader" style="margin:0;">Chi tiết Mã QR</h2>
+        <button class="btn btn-outline" id="btnQrCloseModal" style="min-height:34px;padding:4px 10px;">✕ Đóng</button>
+      </div>
+      <div style="background:#fff;border-radius:12px;padding:12px;text-align:center;border:1px solid #e2e8f0;margin-bottom:10px;">
+        <img id="qrModalImg" src="" alt="Mã QR" style="max-width:100%;max-height:280px;object-fit:contain;" />
+      </div>
+      <input type="text" id="qrEditName" placeholder="Tên chương trình (vd: Giảm 200K Payoo)" style="width:100%;margin-bottom:8px;" />
+      <textarea id="qrEditContent" class="note-area" style="min-height:80px;margin-bottom:8px;" placeholder="Nội dung / Điều kiện / Hướng dẫn khách quét..."></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;">
+        <label class="btn btn-outline" style="cursor:pointer;font-size:12px;">
+          🔄 Thay ảnh QR mới
+          <input type="file" id="qrReplaceImgInput" accept="image/*" style="display:none;" />
+        </label>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-outline" id="btnQrDeletePage" style="color:var(--red);font-size:12px;">🗑 Xóa</button>
+          <button class="btn btn-primary" id="btnQrSavePage" style="font-size:12px;">💾 Lưu thay đổi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Batch Upload Modal -->
+  <div class="modal-backdrop" id="qrBatchModal">
+    <div class="modal" style="max-width:540px;max-height:88vh;overflow-y:auto;">
+      <h2>📷 Thêm nhanh nhiều ảnh Mã QR</h2>
+      <p>Với mỗi ảnh vừa chọn, bạn có thể chọn <b>Tạo trang mới</b> hoặc <b>Gắn vào trang có sẵn</b> (thay thế ảnh QR cũ của trang đó).</p>
+      <div id="qrBatchList"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="btnQrBatchCancel">Hủy</button>
+        <button class="btn btn-primary" id="btnQrBatchSave">✅ Lưu tất cả vào Sổ Tay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PMH Sheet OCR & JSON Import Modal -->
+  <div class="modal-backdrop" id="pmhScanModal">
+    <div class="modal" style="max-width:520px;max-height:90vh;overflow-y:auto;">
+      <h2>🪄 Nhập PMH qua Google Sheet (Không cần API Key)</h2>
+      <div class="seg-control" style="margin-bottom:12px;">
+        <button class="seg-btn active" data-pmhmode="img">📷 Quét Ảnh (Drive OCR)</button>
+        <button class="seg-btn" data-pmhmode="json">📋 Dán JSON / Text</button>
+      </div>
+
+      <div id="pmhModeImg">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Chọn 1 hoặc nhiều ảnh PMH — app sẽ gửi qua <strong>Google Apps Script</strong> đọc chữ tiếng Việt miễn phí rồi trả kết quả về để bạn kiểm tra &amp; lưu vào Google Sheet.</p>
+        <label class="btn btn-purple-grad" style="width:100%;justify-content:center;cursor:pointer;margin-bottom:10px;">
+          📷 Chọn Ảnh PMH từ máy
+          <input type="file" id="pmhImageInput" accept="image/*" multiple style="display:none;" />
+        </label>
+        <div id="pmhOcrStatus" style="font-size:12.5px;color:var(--dmx-blue);margin-bottom:8px;font-weight:600;"></div>
+        <div id="pmhPreviewList" style="display:grid;gap:8px;margin-bottom:10px;"></div>
+        <details id="pmhRawOcrBox" style="display:none;margin-bottom:10px;border:1px solid var(--border);border-radius:10px;padding:8px;font-size:11.5px;">
+          <summary style="cursor:pointer;font-weight:700;color:var(--muted);">Xem toàn bộ chữ Google Sheet đọc được (OCR)</summary>
+          <pre id="pmhRawOcrText" style="white-space:pre-wrap;margin-top:6px;max-height:140px;overflow-y:auto;font-family:inherit;"></pre>
+        </details>
+      </div>
+
+      <div id="pmhModeJson" style="display:none;">
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">Dán mảng JSON (vd: <code>[{"group":"ICT","value":"200.000đ","condition":"Đơn từ 10tr","qty":50}]</code>) hoặc dán nhanh danh sách văn bản PMH mỗi dòng 1 phiếu:</p>
+        <textarea id="pmhJsonInput" rows="6" style="width:100%;border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12.5px;background:var(--bg);color:var(--text);margin-bottom:10px;" placeholder="Dán JSON hoặc danh sách text PMH vào đây..."></textarea>
+        <button class="btn btn-outline" id="btnParsePmhText" style="width:100%;justify-content:center;margin-bottom:8px;">🔍 Phân tích xem trước</button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="btnClosePmhScanModal">Đóng</button>
+        <button class="btn btn-primary" id="btnConfirmSavePmhScan" style="display:none;">💾 Lưu vào Sheet &amp; App</button>
       </div>
     </div>
   </div>
@@ -1322,15 +2027,17 @@
 
     function bindEvents() {
       function switchTab(tabName) {
-        document.querySelectorAll('.tab-btn, .bnav-btn').forEach(b => {
+        if (!tabName) return;
+        document.querySelectorAll('#mod-sales .tab-btn, #bnav-sales .bnav-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.tab === tabName);
         });
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        document.getElementById('tab-' + tabName).classList.add('active');
+        document.querySelectorAll('#mod-sales .tab-panel').forEach(p => p.classList.remove('active'));
+        const panel = document.getElementById('tab-' + tabName);
+        if (panel) panel.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (tabName === 'history') renderHistory();
       }
-      document.querySelectorAll('.tab-btn, .bnav-btn').forEach(btn => {
+      document.querySelectorAll('#mod-sales .tab-btn, #bnav-sales .bnav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
@@ -1417,21 +2124,29 @@
       // Swipe Left/Right between tabs on S24 Ultra
       let touchStartX = 0, touchStartY = 0, touchInTable = false;
       const tabOrder = ['personal', 'store', 'team', 'pushsale', 'notebook', 'history'];
+      const ltabOrder = ['bhdmx', 'bhpvi', 'pmh', 'qr', 'thayloi'];
       document.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
-        touchInTable = !!e.target.closest('.table-wrap, .filter-bar, .ps-poster-wrap, input, textarea, select');
+        touchInTable = !!e.target.closest('.table-wrap, .filter-bar, .ps-poster-wrap, #lookupTabsBar, .price-chips-row, .qr-tabs-scroll, input, textarea, select');
       }, { passive: true });
       document.addEventListener('touchend', (e) => {
         if (touchInTable || e.changedTouches.length !== 1) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
         if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.8) {
-          const activeBtn = document.querySelector('.tab-btn.active');
-          const curIdx = tabOrder.indexOf(activeBtn ? activeBtn.dataset.tab : 'personal');
-          if (dx < 0 && curIdx < tabOrder.length - 1) switchTab(tabOrder[curIdx + 1]);
-          else if (dx > 0 && curIdx > 0) switchTab(tabOrder[curIdx - 1]);
+          if (currentModule === 'lookup') {
+            const activeLBtn = document.querySelector('#lookupTabsBar .tab-btn.active');
+            const curLIdx = ltabOrder.indexOf(activeLBtn ? activeLBtn.dataset.ltab : 'bhdmx');
+            if (dx < 0 && curLIdx < ltabOrder.length - 1) switchLookupTab(ltabOrder[curLIdx + 1]);
+            else if (dx > 0 && curLIdx > 0) switchLookupTab(ltabOrder[curLIdx - 1]);
+          } else {
+            const activeBtn = document.querySelector('#mod-sales .tab-btn.active');
+            const curIdx = tabOrder.indexOf(activeBtn ? activeBtn.dataset.tab : 'personal');
+            if (dx < 0 && curIdx < tabOrder.length - 1) switchTab(tabOrder[curIdx + 1]);
+            else if (dx > 0 && curIdx > 0) switchTab(tabOrder[curIdx - 1]);
+          }
         }
       }, { passive: true });
 
@@ -2518,6 +3233,784 @@
       `).join('');
     }
 
+
+    // === MODULE 2: TRA CỨU NHANH (REDESIGNED UI) ===
+    const LOOKUP_DATA = {"pvi": [{"min": 0, "max": 2000000, "label": "≤ 2 triệu", "price": "210K", "pmh": "100K", "final": "110K", "pmhText": "TẶNG PMH MUA BH 1 ĐỔI 1 TRỊ GIÁ 100K"}, {"min": 2000001, "max": 5000000, "label": "> 2 triệu - 5 triệu", "price": "270K", "pmh": "100K", "final": "170K", "pmhText": "TẶNG PMH MUA BH 1 ĐỔI 1 TRỊ GIÁ 100K"}, {"min": 5000001, "max": 10000000, "label": "> 5 triệu - 10 triệu", "price": "680K", "pmh": "200K", "final": "480K", "pmhText": "TẶNG PMH MUA BH 1 ĐỔI 1 TRỊ GIÁ 200K"}, {"min": 10000001, "max": 999999999, "label": "> 10 triệu", "price": "1.360K", "pmh": "400K", "final": "960K", "pmhText": "TẶNG PMH MUA BH 1 ĐỔI 1 TRỊ GIÁ 400K"}], "ce": {"cols1doi1": ["Tivi", "Máy lạnh", "Máy giặt, Máy sấy, Máy rửa chén", "Tủ lạnh, tủ mát, tủ đông", "Lọc nước âm tủ/trên bàn/ Lọc nước dạng tủ đứng", "Máy lọc tổng đầu nguồn", "Máy nước nóng lạnh", "Máy nước nóng"], "rows1doi1": [{"min": 0, "max": 5000000, "label": "0 - 5,000,000", "vals": ["200,000", "200,000", "400,000", "400,000", "280,000", "290,000", "280,000", "0-2tr: 90,000 | 2-4tr: 135,000 | 4-5tr: 205,000"]}, {"min": 5000001, "max": 10000000, "label": "5,000,001 - 10,000,000", "vals": ["525,000", "250,000", "400,000", "400,000", "350,000", "380,000", "380,000", "340,000"]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": ["875,000", "350,000", "700,000", "700,000", "580,000", "600,000", "710,000", "565,000"]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": ["1,225,000", "350,000", "700,000", "700,000", "740,000", "830,000", "910,000", "790,000"]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": ["1,575,000", "350,000", "1,350,000", "1,350,000", "1,010,000", "1,060,000", "1,250,000", "1,015,000"]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": ["1,925,000", "350,000", "1,350,000", "1,350,000", "1,260,000", "1,280,000", "1,550,000", "1,240,000"]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": ["2,450,000", "350,000", "1,350,000", "1,350,000", "1,610,000", "1,630,000", "1,970,000", "1,575,000"]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": ["3,150,000", "350,000", "1,350,000", "1,350,000", "2,050,000", "2,080,000", "2,520,000", "2,025,000"]}, {"min": 50000001, "max": 100000000, "label": "50,000,001 - 100,000,000", "vals": ["5,250,000", "350,000", "1,350,000", "1,350,000", "3,410,000", "3,430,000", "4,200,000", "3,375,000"]}, {"min": 100000001, "max": 150000000, "label": "100,000,001 - 150,000,000", "vals": ["-", "-", "-", "-", "5,660,000", "5,700,000", "6,980,000", "-"]}, {"min": 150000001, "max": 200000000, "label": "150,000,001 - 200,000,000", "vals": ["-", "-", "-", "-", "7,920,000", "7,960,000", "9,740,000", "-"]}, {"min": 200000001, "max": 250000000, "label": "200,000,001 - 250,000,000", "vals": ["-", "-", "-", "-", "10,200,000", "10,220,000", "12,530,000", "-"]}, {"min": 250000001, "max": 300000000, "label": "250,000,001 - 300,000,000", "vals": ["-", "-", "-", "-", "12,460,000", "12,480,000", "15,310,000", "-"]}], "groupsBhmr": ["Tivi", "Máy lạnh, Máy nước nóng", "Máy giặt, Máy sấy, Máy rửa chén", "Tủ lạnh, tủ mát, tủ đông", "Máy lọc nước, Máy nước nóng lạnh, Lọc nước dạng tủ đứng, Lọc nước âm tủ/trên bàn"], "rowsBhmr": [{"min": 0, "max": 5000000, "label": "0 - 5,000,000", "vals": [["280,000", "530,000", "745,000"], ["240,000", "460,000", "640,000"], ["270,000", "510,000", "715,000"], ["220,000", "420,000", "595,000"], ["250,000", "475,000", "465,000"]]}, {"min": 5000001, "max": 10000000, "label": "5,000,001 - 10,000,000", "vals": [["500,000", "950,000", "1,330,000"], ["420,000", "800,000", "1,125,000"], ["440,000", "850,000", "1,200,000"], ["390,000", "740,000", "1,040,000"], ["375,000", "712,500", "985,000"]]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": [["750,000", "1,450,000", "2,025,000"], ["640,000", "1,250,000", "1,755,000"], ["660,000", "1,250,000", "1,755,000"], ["600,000", "1,150,000", "1,610,000"], ["625,000", "1,187,500", "1,645,000"]]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": [["1,050,000", "2,000,000", "2,805,000"], ["920,000", "1,750,000", "2,455,000"], ["950,000", "1,800,000", "2,535,000"], ["880,000", "1,680,000", "2,360,000"], ["875,000", "1,662,500", "2,305,000"]]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": [["1,250,000", "2,380,000", "3,345,000"], ["1,150,000", "2,300,000", "3,225,000"], ["1,200,000", "2,300,000", "3,225,000"], ["1,100,000", "2,100,000", "2,945,000"], ["1,125,000", "2,137,500", "2,955,000"]]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": [["1,550,000", "2,950,000", "4,145,000"], ["1,300,000", "2,500,000", "3,520,000"], ["1,450,000", "2,750,000", "3,865,000"], ["1,200,000", "2,300,000", "3,225,000"], ["1,375,000", "2,612,500", "3,615,000"]]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": [["2,000,000", "3,800,000", "5,335,000"], ["1,650,000", "3,150,000", "4,415,000"], ["1,750,000", "3,350,000", "4,700,000"], ["1,550,000", "2,950,000", "4,145,000"], ["1,750,000", "3,325,000", "4,600,000"]]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": [["2,500,000", "4,750,000", "6,670,000"], ["2,100,000", "4,000,000", "5,620,000"], ["2,200,000", "4,200,000", "5,890,000"], ["2,000,000", "3,800,000", "5,335,000"], ["-", "-", "-"]]}, {"min": 50000001, "max": 100000000, "label": "50,000,001 - 100,000,000", "vals": [["4,300,000", "8,150,000", "11,430,000"], ["3,200,000", "6,100,000", "8,560,000"], ["3,300,000", "6,300,000", "8,830,000"], ["3,100,000", "5,900,000", "8,280,000"], ["-", "-", "-"]]}, {"min": 100000001, "max": 150000000, "label": "100,000,001 - 150,000,000", "vals": [["6,630,000", "12,500,000", "17,490,000"], ["-", "-", "-"], ["-", "-", "-"], ["4,250,000", "8,080,000", "11,180,000"], ["-", "-", "-"]]}, {"min": 150000001, "max": 200000000, "label": "150,000,001 - 200,000,000", "vals": [["9,280,000", "17,500,000", "24,480,000"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"]]}, {"min": 200000001, "max": 250000000, "label": "200,000,001 - 250,000,000", "vals": [["11,930,000", "22,500,000", "31,580,000"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"]]}, {"min": 250000001, "max": 300000000, "label": "250,000,001 - 300,000,000", "vals": [["15,330,000", "28,930,000", "40,740,000"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"]]}]}, "ict": {"cols": ["Điện thoại android", "Laptop (trừ hãng Apple)", "Tablet (trừ hãng Apple)", "iPhone", "MacBook", "iPad", "AppleWatch"], "rows1doi1": [{"min": 0, "max": 3000000, "label": "0 - 3,000,000", "vals": ["200,000", "180,000", "145,000", "700,000", "-", "-", "-"]}, {"min": 3000001, "max": 5000000, "label": "3,000,001 - 5,000,000", "vals": ["200,000", "300,000", "245,000", "700,000", "-", "-", "270,000"]}, {"min": 5000001, "max": 7000000, "label": "5,000,001 - 7,000,000", "vals": ["250,000", "420,000", "450,000", "700,000", "-", "360,000", "270,000"]}, {"min": 7000001, "max": 10000000, "label": "7,000,001 - 10,000,000", "vals": ["355,000", "600,000", "450,000", "700,000", "-", "360,000", "270,000"]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": ["495,000", "900,000", "720,000", "700,000", "-", "400,000", "270,000"]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": ["710,000", "1,200,000", "850,000", "700,000", "630,000", "400,000", "270,000"]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": ["945,000", "1,500,000", "1,165,000", "700,000", "630,000", "400,000", "270,000"]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": ["1,155,000", "1,800,000", "1,460,000", "700,000", "630,000", "400,000", "-"]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": ["1,470,000", "2,400,000", "1,700,000", "700,000", "630,000", "400,000", "-"]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": ["1,840,000", "3,000,000", "2,430,000", "700,000", "630,000", "400,000", "-"]}, {"min": 50000001, "max": 80000000, "label": "50,000,001 - 80,000,000", "vals": ["2,430,000", "4,800,000", "3,890,000", "700,000", "1,890,000", "400,000", "-"]}, {"min": 80000001, "max": 110000000, "label": "80,000,001 - 110,000,000", "vals": ["-", "-", "-", "-", "-", "-", "-"]}, {"min": -1, "max": -1, "label": "IP18 Pro/ Pro Max", "vals": ["-", "-", "-", "480,000", "-", "-", "-"]}], "rowsBhmr": [{"min": 0, "max": 3000000, "label": "0 - 3,000,000", "vals": ["90,000", "280,000", "80,000", "590,000", "-", "-", "-"]}, {"min": 3000001, "max": 5000000, "label": "3,000,001 - 5,000,000", "vals": ["300,000", "280,000", "245,000", "590,000", "-", "-", "405,000"]}, {"min": 5000001, "max": 7000000, "label": "5,000,001 - 7,000,000", "vals": ["550,000", "500,000", "450,000", "590,000", "-", "630,000", "405,000"]}, {"min": 7000001, "max": 10000000, "label": "7,000,001 - 10,000,000", "vals": ["550,000", "500,000", "450,000", "590,000", "-", "630,000", "405,000"]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": ["750,000", "700,000", "610,000", "590,000", "-", "675,000", "405,000"]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": ["1,050,000", "1,050,000", "855,000", "590,000", "990,000", "945,000", "405,000"]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": ["1,250,000", "1,250,000", "1,015,000", "590,000", "990,000", "1,125,000", "405,000"]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": ["1,550,000", "1,550,000", "1,260,000", "590,000", "990,000", "1,395,000", "-"]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": ["2,000,000", "1,900,000", "1,620,000", "590,000", "1,260,000", "1,800,000", "-"]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": ["2,500,000", "2,400,000", "2,025,000", "590,000", "1,260,000", "2,250,000", "-"]}, {"min": 50000001, "max": 80000000, "label": "50,000,001 - 80,000,000", "vals": ["3,565,000", "3,400,000", "4,320,000", "590,000", "1,800,000", "2,750,000", "-"]}, {"min": 80000001, "max": 110000000, "label": "80,000,001 - 110,000,000", "vals": ["-", "-", "-", "-", "-", "-", "-"]}, {"min": -1, "max": -1, "label": "IP18 Pro/ Pro Max", "vals": ["-", "-", "-", "575,000", "-", "-", "-"]}], "rowsRoivo": [{"min": 0, "max": 3000000, "label": "0 - 3,000,000", "vals": [["160,000", "260,000"], ["180,000", "295,000"], ["145,000", "240,000"], ["150,000", "270,000"], ["-", "-"], ["-", "-"], ["-", "-"]]}, {"min": 3000001, "max": 5000000, "label": "3,000,001 - 5,000,000", "vals": [["225,000", "380,000"], ["295,000", "495,000"], ["245,000", "295,000"], ["200,000", "350,000"], ["-", "-"], ["-", "-"], ["220,000", "390,000"]]}, {"min": 5000001, "max": 7000000, "label": "5,000,001 - 7,000,000", "vals": [["335,000", "555,000"], ["415,000", "690,000"], ["450,000", "620,000"], ["310,000", "530,000"], ["-", "-"], ["310,000", "560,000"], ["360,000", "600,000"]]}, {"min": 7000001, "max": 10000000, "label": "7,000,001 - 10,000,000", "vals": [["455,000", "760,000"], ["595,000", "990,000"], ["450,000", "620,000"], ["430,000", "770,000"], ["-", "-"], ["430,000", "780,000"], ["430,000", "805,000"]]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": [["660,000", "1,120,000"], ["890,000", "1,480,000"], ["610,000", "915,000"], ["640,000", "1,140,000"], ["-", "-"], ["755,000", "1,160,000"], ["595,000", "988,000"]]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": [["945,000", "1,640,000"], ["1,185,000", "1,950,000"], ["850,000", "1,280,000"], ["1,135,000", "1,775,000"], ["930,000", "1,755,000"], ["840,000", "1,540,000"], ["840,000", "1,580,000"]]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": [["1,120,000", "1,980,000"], ["1,340,000", "2,270,000"], ["1,015,000", "1,640,000"], ["1,150,000", "2,185,000"], ["1,305,000", "2,170,000"], ["1,070,000", "2,010,000"], ["1,070,000", "2,010,000"]]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": [["1,380,000", "2,365,000"], ["2,575,000", "2,930,000"], ["1,260,000", "2,005,000"], ["1,730,000", "2,560,000"], ["1,425,000", "2,700,000"], ["1,290,000", "2,430,000"], ["-", "-"]]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": [["1,970,000", "3,100,000"], ["2,725,000", "3,910,000"], ["1,620,000", "2,555,000"], ["2,085,000", "3,775,000"], ["1,845,000", "3,555,000"], ["1,670,000", "3,160,000"], ["-", "-"]]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": [["2,520,000", "4,620,000"], ["2,960,000", "4,885,000"], ["2,025,000", "3,280,000"], ["2,290,000", "4,420,000"], ["2,340,000", "4,445,000"], ["2,110,000", "4,010,000"], ["-", "-"]]}, {"min": 50000001, "max": 80000000, "label": "50,000,001 - 80,000,000", "vals": [["3,425,000", "4,965,000"], ["4,735,000", "7,895,000"], ["2,025,000", "4,740,000"], ["3,310,000", "6,315,000"], ["3,530,000", "5,970,000"], ["3,180,000", "6,050,000"], ["-", "-"]]}, {"min": 80000001, "max": 110000000, "label": "80,000,001 - 110,000,000", "vals": [["-", "-"], ["-", "-"], ["-", "-"], ["4,555,000", "8,685,000"], ["-", "-"], ["-", "-"], ["-", "-"]]}, {"min": -1, "max": -1, "label": "IP18 Pro/ Pro Max", "vals": [["-", "-"], ["-", "-"], ["-", "-"], ["-", "1,775,000"], ["-", "-"], ["-", "-"], ["-", "-"]]}, {"min": -2, "max": -2, "label": "IP Duo", "vals": [["-", "-"], ["-", "-"], ["-", "-"], ["-", "3,220,000"], ["-", "-"], ["-", "-"], ["-", "-"]]}]}, "thayloi": [{"brand": "Hòa Phát", "pkg": "Hòa Phát Gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (6 lõi)_MLN Hòa Phát Gói 1", "listPrice": "656,000", "discount": "10%", "finalPrice": "590,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát Gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (12 lõi)_MLN Hòa Phát Gói 1", "listPrice": "1,229,000", "discount": "15%", "finalPrice": "1,045,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát Gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (20 lõi)_MLN Hòa Phát Gói 1", "listPrice": "2,063,000", "discount": "20%", "finalPrice": "1,650,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát Gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (26 lõi)_MLN Hòa Phát Gói 1", "listPrice": "2,893,000", "discount": "25%", "finalPrice": "2,170,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát gói 2", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi thô thường)_MLN Hòa Phát gói 2", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát gói 2", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi thô thường)_MLN Hòa Phát gói 2", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát gói 2", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi thô thường)_MLN Hòa Phát gói 2", "listPrice": "1,338,000", "discount": "20%", "finalPrice": "1,070,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát gói 2", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi thô thường)_MLN Hòa Phát gói 2", "listPrice": "1,880,000", "discount": "25%", "finalPrice": "1,410,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi đúc", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Hòa Phát lõi đúc", "listPrice": "550,000", "discount": "10%", "finalPrice": "495,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi đúc", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Hòa Phát lõi đúc", "listPrice": "1,100,000", "discount": "15%", "finalPrice": "935,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi đúc", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Hòa Phát lõi đúc", "listPrice": "1,650,000", "discount": "20%", "finalPrice": "1,320,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi đúc", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Hòa Phát lõi đúc", "listPrice": "2,347,000", "discount": "25%", "finalPrice": "1,760,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi thường", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Hòa Phát lõi thường", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi thường", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Hòa Phát lõi thường", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi thường", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Hòa Phát lõi thường", "listPrice": "1,300,000", "discount": "20%", "finalPrice": "1,040,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi thường", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Hòa Phát lõi thường", "listPrice": "1,827,000", "discount": "25%", "finalPrice": "1,370,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (6 lõi)_MLN Kangaroo Gói 1", "listPrice": "744,000", "discount": "10%", "finalPrice": "670,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (12 lõi)_MLN Kangaroo Gói 1", "listPrice": "1,424,000", "discount": "15%", "finalPrice": "1,210,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (19 lõi)_MLN Kangaroo Gói 1", "listPrice": "2,225,000", "discount": "20%", "finalPrice": "1,780,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (25 lõi)_MLN Kangaroo Gói 1", "listPrice": "3,160,000", "discount": "25%", "finalPrice": "2,370,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 2", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi thô thường)_MLN Kangaroo Gói 2", "listPrice": "293,000", "discount": "10%", "finalPrice": "264,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 2", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi thô thường)_MLN Kangaroo Gói 2", "listPrice": "621,000", "discount": "15%", "finalPrice": "528,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 2", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi thô thường)_MLN Kangaroo Gói 2", "listPrice": "990,000", "discount": "20%", "finalPrice": "792,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 2", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi thô thường)_MLN Kangaroo Gói 2", "listPrice": "1,408,000", "discount": "25%", "finalPrice": "1,056,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi đúc", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Kangaroo lõi đúc", "listPrice": "550,000", "discount": "10%", "finalPrice": "495,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi đúc", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Kangaroo lõi đúc", "listPrice": "1,100,000", "discount": "15%", "finalPrice": "935,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi đúc", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (13 lõi)_MLN Kangaroo lõi đúc", "listPrice": "1,650,000", "discount": "20%", "finalPrice": "1,320,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi đúc", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (17 lõi)_MLN Kangaroo lõi đúc", "listPrice": "2,347,000", "discount": "25%", "finalPrice": "1,760,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi thường", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Kangaroo lõi thường", "listPrice": "433,000", "discount": "10%", "finalPrice": "390,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi thường", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Kangaroo lõi thường", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi thường", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (13 lõi)_MLN Kangaroo lõi thường", "listPrice": "1,300,000", "discount": "20%", "finalPrice": "1,040,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi thường", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (17 lõi)_MLN Kangaroo lõi thường", "listPrice": "1,853,000", "discount": "25%", "finalPrice": "1,390,000"}, {"brand": "Karofi", "pkg": "Karofi", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Karofi", "listPrice": "428,000", "discount": "10%", "finalPrice": "385,000"}, {"brand": "Karofi", "pkg": "Karofi", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Karofi", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Karofi", "pkg": "Karofi", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Karofi", "listPrice": "1,225,000", "discount": "20%", "finalPrice": "980,000"}, {"brand": "Karofi", "pkg": "Karofi", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Karofi", "listPrice": "1,747,000", "discount": "25%", "finalPrice": "1,310,000"}, {"brand": "Karofi", "pkg": "Karofi Gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Karofi Gói 1", "listPrice": "644,000", "discount": "10%", "finalPrice": "580,000"}, {"brand": "Karofi", "pkg": "Karofi Gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Karofi Gói 1", "listPrice": "1,259,000", "discount": "15%", "finalPrice": "1,070,000"}, {"brand": "Karofi", "pkg": "Karofi Gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Karofi Gói 1", "listPrice": "1,925,000", "discount": "20%", "finalPrice": "1,540,000"}, {"brand": "Karofi", "pkg": "Karofi Gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Karofi Gói 1", "listPrice": "2,733,000", "discount": "25%", "finalPrice": "2,050,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Korihome Gói 1", "listPrice": "511,000", "discount": "10%", "finalPrice": "460,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Korihome Gói 1", "listPrice": "1,000,000", "discount": "15%", "finalPrice": "850,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Korihome Gói 1", "listPrice": "1,525,000", "discount": "20%", "finalPrice": "1,220,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Korihome Gói 1", "listPrice": "2,160,000", "discount": "25%", "finalPrice": "1,620,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 2", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Korihome Gói 2", "listPrice": "667,000", "discount": "10%", "finalPrice": "600,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 2", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Korihome Gói 2", "listPrice": "1,306,000", "discount": "15%", "finalPrice": "1,110,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 2", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (12 lõi)_MLN Korihome Gói 2", "listPrice": "2,000,000", "discount": "20%", "finalPrice": "1,600,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 2", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (16 lõi)_MLN Korihome Gói 2", "listPrice": "2,840,000", "discount": "25%", "finalPrice": "2,130,000"}, {"brand": "Livotec", "pkg": "Livotec", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Livotec", "listPrice": "428,000", "discount": "10%", "finalPrice": "385,000"}, {"brand": "Livotec", "pkg": "Livotec", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Livotec", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Livotec", "pkg": "Livotec", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Livotec", "listPrice": "1,188,000", "discount": "20%", "finalPrice": "950,000"}, {"brand": "Livotec", "pkg": "Livotec", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Livotec", "listPrice": "1,687,000", "discount": "25%", "finalPrice": "1,265,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (6 lõi thô thường)_MLN Mutosi gói 1", "listPrice": "844,000", "discount": "10%", "finalPrice": "760,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (12 lõi thô thường)_MLN Mutosi gói 1", "listPrice": "1,588,000", "discount": "15%", "finalPrice": "1,350,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (20 lõi thô thường)_MLN Mutosi gói 1", "listPrice": "2,688,000", "discount": "20%", "finalPrice": "2,150,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (26 lõi thô thường)_MLN Mutosi gói 1", "listPrice": "3,760,000", "discount": "25%", "finalPrice": "2,820,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 2", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi gói 2", "listPrice": "544,000", "discount": "10%", "finalPrice": "490,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 2", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi gói 2", "listPrice": "1,000,000", "discount": "15%", "finalPrice": "850,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 2", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Mutosi gói 2", "listPrice": "1,788,000", "discount": "20%", "finalPrice": "1,430,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 2", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Mutosi gói 2", "listPrice": "2,480,000", "discount": "25%", "finalPrice": "1,860,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 3", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (2 lõi)_MLN Mutosi gói 3", "listPrice": "322,000", "discount": "10%", "finalPrice": "290,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 3", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi gói 3", "listPrice": "635,000", "discount": "15%", "finalPrice": "540,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 3", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (6 lõi)_MLN Mutosi gói 3", "listPrice": "963,000", "discount": "20%", "finalPrice": "770,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 3", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi gói 3", "listPrice": "1,360,000", "discount": "25%", "finalPrice": "1,020,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 4", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi thô thường)_MLN Mutosi gói 4", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 4", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi thô thường)_MLN Mutosi gói 4", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 4", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (10 lõi thô thường)_MLN Mutosi gói 4", "listPrice": "1,375,000", "discount": "20%", "finalPrice": "1,100,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 4", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (13 lõi thô thường)_MLN Mutosi gói 4", "listPrice": "1,933,000", "discount": "25%", "finalPrice": "1,450,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 5", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi gói 5", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 5", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi gói 5", "listPrice": "847,000", "discount": "15%", "finalPrice": "720,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 5", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Mutosi gói 5", "listPrice": "1,475,000", "discount": "20%", "finalPrice": "1,180,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 5", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Mutosi gói 5", "listPrice": "2,067,000", "discount": "25%", "finalPrice": "1,550,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi đúc", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi lõi đúc", "listPrice": "633,000", "discount": "10%", "finalPrice": "570,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi đúc", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi lõi đúc", "listPrice": "1,176,000", "discount": "15%", "finalPrice": "1,000,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi đúc", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Mutosi lõi đúc", "listPrice": "1,925,000", "discount": "20%", "finalPrice": "1,540,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi đúc", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Mutosi lõi đúc", "listPrice": "2,733,000", "discount": "25%", "finalPrice": "2,050,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi thường", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi lõi thường", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi thường", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi lõi thường", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi thường", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Mutosi lõi thường", "listPrice": "1,413,000", "discount": "20%", "finalPrice": "1,130,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi thường", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Mutosi lõi thường", "listPrice": "1,987,000", "discount": "25%", "finalPrice": "1,490,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Sunhouse gói 1", "listPrice": "428,000", "discount": "10%", "finalPrice": "385,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Sunhouse gói 1", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Sunhouse gói 1", "listPrice": "1,238,000", "discount": "20%", "finalPrice": "990,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Sunhouse gói 1", "listPrice": "1,760,000", "discount": "25%", "finalPrice": "1,320,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi đúc", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Sunhouse lõi đúc", "listPrice": "550,000", "discount": "10%", "finalPrice": "495,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi đúc", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Sunhouse lõi đúc", "listPrice": "1,100,000", "discount": "15%", "finalPrice": "935,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi đúc", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Sunhouse lõi đúc", "listPrice": "1,688,000", "discount": "20%", "finalPrice": "1,350,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi đúc", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Sunhouse lõi đúc", "listPrice": "2,360,000", "discount": "25%", "finalPrice": "1,770,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi thường", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Sunhouse lõi thường", "listPrice": "418,000", "discount": "10%", "finalPrice": "376,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi thường", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Sunhouse lõi thường", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi thường", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Sunhouse lõi thường", "listPrice": "1,400,000", "discount": "20%", "finalPrice": "1,120,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi thường", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Sunhouse lõi thường", "listPrice": "1,973,000", "discount": "25%", "finalPrice": "1,480,000"}, {"brand": "Toshiba", "pkg": "Toshiba", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (1 lõi)_MLN Toshiba", "listPrice": "306,000", "discount": "10%", "finalPrice": "275,000"}, {"brand": "Toshiba", "pkg": "Toshiba", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (2 lõi)_MLN Toshiba", "listPrice": "582,000", "discount": "15%", "finalPrice": "495,000"}, {"brand": "Toshiba", "pkg": "Toshiba", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (3 lõi)_MLN Toshiba", "listPrice": "825,000", "discount": "20%", "finalPrice": "660,000"}, {"brand": "Toshiba", "pkg": "Toshiba", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (4 lõi)_MLN Toshiba", "listPrice": "1,247,000", "discount": "25%", "finalPrice": "935,000"}, {"brand": "Toshiba", "pkg": "Toshiba gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Toshiba gói 1", "listPrice": "428,000", "discount": "10%", "finalPrice": "385,000"}, {"brand": "Toshiba", "pkg": "Toshiba gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Toshiba gói 1", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Toshiba", "pkg": "Toshiba gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Toshiba gói 1", "listPrice": "1,238,000", "discount": "20%", "finalPrice": "990,000"}, {"brand": "Toshiba", "pkg": "Toshiba gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Toshiba gói 1", "listPrice": "1,760,000", "discount": "25%", "finalPrice": "1,320,000"}]};
+    const LS_PMH_KEY = 'dmx_pmh_list_v1';
+    const LS_QR_KEY = 'dmx_qr_pages_v1';
+    let currentModule = 'sales';
+    let activeBhGroup = 'CE';
+    let activeBhProdIdx = 0;
+    let activeBhTableTab = 'CE';
+    let bhPromoEnabled = true;
+    let activePmhGroup = 'ALL';
+    let activeQrId = null;
+    let activeTlBrand = 'Hòa Phát';
+    let activeTlPkg = '';
+    let currentQrEditId = null;
+    let pendingQrBatch = [];
+
+    function switchModule(mod) {
+      currentModule = mod;
+      document.querySelectorAll('.mod-btn').forEach(b => b.classList.toggle('active', b.dataset.mod === mod));
+      document.getElementById('mod-sales').classList.toggle('active', mod === 'sales');
+      document.getElementById('mod-lookup').classList.toggle('active', mod === 'lookup');
+      const isMobile = window.innerWidth <= 768;
+      document.getElementById('bnav-sales').style.display = (isMobile && mod === 'sales') ? 'grid' : 'none';
+      document.getElementById('bnav-lookup').style.display = (isMobile && mod === 'lookup') ? 'grid' : 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchLookupTab(ltab) {
+      if (!ltab) return;
+      document.querySelectorAll('#lookupTabsBar .tab-btn, #bnav-lookup .bnav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.ltab === ltab);
+      });
+      document.querySelectorAll('#mod-lookup .tab-panel').forEach(p => p.classList.remove('active'));
+      const panel = document.getElementById('ltab-' + ltab);
+      if (panel) panel.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function normalizePriceInput(raw) {
+      const v = parseFloat(String(raw || '').replace(/,/g, '').trim());
+      if (isNaN(v) || v <= 0) return 0;
+      return v < 1000 ? v * 1000000 : v;
+    }
+
+    function formatShortK(str) {
+      const n = parseFloat(String(str || '').replace(/,/g, ''));
+      if (isNaN(n)) return str;
+      return Math.round(n / 1000).toLocaleString('vi-VN') + 'K';
+    }
+
+    function initLookupModule() {
+      document.querySelectorAll('.mod-btn').forEach(b => b.addEventListener('click', () => switchModule(b.dataset.mod)));
+      document.querySelectorAll('#lookupTabsBar .tab-btn, #bnav-lookup .bnav-btn').forEach(b => b.addEventListener('click', () => switchLookupTab(b.dataset.ltab)));
+      window.addEventListener('resize', () => switchModule(currentModule));
+
+      // BH Thợ ĐMX Segmented + Pills
+      document.querySelectorAll('[data-bhview]').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-bhview]').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          document.getElementById('bhViewQuick').style.display = b.dataset.bhview === 'quick' ? 'block' : 'none';
+          document.getElementById('bhViewFull').style.display = b.dataset.bhview === 'full' ? 'block' : 'none';
+        });
+      });
+      document.querySelectorAll('[data-bhgrp]').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-bhgrp]').forEach(x => x.classList.remove('active-amber'));
+          b.classList.add('active-amber');
+          activeBhGroup = b.dataset.bhgrp;
+          activeBhProdIdx = 0;
+          renderBhProductPills();
+        });
+      });
+      document.getElementById('bhPriceInput').addEventListener('input', renderBhQuickResult);
+      document.querySelectorAll('#bhPriceChips .price-chip').forEach(c => {
+        c.addEventListener('click', () => {
+          document.querySelectorAll('#bhPriceChips .price-chip').forEach(x => x.classList.remove('active'));
+          c.classList.add('active');
+          document.getElementById('bhPriceInput').value = c.dataset.price;
+          renderBhQuickResult();
+        });
+      });
+      document.querySelectorAll('[data-bhtbl]').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-bhtbl]').forEach(x => x.classList.remove('active-dark'));
+          b.classList.add('active-dark');
+          activeBhTableTab = b.dataset.bhtbl;
+          renderBhFullTables();
+        });
+      });
+      document.getElementById('bhPromoToggle').addEventListener('change', (e) => {
+        bhPromoEnabled = e.target.checked;
+        renderBhQuickResult();
+        renderBhFullTables();
+      });
+      renderBhProductPills();
+      renderBhFullTables();
+
+      // BH PVI
+      document.querySelectorAll('[data-pviview]').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-pviview]').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          document.getElementById('pviViewQuick').style.display = b.dataset.pviview === 'quick' ? 'block' : 'none';
+          document.getElementById('pviViewFull').style.display = b.dataset.pviview === 'full' ? 'block' : 'none';
+        });
+      });
+      document.getElementById('pviPriceInput').addEventListener('input', renderPviQuickResult);
+      document.querySelectorAll('#pviPriceChips .price-chip').forEach(c => {
+        c.addEventListener('click', () => {
+          document.querySelectorAll('#pviPriceChips .price-chip').forEach(x => x.classList.remove('active'));
+          c.classList.add('active');
+          document.getElementById('pviPriceInput').value = c.dataset.pviprice;
+          renderPviQuickResult();
+        });
+      });
+      renderPviFullTable();
+      renderPviQuickResult();
+
+      // PMH
+      document.getElementById('btnOpenPmhScanModal').addEventListener('click', openPmhScanModal);
+      document.getElementById('btnClosePmhScanModal').addEventListener('click', () => document.getElementById('pmhScanModal').classList.remove('open'));
+      document.getElementById('btnConfirmSavePmhScan').addEventListener('click', confirmSavePendingPmh);
+      document.getElementById('btnParsePmhText').addEventListener('click', parsePmhJsonOrTextInput);
+      document.querySelectorAll('[data-pmhmode]').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-pmhmode]').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          document.getElementById('pmhModeImg').style.display = b.dataset.pmhmode === 'img' ? 'block' : 'none';
+          document.getElementById('pmhModeJson').style.display = b.dataset.pmhmode === 'json' ? 'block' : 'none';
+        });
+      });
+      document.getElementById('pmhImageInput').addEventListener('change', scanPmhViaSheetOcr);
+      document.getElementById('pmhSearchInput').addEventListener('input', renderPmhCards);
+      document.getElementById('btnPmhSyncSheet').addEventListener('click', syncPmhFromSheet);
+      document.getElementById('btnPmhAddManual').addEventListener('click', addPmhManual);
+      renderPmhUI();
+
+      // QR
+      document.getElementById('btnQrNewPage').addEventListener('click', createEmptyQrPage);
+      document.getElementById('qrMultiInput').addEventListener('change', handleQrMultiUpload);
+      document.getElementById('btnQrCloseModal').addEventListener('click', () => document.getElementById('qrViewModal').classList.remove('open'));
+      document.getElementById('btnQrSavePage').addEventListener('click', saveQrModalEdit);
+      document.getElementById('btnQrDeletePage').addEventListener('click', deleteQrPage);
+      document.getElementById('qrReplaceImgInput').addEventListener('change', replaceQrModalImage);
+      document.getElementById('btnQrBatchCancel').addEventListener('click', () => document.getElementById('qrBatchModal').classList.remove('open'));
+      document.getElementById('btnQrBatchSave').addEventListener('click', saveQrBatch);
+      renderQrUI();
+
+      // Thay lõi lọc
+      document.querySelectorAll('[data-tlview]').forEach(b => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-tlview]').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          document.getElementById('tlViewQuick').style.display = b.dataset.tlview === 'quick' ? 'block' : 'none';
+          document.getElementById('tlViewFull').style.display = b.dataset.tlview === 'full' ? 'block' : 'none';
+        });
+      });
+      const brands = [...new Set(LOOKUP_DATA.thayloi.map(x => x.brand))];
+      const tlBrandSel = document.getElementById('tlBrandSelect');
+      brands.forEach(b => tlBrandSel.add(new Option(b, b)));
+      tlBrandSel.addEventListener('change', renderThayLoiTable);
+      document.getElementById('tlYearSelect').addEventListener('change', renderThayLoiTable);
+      document.getElementById('tlSearchInput').addEventListener('input', renderThayLoiTable);
+      renderThayLoiQuick();
+      renderThayLoiTable();
+    }
+
+    // --- BH THỢ ĐMX ---
+    function calcBhDiscount(valStr, pct) {
+      if (!bhPromoEnabled || !pct || !valStr || valStr === '-') return { hasPromo: false, text: valStr || '-' };
+      const num = parseFloat(String(valStr).replace(/,/g, ''));
+      if (isNaN(num) || num <= 0) return { hasPromo: false, text: valStr };
+      const finalVal = Math.round(num * (100 - pct) / 100);
+      return { hasPromo: true, finalStr: finalVal.toLocaleString('en-US'), origStr: valStr, pct };
+    }
+    function renderBhCardHtml(label, valStr, pct) {
+      const res = calcBhDiscount(valStr, pct);
+      if (res.hasPromo) {
+        return `<div class="lk-result-card">
+          <div class="lbl">${label}<span class="bh-disc-badge">-${res.pct}%</span></div>
+          <div class="val val-promo">${res.finalStr}đ</div>
+          <div class="val-old">Giá gốc: ${res.origStr}đ</div>
+        </div>`;
+      }
+      return `<div class="lk-result-card"><div class="lbl">${label}</div><div class="val">${valStr && valStr !== '-' ? valStr + (/[0-9]$/.test(valStr) ? 'đ' : '') : '-'}</div></div>`;
+    }
+    function renderBhTblCell(valStr, pct) {
+      const res = calcBhDiscount(valStr, pct);
+      if (res.hasPromo) {
+        return `<td><span class="tbl-promo-new">${res.finalStr}</span><span class="tbl-promo-old">${res.origStr}</span></td>`;
+      }
+      return `<td>${valStr}</td>`;
+    }
+    function getCeBhmrDiscountPct(prodIdx) {
+      if (prodIdx === 0 || prodIdx === 3) return 20; // Tivi; Tủ lạnh, tủ mát, tủ đông
+      if (prodIdx === 1 || prodIdx === 2 || prodIdx === 4 || prodIdx === 5 || prodIdx === 6) return 15; // Máy lạnh, Máy giặt/sấy/rửa chén, Lọc nước
+      return 0; // Máy nước nóng (không nằm trong CTKM)
+    }
+    function renderBhProductPills() {
+      const list = activeBhGroup === 'CE'
+        ? LOOKUP_DATA.ce.cols1doi1
+        : [...LOOKUP_DATA.ict.cols, 'iPhone 18 Pro/Pro Max'];
+      document.getElementById('bhProductPills').innerHTML = list.map((p, i) => `
+        <button class="ui-pill ${i === activeBhProdIdx ? 'active-dark' : ''}" onclick="selectBhProduct(${i})">${p}</button>
+      `).join('');
+      renderBhQuickResult();
+    }
+    function selectBhProduct(idx) {
+      activeBhProdIdx = idx;
+      renderBhProductPills();
+    }
+    function mapCeBhmrGroupIndex(prodIdx) {
+      if (prodIdx === 0) return 0;
+      if (prodIdx === 1 || prodIdx === 7) return 1;
+      if (prodIdx === 2) return 2;
+      if (prodIdx === 3) return 3;
+      return 4;
+    }
+    function renderBhQuickResult() {
+      const box = document.getElementById('bhQuickResult');
+      const isIp18Special = activeBhGroup === 'ICT' && activeBhProdIdx === LOOKUP_DATA.ict.cols.length;
+      if (isIp18Special) {
+        const ipIdx = 3; // iPhone col
+        const r1 = LOOKUP_DATA.ict.rows1doi1.find(r => r.min === -1);
+        const r2 = LOOKUP_DATA.ict.rowsBhmr.find(r => r.min === -1);
+        const r3 = LOOKUP_DATA.ict.rowsRoivo.find(r => r.min === -1);
+        const rv = r3 ? r3.vals[ipIdx] : ['-', '-'];
+        box.innerHTML = `
+          <div class="lk-result-card"><div class="lbl">Dòng máy áp dụng</div><div class="val" style="font-size:14px;">iPhone 18 Pro / Pro Max</div></div>
+          ${renderBhCardHtml('BH 1 Đổi 1 (12T)', r1 ? r1.vals[ipIdx] : '-', 0)}
+          ${renderBhCardHtml('BHMR 12 Tháng', r2 ? r2.vals[ipIdx] : '-', 25)}
+          ${renderBhCardHtml('Rơi vỡ 6 tháng', rv[0], 15)}
+          ${renderBhCardHtml('Rơi vỡ 12 tháng', rv[1], 25)}
+        `;
+        return;
+      }
+
+      const price = normalizePriceInput(document.getElementById('bhPriceInput').value);
+      if (!price) {
+        box.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:12px;font-size:12.5px;">Chọn nhanh mốc giá chẵn ở trên hoặc nhập giá máy để xem phí BH.</div>';
+        return;
+      }
+      if (activeBhGroup === 'CE') {
+        const r1 = LOOKUP_DATA.ce.rows1doi1.find(r => price >= r.min && price <= r.max);
+        const r2 = LOOKUP_DATA.ce.rowsBhmr.find(r => price >= r.min && price <= r.max);
+        const bhmr = r2 ? r2.vals[mapCeBhmrGroupIndex(activeBhProdIdx)] : ['-', '-', '-'];
+        const bhmrPct = getCeBhmrDiscountPct(activeBhProdIdx);
+        box.innerHTML = `
+          <div class="lk-result-card"><div class="lbl">Khung giá SPC</div><div class="val" style="font-size:14px;">${r1 ? r1.label : 'Ngoài khung'}</div></div>
+          ${renderBhCardHtml('BH 1 Đổi 1', r1 ? r1.vals[activeBhProdIdx] : '-', 0)}
+          ${renderBhCardHtml('BHMR 1 Năm (12T)', bhmr[0], bhmrPct)}
+          ${renderBhCardHtml('BHMR 2 Năm (24T)', bhmr[1], bhmrPct)}
+          ${renderBhCardHtml('BHMR 3 Năm (36T)', bhmr[2], bhmrPct)}
+        `;
+      } else {
+        const r1 = LOOKUP_DATA.ict.rows1doi1.find(r => r.min >= 0 && price >= r.min && price <= r.max);
+        const r2 = LOOKUP_DATA.ict.rowsBhmr.find(r => r.min >= 0 && price >= r.min && price <= r.max);
+        const r3 = LOOKUP_DATA.ict.rowsRoivo.find(r => r.min >= 0 && price >= r.min && price <= r.max);
+        const rv = r3 ? r3.vals[activeBhProdIdx] : ['-', '-'];
+        box.innerHTML = `
+          <div class="lk-result-card"><div class="lbl">Khung giá SPC</div><div class="val" style="font-size:14px;">${r1 ? r1.label : 'Ngoài khung'}</div></div>
+          ${renderBhCardHtml('BH 1 Đổi 1', r1 ? r1.vals[activeBhProdIdx] : '-', 0)}
+          ${renderBhCardHtml('BHMR 12 Tháng', r2 ? r2.vals[activeBhProdIdx] : '-', 15)}
+          ${renderBhCardHtml('Rơi vỡ 6 tháng', rv[0], 15)}
+          ${renderBhCardHtml('Rơi vỡ 12 tháng', rv[1], 15)}
+        `;
+      }
+    }
+    function renderBhFullTables() {
+      const wrap = document.getElementById('bhFullTablesWrap');
+      if (activeBhTableTab === 'CE') {
+        const ce = LOOKUP_DATA.ce;
+        const ceGrpPcts = [20, 15, 15, 20, 15];
+        const ceGrpTags = ['-20%', '-15% Máy lạnh', '-15%', '-20%', '-15%'];
+        wrap.innerHTML = `
+          <div class="full-table-title">NHÓM CE - GIÁ BÁN BH 1 ĐỔI 1 - THỢ ĐMX</div>
+          <div class="table-wrap" style="margin-bottom:16px;">
+            <table class="full-tbl"><thead><tr><th>Khung giá SPC</th>${ce.cols1doi1.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+            <tbody>${ce.rows1doi1.map(r => `<tr><td>${r.label}</td>${r.vals.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>
+          </div>
+          <div class="full-table-title">NHÓM CE - GIÁ BÁN BHMR - THỢ ĐMX (1 / 2 / 3 NĂM)${bhPromoEnabled ? ' — ĐÃ TRỪ KM' : ''}</div>
+          <div class="table-wrap">
+            <table class="full-tbl"><thead><tr><th rowspan="2">Khung giá SPC</th>${ce.groupsBhmr.map((g, gi) => `<th colspan="3">${g}${bhPromoEnabled ? ` <span class="bh-disc-badge">${ceGrpTags[gi]}</span>` : ''}</th>`).join('')}</tr><tr>${ce.groupsBhmr.map(() => '<th>1n</th><th>2n</th><th>3n</th>').join('')}</tr></thead>
+            <tbody>${ce.rowsBhmr.map(r => `<tr><td>${r.label}</td>${r.vals.map((grpVals, gi) => grpVals.map(v => renderBhTblCell(v, ceGrpPcts[gi])).join('')).join('')}</tr>`).join('')}</tbody></table>
+          </div>`;
+      } else {
+        const ict = LOOKUP_DATA.ict;
+        wrap.innerHTML = `
+          <div class="full-table-title">NHÓM ICT - GIÁ BÁN BH 1 ĐỔI 1 - THỢ ĐMX</div>
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table class="full-tbl"><thead><tr><th>Khung giá SPC</th>${ict.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+            <tbody>${ict.rows1doi1.map(r => `<tr><td>${r.label}</td>${r.vals.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>
+          </div>
+          <div class="full-table-title">NHÓM ICT - GIÁ BÁN BHMR - THỢ ĐMX${bhPromoEnabled ? ' — GIẢM 15% (IP18 PRO/PM -25%)' : ''}</div>
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table class="full-tbl"><thead><tr><th>Khung giá SPC</th>${ict.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+            <tbody>${ict.rowsBhmr.map(r => {
+              const pct = r.min === -1 ? 25 : 15;
+              return `<tr><td>${r.label}${bhPromoEnabled && r.min === -1 ? ' <span class="bh-disc-badge">-25%</span>' : ''}</td>${r.vals.map(v => renderBhTblCell(v, pct)).join('')}</tr>`;
+            }).join('')}</tbody></table>
+          </div>
+          <div class="full-table-title">SỬA CHỮA RƠI VỠ - NHÓM ICT (6 THÁNG / 12 THÁNG)${bhPromoEnabled ? ' — GIẢM 15% (IP18 PRO/PM 12T -25%)' : ''}</div>
+          <div class="table-wrap">
+            <table class="full-tbl"><thead><tr><th rowspan="2">Khung giá SPC</th>${ict.cols.map(c => `<th colspan="2">${c}</th>`).join('')}</tr><tr>${ict.cols.map(() => '<th>6t</th><th>12t</th>').join('')}</tr></thead>
+            <tbody>${ict.rowsRoivo.map(r => `<tr><td>${r.label}${bhPromoEnabled && r.min === -1 ? ' <span class="bh-disc-badge">-25%</span>' : ''}</td>${r.vals.map(pair => {
+              const p6 = 15;
+              const p12 = r.min === -1 ? 25 : 15;
+              return renderBhTblCell(pair[0], p6) + renderBhTblCell(pair[1], p12);
+            }).join('')}</tr>`).join('')}</tbody></table>
+          </div>`;
+      }
+    }
+
+    // --- BH PVI ---
+    function renderPviQuickResult() {
+      const price = normalizePriceInput(document.getElementById('pviPriceInput').value);
+      const box = document.getElementById('pviQuickResult');
+      if (!price) {
+        box.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:12px;font-size:12.5px;">Chọn khung giá hoặc nhập giá SP Gia dụng để xem phí BH PVI &amp; PMH tặng.</div>';
+        return;
+      }
+      const row = LOOKUP_DATA.pvi.find(r => price >= r.min && price <= r.max);
+      box.innerHTML = `
+        <div class="lk-result-card"><div class="lbl">Khung giá</div><div class="val">${row.label}</div></div>
+        <div class="lk-result-card"><div class="lbl">Giá bán BH PVI</div><div class="val">${row.price}</div></div>
+        <div class="lk-result-card"><div class="lbl">PMH tặng kèm</div><div class="val">${row.pmh}</div></div>
+        <div class="lk-result-card"><div class="lbl">Giá gói sau KM</div><div class="val" style="color:var(--green)">${row.final}</div></div>
+      `;
+    }
+    function renderPviFullTable() {
+      document.querySelector('#pviFullTable tbody').innerHTML = LOOKUP_DATA.pvi.map(r => `
+        <tr><td>${r.label}</td><td style="color:var(--red);font-weight:800;text-align:center;">${r.price}</td><td style="text-align:center;">${r.pmhText}</td><td style="color:var(--red);font-weight:800;text-align:center;">${r.final}</td></tr>
+      `).join('');
+    }
+
+    // --- TRA CỨU PMH ---
+    function getPmhList() {
+      if (Array.isArray(appData.pmhList) && appData.pmhList.length) return appData.pmhList;
+      try { return JSON.parse(localStorage.getItem(LS_PMH_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function savePmhLocal(list) {
+      appData.pmhList = list;
+      localStorage.setItem(LS_PMH_KEY, JSON.stringify(list));
+    }
+    function renderPmhUI() {
+      const all = getPmhList();
+      const counts = {};
+      all.forEach(x => { const g = x.group || 'Khác'; counts[g] = (counts[g] || 0) + 1; });
+      const pills = [`<button class="ui-pill ${activePmhGroup === 'ALL' ? 'active-purple' : ''}" onclick="setPmhGroup('ALL')">Tất cả (${all.length})</button>`];
+      Object.keys(counts).forEach(g => {
+        pills.push(`<button class="ui-pill ${activePmhGroup === g ? 'active-purple' : ''}" onclick="setPmhGroup('${g.replace(/'/g, "\\'")}')">${g} (${counts[g]})</button>`);
+      });
+      document.getElementById('pmhGroupPills').innerHTML = pills.join('');
+      renderPmhCards();
+    }
+    function setPmhGroup(g) { activePmhGroup = g; renderPmhUI(); }
+    function renderPmhCards() {
+      const q = document.getElementById('pmhSearchInput').value.trim().toLowerCase();
+      const all = getPmhList();
+      const filtered = all.map((x, idx) => ({ ...x, _idx: idx })).filter(x => {
+        if (activePmhGroup !== 'ALL' && (x.group || 'Khác') !== activePmhGroup) return false;
+        if (q && ![x.group, x.name, x.value, x.condition, x.note].join(' ').toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const wrap = document.getElementById('pmhCardsContainer');
+      if (!filtered.length) {
+        wrap.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);padding:24px;">Chưa có PMH nào. Bấm <b>🪄 AI Quét Ảnh PMH / JSON</b> hoặc <b>+ Thêm Lẻ</b>.</div>';
+        return;
+      }
+      const grouped = {};
+      filtered.forEach(x => { const g = x.group || 'Khác'; if (!grouped[g]) grouped[g] = []; grouped[g].push(x); });
+      wrap.innerHTML = Object.keys(grouped).map(g => `
+        <div class="card">
+          <div class="card-header" style="margin-bottom:6px;">
+            <div class="card-title" style="color:#7c3aed;">${g} (${grouped[g].length})</div>
+            <button class="btn btn-outline" style="color:var(--red);border:none;padding:2px 6px;min-height:28px;font-size:12px;" onclick="deletePmhGroup('${g.replace(/'/g, "\\'")}')">Xóa nhóm</button>
+          </div>
+          ${grouped[g].map(it => `
+            <div class="pmh-item-card">
+              <div style="flex:1;">
+                <div class="pmh-val-red">${it.value || it.name}</div>
+                <div class="pmh-desc">${it.name ? `<b>${it.name}</b> • ` : ''}${it.condition || ''} ${it.expiry ? `(${it.expiry})` : ''}</div>
+              </div>
+              <div class="pmh-qty-ctrl">
+                <button class="qty-btn" onclick="changePmhQty(${it._idx}, -1)">-</button>
+                <b style="min-width:26px;text-align:center;">${it.qty !== undefined ? it.qty : 1}</b>
+                <button class="qty-btn" onclick="changePmhQty(${it._idx}, 1)">+</button>
+                <button class="qty-btn" style="color:var(--red);background:var(--red-bg);border-color:transparent;" onclick="deletePmhItem(${it._idx})">🗑</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+    let pmhQtySyncTimer = null;
+    function changePmhQty(idx, delta) {
+      const list = getPmhList();
+      if (!list[idx]) return;
+      list[idx].qty = Math.max(0, (list[idx].qty !== undefined ? list[idx].qty : 1) + delta);
+      savePmhLocal(list);
+      renderPmhCards();
+      clearTimeout(pmhQtySyncTimer);
+      pmhQtySyncTimer = setTimeout(() => {
+        fetch(getGasUrl(), { method: 'POST', body: JSON.stringify({ action: 'savePmhList', pmhList: getPmhList() }) }).catch(() => {});
+      }, 900);
+    }
+    async function deletePmhGroup(g) {
+      if (!confirm('Xóa toàn bộ PMH trong nhóm ' + g + '?')) return;
+      const list = getPmhList().filter(x => (x.group || 'Khác') !== g);
+      savePmhLocal(list);
+      activePmhGroup = 'ALL';
+      renderPmhUI();
+      try { await fetch(getGasUrl(), { method: 'POST', body: JSON.stringify({ action: 'savePmhList', pmhList: list }) }); } catch (e) {}
+    }
+    async function syncPmhFromSheet() {
+      try {
+        showToast('Đang tải danh sách PMH từ Google Sheet...');
+        const res = await fetch(getGasUrl() + '?action=getPmh');
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Lỗi tải PMH');
+        savePmhLocal(json.pmhList || []);
+        renderPmhUI();
+        showToast('Đã đồng bộ ' + (json.pmhList || []).length + ' PMH!');
+      } catch (e) { showToast('Lỗi tải PMH: ' + e.message); }
+    }
+    function compressImageToBase64(file, maxW = 1200, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject; img.src = ev.target.result;
+        };
+        reader.onerror = reject; reader.readAsDataURL(file);
+      });
+    }
+    let pendingPmhScanItems = [];
+    function openPmhScanModal() {
+      pendingPmhScanItems = [];
+      document.getElementById('pmhOcrStatus').textContent = '';
+      document.getElementById('pmhPreviewList').innerHTML = '';
+      document.getElementById('pmhRawOcrBox').style.display = 'none';
+      document.getElementById('btnConfirmSavePmhScan').style.display = 'none';
+      document.getElementById('pmhScanModal').classList.add('open');
+    }
+    function renderPendingPmhPreview() {
+      const wrap = document.getElementById('pmhPreviewList');
+      const btnSave = document.getElementById('btnConfirmSavePmhScan');
+      if (!pendingPmhScanItems.length) {
+        wrap.innerHTML = '';
+        btnSave.style.display = 'none';
+        return;
+      }
+      btnSave.style.display = 'inline-flex';
+      btnSave.textContent = '💾 Lưu ' + pendingPmhScanItems.length + ' PMH vào Sheet & App';
+      wrap.innerHTML = pendingPmhScanItems.map((it, i) => `
+        <div style="border:1px solid var(--border);border-radius:12px;padding:10px;background:var(--bg);display:grid;gap:6px;">
+          <div style="display:flex;gap:6px;">
+            <input type="text" value="${(it.group || 'Khác').replace(/"/g, '&quot;')}" onchange="pendingPmhScanItems[${i}].group=this.value" placeholder="Ngành hàng" style="width:110px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px;font-weight:700;" />
+            <input type="text" value="${(it.value || '').replace(/"/g, '&quot;')}" onchange="pendingPmhScanItems[${i}].value=this.value" placeholder="Trị giá (vd: 200.000đ)" style="flex:1;padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px;font-weight:800;color:var(--red);" />
+            <input type="number" value="${it.qty !== undefined ? it.qty : 1}" onchange="pendingPmhScanItems[${i}].qty=parseInt(this.value||'1',10)" placeholder="SL" style="width:68px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px;text-align:center;" />
+            <button class="qty-btn" style="color:var(--red);" onclick="pendingPmhScanItems.splice(${i},1);renderPendingPmhPreview();">✕</button>
+          </div>
+          <input type="text" value="${(it.condition || it.name || '').replace(/"/g, '&quot;')}" onchange="pendingPmhScanItems[${i}].condition=this.value" placeholder="Điều kiện áp dụng..." style="width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px;" />
+        </div>
+      `).join('');
+    }
+    async function scanPmhViaSheetOcr(ev) {
+      const files = Array.from(ev.target.files || []);
+      if (!files.length) return;
+      const statusEl = document.getElementById('pmhOcrStatus');
+      const rawBox = document.getElementById('pmhRawOcrBox');
+      const rawPre = document.getElementById('pmhRawOcrText');
+      let combinedRaw = '';
+      for (let i = 0; i < files.length; i++) {
+        statusEl.textContent = `⏳ Đang gửi ảnh ${i + 1}/${files.length} sang Google Sheet đọc chữ (OCR)...`;
+        try {
+          const b64 = await compressImageToBase64(files[i], 1500, 0.88);
+          const res = await fetch(getGasUrl(), {
+            method: 'POST',
+            body: JSON.stringify({ action: 'parsePmhImage', imageBase64: b64, mimeType: 'image/jpeg', previewOnly: true })
+          });
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.error || 'Google Sheet không xử lý được ảnh');
+          if (Array.isArray(json.items)) pendingPmhScanItems.push(...json.items);
+          if (json.rawOcrText) combinedRaw += (combinedRaw ? '\n---\n' : '') + json.rawOcrText;
+        } catch (e) {
+          statusEl.textContent = '⚠️ Lỗi: ' + e.message;
+          showToast('Lỗi đọc ảnh: ' + e.message);
+          ev.target.value = '';
+          return;
+        }
+      }
+      statusEl.textContent = `✅ Google Sheet đã đọc xong ${pendingPmhScanItems.length} PMH! Kiểm tra nhanh rồi bấm Lưu.`;
+      if (combinedRaw) {
+        rawPre.textContent = combinedRaw;
+        rawBox.style.display = 'block';
+      }
+      renderPendingPmhPreview();
+      ev.target.value = '';
+    }
+    function parsePmhJsonOrTextInput() {
+      const raw = document.getElementById('pmhJsonInput').value.trim();
+      if (!raw) { showToast('Hãy dán JSON hoặc văn bản PMH trước!'); return; }
+      try {
+        const cleaned = raw.replace(/```json/gi, '').replace(/```/g, '').trim();
+        const parsed = JSON.parse(cleaned);
+        const arr = Array.isArray(parsed) ? parsed : [parsed];
+        pendingPmhScanItems = arr.map(x => ({
+          group: x.group || 'Khác',
+          name: x.name || '',
+          value: x.value || '',
+          condition: x.condition || '',
+          expiry: x.expiry || '',
+          note: x.note || '',
+          qty: x.qty !== undefined ? Number(x.qty) : 1
+        }));
+      } catch (e) {
+        // Fallback: parse từng dòng text tự do
+        const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        const priceRe = /(?:\d{1,3}(?:[.,]\d{3})+\s*(?:đ|d|vnđ|vnd)?|\d+(?:[.,]\d+)?\s*(?:k|tr|triệu)|giảm\s*\d+\s*%)/i;
+        pendingPmhScanItems = lines.map(line => {
+          const m = line.match(priceRe);
+          return {
+            group: 'Khác',
+            name: '',
+            value: m ? m[0].trim() : 'PMH',
+            condition: m ? line.replace(m[0], '').replace(/^[:\-–•\s]+/, '').trim() : line,
+            expiry: '',
+            note: '',
+            qty: 1
+          };
+        });
+      }
+      document.getElementById('pmhModeImg').style.display = 'block';
+      document.getElementById('pmhModeJson').style.display = 'none';
+      document.getElementById('pmhOcrStatus').textContent = `✅ Đã tách ${pendingPmhScanItems.length} PMH. Kiểm tra nhanh rồi bấm Lưu.`;
+      renderPendingPmhPreview();
+    }
+    async function confirmSavePendingPmh() {
+      if (!pendingPmhScanItems.length) return;
+      const btn = document.getElementById('btnConfirmSavePmhScan');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang lưu lên Google Sheet...';
+      try {
+        const res = await fetch(getGasUrl(), {
+          method: 'POST',
+          body: JSON.stringify({ action: 'appendPmhItems', items: pendingPmhScanItems })
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Lỗi lưu PMH lên Sheet');
+        savePmhLocal(json.pmhList || []);
+        renderPmhUI();
+        document.getElementById('pmhScanModal').classList.remove('open');
+        showToast('✅ Đã lưu ' + pendingPmhScanItems.length + ' PMH lên Google Sheet & App!');
+      } catch (e) {
+        // Vẫn lưu tạm trên máy nếu mạng lỗi
+        const cur = getPmhList();
+        const merged = [...pendingPmhScanItems.map((x, i) => ({ ...x, id: 'pmh_' + Date.now() + '_' + i })), ...cur];
+        savePmhLocal(merged);
+        renderPmhUI();
+        document.getElementById('pmhScanModal').classList.remove('open');
+        showToast('Đã lưu trên máy (lỗi đồng bộ Sheet: ' + e.message + ')');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+    async function addPmhManual() {
+      const group = prompt('Ngành hàng (vd: ICT, Điện Tử, Tủ Lạnh):'); if (!group) return;
+      const value = prompt('Trị giá PMH (vd: 200.000đ):') || '';
+      const condition = prompt('Điều kiện áp dụng:') || '';
+      const name = prompt('Tên chương trình (nếu có):') || '';
+      const list = getPmhList();
+      list.unshift({ id: 'pmh_' + Date.now(), group, name, value, condition, expiry: '', qty: 1 });
+      savePmhLocal(list);
+      renderPmhUI();
+      try { await fetch(getGasUrl(), { method: 'POST', body: JSON.stringify({ action: 'savePmhList', pmhList: list }) }); } catch (e) {}
+    }
+    async function deletePmhItem(idx) {
+      const list = getPmhList();
+      list.splice(idx, 1);
+      savePmhLocal(list);
+      renderPmhUI();
+      try { await fetch(getGasUrl(), { method: 'POST', body: JSON.stringify({ action: 'savePmhList', pmhList: list }) }); } catch (e) {}
+    }
+
+    // --- MÃ QR (SINGLE FOCUSED TAB VIEW) ---
+    function getQrPages() {
+      try { return JSON.parse(localStorage.getItem(LS_QR_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function saveQrPages(pages) { localStorage.setItem(LS_QR_KEY, JSON.stringify(pages)); }
+    function renderQrUI() {
+      const pages = getQrPages();
+      if (!activeQrId || !pages.some(p => p.id === activeQrId)) activeQrId = pages.length ? pages[0].id : null;
+      const bar = document.getElementById('qrTabsBar');
+      bar.innerHTML = pages.map(p => `
+        <button class="ui-pill ${p.id === activeQrId ? 'active-pink' : ''}" style="white-space:nowrap;" onclick="selectQrTab('${p.id}')">${p.name}</button>
+      `).join('');
+
+      const view = document.getElementById('qrSingleView');
+      const cur = pages.find(p => p.id === activeQrId);
+      if (!cur) {
+        view.innerHTML = '<div style="text-align:center;color:var(--muted);padding:30px;">Chưa có tab QR nào. Bấm <b>🖼️ Up Nhiều Ảnh QR</b> hoặc <b>+ Tạo Tab</b> ở trên.</div>';
+        return;
+      }
+      view.innerHTML = `
+        <div class="card-header">
+          <div class="card-title" style="font-size:16px;">${cur.name}</div>
+          <button class="btn btn-outline" style="border:none;color:var(--muted);min-height:32px;padding:4px 8px;" onclick="openQrModal('${cur.id}')">Sửa tab</button>
+        </div>
+        <div class="qr-drop-zone" onclick="openQrModal('${cur.id}')" style="cursor:pointer;">
+          ${cur.img
+            ? `<img src="${cur.img}" alt="${cur.name}" style="max-width:100%;max-height:280px;object-fit:contain;" />`
+            : `<div style="color:var(--muted);font-size:13px;margin-bottom:10px;">Chưa có ảnh QR cho tab này</div>
+               <span class="btn btn-outline" style="color:#db2777;border-color:#fbcfe8;background:#fdf2f8;">Tải Ảnh QR Lên</span>`}
+        </div>
+        <div class="qr-desc-box">${cur.content || 'Chạm "Sửa tab" để thêm mô tả chương trình, hướng dẫn quét mã cho khách...'}</div>
+      `;
+    }
+    function selectQrTab(id) { activeQrId = id; renderQrUI(); }
+    function createEmptyQrPage() {
+      const name = prompt('Tên tab chương trình QR (vd: Sim Data 400K):');
+      if (!name || !name.trim()) return;
+      const pages = getQrPages();
+      const newPage = { id: 'qr_' + Date.now(), name: name.trim(), content: '', img: '' };
+      pages.unshift(newPage);
+      activeQrId = newPage.id;
+      saveQrPages(pages);
+      renderQrUI();
+      openQrModal(newPage.id);
+    }
+    function openQrModal(id) {
+      const p = getQrPages().find(x => x.id === id);
+      if (!p) return;
+      currentQrEditId = id;
+      document.getElementById('qrModalHeader').textContent = p.name || 'Chi tiết Mã QR';
+      document.getElementById('qrModalImg').src = p.img || '';
+      document.getElementById('qrModalImg').style.display = p.img ? 'inline-block' : 'none';
+      document.getElementById('qrEditName').value = p.name || '';
+      document.getElementById('qrEditContent').value = p.content || '';
+      document.getElementById('qrViewModal').classList.add('open');
+    }
+    function saveQrModalEdit() {
+      const pages = getQrPages();
+      const p = pages.find(x => x.id === currentQrEditId);
+      if (!p) return;
+      p.name = document.getElementById('qrEditName').value.trim() || 'Chương trình QR';
+      p.content = document.getElementById('qrEditContent').value;
+      saveQrPages(pages);
+      renderQrUI();
+      document.getElementById('qrViewModal').classList.remove('open');
+      showToast('Đã lưu tab QR!');
+    }
+    function deleteQrPage() {
+      if (!confirm('Xóa tab mã QR này?')) return;
+      const pages = getQrPages().filter(x => x.id !== currentQrEditId);
+      saveQrPages(pages);
+      renderQrUI();
+      document.getElementById('qrViewModal').classList.remove('open');
+    }
+    async function replaceQrModalImage(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const b64 = await compressImageToBase64(file, 750, 0.85);
+      const pages = getQrPages();
+      const p = pages.find(x => x.id === currentQrEditId);
+      if (p) {
+        p.img = b64;
+        saveQrPages(pages);
+        document.getElementById('qrModalImg').src = b64;
+        document.getElementById('qrModalImg').style.display = 'inline-block';
+        renderQrUI();
+        showToast('Đã cập nhật ảnh QR mới!');
+      }
+      ev.target.value = '';
+    }
+    async function handleQrMultiUpload(ev) {
+      const files = Array.from(ev.target.files || []);
+      if (!files.length) return;
+      pendingQrBatch = [];
+      for (const f of files) {
+        const b64 = await compressImageToBase64(f, 750, 0.85);
+        pendingQrBatch.push({ fileName: f.name.replace(/\.[^.]+$/, ''), img: b64 });
+      }
+      const existing = getQrPages();
+      document.getElementById('qrBatchList').innerHTML = pendingQrBatch.map((item, i) => `
+        <div class="qr-batch-row">
+          <img src="${item.img}" alt="QR" />
+          <div>
+            <select id="qrBatchTarget_${i}" style="width:100%;margin-bottom:6px;">
+              <option value="__NEW__">➕ Tạo tab mới</option>
+              ${existing.map(p => `<option value="${p.id}">🔄 Thay ảnh cho tab: ${p.name}</option>`).join('')}
+            </select>
+            <input type="text" id="qrBatchName_${i}" value="${item.fileName}" placeholder="Tên tab nếu tạo mới..." style="width:100%;" />
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('qrBatchModal').classList.add('open');
+      ev.target.value = '';
+    }
+    function saveQrBatch() {
+      const pages = getQrPages();
+      pendingQrBatch.forEach((item, i) => {
+        const target = document.getElementById('qrBatchTarget_' + i).value;
+        const customName = document.getElementById('qrBatchName_' + i).value.trim() || item.fileName || 'Tab QR';
+        if (target === '__NEW__') {
+          const np = { id: 'qr_' + Date.now() + '_' + i, name: customName, content: '', img: item.img };
+          pages.unshift(np);
+          activeQrId = np.id;
+        } else {
+          const found = pages.find(p => p.id === target);
+          if (found) { found.img = item.img; activeQrId = found.id; }
+        }
+      });
+      saveQrPages(pages);
+      renderQrUI();
+      document.getElementById('qrBatchModal').classList.remove('open');
+      showToast('Đã lưu ' + pendingQrBatch.length + ' mã QR!');
+    }
+
+    // --- THAY LÕI LỌC (2-TIER PILLS + 2x2 CARDS) ---
+    function renderThayLoiQuick() {
+      const brands = [...new Set(LOOKUP_DATA.thayloi.map(x => x.brand))];
+      if (!brands.includes(activeTlBrand)) activeTlBrand = brands[0];
+      document.getElementById('tlBrandPills').innerHTML = brands.map(b => `
+        <button class="ui-pill ${b === activeTlBrand ? 'active-teal' : ''}" onclick="selectTlBrand('${b}')">${b}</button>
+      `).join('');
+
+      const pkgs = [...new Set(LOOKUP_DATA.thayloi.filter(x => x.brand === activeTlBrand).map(x => x.pkg))];
+      if (!pkgs.includes(activeTlPkg)) activeTlPkg = pkgs[0];
+      document.getElementById('tlPkgPills').innerHTML = pkgs.map(p => `
+        <button class="ui-pill ${p === activeTlPkg ? 'active-dark' : ''}" onclick="selectTlPkg('${p.replace(/'/g, "\\'")}')">${p}</button>
+      `).join('');
+
+      const rows = LOOKUP_DATA.thayloi.filter(x => x.brand === activeTlBrand && x.pkg === activeTlPkg);
+      document.getElementById('tlQuickCards').innerHTML = rows.map((r, i) => `
+        <div class="tl-pkg-card">
+          <div class="tl-yr">GÓI ${i + 1} LẦN THAY (${r.year})</div>
+          <div class="tl-price">${formatShortK(r.finalPrice)}</div>
+          <div class="tl-old">Giá lẻ: ${formatShortK(r.listPrice)}</div>
+        </div>
+      `).join('');
+    }
+    function selectTlBrand(b) { activeTlBrand = b; activeTlPkg = ''; renderThayLoiQuick(); }
+    function selectTlPkg(p) { activeTlPkg = p; renderThayLoiQuick(); }
+
+    function renderThayLoiTable() {
+      const brand = document.getElementById('tlBrandSelect').value;
+      const year = document.getElementById('tlYearSelect').value;
+      const q = document.getElementById('tlSearchInput').value.trim().toLowerCase();
+      const rows = LOOKUP_DATA.thayloi.filter(r => {
+        if (brand !== 'ALL' && r.brand !== brand) return false;
+        if (year !== 'ALL' && r.year !== year) return false;
+        if (q && ![r.pkg, r.desc, r.brand, r.year].join(' ').toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.querySelector('#thayloiTable tbody').innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.pkg}</td>
+          <td style="text-align:center;"><b>${r.year}</b></td>
+          <td style="text-align:left;white-space:normal;min-width:220px;">${r.desc}</td>
+          <td>${r.listPrice}</td>
+          <td style="text-align:center;"><span class="badge b-blue">${r.discount}</span></td>
+          <td style="color:var(--green);font-weight:800;">${r.finalPrice}</td>
+        </tr>
+      `).join('');
+    }
+
+    initLookupModule();
     init();
   </script>
 </body>
