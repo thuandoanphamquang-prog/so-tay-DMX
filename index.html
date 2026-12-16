@@ -1240,15 +1240,99 @@
       border-bottom: 1px solid var(--border);
     }
     .pmh-item-card:last-child { border-bottom: none; }
-    .pmh-val-red { font-size: 17px; font-weight: 800; color: #dc2626; }
-    .pmh-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .pmh-val-red { font-size: 17.5px; font-weight: 800; color: #dc2626; letter-spacing: -0.2px; }
+    body.dark-mode .pmh-val-red { color: #f87171; }
+    .pmh-desc { font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
     .pmh-qty-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .pmh-qty-num { min-width: 40px; text-align: center; font-weight: 800; font-size: 14px; color: var(--text); }
     .qty-btn {
-      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
-      background: #f1f5f9; font-weight: 800; font-size: 15px; cursor: pointer;
+      width: 32px; height: 32px; border-radius: 10px; border: none;
+      background: #f1f5f9; color: var(--text); font-weight: 800; font-size: 15px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
     }
+    .qty-btn-plus { background: #ede9fe; color: #7c3aed; }
+    .qty-btn-del { background: #fee2e2; color: #dc2626; }
     body.dark-mode .qty-btn { background: #1e293b; color: #fff; }
+    body.dark-mode .qty-btn-plus { background: rgba(124,58,237,0.28); color: #c4b5fd; }
+    body.dark-mode .qty-btn-del { background: rgba(220,38,38,0.22); color: #fca5a5; }
+    /* Bottom-Sheet Modal for PMH Scan / JSON */
+    #pmhScanModal { align-items: flex-end; padding: 0; }
+    #pmhScanModal .modal {
+      width: 100%; max-width: 540px; margin: 0 auto;
+      border-radius: 24px 24px 0 0; padding: 20px 18px 24px;
+      max-height: 92vh; overflow-y: auto;
+    }
+    .pmh-sheet-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .pmh-sheet-title { font-size: 18px; font-weight: 900; color: #5b21b6; }
+    body.dark-mode .pmh-sheet-title { color: #c4b5fd; }
+    .pmh-close-circle {
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: #f1f5f9; color: #0f172a; font-size: 16px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    body.dark-mode .pmh-close-circle { background: #334155; color: #f8fafc; }
+    .pmh-mode-seg {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: #f1f5f9; padding: 5px; border-radius: 16px; margin-bottom: 12px;
+    }
+    body.dark-mode .pmh-mode-seg { background: #1e293b; }
+    .pmh-mode-btn {
+      border: none; background: transparent; padding: 10px 8px; border-radius: 12px;
+      font-size: 13px; font-weight: 800; color: var(--muted); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .pmh-mode-btn.active-replace { background: #e11d48; color: #fff; box-shadow: 0 3px 10px rgba(225,29,72,0.3); }
+    .pmh-mode-btn.active-append { background: #7c3aed; color: #fff; box-shadow: 0 3px 10px rgba(124,58,237,0.3); }
+    .pmh-cond-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;
+    }
+    .pmh-cond-chip {
+      padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      cursor: pointer; transition: all .15s;
+    }
+    .pmh-cond-chip.active {
+      background: #fef2f2; color: #be123c; border-color: #fda4af;
+    }
+    body.dark-mode .pmh-cond-chip.active {
+      background: rgba(190,18,60,0.28); color: #fda4af; border-color: rgba(253,164,175,0.45);
+    }
+    .pmh-cond-input {
+      width: 100%; border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px 14px; font-size: 13.5px; background: var(--bg); color: var(--text);
+      margin-bottom: 12px; outline: none;
+    }
+    .pmh-cond-input:focus { border-color: #7c3aed; }
+    .pmh-scan-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .btn-copy-prompt {
+      border: none; border-radius: 14px; padding: 0 14px; min-height: 44px;
+      background: #f1f5f9; color: #0f172a; font-weight: 800; font-size: 13px;
+      cursor: pointer; white-space: nowrap;
+    }
+    body.dark-mode .btn-copy-prompt { background: #334155; color: #f8fafc; }
+    .pmh-json-box {
+      width: 100%; border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 14px; font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--bg); color: var(--text); min-height: 130px; resize: vertical;
+      margin-bottom: 14px;
+    }
+    .pmh-footer-row { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+    .btn-pmh-cancel {
+      border: none; border-radius: 14px; min-height: 46px; font-weight: 800; font-size: 14px;
+      background: #f1f5f9; color: #0f172a; cursor: pointer;
+    }
+    body.dark-mode .btn-pmh-cancel { background: #334155; color: #f8fafc; }
+    .btn-pmh-confirm {
+      border: none; border-radius: 14px; min-height: 46px; font-weight: 800; font-size: 14px;
+      background: #e11d48; color: #fff; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(225,29,72,0.3);
+    }
+    .btn-pmh-confirm.mode-append {
+      background: #7c3aed; box-shadow: 0 4px 12px rgba(124,58,237,0.3);
+    }
 
     /* QR Single Tab View */
     .qr-top-actions {
@@ -1290,6 +1374,356 @@
       white-space: pre-line;
     }
 
+
+    /* ========================================================================
+       MOBILE COMPACT 1-SCREEN OPTIMIZATION (S24 Ultra & Smartphones <= 768px)
+       ======================================================================== */
+    body.mode-lookup .sync-bar,
+    body.mode-lookup #empSelect {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        font-size: 12.5px;
+        line-height: 1.35;
+        padding-bottom: calc(58px + env(safe-area-inset-bottom));
+      }
+
+      /* Ultra-compact Topbar */
+      .topbar {
+        padding: calc(6px + env(safe-area-inset-top)) 10px 7px;
+      }
+      .topbar-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .brand {
+        gap: 7px;
+      }
+      .brand-badge {
+        padding: 3px 7px;
+        font-size: 11px;
+        border-radius: 7px;
+      }
+      .brand-title h1 {
+        font-size: 13.5px;
+        line-height: 1.2;
+      }
+      .brand-title p {
+        display: none;
+      }
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        width: 100%;
+        flex-wrap: nowrap;
+      }
+      .emp-select {
+        flex: 1;
+        min-width: 0;
+        min-height: 32px;
+        height: 32px;
+        padding: 2px 8px;
+        font-size: 12px;
+        border-radius: 8px;
+      }
+      .topbar-actions .btn {
+        min-height: 32px;
+        height: 32px;
+        padding: 4px 8px;
+        font-size: 11.5px;
+        border-radius: 8px;
+        white-space: nowrap;
+      }
+      .mod-switcher {
+        margin-top: 0;
+        padding: 3px;
+        gap: 4px;
+        border-radius: 10px;
+      }
+      .mod-btn {
+        padding: 6px 8px;
+        font-size: 12px;
+        border-radius: 8px;
+      }
+
+      /* Container & Sync Bar */
+      .container {
+        margin: 6px auto;
+        padding: 0 8px;
+      }
+      .sync-bar {
+        padding: 5px 9px;
+        font-size: 10.5px;
+        margin-bottom: 6px;
+        border-radius: 9px;
+        gap: 6px;
+      }
+      .btn {
+        min-height: 34px;
+        padding: 6px 10px;
+        font-size: 12px;
+        border-radius: 10px;
+      }
+
+      /* Compact Bottom Nav */
+      .bottom-nav {
+        padding: 4px 2px calc(4px + env(safe-area-inset-bottom));
+      }
+      .bnav-btn {
+        padding: 3px 1px;
+        font-size: 9.5px;
+        gap: 1px;
+        border-radius: 8px;
+      }
+      .bnav-btn .bnav-ico {
+        font-size: 15.5px;
+      }
+
+      /* Cards & Headers */
+      .card {
+        padding: 9px 10px;
+        border-radius: 12px;
+        margin-bottom: 7px;
+      }
+      .card-header {
+        margin-bottom: 6px;
+        gap: 6px;
+      }
+      .card-title {
+        font-size: 13px;
+      }
+
+      /* Module 1: KPIs, Rank Gap, Categories, Tables */
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        margin-bottom: 7px;
+      }
+      .kpi-card {
+        padding: 7px 9px;
+        border-radius: 10px;
+      }
+      .kpi-label { font-size: 10px; }
+      .kpi-value { font-size: 15.5px; margin: 2px 0; }
+      .kpi-sub { font-size: 10px; gap: 3px; }
+
+      .rank-gap-grid {
+        gap: 6px;
+        margin-bottom: 7px;
+      }
+      .rank-gap-card {
+        padding: 7px 9px;
+        border-radius: 10px;
+        font-size: 11px;
+      }
+
+      .filter-bar { gap: 5px; margin-bottom: 6px; }
+      .pill {
+        padding: 4px 9px;
+        font-size: 11px;
+        min-height: 28px;
+      }
+      #catSearch {
+        min-height: 28px;
+        font-size: 12px;
+        padding: 3px 8px;
+      }
+
+      .cat-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+      }
+      .cat-card {
+        padding: 7px 8px;
+        border-radius: 10px;
+      }
+      .cat-name { font-size: 11.5px; }
+      .cat-metrics { font-size: 10.5px; gap: 3px; }
+      .coach-grid { gap: 6px; }
+      .coach-item { padding: 7px 9px; font-size: 11.5px; }
+
+      /* Compact Tables across all modules */
+      table th, table td, .full-tbl th, .full-tbl td {
+        padding: 5px 6px;
+        font-size: 11px;
+      }
+      .full-table-title {
+        font-size: 11.5px;
+        padding: 5px 8px;
+        margin-bottom: 6px;
+      }
+      .badge {
+        font-size: 10px;
+        padding: 2px 6px;
+      }
+
+      /* Module 2: Lookup Sub-tabs & Segmented Control */
+      #lookupTabsBar {
+        padding: 2px 0 6px;
+        gap: 5px;
+        margin-bottom: 4px;
+      }
+      #lookupTabsBar .tab-btn {
+        padding: 5px 10px;
+        font-size: 11.5px;
+        white-space: nowrap;
+      }
+      .seg-control {
+        padding: 3px;
+        border-radius: 11px;
+        margin-bottom: 6px;
+      }
+      .seg-btn {
+        padding: 6px 8px;
+        font-size: 12px;
+        border-radius: 9px;
+      }
+
+      /* Module 2: BH Thợ ĐMX & BH PVI (1-Screen Fit) */
+      .bh-promo-bar {
+        padding: 6px 10px;
+        margin-bottom: 6px;
+        border-radius: 10px;
+      }
+      .bh-promo-bar-title { font-size: 11.5px; }
+      .bh-promo-bar-sub { display: none; }
+      .bh-switch { width: 38px; height: 20px; }
+      .bh-slider:before { height: 14px; width: 14px; left: 3px; bottom: 3px; }
+      .bh-switch input:checked + .bh-slider:before { transform: translateX(18px); }
+
+      .pill-wrap {
+        gap: 5px;
+        margin-bottom: 6px;
+      }
+      .ui-pill {
+        padding: 5px 9px;
+        font-size: 11.5px;
+        border-radius: 999px;
+      }
+      .price-input-box {
+        padding: 8px 11px;
+        font-size: 13.5px;
+        border-radius: 11px;
+        margin-bottom: 6px;
+      }
+      .price-chips-row {
+        gap: 5px;
+        padding-bottom: 4px;
+        margin-bottom: 6px;
+      }
+      .price-chip {
+        padding: 4px 9px;
+        font-size: 11px;
+        border-radius: 999px;
+      }
+      .lk-result-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        margin-top: 6px;
+      }
+      #bhQuickResult .lk-result-card:first-child {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 10px;
+      }
+      .lk-result-card {
+        padding: 7px 9px;
+        border-radius: 10px;
+      }
+      .lk-result-card .lbl { font-size: 10.5px; }
+      .lk-result-card .val { font-size: 14.5px; margin-top: 2px; }
+      .lk-result-card .val-promo { font-size: 15.5px; }
+      .lk-result-card .val-old { font-size: 10px; }
+      .bh-disc-badge { font-size: 9.5px; padding: 1px 5px; }
+      .bh-promo-summary {
+        margin-top: 6px;
+        padding: 6px 9px;
+        font-size: 11px;
+      }
+
+      /* Module 2: Tra PMH (High-density list) */
+      .pmh-top-actions {
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      .btn-purple-grad, #btnPmhAddManual {
+        min-height: 36px !important;
+        font-size: 12px !important;
+        padding: 6px 10px !important;
+      }
+      .pmh-item-card {
+        padding: 7px 0;
+        gap: 6px;
+      }
+      .pmh-val-red { font-size: 14.5px; }
+      .pmh-desc { font-size: 11.5px; margin-top: 1px; line-height: 1.3; }
+      .pmh-qty-ctrl { gap: 4px; }
+      .pmh-qty-num { min-width: 34px; font-size: 12.5px; }
+      .qty-btn { width: 26px; height: 26px; font-size: 13px; border-radius: 7px; }
+
+      /* Module 2: Mã QR (1-Screen Fit) */
+      .qr-top-actions {
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+      .btn-indigo, .btn-pink {
+        min-height: 36px;
+        font-size: 12px;
+        border-radius: 11px;
+        padding: 6px 10px;
+      }
+      .qr-tabs-scroll {
+        gap: 5px;
+        padding-bottom: 4px;
+        margin-bottom: 6px;
+      }
+      .qr-drop-zone {
+        min-height: 165px;
+        padding: 10px;
+        border-radius: 12px;
+        margin-bottom: 8px;
+      }
+      .qr-drop-zone img {
+        max-height: 210px !important;
+      }
+      .qr-desc-box {
+        padding: 8px 10px;
+        font-size: 12px;
+        border-radius: 10px;
+      }
+
+      /* Module 2: Thay Lõi (1-Screen Fit) */
+      .tl-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+        margin-top: 8px;
+      }
+      .tl-pkg-card {
+        padding: 9px 10px;
+        border-radius: 12px;
+      }
+      .tl-yr { font-size: 10px; }
+      .tl-price { font-size: 18px; margin: 2px 0; }
+      .tl-old { font-size: 11px; }
+
+      /* Bottom-Sheet Modal compact on mobile */
+      #pmhScanModal .modal {
+        padding: 14px 14px 18px;
+        border-radius: 20px 20px 0 0;
+      }
+      .pmh-sheet-title { font-size: 15.5px; }
+      .pmh-mode-btn { padding: 8px 6px; font-size: 12px; }
+      .pmh-cond-chip { padding: 4px 8px; font-size: 10.5px; }
+      .pmh-cond-input { padding: 8px 10px; font-size: 12px; margin-bottom: 8px; }
+      .pmh-json-box { min-height: 95px; font-size: 11.5px; padding: 9px 10px; margin-bottom: 10px; }
+      .btn-pmh-cancel, .btn-pmh-confirm { min-height: 40px; font-size: 13px; }
+    }
   </style>
 </head>
 <body>
@@ -1744,8 +2178,8 @@
       <!-- LK TAB 3: TRA CỨU PMH -->
       <section id="ltab-pmh" class="tab-panel">
         <div class="pmh-top-actions">
-          <button class="btn btn-purple-grad" id="btnOpenPmhScanModal" style="justify-content:center;">
-            🪄 Quét Ảnh PMH (Sheet OCR) / JSON
+          <button class="btn btn-purple-grad" id="btnOpenPmhScanModal" style="justify-content:center;border-radius:999px;">
+            🪄 AI Quét Ảnh PMH / JSON
           </button>
           <button class="btn btn-outline" id="btnPmhAddManual" style="border-radius:14px;min-height:44px;font-weight:700;">+ Thêm Lẻ</button>
         </div>
@@ -1881,38 +2315,50 @@
     </div>
   </div>
 
-  <!-- PMH Sheet OCR & JSON Import Modal -->
+  <!-- PMH Sheet OCR & JSON Bottom-Sheet Modal -->
   <div class="modal-backdrop" id="pmhScanModal">
-    <div class="modal" style="max-width:520px;max-height:90vh;overflow-y:auto;">
-      <h2>🪄 Nhập PMH qua Google Sheet (Không cần API Key)</h2>
-      <div class="seg-control" style="margin-bottom:12px;">
-        <button class="seg-btn active" data-pmhmode="img">📷 Quét Ảnh (Drive OCR)</button>
-        <button class="seg-btn" data-pmhmode="json">📋 Dán JSON / Text</button>
+    <div class="modal">
+      <div class="pmh-sheet-hdr">
+        <div class="pmh-sheet-title">AI Quét Ảnh PMH (Qua Sheet) / JSON</div>
+        <button class="pmh-close-circle" id="btnClosePmhScanX" aria-label="Đóng">✕</button>
       </div>
 
-      <div id="pmhModeImg">
-        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Chọn 1 hoặc nhiều ảnh PMH — app sẽ gửi qua <strong>Google Apps Script</strong> đọc chữ tiếng Việt miễn phí rồi trả kết quả về để bạn kiểm tra &amp; lưu vào Google Sheet.</p>
-        <label class="btn btn-purple-grad" style="width:100%;justify-content:center;cursor:pointer;margin-bottom:10px;">
-          📷 Chọn Ảnh PMH từ máy
+      <div class="pmh-mode-seg">
+        <button class="pmh-mode-btn active-replace" id="btnPmhModeReplace" data-savemode="replace">🔄 Dán Đè Kho PMH Cũ</button>
+        <button class="pmh-mode-btn" id="btnPmhModeAppend" data-savemode="append">+ Thêm Nối Tiếp Vào Kho</button>
+      </div>
+
+      <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">Điều kiện lọc khi đọc ảnh PMH (chạm để bật/tắt):</div>
+      <div class="pmh-cond-chips" id="pmhCondChips">
+        <button type="button" class="pmh-cond-chip active" data-cond="zero">✓ Bỏ hết lượt (SL = 0)</button>
+        <button type="button" class="pmh-cond-chip active" data-cond="expired">✓ Bỏ PMH hết hạn</button>
+        <button type="button" class="pmh-cond-chip active" data-cond="denled" data-kw="21 st, mh led, đèn led, đèn nlmt, năng lượng mặt trời">✓ Bỏ 21 ST MH Led / Đèn LED</button>
+        <button type="button" class="pmh-cond-chip" data-cond="locnuoc" data-kw="lọc nước, thay lõi">Bỏ Lọc nước / Thay lõi</button>
+        <button type="button" class="pmh-cond-chip" data-cond="phukien" data-kw="phụ kiện, sim, tai nghe, cáp sạc">Bỏ Phụ kiện / Sim</button>
+      </div>
+
+      <input type="text" id="pmhExtraCondInput" class="pmh-cond-input" value="Bỏ qua các PMH: hết lượt / số lượng bằng 0, hết hạn" placeholder="Nhập thêm điều kiện / từ khóa muốn bỏ qua (vd: đèn led, hết hạn...)" />
+
+      <div class="pmh-scan-row">
+        <label class="btn btn-purple-grad" style="flex:1;justify-content:center;cursor:pointer;border-radius:14px;">
+          🪄 Chọn Ảnh PMH Gửi AI
           <input type="file" id="pmhImageInput" accept="image/*" multiple style="display:none;" />
         </label>
-        <div id="pmhOcrStatus" style="font-size:12.5px;color:var(--dmx-blue);margin-bottom:8px;font-weight:600;"></div>
-        <div id="pmhPreviewList" style="display:grid;gap:8px;margin-bottom:10px;"></div>
-        <details id="pmhRawOcrBox" style="display:none;margin-bottom:10px;border:1px solid var(--border);border-radius:10px;padding:8px;font-size:11.5px;">
-          <summary style="cursor:pointer;font-weight:700;color:var(--muted);">Xem toàn bộ chữ Google Sheet đọc được (OCR)</summary>
-          <pre id="pmhRawOcrText" style="white-space:pre-wrap;margin-top:6px;max-height:140px;overflow-y:auto;font-family:inherit;"></pre>
-        </details>
+        <button type="button" class="btn-copy-prompt" id="btnCopyPmhPrompt">Copy Lệnh Gemini</button>
       </div>
 
-      <div id="pmhModeJson" style="display:none;">
-        <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">Dán mảng JSON (vd: <code>[{"group":"ICT","value":"200.000đ","condition":"Đơn từ 10tr","qty":50}]</code>) hoặc dán nhanh danh sách văn bản PMH mỗi dòng 1 phiếu:</p>
-        <textarea id="pmhJsonInput" rows="6" style="width:100%;border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12.5px;background:var(--bg);color:var(--text);margin-bottom:10px;" placeholder="Dán JSON hoặc danh sách text PMH vào đây..."></textarea>
-        <button class="btn btn-outline" id="btnParsePmhText" style="width:100%;justify-content:center;margin-bottom:8px;">🔍 Phân tích xem trước</button>
-      </div>
+      <div id="pmhOcrStatus" style="font-size:12px;color:#7c3aed;font-weight:700;margin-bottom:6px;min-height:16px;"></div>
 
-      <div class="modal-actions">
-        <button class="btn btn-outline" id="btnClosePmhScanModal">Đóng</button>
-        <button class="btn btn-primary" id="btnConfirmSavePmhScan" style="display:none;">💾 Lưu vào Sheet &amp; App</button>
+      <textarea id="pmhJsonInput" class="pmh-json-box" placeholder="Kết quả AI từ Google Sheet hoặc dán JSON PMH tại đây..."></textarea>
+
+      <details id="pmhRawOcrBox" style="display:none;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;padding:8px;font-size:11.5px;">
+        <summary style="cursor:pointer;font-weight:700;color:var(--muted);">Xem chữ gốc Google Sheet đọc được (OCR)</summary>
+        <pre id="pmhRawOcrText" style="white-space:pre-wrap;margin-top:6px;max-height:120px;overflow-y:auto;font-family:inherit;"></pre>
+      </details>
+
+      <div class="pmh-footer-row">
+        <button type="button" class="btn-pmh-cancel" id="btnClosePmhScanModal">Hủy</button>
+        <button type="button" class="btn-pmh-confirm" id="btnConfirmSavePmhScan">Xác Nhận Dán Đè PMH</button>
       </div>
     </div>
   </div>
@@ -3252,6 +3698,7 @@
 
     function switchModule(mod) {
       currentModule = mod;
+      document.body.classList.toggle('mode-lookup', mod === 'lookup');
       document.querySelectorAll('.mod-btn').forEach(b => b.classList.toggle('active', b.dataset.mod === mod));
       document.getElementById('mod-sales').classList.toggle('active', mod === 'sales');
       document.getElementById('mod-lookup').classList.toggle('active', mod === 'lookup');
@@ -3356,16 +3803,17 @@
       // PMH
       document.getElementById('btnOpenPmhScanModal').addEventListener('click', openPmhScanModal);
       document.getElementById('btnClosePmhScanModal').addEventListener('click', () => document.getElementById('pmhScanModal').classList.remove('open'));
-      document.getElementById('btnConfirmSavePmhScan').addEventListener('click', confirmSavePendingPmh);
-      document.getElementById('btnParsePmhText').addEventListener('click', parsePmhJsonOrTextInput);
-      document.querySelectorAll('[data-pmhmode]').forEach(b => {
-        b.addEventListener('click', () => {
-          document.querySelectorAll('[data-pmhmode]').forEach(x => x.classList.remove('active'));
-          b.classList.add('active');
-          document.getElementById('pmhModeImg').style.display = b.dataset.pmhmode === 'img' ? 'block' : 'none';
-          document.getElementById('pmhModeJson').style.display = b.dataset.pmhmode === 'json' ? 'block' : 'none';
+      document.getElementById('btnClosePmhScanX').addEventListener('click', () => document.getElementById('pmhScanModal').classList.remove('open'));
+      document.getElementById('btnPmhModeReplace').addEventListener('click', () => setPmhSaveMode('replace'));
+      document.getElementById('btnPmhModeAppend').addEventListener('click', () => setPmhSaveMode('append'));
+      document.querySelectorAll('#pmhCondChips .pmh-cond-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          chip.classList.toggle('active');
+          syncPmhCondInputFromChips();
         });
       });
+      document.getElementById('btnCopyPmhPrompt').addEventListener('click', copyPmhGeminiPrompt);
+      document.getElementById('btnConfirmSavePmhScan').addEventListener('click', confirmSavePmhFromModal);
       document.getElementById('pmhImageInput').addEventListener('change', scanPmhViaSheetOcr);
       document.getElementById('pmhSearchInput').addEventListener('input', renderPmhCards);
       document.getElementById('btnPmhSyncSheet').addEventListener('click', syncPmhFromSheet);
@@ -3570,10 +4018,125 @@
       `).join('');
     }
 
+    const DEFAULT_PMH_GROUPED = {
+      "ICT": [
+        { "value": "100.000đ", "condition": "Smartphone, Tablet (từ 5 đến dưới 10 triệu, trừ Apple)", "qty": 8443, "expiry": "" },
+        { "value": "500.000đ", "condition": "áp dụng mua ICT phân khúc sản phẩm trên 30 triệu", "qty": 1005, "expiry": "" },
+        { "value": "300.000đ", "condition": "áp dụng mua ICT phân khúc sản phẩm từ 20 triệu đến 30 triệu", "qty": 124, "expiry": "" },
+        { "value": "200.000đ", "condition": "Smartphone, Tablet (từ 10 triệu trở lên, trừ Apple)", "qty": 6958, "expiry": "" },
+        { "value": "50.000đ", "condition": "áp dụng mua ICT phân khúc sản phẩm dưới 5 triệu", "qty": 6198, "expiry": "" }
+      ],
+      "Máy Lạnh": [
+        { "value": "700.000đ", "condition": "Máy lạnh (sản phẩm trên 20tr) CT Roadshow", "qty": 1877, "expiry": "" },
+        { "value": "200.000đ", "condition": "Máy lạnh (sản phẩm dưới 10tr) CT Roadshow", "qty": 2694, "expiry": "" },
+        { "value": "300.000đ", "condition": "Quạt điều hòa phát cho miền", "qty": 4717, "expiry": "" }
+      ],
+      "Lọc Nước": [
+        { "value": "400.000đ", "condition": "mua Máy lọc nước thương hiệu SUNHOUSE", "qty": 336, "expiry": "" },
+        { "value": "300.000đ", "condition": "mua sản phẩm Máy lọc nước (trừ lõi lọc)", "qty": 6342, "expiry": "" },
+        { "value": "800.000đ", "condition": "mua Máy Lọc Không Khí/ Hút Bụi áp dụng đơn hàng từ 10 triệu trở lên", "qty": 6762, "expiry": "" },
+        { "value": "1.000.000đ", "condition": "mua Máy Lọc Không Khí/ Hút Bụi áp dụng đơn hàng từ 20 triệu trở lên", "qty": 6961, "expiry": "" }
+      ],
+      "Gia Dụng": [
+        { "value": "300.000đ", "condition": "mua sản phẩm Gia dụng lắp đặt", "qty": 6262, "expiry": "" },
+        { "value": "100.000đ", "condition": "áp dụng đơn hàng ĐGĐ có tổng giá trị từ 1 triệu đồng", "qty": 3588, "expiry": "" },
+        { "value": "200.000đ", "condition": "áp dụng sản phẩm Máy nước nóng", "qty": 2549, "expiry": "" }
+      ],
+      "Đặc Biệt": [
+        { "value": "300.000đ", "condition": "PHIẾU MUA HÀNG OPPO ÁP DỤNG SẢN PHẨM TỪ 10 ĐẾN DƯỚI 20 TRIỆU", "qty": 678, "expiry": "" },
+        { "value": "2.000.000đ", "condition": "áp dụng mua Oppo Find X10 series", "qty": 256, "expiry": "" },
+        { "value": "600.000đ", "condition": "PHIẾU MUA HÀNG OPPO ÁP DỤNG SẢN PHẨM TỪ 20 ĐẾN DƯỚI 30 TRIỆU", "qty": 35, "expiry": "" },
+        { "value": "1.000.000đ", "condition": "PHIẾU MUA HÀNG OPPO ÁP DỤNG SẢN PHẨM TỪ 30 TRIỆU TRỞ LÊN", "qty": 31, "expiry": "" },
+        { "value": "100.000đ", "condition": "PHIẾU MUA HÀNG OPPO ÁP DỤNG SẢN PHẨM DƯỚI 10 TRIỆU", "qty": 481, "expiry": "" },
+        { "value": "1.000.000đ", "condition": "áp dụng mua Điện thoại Samsung S26 256GB", "qty": 666, "expiry": "" },
+        { "value": "700.000đ", "condition": "áp dụng mua Vivo X90", "qty": 382, "expiry": "" },
+        { "value": "500.000đ", "condition": "áp dụng mua Vivo V50 FE", "qty": 745, "expiry": "" },
+        { "value": "300.000đ", "condition": "áp dụng mua Xiaomi Redmi 17 (8+256G)", "qty": 428, "expiry": "" },
+        { "value": "500.000đ", "condition": "áp dụng mua Xiaomi Redmi Note 17 Pro 5G (8+256G)", "qty": 392, "expiry": "" },
+        { "value": "600.000đ", "condition": "áp dụng mua Xiaomi Redmi Note 17 Pro 5G (8+256G)", "qty": 371, "expiry": "" },
+        { "value": "1.500.000đ", "condition": "áp dụng mua Xiaomi 15 Pro 5G", "qty": 391, "expiry": "" },
+        { "value": "2.000.000đ", "condition": "áp dụng mua Xiaomi 15 Pro Max 5G", "qty": 766, "expiry": "" }
+      ]
+    };
+
+    function flattenGroupedPmh(parsed) {
+      const out = [];
+      if (Array.isArray(parsed)) {
+        parsed.forEach((x, i) => {
+          if (!x || typeof x !== 'object') return;
+          out.push({
+            id: x.id || ('pmh_' + Date.now() + '_' + i),
+            group: x.group || 'Khác',
+            name: x.name || '',
+            value: x.value || '',
+            condition: x.condition || '',
+            expiry: x.expiry || '',
+            note: x.note || '',
+            qty: x.qty !== undefined ? Number(x.qty) : 1
+          });
+        });
+      } else if (parsed && typeof parsed === 'object') {
+        // Format chuẩn gom theo nhóm: { "ICT": [{ value, condition, qty, expiry }], ... }
+        const keys = Object.keys(parsed);
+        const isGroupedObj = keys.some(k => Array.isArray(parsed[k]));
+        if (isGroupedObj) {
+          let idx = 0;
+          keys.forEach(groupName => {
+            const arr = parsed[groupName];
+            if (!Array.isArray(arr)) return;
+            arr.forEach(x => {
+              if (!x || typeof x !== 'object') return;
+              out.push({
+                id: x.id || ('pmh_' + Date.now() + '_' + (idx++)),
+                group: groupName,
+                name: x.name || '',
+                value: x.value || '',
+                condition: x.condition || '',
+                expiry: x.expiry || '',
+                note: x.note || '',
+                qty: x.qty !== undefined ? Number(x.qty) : 1
+              });
+            });
+          });
+        } else {
+          out.push({
+            id: parsed.id || ('pmh_' + Date.now()),
+            group: parsed.group || 'Khác',
+            name: parsed.name || '',
+            value: parsed.value || '',
+            condition: parsed.condition || '',
+            expiry: parsed.expiry || '',
+            note: parsed.note || '',
+            qty: parsed.qty !== undefined ? Number(parsed.qty) : 1
+          });
+        }
+      }
+      return out;
+    }
+
+    function toGroupedPmhJson(items) {
+      const grouped = {};
+      (items || []).forEach(it => {
+        const g = it.group || 'Khác';
+        if (!grouped[g]) grouped[g] = [];
+        grouped[g].push({
+          value: it.value || '',
+          condition: it.condition || '',
+          qty: it.qty !== undefined ? Number(it.qty) : 1,
+          expiry: it.expiry || ''
+        });
+      });
+      return grouped;
+    }
+
     // --- TRA CỨU PMH ---
     function getPmhList() {
       if (Array.isArray(appData.pmhList) && appData.pmhList.length) return appData.pmhList;
-      try { return JSON.parse(localStorage.getItem(LS_PMH_KEY) || '[]'); } catch (e) { return []; }
+      try {
+        const saved = localStorage.getItem(LS_PMH_KEY);
+        if (saved !== null) return JSON.parse(saved);
+      } catch (e) {}
+      return flattenGroupedPmh(DEFAULT_PMH_GROUPED);
     }
     function savePmhLocal(list) {
       appData.pmhList = list;
@@ -3612,20 +4175,22 @@
             <div class="card-title" style="color:#7c3aed;">${g} (${grouped[g].length})</div>
             <button class="btn btn-outline" style="color:var(--red);border:none;padding:2px 6px;min-height:28px;font-size:12px;" onclick="deletePmhGroup('${g.replace(/'/g, "\\'")}')">Xóa nhóm</button>
           </div>
-          ${grouped[g].map(it => `
+          ${grouped[g].map(it => {
+            const descText = [it.name, it.condition, it.expiry ? '(' + it.expiry + ')' : ''].filter(Boolean).join(' • ');
+            return `
             <div class="pmh-item-card">
-              <div style="flex:1;">
-                <div class="pmh-val-red">${it.value || it.name}</div>
-                <div class="pmh-desc">${it.name ? `<b>${it.name}</b> • ` : ''}${it.condition || ''} ${it.expiry ? `(${it.expiry})` : ''}</div>
+              <div style="flex:1;min-width:0;padding-right:6px;">
+                <div class="pmh-val-red">${it.value || it.name || 'PMH'}</div>
+                <div class="pmh-desc">${descText}</div>
               </div>
               <div class="pmh-qty-ctrl">
                 <button class="qty-btn" onclick="changePmhQty(${it._idx}, -1)">-</button>
-                <b style="min-width:26px;text-align:center;">${it.qty !== undefined ? it.qty : 1}</b>
-                <button class="qty-btn" onclick="changePmhQty(${it._idx}, 1)">+</button>
-                <button class="qty-btn" style="color:var(--red);background:var(--red-bg);border-color:transparent;" onclick="deletePmhItem(${it._idx})">🗑</button>
+                <span class="pmh-qty-num">${it.qty !== undefined ? it.qty : 1}</span>
+                <button class="qty-btn qty-btn-plus" onclick="changePmhQty(${it._idx}, 1)">+</button>
+                <button class="qty-btn qty-btn-del" onclick="deletePmhItem(${it._idx})" title="Xóa PMH">🗑</button>
               </div>
-            </div>
-          `).join('')}
+            </div>`;
+          }).join('')}
         </div>
       `).join('');
     }
@@ -3678,36 +4243,77 @@
         reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
-    let pendingPmhScanItems = [];
+    let pmhSaveMode = 'replace';
     function openPmhScanModal() {
-      pendingPmhScanItems = [];
+      setPmhSaveMode('replace');
       document.getElementById('pmhOcrStatus').textContent = '';
-      document.getElementById('pmhPreviewList').innerHTML = '';
       document.getElementById('pmhRawOcrBox').style.display = 'none';
-      document.getElementById('btnConfirmSavePmhScan').style.display = 'none';
+      syncPmhCondInputFromChips();
       document.getElementById('pmhScanModal').classList.add('open');
     }
-    function renderPendingPmhPreview() {
-      const wrap = document.getElementById('pmhPreviewList');
-      const btnSave = document.getElementById('btnConfirmSavePmhScan');
-      if (!pendingPmhScanItems.length) {
-        wrap.innerHTML = '';
-        btnSave.style.display = 'none';
-        return;
+    function setPmhSaveMode(mode) {
+      pmhSaveMode = mode;
+      const btnRep = document.getElementById('btnPmhModeReplace');
+      const btnApp = document.getElementById('btnPmhModeAppend');
+      const btnOk = document.getElementById('btnConfirmSavePmhScan');
+      btnRep.className = 'pmh-mode-btn' + (mode === 'replace' ? ' active-replace' : '');
+      btnApp.className = 'pmh-mode-btn' + (mode === 'append' ? ' active-append' : '');
+      btnOk.textContent = mode === 'replace' ? 'Xác Nhận Dán Đè PMH' : 'Xác Nhận Thêm Nối Tiếp';
+      btnOk.className = 'btn-pmh-confirm' + (mode === 'append' ? ' mode-append' : '');
+    }
+    function syncPmhCondInputFromChips() {
+      const parts = [];
+      document.querySelectorAll('#pmhCondChips .pmh-cond-chip.active').forEach(c => {
+        if (c.dataset.cond === 'zero') parts.push('hết lượt / số lượng bằng 0');
+        else if (c.dataset.cond === 'expired') parts.push('hết hạn');
+        else if (c.dataset.kw) parts.push(c.dataset.kw);
+      });
+      const inp = document.getElementById('pmhExtraCondInput');
+      inp.value = parts.length ? ('Bỏ qua các PMH: ' + parts.join(', ')) : '';
+    }
+    function getPmhFilterConfig() {
+      const skipZeroQty = !!document.querySelector('#pmhCondChips .pmh-cond-chip[data-cond="zero"].active');
+      const skipExpired = !!document.querySelector('#pmhCondChips .pmh-cond-chip[data-cond="expired"].active');
+      const kwSet = new Set();
+      document.querySelectorAll('#pmhCondChips .pmh-cond-chip.active').forEach(c => {
+        if (c.dataset.kw) {
+          c.dataset.kw.split(',').forEach(k => { const t = k.trim().toLowerCase(); if (t) kwSet.add(t); });
+        }
+      });
+      const extraRaw = document.getElementById('pmhExtraCondInput').value
+        .replace(/^bỏ qua các pmh[:\s]*/i, '')
+        .replace(/hết lượt\s*\/\s*số lượng bằng 0/gi, '')
+        .replace(/hết hạn/gi, '');
+      extraRaw.split(/[,;\n]/).forEach(k => {
+        const t = k.trim().toLowerCase();
+        if (t && t.length >= 2) kwSet.add(t);
+      });
+      return {
+        skipZeroQty,
+        skipExpired,
+        excludeKeywords: Array.from(kwSet),
+        rawConditionText: document.getElementById('pmhExtraCondInput').value.trim()
+      };
+    }
+    function copyPmhGeminiPrompt() {
+      const cfg = getPmhFilterConfig();
+      const condLine = cfg.rawConditionText
+        ? ('Điều kiện lọc bắt buộc: ' + cfg.rawConditionText + '.')
+        : 'Đọc toàn bộ PMH còn hiệu lực.';
+      const promptText = [
+        'Hãy đọc danh sách Phiếu Mua Hàng (PMH) trong các ảnh tôi gửi và trả về DUY NHẤT 1 đối tượng JSON gom theo từng nhóm ngành hàng (không giải thích thêm, không bọc markdown).',
+        condLine,
+        'Định dạng JSON bắt buộc y hệt mẫu sau (nhóm: ICT, Điện Tử, Tủ Lạnh, Máy Lạnh, Máy Giặt, Lọc Nước, Gia Dụng, Đặc Biệt...):',
+        '{ "ICT": [ { "value": "100.000đ", "condition": "Smartphone, Tablet (từ 5 đến dưới 10 triệu, trừ Apple)", "qty": 8443, "expiry": "" } ], "Đặc Biệt": [ { "value": "1.000.000đ", "condition": "áp dụng mua Điện thoại Samsung S26 256GB", "qty": 666, "expiry": "" } ] }'
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(promptText).then(() => showToast('✅ Đã copy Lệnh Gemini kèm điều kiện lọc!'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = promptText; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        showToast('✅ Đã copy Lệnh Gemini!');
       }
-      btnSave.style.display = 'inline-flex';
-      btnSave.textContent = '💾 Lưu ' + pendingPmhScanItems.length + ' PMH vào Sheet & App';
-      wrap.innerHTML = pendingPmhScanItems.map((it, i) => `
-        <div style="border:1px solid var(--border);border-radius:12px;padding:10px;background:var(--bg);display:grid;gap:6px;">
-          <div style="display:flex;gap:6px;">
-            <input type="text" value="${(it.group || 'Khác').replace(/"/g, '&quot;')}" onchange="pendingPmhScanItems[${i}].group=this.value" placeholder="Ngành hàng" style="width:110px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px;font-weight:700;" />
-            <input type="text" value="${(it.value || '').replace(/"/g, '&quot;')}" onchange="pendingPmhScanItems[${i}].value=this.value" placeholder="Trị giá (vd: 200.000đ)" style="flex:1;padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px;font-weight:800;color:var(--red);" />
-            <input type="number" value="${it.qty !== undefined ? it.qty : 1}" onchange="pendingPmhScanItems[${i}].qty=parseInt(this.value||'1',10)" placeholder="SL" style="width:68px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px;text-align:center;" />
-            <button class="qty-btn" style="color:var(--red);" onclick="pendingPmhScanItems.splice(${i},1);renderPendingPmhPreview();">✕</button>
-          </div>
-          <input type="text" value="${(it.condition || it.name || '').replace(/"/g, '&quot;')}" onchange="pendingPmhScanItems[${i}].condition=this.value" placeholder="Điều kiện áp dụng..." style="width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-size:12px;" />
-        </div>
-      `).join('');
     }
     async function scanPmhViaSheetOcr(ev) {
       const files = Array.from(ev.target.files || []);
@@ -3715,98 +4321,100 @@
       const statusEl = document.getElementById('pmhOcrStatus');
       const rawBox = document.getElementById('pmhRawOcrBox');
       const rawPre = document.getElementById('pmhRawOcrText');
+      const jsonBox = document.getElementById('pmhJsonInput');
+      const filters = getPmhFilterConfig();
+
+      let allItems = [];
+      let totalSkipped = 0;
       let combinedRaw = '';
+
       for (let i = 0; i < files.length; i++) {
-        statusEl.textContent = `⏳ Đang gửi ảnh ${i + 1}/${files.length} sang Google Sheet đọc chữ (OCR)...`;
+        statusEl.textContent = `⏳ Đang gửi ảnh ${i + 1}/${files.length} sang Google Sheet đọc & lọc điều kiện...`;
         try {
           const b64 = await compressImageToBase64(files[i], 1500, 0.88);
           const res = await fetch(getGasUrl(), {
             method: 'POST',
-            body: JSON.stringify({ action: 'parsePmhImage', imageBase64: b64, mimeType: 'image/jpeg', previewOnly: true })
+            body: JSON.stringify({
+              action: 'parsePmhImage',
+              imageBase64: b64,
+              mimeType: 'image/jpeg',
+              previewOnly: true,
+              filters: filters
+            })
           });
           const json = await res.json();
           if (!json.ok) throw new Error(json.error || 'Google Sheet không xử lý được ảnh');
-          if (Array.isArray(json.items)) pendingPmhScanItems.push(...json.items);
+          if (Array.isArray(json.items)) allItems.push(...json.items);
+          totalSkipped += (json.skippedCount || 0);
           if (json.rawOcrText) combinedRaw += (combinedRaw ? '\n---\n' : '') + json.rawOcrText;
         } catch (e) {
-          statusEl.textContent = '⚠️ Lỗi: ' + e.message;
+          statusEl.textContent = '⚠️ ' + e.message;
           showToast('Lỗi đọc ảnh: ' + e.message);
           ev.target.value = '';
           return;
         }
       }
-      statusEl.textContent = `✅ Google Sheet đã đọc xong ${pendingPmhScanItems.length} PMH! Kiểm tra nhanh rồi bấm Lưu.`;
+
+      jsonBox.value = JSON.stringify(toGroupedPmhJson(allItems), null, 2);
+      statusEl.textContent = `✅ Đã đọc xong ${allItems.length} PMH` + (totalSkipped ? ` (đã lọc bỏ ${totalSkipped} mã theo điều kiện)` : '') + '. Kiểm tra JSON rồi bấm Xác Nhận!';
       if (combinedRaw) {
         rawPre.textContent = combinedRaw;
         rawBox.style.display = 'block';
       }
-      renderPendingPmhPreview();
       ev.target.value = '';
     }
-    function parsePmhJsonOrTextInput() {
+    function applyLocalPmhFilters(items) {
+      const cfg = getPmhFilterConfig();
+      return items.filter(it => {
+        const qty = it.qty !== undefined ? Number(it.qty) : 1;
+        const txt = [it.group, it.name, it.value, it.condition, it.expiry].join(' ').toLowerCase();
+        if (cfg.skipZeroQty && (qty <= 0 || /(hết lượt|hết suất|hết số lượng)/.test(txt))) return false;
+        if (cfg.skipExpired && /(hết hạn|đã kết thúc)/.test(txt)) return false;
+        if (cfg.excludeKeywords.length && cfg.excludeKeywords.some(kw => txt.includes(kw))) return false;
+        return true;
+      });
+    }
+    async function confirmSavePmhFromModal() {
       const raw = document.getElementById('pmhJsonInput').value.trim();
-      if (!raw) { showToast('Hãy dán JSON hoặc văn bản PMH trước!'); return; }
+      if (!raw) { showToast('Chưa có dữ liệu JSON PMH! Hãy chọn ảnh hoặc dán JSON.'); return; }
+      let parsedList = [];
       try {
         const cleaned = raw.replace(/```json/gi, '').replace(/```/g, '').trim();
         const parsed = JSON.parse(cleaned);
-        const arr = Array.isArray(parsed) ? parsed : [parsed];
-        pendingPmhScanItems = arr.map(x => ({
-          group: x.group || 'Khác',
-          name: x.name || '',
-          value: x.value || '',
-          condition: x.condition || '',
-          expiry: x.expiry || '',
-          note: x.note || '',
-          qty: x.qty !== undefined ? Number(x.qty) : 1
-        }));
+        parsedList = flattenGroupedPmh(parsed);
       } catch (e) {
-        // Fallback: parse từng dòng text tự do
-        const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-        const priceRe = /(?:\d{1,3}(?:[.,]\d{3})+\s*(?:đ|d|vnđ|vnd)?|\d+(?:[.,]\d+)?\s*(?:k|tr|triệu)|giảm\s*\d+\s*%)/i;
-        pendingPmhScanItems = lines.map(line => {
-          const m = line.match(priceRe);
-          return {
-            group: 'Khác',
-            name: '',
-            value: m ? m[0].trim() : 'PMH',
-            condition: m ? line.replace(m[0], '').replace(/^[:\-–•\s]+/, '').trim() : line,
-            expiry: '',
-            note: '',
-            qty: 1
-          };
-        });
+        showToast('JSON chưa đúng định dạng! Kiểm tra lại dấu ngoặc [ ] hoặc { }.');
+        return;
       }
-      document.getElementById('pmhModeImg').style.display = 'block';
-      document.getElementById('pmhModeJson').style.display = 'none';
-      document.getElementById('pmhOcrStatus').textContent = `✅ Đã tách ${pendingPmhScanItems.length} PMH. Kiểm tra nhanh rồi bấm Lưu.`;
-      renderPendingPmhPreview();
-    }
-    async function confirmSavePendingPmh() {
-      if (!pendingPmhScanItems.length) return;
+
+      const beforeCount = parsedList.length;
+      parsedList = applyLocalPmhFilters(parsedList);
+      const filteredOut = beforeCount - parsedList.length;
+
       const btn = document.getElementById('btnConfirmSavePmhScan');
       btn.disabled = true;
       btn.textContent = '⏳ Đang lưu lên Google Sheet...';
       try {
+        const finalList = pmhSaveMode === 'replace' ? parsedList : [...parsedList, ...getPmhList()];
+        savePmhLocal(finalList);
+        renderPmhUI();
         const res = await fetch(getGasUrl(), {
           method: 'POST',
-          body: JSON.stringify({ action: 'appendPmhItems', items: pendingPmhScanItems })
+          body: JSON.stringify({ action: 'savePmhList', pmhList: finalList })
         });
         const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Lỗi lưu PMH lên Sheet');
-        savePmhLocal(json.pmhList || []);
-        renderPmhUI();
+        if (json && json.ok && Array.isArray(json.pmhList)) {
+          savePmhLocal(json.pmhList);
+          renderPmhUI();
+        }
         document.getElementById('pmhScanModal').classList.remove('open');
-        showToast('✅ Đã lưu ' + pendingPmhScanItems.length + ' PMH lên Google Sheet & App!');
+        showToast(`✅ Đã lưu ${parsedList.length} PMH` + (filteredOut ? ` (lọc bỏ ${filteredOut} mã)` : '') + '!');
       } catch (e) {
-        // Vẫn lưu tạm trên máy nếu mạng lỗi
-        const cur = getPmhList();
-        const merged = [...pendingPmhScanItems.map((x, i) => ({ ...x, id: 'pmh_' + Date.now() + '_' + i })), ...cur];
-        savePmhLocal(merged);
-        renderPmhUI();
         document.getElementById('pmhScanModal').classList.remove('open');
-        showToast('Đã lưu trên máy (lỗi đồng bộ Sheet: ' + e.message + ')');
+        showToast('Đã lưu trên máy (chưa đồng bộ được Sheet: ' + e.message + ')');
       } finally {
         btn.disabled = false;
+        setPmhSaveMode(pmhSaveMode);
       }
     }
     async function addPmhManual() {
