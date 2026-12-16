@@ -81,7 +81,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    select, input[type="text"], input[type="url"] {
+    select, input[type="text"], input[type="url"], input[type="date"] {
       font-family: inherit;
       font-size: 13px;
       padding: 7px 10px;
@@ -408,7 +408,6 @@
       align-items: center;
       margin-top: 10px;
     }
-    /* Exportable Push Sale Poster */
     .ps-poster-wrap {
       overflow-x: auto;
       padding: 4px 0;
@@ -474,7 +473,6 @@
       justify-content: space-between;
     }
 
-
     /* === S24 ULTRA & MOBILE-FIRST UX/UI OPTIMIZATIONS === */
     html {
       -webkit-tap-highlight-color: transparent;
@@ -488,7 +486,6 @@
     .container {
       overflow-x: clip;
     }
-    /* Sticky employee column on wide comparison tables */
     #leaderboardTable th:nth-child(2),
     #leaderboardTable td:nth-child(2),
     #catCompareTable th:nth-child(2),
@@ -509,7 +506,6 @@
       background: #eff6ff;
     }
 
-    /* Bottom Navigation Bar (hidden on desktop, shown on mobile) */
     .bottom-nav { display: none; }
 
     @media (max-width: 768px) {
@@ -552,7 +548,6 @@
         font-size: 11.5px;
         margin-bottom: 10px;
       }
-      /* Hide top desktop tabs on mobile, use bottom thumb bar instead */
       .tabs { display: none; }
 
       .bottom-nav {
@@ -596,7 +591,6 @@
         font-weight: 700;
       }
 
-      /* 2x2 KPI Grid fits cleanly on S24 Ultra above the fold */
       .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 8px;
@@ -617,7 +611,6 @@
       }
       .card-title { font-size: 14px; }
 
-      /* Single-row horizontal scrollable filter pills */
       .filter-bar {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -639,7 +632,6 @@
         min-height: 34px;
       }
 
-      /* Single column category cards on mobile */
       .cat-grid, .coach-grid, .ps-grid {
         grid-template-columns: 1fr;
         gap: 8px;
@@ -681,7 +673,6 @@
       }
     }
 
-
     /* === 6. AMOLED DARK MODE FOR S24 ULTRA === */
     body.dark-mode {
       --bg: #050811;
@@ -706,6 +697,7 @@
     body.dark-mode input[type="text"],
     body.dark-mode input[type="number"],
     body.dark-mode input[type="url"],
+    body.dark-mode input[type="date"],
     body.dark-mode textarea {
       background: var(--card);
       color: var(--text);
@@ -738,7 +730,6 @@
     body.dark-mode .ps-poster th { background: #f1f5f9; color: #64748b; }
     body.dark-mode .ps-poster td { color: #0f172a; border-color: #e2e8f0; }
 
-    /* === PIN STAR, RANK GAP, WHAT-IF, TC PARTNERS, PRESETS, NOTEBOOK === */
     .pin-btn {
       background: transparent;
       border: none;
@@ -848,12 +839,11 @@
       .topbar-actions { grid-template-columns: 1fr auto auto auto; }
     }
 
-
     /* === MODULE SWITCHER & TRA CỨU NHANH === */
     .mod-switcher {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       background: rgba(0, 0, 0, 0.22);
       padding: 4px;
       border-radius: 11px;
@@ -865,11 +855,17 @@
       background: transparent;
       color: rgba(255, 255, 255, 0.82);
       font-weight: 700;
-      font-size: 13px;
-      padding: 8px 10px;
+      font-size: 11.5px;
+      padding: 7px 4px;
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.15s;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      white-space: nowrap;
     }
     .mod-btn.active {
       background: var(--dmx-yellow);
@@ -890,10 +886,10 @@
       border: 1px solid rgba(0, 102, 204, 0.25);
       border-radius: 10px;
       padding: 10px 12px;
+      position: relative;
     }
     .lk-result-card .lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
     .lk-result-card .val { font-size: 17px; font-weight: 800; color: var(--dmx-blue); margin-top: 3px; }
-    .lk-result-card { position: relative; }
     .bh-disc-badge {
       display: inline-block;
       background: linear-gradient(135deg, #dc2626, #ef4444);
@@ -1045,33 +1041,6 @@
       font-weight: 600;
     }
 
-    /* QR Pages */
-    .qr-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 10px;
-    }
-    .qr-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: var(--card);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      cursor: pointer;
-    }
-    .qr-thumb-wrap {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 150px;
-      border: 1px solid #e2e8f0;
-    }
-    .qr-thumb-wrap img { max-width: 100%; max-height: 160px; object-fit: contain; }
     .qr-batch-row {
       display: grid;
       grid-template-columns: 70px 1fr;
@@ -1084,8 +1053,6 @@
     }
     .qr-batch-row img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 6px; padding: 2px; }
 
-
-    /* === REDESIGNED TRA CỨU NHANH (MATCHING S24 ULTRA REFERENCE UI) === */
     #lookupTabsBar {
       display: flex;
       gap: 8px;
@@ -1199,7 +1166,6 @@
     }
     .price-chip.active { background: #fef3c7; color: #92400e; }
 
-    /* 2x2 Thay Lõi Cards */
     .tl-cards-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1218,7 +1184,6 @@
     body.dark-mode .tl-pkg-card .tl-price { color: #38bdf8; }
     .tl-pkg-card .tl-old { font-size: 12px; color: var(--muted); text-decoration: line-through; }
 
-    /* PMH Action Row & Cards */
     .pmh-top-actions {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -1256,7 +1221,7 @@
     body.dark-mode .qty-btn { background: #1e293b; color: #fff; }
     body.dark-mode .qty-btn-plus { background: rgba(124,58,237,0.28); color: #c4b5fd; }
     body.dark-mode .qty-btn-del { background: rgba(220,38,38,0.22); color: #fca5a5; }
-    /* Bottom-Sheet Modal for PMH Scan / JSON */
+
     #pmhScanModal { align-items: flex-end; padding: 0; }
     #pmhScanModal .modal {
       width: 100%; max-width: 540px; margin: 0 auto;
@@ -1335,7 +1300,6 @@
       background: #7c3aed; box-shadow: 0 4px 12px rgba(124,58,237,0.3);
     }
 
-    /* QR Single Tab View */
     .qr-top-actions {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -1375,12 +1339,10 @@
       white-space: pre-line;
     }
 
-
-    /* ========================================================================
-       MOBILE COMPACT 1-SCREEN OPTIMIZATION (S24 Ultra & Smartphones <= 768px)
-       ======================================================================== */
     body.mode-lookup .sync-bar,
-    body.mode-lookup #empSelect {
+    body.mode-lookup #empSelect,
+    body.mode-crm .sync-bar,
+    body.mode-crm #empSelect {
       display: none !important;
     }
 
@@ -1390,351 +1352,64 @@
         line-height: 1.35;
         padding-bottom: calc(58px + env(safe-area-inset-bottom));
       }
-
-      /* Ultra-compact Topbar */
-      .topbar {
-        padding: calc(6px + env(safe-area-inset-top)) 10px 7px;
-      }
-      .topbar-inner {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-      .brand {
-        gap: 7px;
-      }
-      .brand-badge {
-        padding: 3px 7px;
-        font-size: 11px;
-        border-radius: 7px;
-      }
-      .brand-title h1 {
-        font-size: 13.5px;
-        line-height: 1.2;
-      }
-      .brand-title p {
-        display: none;
-      }
-      .topbar-actions {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        width: 100%;
-        flex-wrap: nowrap;
-      }
-      .emp-select {
-        flex: 1;
-        min-width: 0;
-        min-height: 32px;
-        height: 32px;
-        padding: 2px 8px;
-        font-size: 12px;
-        border-radius: 8px;
-      }
-      .topbar-actions .btn {
-        min-height: 32px;
-        height: 32px;
-        padding: 4px 8px;
-        font-size: 11.5px;
-        border-radius: 8px;
-        white-space: nowrap;
-      }
-      .mod-switcher {
-        margin-top: 0;
-        padding: 3px;
-        gap: 4px;
-        border-radius: 10px;
-      }
-      .mod-btn {
-        padding: 6px 8px;
-        font-size: 12px;
-        border-radius: 8px;
-      }
-
-      /* Container & Sync Bar */
-      .container {
-        margin: 6px auto;
-        padding: 0 8px;
-      }
-      .sync-bar {
-        padding: 5px 9px;
-        font-size: 10.5px;
-        margin-bottom: 6px;
-        border-radius: 9px;
-        gap: 6px;
-      }
-      .btn {
-        min-height: 34px;
-        padding: 6px 10px;
-        font-size: 12px;
-        border-radius: 10px;
-      }
-
-      /* Compact Bottom Nav */
-      .bottom-nav {
-        padding: 4px 2px calc(4px + env(safe-area-inset-bottom));
-      }
-      .bnav-btn {
-        padding: 3px 1px;
-        font-size: 9.5px;
-        gap: 1px;
-        border-radius: 8px;
-      }
-      .bnav-btn .bnav-ico {
-        font-size: 15.5px;
-      }
-
-      /* Cards & Headers */
-      .card {
-        padding: 9px 10px;
-        border-radius: 12px;
-        margin-bottom: 7px;
-      }
-      .card-header {
-        margin-bottom: 6px;
-        gap: 6px;
-      }
-      .card-title {
-        font-size: 13px;
-      }
-
-      /* Module 1: KPIs, Rank Gap, Categories, Tables */
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 6px;
-        margin-bottom: 7px;
-      }
-      .kpi-card {
-        padding: 7px 9px;
-        border-radius: 10px;
-      }
+      .topbar { padding: calc(6px + env(safe-area-inset-top)) 10px 7px; }
+      .topbar-inner { display: flex; flex-direction: column; gap: 6px; }
+      .brand { gap: 7px; }
+      .brand-badge { padding: 3px 7px; font-size: 11px; border-radius: 7px; }
+      .brand-title h1 { font-size: 13.5px; line-height: 1.2; }
+      .brand-title p { display: none; }
+      .topbar-actions { display: flex; align-items: center; gap: 5px; width: 100%; flex-wrap: nowrap; }
+      .emp-select { flex: 1; min-width: 0; min-height: 32px; height: 32px; padding: 2px 8px; font-size: 12px; border-radius: 8px; }
+      .topbar-actions .btn { min-height: 32px; height: 32px; padding: 4px 8px; font-size: 11.5px; border-radius: 8px; white-space: nowrap; }
+      .mod-switcher { margin-top: 0; padding: 3px; gap: 4px; border-radius: 10px; }
+      .mod-btn { padding: 6px 4px; font-size: 11px; border-radius: 8px; }
+      .container { margin: 6px auto; padding: 0 8px; }
+      .sync-bar { padding: 5px 9px; font-size: 10.5px; margin-bottom: 6px; border-radius: 9px; gap: 6px; }
+      .btn { min-height: 34px; padding: 6px 10px; font-size: 12px; border-radius: 10px; }
+      .card { padding: 9px 10px; border-radius: 12px; margin-bottom: 7px; }
+      .card-header { margin-bottom: 6px; gap: 6px; }
+      .card-title { font-size: 13px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 7px; }
+      .kpi-card { padding: 7px 9px; border-radius: 10px; }
       .kpi-label { font-size: 10px; }
       .kpi-value { font-size: 15.5px; margin: 2px 0; }
       .kpi-sub { font-size: 10px; gap: 3px; }
-
-      .rank-gap-grid {
-        gap: 6px;
-        margin-bottom: 7px;
-      }
-      .rank-gap-card {
-        padding: 7px 9px;
-        border-radius: 10px;
-        font-size: 11px;
-      }
-
-      .filter-bar { gap: 5px; margin-bottom: 6px; }
-      .pill {
-        padding: 4px 9px;
-        font-size: 11px;
-        min-height: 28px;
-      }
-      #catSearch {
-        min-height: 28px;
-        font-size: 12px;
-        padding: 3px 8px;
-      }
-
-      .cat-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 6px;
-      }
-      .cat-card {
-        padding: 7px 8px;
-        border-radius: 10px;
-      }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .cat-card { padding: 7px 8px; border-radius: 10px; }
       .cat-name { font-size: 11.5px; }
       .cat-metrics { font-size: 10.5px; gap: 3px; }
-      .coach-grid { gap: 6px; }
-      .coach-item { padding: 7px 9px; font-size: 11.5px; }
-
-      /* Compact Tables across all modules */
-      table th, table td, .full-tbl th, .full-tbl td {
-        padding: 5px 6px;
-        font-size: 11px;
-      }
-      .full-table-title {
-        font-size: 11.5px;
-        padding: 5px 8px;
-        margin-bottom: 6px;
-      }
-      .badge {
-        font-size: 10px;
-        padding: 2px 6px;
-      }
-
-      /* Module 2: Lookup Sub-tabs & Segmented Control */
-      #lookupTabsBar {
-        padding: 2px 0 6px;
-        gap: 5px;
-        margin-bottom: 4px;
-      }
-      #lookupTabsBar .tab-btn {
-        padding: 5px 10px;
-        font-size: 11.5px;
-        white-space: nowrap;
-      }
-      .seg-control {
-        padding: 3px;
-        border-radius: 11px;
-        margin-bottom: 6px;
-      }
-      .seg-btn {
-        padding: 6px 8px;
-        font-size: 12px;
-        border-radius: 9px;
-      }
-
-      /* Module 2: BH Thợ ĐMX & BH PVI (1-Screen Fit) */
-      .bh-promo-bar {
-        padding: 6px 10px;
-        margin-bottom: 6px;
-        border-radius: 10px;
-      }
+      table th, table td, .full-tbl th, .full-tbl td { padding: 5px 6px; font-size: 11px; }
+      .badge { font-size: 10px; padding: 2px 6px; }
+      #lookupTabsBar { padding: 2px 0 6px; gap: 5px; margin-bottom: 4px; }
+      #lookupTabsBar .tab-btn { padding: 5px 10px; font-size: 11.5px; white-space: nowrap; }
+      .seg-control { padding: 3px; border-radius: 11px; margin-bottom: 6px; }
+      .seg-btn { padding: 6px 8px; font-size: 12px; border-radius: 9px; }
+      .bh-promo-bar { padding: 6px 10px; margin-bottom: 6px; border-radius: 10px; }
       .bh-promo-bar-title { font-size: 11.5px; }
       .bh-promo-bar-sub { display: none; }
-      .bh-switch { width: 38px; height: 20px; }
-      .bh-slider:before { height: 14px; width: 14px; left: 3px; bottom: 3px; }
-      .bh-switch input:checked + .bh-slider:before { transform: translateX(18px); }
-
-      .pill-wrap {
-        gap: 5px;
-        margin-bottom: 6px;
-      }
-      .ui-pill {
-        padding: 5px 9px;
-        font-size: 11.5px;
-        border-radius: 999px;
-      }
-      .price-input-box {
-        padding: 8px 11px;
-        font-size: 13.5px;
-        border-radius: 11px;
-        margin-bottom: 6px;
-      }
-      .price-chips-row {
-        gap: 5px;
-        padding-bottom: 4px;
-        margin-bottom: 6px;
-      }
-      .price-chip {
-        padding: 4px 9px;
-        font-size: 11px;
-        border-radius: 999px;
-      }
-      .lk-result-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 6px;
-        margin-top: 6px;
-      }
-      #bhQuickResult .lk-result-card:first-child {
-        grid-column: 1 / -1;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 6px 10px;
-      }
-      .lk-result-card {
-        padding: 7px 9px;
-        border-radius: 10px;
-      }
+      .pill-wrap { gap: 5px; margin-bottom: 6px; }
+      .ui-pill { padding: 5px 9px; font-size: 11.5px; border-radius: 999px; }
+      .price-input-box { padding: 8px 11px; font-size: 13.5px; border-radius: 11px; margin-bottom: 6px; }
+      .price-chips-row { gap: 5px; padding-bottom: 4px; margin-bottom: 6px; }
+      .price-chip { padding: 4px 9px; font-size: 11px; border-radius: 999px; }
+      .lk-result-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 6px; }
+      #bhQuickResult .lk-result-card:first-child { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; }
+      .lk-result-card { padding: 7px 9px; border-radius: 10px; }
       .lk-result-card .lbl { font-size: 10.5px; }
       .lk-result-card .val { font-size: 14.5px; margin-top: 2px; }
-      .lk-result-card .val-promo { font-size: 15.5px; }
-      .lk-result-card .val-old { font-size: 10px; }
-      .bh-disc-badge { font-size: 9.5px; padding: 1px 5px; }
-      .bh-promo-summary {
-        margin-top: 6px;
-        padding: 6px 9px;
-        font-size: 11px;
-      }
-
-      /* Module 2: Tra PMH (High-density list) */
-      .pmh-top-actions {
-        gap: 6px;
-        margin-bottom: 6px;
-      }
-      .btn-purple-grad, #btnPmhAddManual {
-        min-height: 36px !important;
-        font-size: 12px !important;
-        padding: 6px 10px !important;
-      }
-      .pmh-item-card {
-        padding: 7px 0;
-        gap: 6px;
-      }
+      .pmh-top-actions { gap: 6px; margin-bottom: 6px; }
+      .btn-purple-grad, #btnPmhAddManual { min-height: 36px !important; font-size: 12px !important; padding: 6px 10px !important; }
+      .pmh-item-card { padding: 7px 0; gap: 6px; }
       .pmh-val-red { font-size: 14.5px; }
       .pmh-desc { font-size: 11.5px; margin-top: 1px; line-height: 1.3; }
-      .pmh-qty-ctrl { gap: 4px; }
-      .pmh-qty-num { min-width: 34px; font-size: 12.5px; }
       .qty-btn { width: 26px; height: 26px; font-size: 13px; border-radius: 7px; }
-
-      /* Module 2: Mã QR (1-Screen Fit) */
-      .qr-top-actions {
-        gap: 6px;
-        margin-bottom: 6px;
-      }
-      .btn-indigo, .btn-pink {
-        min-height: 36px;
-        font-size: 12px;
-        border-radius: 11px;
-        padding: 6px 10px;
-      }
-      .qr-tabs-scroll {
-        gap: 5px;
-        padding-bottom: 4px;
-        margin-bottom: 6px;
-      }
-      .qr-drop-zone {
-        min-height: 165px;
-        padding: 10px;
-        border-radius: 12px;
-        margin-bottom: 8px;
-      }
-      .qr-drop-zone img {
-        max-height: 210px !important;
-      }
-      .qr-desc-box {
-        padding: 8px 10px;
-        font-size: 12px;
-        border-radius: 10px;
-      }
-
-      /* Module 2: Thay Lõi (1-Screen Fit) */
-      .tl-cards-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 7px;
-        margin-top: 8px;
-      }
-      .tl-pkg-card {
-        padding: 9px 10px;
-        border-radius: 12px;
-      }
-      .tl-yr { font-size: 10px; }
+      .qr-drop-zone { min-height: 165px; padding: 10px; border-radius: 12px; margin-bottom: 8px; }
+      .tl-cards-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 8px; }
+      .tl-pkg-card { padding: 9px 10px; border-radius: 12px; }
       .tl-price { font-size: 18px; margin: 2px 0; }
-      .tl-old { font-size: 11px; }
-
-      /* Bottom-Sheet Modal compact on mobile */
-      #pmhScanModal .modal {
-        padding: 14px 14px 18px;
-        border-radius: 20px 20px 0 0;
-      }
-      .pmh-sheet-title { font-size: 15.5px; }
-      .pmh-mode-btn { padding: 8px 6px; font-size: 12px; }
-      .pmh-cond-chip { padding: 4px 8px; font-size: 10.5px; }
-      .pmh-cond-input { padding: 8px 10px; font-size: 12px; margin-bottom: 8px; }
-      .pmh-json-box { min-height: 95px; font-size: 11.5px; padding: 9px 10px; margin-bottom: 10px; }
-      .btn-pmh-cancel, .btn-pmh-confirm { min-height: 40px; font-size: 13px; }
     }
 
-    /* === MODULE 3: CRM CHĂM SÓC KHÁCH HÀNG & AI HÓA ĐƠN (SCOPED CSS) === */
-    body.mode-crm .sync-bar,
-    body.mode-crm #empSelect {
-      display: none !important;
-    }
-    .mod-switcher {
-      grid-template-columns: repeat(4, 1fr) !important;
-      gap: 4px !important;
-    }
+    /* === MODULE 3: CRM CHĂM SÓC KHÁCH HÀNG & TỔNG QUAN === */
     .ov-sec-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -1791,16 +1466,6 @@
       cursor: pointer;
     }
     .ov-shortcut-btn span:first-child { font-size: 17px; }
-    .mod-btn {
-      position: relative;
-      padding: 7px 4px !important;
-      font-size: 11.5px !important;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      white-space: nowrap;
-    }
     .crm-nav-badge {
       background: #ef4444;
       color: #fff;
@@ -1942,7 +1607,6 @@
     }
     .crm-subtabs::-webkit-scrollbar { display: none; }
 
-    /* Floating Action Button (+) */
     .crm-fab-wrap {
       position: fixed;
       right: 14px;
@@ -1992,7 +1656,6 @@
     }
     .crm-fab-main:active { transform: scale(0.93); }
 
-    /* Global Bottom Navigation Bar across all modes on Mobile */
     .global-bottom-nav { display: none; }
     @media (max-width: 768px) {
       .global-bottom-nav {
@@ -2013,7 +1676,6 @@
       body.dark-mode .global-bottom-nav {
         background: rgba(10, 15, 28, 0.96);
       }
-      /* Hide old module-specific bottom navs so unified 4-tab bar + sub-pills work cleanly */
       #bnav-sales, #bnav-lookup { display: none !important; }
       #mod-sales .tabs { display: flex !important; }
     }
@@ -2074,295 +1736,295 @@
 
     <!-- MODULE 1: ĐỔ SỐ & THI ĐUA -->
     <div id="mod-sales" class="mod-panel">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="personal">👤 Cá nhân & Gợi ý</button>
-      <button class="tab-btn" data-tab="store">🏪 Toàn Siêu thị</button>
-      <button class="tab-btn" data-tab="team">🏆 So sánh Đồng đội</button>
-      <button class="tab-btn" data-tab="pushsale">📣 Push Sale</button>
-      <button class="tab-btn" data-tab="notebook">📝 Sổ tay</button>
-      <button class="tab-btn" data-tab="history">📈 Lịch sử Auto-Sync</button>
-    </div>
-
-    <!-- TAB 1: CÁ NHÂN & GỢI Ý -->
-    <section id="tab-personal" class="tab-panel active">
-      <div class="kpi-grid" id="personalKpis"></div>
-      <div class="rank-gap-grid" id="rankGapGrid"></div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">💡 Gợi ý chạy ngành hàng hôm nay</div>
-          <span class="badge b-blue" id="remainingDaysBadge">Còn -- ngày</span>
-        </div>
-        <div class="coach-grid" id="coachGrid"></div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="personal">👤 Cá nhân & Gợi ý</button>
+        <button class="tab-btn" data-tab="store">🏪 Toàn Siêu thị</button>
+        <button class="tab-btn" data-tab="team">🏆 So sánh Đồng đội</button>
+        <button class="tab-btn" data-tab="pushsale">📣 Push Sale</button>
+        <button class="tab-btn" data-tab="notebook">📝 Sổ tay</button>
+        <button class="tab-btn" data-tab="history">📈 Lịch sử Auto-Sync</button>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📊 Chi tiết 21 Ngành hàng cá nhân</div>
-          <div class="filter-bar">
-            <button class="pill active" data-filter="all">Tất cả</button>
-            <button class="pill" data-filter="pinned">⭐ Đã ghim</button>
-            <button class="pill" data-filter="urgent">Cần đẩy (40–99%)</button>
-            <button class="pill" data-filter="danger">Báo động (&lt;40%)</button>
-            <button class="pill" data-filter="done">Đạt &ge;100%</button>
-            <input type="text" id="catSearch" placeholder="Tìm ngành hàng..." style="width: 150px;" />
+      <!-- TAB 1: CÁ NHÂN & GỢI Ý -->
+      <section id="tab-personal" class="tab-panel active">
+        <div class="kpi-grid" id="personalKpis"></div>
+        <div class="rank-gap-grid" id="rankGapGrid"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">💡 Gợi ý chạy ngành hàng hôm nay</div>
+            <span class="badge b-blue" id="remainingDaysBadge">Còn -- ngày</span>
           </div>
-        </div>
-        <div class="cat-grid" id="personalCatGrid"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🎯 Giả lập "Chốt số hôm nay" (What-if Simulator)</div>
-          <button class="btn btn-outline" style="padding:4px 10px;font-size:12px;min-height:32px;" id="btnSimReset">↺ Đặt lại</button>
-        </div>
-        <div class="sim-row">
-          <select id="simCatSelect" style="flex:1;min-width:180px;"></select>
-          <input type="number" id="simAmountInput" placeholder="Số Tr.đ bán thêm" step="0.5" style="width:140px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);" />
-          <button class="btn btn-primary" id="btnSimAdd">+ Thêm giả lập</button>
-        </div>
-        <div class="sim-chips">
-          <button class="pill" data-simadd="5">+5 Tr</button>
-          <button class="pill" data-simadd="10">+10 Tr</button>
-          <button class="pill" data-simadd="20">+20 Tr</button>
-          <button class="pill" data-simadd="50">+50 Tr</button>
-        </div>
-        <div id="simListText" style="font-size:12px;color:var(--muted);margin-bottom:8px;">Chưa có khoản giả lập nào.</div>
-        <div class="sim-result" id="simResultBox"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">💳 Chi tiết Trả chậm theo Đối tác Tài chính (Sheet TC)</div>
-          <span class="badge b-blue" id="tcTotalBadge">Tỷ trọng: --%</span>
-        </div>
-        <div class="tc-grid" id="tcPartnersGrid"></div>
-      </div>
-    </section>
-
-    <!-- TAB 2: TOÀN SIÊU THỊ -->
-    <section id="tab-store" class="tab-panel">
-      <div class="kpi-grid" id="storeKpis"></div>
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🏪 Tiến độ 21 Ngành hàng Toàn Siêu Thị (Sắp xếp từ yếu đến mạnh)</div>
-        </div>
-        <div class="cat-grid" id="storeCatGrid"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: SO SÁNH ĐỒNG ĐỘI -->
-    <section id="tab-team" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🏆 Bảng xếp hạng Đồng đội — Tất cả chỉ số (Bấm tiêu đề cột để sắp xếp)</div>
-        </div>
-        <div class="table-wrap">
-          <table id="leaderboardTable">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th data-sort="name">Nhân viên</th>
-                <th data-sort="actual">DT QĐ (Tr)</th>
-                <th data-sort="target">Mục tiêu</th>
-                <th data-sort="projected">Dự kiến</th>
-                <th data-sort="rate">Tỷ lệ %</th>
-                <th data-sort="over100Count">Ngành &ge;100%</th>
-                <th data-sort="catRank">Hạng NH</th>
-                <th data-sort="instRev">DT Trả chậm</th>
-                <th data-sort="instRate">% Trả chậm</th>
-                <th data-sort="instRank">Hạng TC</th>
-                <th data-sort="qty">SL Bán</th>
-                <th data-sort="dtCash">Trả thẳng</th>
-                <th data-sort="dtInstallment">Trả góp</th>
-                <th data-sort="dtReturn">Nhập trả</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🔍 So sánh từng ngành hàng trong đội</div>
-          <select id="catCompareSelect"></select>
-        </div>
-        <div class="table-wrap">
-          <table id="catCompareTable">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Nhân viên</th>
-                <th>Lũy kế</th>
-                <th>Mục tiêu</th>
-                <th>Hôm nay</th>
-                <th>Dự kiến</th>
-                <th>Tỷ lệ %</th>
-                <th>Chênh lệch Top 1</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">⚔️ So sánh đối đầu 1-1 (Tất cả chỉ số &amp; 21 ngành hàng)</div>
-        </div>
-        <div class="h2h-controls">
-          <select id="h2hEmpA"></select>
-          <strong>VS</strong>
-          <select id="h2hEmpB"></select>
-        </div>
-        <div class="table-wrap">
-          <table id="h2hTable">
-            <thead>
-              <tr>
-                <th>Chỉ số / Ngành hàng</th>
-                <th id="h2hHeadA">NV A</th>
-                <th id="h2hHeadB">NV B</th>
-                <th>Chênh lệch (A - B)</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3.5: PUSH SALE -->
-    <section id="tab-pushsale" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📣 Cấu hình Nhóm Push Sale (Tự động lưu cho lần sau)</div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <input type="text" id="psCustomTitle" placeholder="Tiêu đề báo cáo (vd: PUSH SALE NHÓM ĐIỆN LẠNH)" style="min-width:240px;" />
-            <select id="psSortSelect">
-              <option value="rateDesc">Xếp theo Tỷ lệ % (Cao → Thấp)</option>
-              <option value="rateAsc">Xếp theo Tỷ lệ % (Thấp → Cao)</option>
-              <option value="actualDesc">Xếp theo Lũy kế (Cao → Thấp)</option>
-              <option value="gapDesc">Xếp theo Còn thiếu (Nhiều → Ít)</option>
-            </select>
-          </div>
+          <div class="coach-grid" id="coachGrid"></div>
         </div>
 
-        <div class="preset-bar">
-          <span style="font-size:12px;font-weight:700;color:var(--muted);">Mẫu đã lưu:</span>
-          <div id="psPresetChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
-          <button class="btn btn-outline" style="padding:4px 10px;font-size:11.5px;min-height:30px;" id="btnSavePreset">+ Lưu mẫu hiện tại</button>
-        </div>
-        <div class="ps-grid">
-          <div class="ps-box">
-            <div class="ps-box-head">
-              <h3>1. Chọn Ngành hàng quản lý giao</h3>
-              <div style="display:flex;gap:4px;">
-                <button class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" id="psCatAll">Chọn hết</button>
-                <button class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" id="psCatNone">Bỏ chọn</button>
-              </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📊 Chi tiết 21 Ngành hàng cá nhân</div>
+            <div class="filter-bar">
+              <button class="pill active" data-filter="all">Tất cả</button>
+              <button class="pill" data-filter="pinned">⭐ Đã ghim</button>
+              <button class="pill" data-filter="urgent">Cần đẩy (40–99%)</button>
+              <button class="pill" data-filter="danger">Báo động (&lt;40%)</button>
+              <button class="pill" data-filter="done">Đạt &ge;100%</button>
+              <input type="text" id="catSearch" placeholder="Tìm ngành hàng..." style="width: 150px;" />
             </div>
-            <div class="ps-checklist" id="psCatChecklist"></div>
           </div>
+          <div class="cat-grid" id="personalCatGrid"></div>
+        </div>
 
-          <div class="ps-box">
-            <div class="ps-box-head">
-              <h3>2. Chọn Nhân viên trong nhóm Push Sale</h3>
-              <div style="display:flex;gap:4px;">
-                <button class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" id="psEmpAll">Chọn hết</button>
-                <button class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" id="psEmpNone">Bỏ chọn</button>
-              </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🎯 Giả lập "Chốt số hôm nay" (What-if Simulator)</div>
+            <button class="btn btn-outline" style="padding:4px 10px;font-size:12px;min-height:32px;" id="btnSimReset">↺ Đặt lại</button>
+          </div>
+          <div class="sim-row">
+            <select id="simCatSelect" style="flex:1;min-width:180px;"></select>
+            <input type="number" id="simAmountInput" placeholder="Số Tr.đ bán thêm" step="0.5" style="width:140px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);" />
+            <button class="btn btn-primary" id="btnSimAdd">+ Thêm giả lập</button>
+          </div>
+          <div class="sim-chips">
+            <button class="pill" data-simadd="5">+5 Tr</button>
+            <button class="pill" data-simadd="10">+10 Tr</button>
+            <button class="pill" data-simadd="20">+20 Tr</button>
+            <button class="pill" data-simadd="50">+50 Tr</button>
+          </div>
+          <div id="simListText" style="font-size:12px;color:var(--muted);margin-bottom:8px;">Chưa có khoản giả lập nào.</div>
+          <div class="sim-result" id="simResultBox"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">💳 Chi tiết Trả chậm theo Đối tác Tài chính (Sheet TC)</div>
+            <span class="badge b-blue" id="tcTotalBadge">Tỷ trọng: --%</span>
+          </div>
+          <div class="tc-grid" id="tcPartnersGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TOÀN SIÊU THỊ -->
+      <section id="tab-store" class="tab-panel">
+        <div class="kpi-grid" id="storeKpis"></div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏪 Tiến độ 21 Ngành hàng Toàn Siêu Thị (Sắp xếp từ yếu đến mạnh)</div>
+          </div>
+          <div class="cat-grid" id="storeCatGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SO SÁNH ĐỒNG ĐỘI -->
+      <section id="tab-team" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏆 Bảng xếp hạng Đồng đội — Tất cả chỉ số (Bấm tiêu đề cột để sắp xếp)</div>
+          </div>
+          <div class="table-wrap">
+            <table id="leaderboardTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th data-sort="name">Nhân viên</th>
+                  <th data-sort="actual">DT QĐ (Tr)</th>
+                  <th data-sort="target">Mục tiêu</th>
+                  <th data-sort="projected">Dự kiến</th>
+                  <th data-sort="rate">Tỷ lệ %</th>
+                  <th data-sort="over100Count">Ngành &ge;100%</th>
+                  <th data-sort="catRank">Hạng NH</th>
+                  <th data-sort="instRev">DT Trả chậm</th>
+                  <th data-sort="instRate">% Trả chậm</th>
+                  <th data-sort="instRank">Hạng TC</th>
+                  <th data-sort="qty">SL Bán</th>
+                  <th data-sort="dtCash">Trả thẳng</th>
+                  <th data-sort="dtInstallment">Trả góp</th>
+                  <th data-sort="dtReturn">Nhập trả</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔍 So sánh từng ngành hàng trong đội</div>
+            <select id="catCompareSelect"></select>
+          </div>
+          <div class="table-wrap">
+            <table id="catCompareTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nhân viên</th>
+                  <th>Lũy kế</th>
+                  <th>Mục tiêu</th>
+                  <th>Hôm nay</th>
+                  <th>Dự kiến</th>
+                  <th>Tỷ lệ %</th>
+                  <th>Chênh lệch Top 1</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚔️ So sánh đối đầu 1-1 (Tất cả chỉ số &amp; 21 ngành hàng)</div>
+          </div>
+          <div class="h2h-controls">
+            <select id="h2hEmpA"></select>
+            <strong>VS</strong>
+            <select id="h2hEmpB"></select>
+          </div>
+          <div class="table-wrap">
+            <table id="h2hTable">
+              <thead>
+                <tr>
+                  <th>Chỉ số / Ngành hàng</th>
+                  <th id="h2hHeadA">NV A</th>
+                  <th id="h2hHeadB">NV B</th>
+                  <th>Chênh lệch (A - B)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3.5: PUSH SALE -->
+      <section id="tab-pushsale" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📣 Cấu hình Nhóm Push Sale (Tự động lưu cho lần sau)</div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input type="text" id="psCustomTitle" placeholder="Tiêu đề báo cáo (vd: PUSH SALE NHÓM ĐIỆN LẠNH)" style="min-width:240px;" />
+              <select id="psSortSelect">
+                <option value="rateDesc">Xếp theo Tỷ lệ % (Cao → Thấp)</option>
+                <option value="rateAsc">Xếp theo Tỷ lệ % (Thấp → Cao)</option>
+                <option value="actualDesc">Xếp theo Lũy kế (Cao → Thấp)</option>
+                <option value="gapDesc">Xếp theo Còn thiếu (Nhiều → Ít)</option>
+              </select>
             </div>
-            <div class="ps-checklist" id="psEmpChecklist"></div>
+          </div>
+
+          <div class="preset-bar">
+            <span style="font-size:12px;font-weight:700;color:var(--muted);">Mẫu đã lưu:</span>
+            <div id="psPresetChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+            <button class="btn btn-outline" style="padding:4px 10px;font-size:11.5px;min-height:30px;" id="btnSavePreset">+ Lưu mẫu hiện tại</button>
+          </div>
+          <div class="ps-grid">
+            <div class="ps-box">
+              <div class="ps-box-head">
+                <h3>1. Chọn Ngành hàng quản lý giao</h3>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" id="psCatAll">Chọn hết</button>
+                  <button class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" id="psCatNone">Bỏ chọn</button>
+                </div>
+              </div>
+              <div class="ps-checklist" id="psCatChecklist"></div>
+            </div>
+
+            <div class="ps-box">
+              <div class="ps-box-head">
+                <h3>2. Chọn Nhân viên trong nhóm Push Sale</h3>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" id="psEmpAll">Chọn hết</button>
+                  <button class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" id="psEmpNone">Bỏ chọn</button>
+                </div>
+              </div>
+              <div class="ps-checklist" id="psEmpChecklist"></div>
+            </div>
+          </div>
+
+          <div class="ps-actions">
+            <button class="btn btn-primary btn-share-zalo" id="btnPsShareImg">📤 Chia sẻ thẳng sang Zalo</button>
+            <button class="btn btn-primary" id="btnPsDownloadImg">📸 Tải Ảnh PNG để gửi</button>
+            <button class="btn btn-yellow" id="btnPsCopyImg">📋 Copy Ảnh vào Bộ nhớ tạm</button>
+            <button class="btn btn-outline" id="btnPsCopyText">💬 Copy Số (Text gửi Zalo)</button>
           </div>
         </div>
 
-        <div class="ps-actions">
-          <button class="btn btn-primary btn-share-zalo" id="btnPsShareImg">📤 Chia sẻ thẳng sang Zalo</button>
-          <button class="btn btn-primary" id="btnPsDownloadImg">📸 Tải Ảnh PNG để gửi</button>
-          <button class="btn btn-yellow" id="btnPsCopyImg">📋 Copy Ảnh vào Bộ nhớ tạm</button>
-          <button class="btn btn-outline" id="btnPsCopyText">💬 Copy Số (Text gửi Zalo)</button>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🖼️ Xem trước Ảnh Báo Cáo Push Sale</div>
+            <span class="badge b-blue" id="psSummaryBadge">-- ngành • -- NV</span>
+          </div>
+          <div class="ps-poster-wrap">
+            <div class="ps-poster" id="psPoster"></div>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🖼️ Xem trước Ảnh Báo Cáo Push Sale</div>
-          <span class="badge b-blue" id="psSummaryBadge">-- ngành • -- NV</span>
+      <!-- TAB 3.8: SỔ TAY & GHI CHÚ CA LÀM -->
+      <section id="tab-notebook" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">✅ Checklist việc cần làm trong ca</div>
+            <button class="btn btn-outline" style="padding:4px 10px;font-size:12px;min-height:32px;" id="btnClearDoneTodos">Xóa việc đã xong</button>
+          </div>
+          <div class="sim-row">
+            <input type="text" id="todoInput" placeholder="Nhập việc cần làm (vd: Nhắn nhóm Push Sale OPPO lúc 15h)..." style="flex:1;" />
+            <button class="btn btn-primary" id="btnAddTodo">+ Thêm</button>
+          </div>
+          <div id="todoList"></div>
         </div>
-        <div class="ps-poster-wrap">
-          <div class="ps-poster" id="psPoster"></div>
-        </div>
-      </div>
-    </section>
 
-    <!-- TAB 3.8: SỔ TAY & GHI CHÚ CA LÀM -->
-    <section id="tab-notebook" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">✅ Checklist việc cần làm trong ca</div>
-          <button class="btn btn-outline" style="padding:4px 10px;font-size:12px;min-height:32px;" id="btnClearDoneTodos">Xóa việc đã xong</button>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🧮 Máy tính nhanh K-Factor &amp; Mục tiêu ngày</div>
+          </div>
+          <div class="sim-row">
+            <input type="number" id="calcDt" placeholder="Doanh thu (Tr)" style="width:130px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);" />
+            <input type="number" id="calcK" placeholder="Hệ số K (vd: 1.5)" value="1" step="0.1" style="width:130px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);" />
+            <span id="calcOut" style="font-weight:800;font-size:14px;color:var(--dmx-blue);">= 0.00 Tr QĐ</span>
+          </div>
         </div>
-        <div class="sim-row">
-          <input type="text" id="todoInput" placeholder="Nhập việc cần làm (vd: Nhắn nhóm Push Sale OPPO lúc 15h)..." style="flex:1;" />
-          <button class="btn btn-primary" id="btnAddTodo">+ Thêm</button>
-        </div>
-        <div id="todoList"></div>
-      </div>
 
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🧮 Máy tính nhanh K-Factor &amp; Mục tiêu ngày</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📝 Ghi chú nhanh &amp; Chính sách bán hàng</div>
+            <span class="badge b-green" id="noteSavedBadge">Tự động lưu</span>
+          </div>
+          <textarea id="quickNotes" class="note-area" placeholder="Ghi chú chương trình khuyến mãi, mã giảm giá, lưu ý của quản lý trong ngày..."></textarea>
         </div>
-        <div class="sim-row">
-          <input type="number" id="calcDt" placeholder="Doanh thu (Tr)" style="width:130px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);" />
-          <input type="number" id="calcK" placeholder="Hệ số K (vd: 1.5)" value="1" step="0.1" style="width:130px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);" />
-          <span id="calcOut" style="font-weight:800;font-size:14px;color:var(--dmx-blue);">= 0.00 Tr QĐ</span>
-        </div>
-      </div>
+      </section>
 
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📝 Ghi chú nhanh &amp; Chính sách bán hàng</div>
-          <span class="badge b-green" id="noteSavedBadge">Tự động lưu</span>
+      <!-- TAB 4: LỊCH SỬ AUTO-SYNC -->
+      <section id="tab-history" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📈 Biểu đồ xu hướng 45 ngày (Tự động lưu mỗi ngày)</div>
+          </div>
+          <div class="chart-box">
+            <canvas id="historyChart"></canvas>
+          </div>
         </div>
-        <textarea id="quickNotes" class="note-area" placeholder="Ghi chú chương trình khuyến mãi, mã giảm giá, lưu ý của quản lý trong ngày..."></textarea>
-      </div>
-    </section>
-
-    <!-- TAB 4: LỊCH SỬ AUTO-SYNC -->
-    <section id="tab-history" class="tab-panel">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📈 Biểu đồ xu hướng 45 ngày (Tự động lưu mỗi ngày)</div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🗓️ Nhật ký đồng bộ theo ngày</div>
+          </div>
+          <div class="table-wrap">
+            <table id="historyTable">
+              <thead>
+                <tr>
+                  <th>Ngày</th>
+                  <th>DT QĐ Lũy kế</th>
+                  <th>Mục tiêu</th>
+                  <th>Dự kiến %</th>
+                  <th>Ngành &ge;100%</th>
+                  <th>Hạng NH</th>
+                  <th>% Trả chậm</th>
+                  <th>Hạng TC</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
-        <div class="chart-box">
-          <canvas id="historyChart"></canvas>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🗓️ Nhật ký đồng bộ theo ngày</div>
-        </div>
-        <div class="table-wrap">
-          <table id="historyTable">
-            <thead>
-              <tr>
-                <th>Ngày</th>
-                <th>DT QĐ Lũy kế</th>
-                <th>Mục tiêu</th>
-                <th>Dự kiến %</th>
-                <th>Ngành &ge;100%</th>
-                <th>Hạng NH</th>
-                <th>% Trả chậm</th>
-                <th>Hạng TC</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+      </section>
     </div><!-- END MODULE 1 -->
 
     <!-- MODULE 2: TRA CỨU NHANH -->
@@ -2694,6 +2356,7 @@
                 <input type="file" id="crmRestoreJsonInput" accept=".json,application/json" style="display:none;" />
               </label>
             </div>
+            <button class="btn btn-outline" id="btnRestoreLegacyInCrm" style="justify-content:center;color:var(--dmx-blue);border-color:var(--dmx-blue);">📥 Nạp lại 39 Khách Hàng Gốc</button>
           </div>
         </div>
       </section>
@@ -2768,7 +2431,7 @@
     <button class="bnav-btn" data-mod="profiles"><span class="bnav-ico">👥</span><span>Khách hàng</span></button>
   </nav>
 
-  <!-- Bottom Navigation Bars for S24 Ultra / Mobile -->
+  <!-- Legacy Bottom Navs -->
   <nav class="bottom-nav" id="bnav-sales" aria-label="Điều hướng Đổ Số">
     <button class="bnav-btn active" data-tab="personal"><span class="bnav-ico">👤</span><span>Cá nhân</span></button>
     <button class="bnav-btn" data-tab="store"><span class="bnav-ico">🏪</span><span>Siêu thị</span></button>
@@ -2791,6 +2454,10 @@
       <h2>⚙ Cài đặt Đồng bộ Google Apps Script</h2>
       <p>Dán đường dẫn <strong>Web App URL</strong> (kết thúc bằng <code>/exec</code>) sau khi bạn triển khai file <code>Code.gs</code> trên Google Apps Script để app tự động đồng bộ số mới mỗi ngày.</p>
       <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div style="margin-bottom:12px;padding-top:10px;border-top:1px dashed var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span style="font-size:12px;color:var(--muted);">Khôi phục danh sách 39 khách hàng mẫu gốc vào CRM:</span>
+        <button type="button" class="btn btn-outline" id="btnRestoreLegacyInSettings" style="font-size:12px;color:var(--dmx-blue);">📥 Nạp lại 39 Khách Hàng Gốc</button>
+      </div>
       <div class="modal-actions">
         <button class="btn btn-outline" id="btnCloseModal">Đóng</button>
         <button class="btn btn-primary" id="btnSaveSettings">Lưu &amp; Đồng bộ ngay</button>
@@ -3052,6 +2719,7 @@
 
     function showToast(msg) {
       const t = document.getElementById('toast');
+      if (!t) return;
       t.textContent = msg;
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2800);
@@ -3727,7 +3395,6 @@
       });
     }
 
-
     function initPsState() {
       const allCatNames = appData.store.categories.map(c => c.name);
       const allEmpIds = appData.employees.map(e => e.id);
@@ -4066,8 +3733,6 @@
       }
     }
 
-
-    // === PWA SERVICE WORKER & INSTALL PROMPT (S24 ULTRA STANDALONE APP) ===
     let deferredInstallPrompt = null;
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
     const installBtn = document.getElementById('btnInstallApp');
@@ -4100,37 +3765,13 @@
           deferredInstallPrompt = null;
           return;
         }
-        try {
-          const [mRes, iRes] = await Promise.all([
-            fetch('./manifest.json', { cache: 'no-store' }),
-            fetch('./icon-192.png', { cache: 'no-store' })
-          ]);
-          const hasSw = ('serviceWorker' in navigator) && !!(await navigator.serviceWorker.getRegistration('./'));
-          if (!mRes.ok || !iRes.ok || !hasSw) {
-            alert(
-              'Chưa đủ điều kiện cài App độc lập:\n' +
-              `- manifest.json: ${mRes.ok ? 'OK' : 'Thiếu (404)'}\n` +
-              `- icon-192.png: ${iRes.ok ? 'OK' : 'Thiếu (404)'}\n` +
-              `- Service Worker (sw.js): ${hasSw ? 'OK' : 'Chưa kích hoạt'}\n\n` +
-              'Hãy đảm bảo bạn đã tải đủ 5 file (index.html, manifest.json, sw.js, icon-192.png, icon-512.png) lên cùng thư mục GitHub Pages rồi tải lại trang.'
-            );
-          } else {
-            alert(
-              'Các file PWA đã sẵn sàng! Để cài thành App không thanh tìm kiếm trên S24 Ultra:\n' +
-              '1. Mở link bằng Chrome (không mở trong trình duyệt xem trước của Zalo/Messenger).\n' +
-              '2. Bấm dấu 3 chấm (⋮) góc trên phải Chrome -> chọn "Thêm vào màn hình chính" -> "Cài đặt" (Install app).'
-            );
-          }
-        } catch (err) {
-          alert('Hãy mở link GitHub Pages bằng trình duyệt Chrome, bấm dấu 3 chấm (⋮) -> Cài đặt ứng dụng / Thêm vào màn hình chính.');
-        }
+        showToast('Bấm dấu 3 chấm (⋮) góc trên phải Chrome -> Thêm vào màn hình chính / Cài đặt ứng dụng.');
       });
     }
     window.addEventListener('appinstalled', () => {
       if (installBtn) installBtn.style.display = 'none';
       showToast('Đã cài đặt Sổ Tay ĐMX thành công!');
     });
-
 
     function togglePinCat(catName) {
       if (pinnedCats.includes(catName)) pinnedCats = pinnedCats.filter(c => c !== catName);
@@ -4315,7 +3956,6 @@
       `).join('');
     }
 
-
     // === MODULE 2: TRA CỨU NHANH ===
     const LOOKUP_DATA = {"pvi": [{"min": 0, "max": 2000000, "label": "≤ 2 triệu", "price": "210K", "pmh": "100K", "final": "110K", "pmhText": "TẶNG PMH MUA BH 1 ĐỔI 1 TRỊ GIÁ 100K"}, {"min": 2000001, "max": 5000000, "label": "> 2 triệu - 5 triệu", "price": "270K", "pmh": "100K", "final": "170K", "pmhText": "TẶNG PMH MUA BH 1 ĐỔI 1 TRỊ GIÁ 100K"}, {"min": 5000001, "max": 10000000, "label": "> 5 triệu - 10 triệu", "price": "680K", "pmh": "200K", "final": "480K", "pmhText": "TẶNG PMH MUA BH 1 ĐỔI 1 TRỊ GIÁ 200K"}, {"min": 10000001, "max": 999999999, "label": "> 10 triệu", "price": "1.360K", "pmh": "400K", "final": "960K", "pmhText": "TẶNG PMH MUA BH 1 ĐỔI 1 TRỊ GIÁ 400K"}], "ce": {"cols1doi1": ["Tivi", "Máy lạnh", "Máy giặt, Máy sấy, Máy rửa chén", "Tủ lạnh, tủ mát, tủ đông", "Lọc nước âm tủ/trên bàn/ Lọc nước dạng tủ đứng", "Máy lọc tổng đầu nguồn", "Máy nước nóng lạnh", "Máy nước nóng"], "rows1doi1": [{"min": 0, "max": 5000000, "label": "0 - 5,000,000", "vals": ["200,000", "200,000", "400,000", "400,000", "280,000", "290,000", "280,000", "0-2tr: 90,000 | 2-4tr: 135,000 | 4-5tr: 205,000"]}, {"min": 5000001, "max": 10000000, "label": "5,000,001 - 10,000,000", "vals": ["525,000", "250,000", "400,000", "400,000", "350,000", "380,000", "380,000", "340,000"]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": ["875,000", "350,000", "700,000", "700,000", "580,000", "600,000", "710,000", "565,000"]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": ["1,225,000", "350,000", "700,000", "700,000", "740,000", "830,000", "910,000", "790,000"]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": ["1,575,000", "350,000", "1,350,000", "1,350,000", "1,010,000", "1,060,000", "1,250,000", "1,015,000"]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": ["1,925,000", "350,000", "1,350,000", "1,350,000", "1,260,000", "1,280,000", "1,550,000", "1,240,000"]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": ["2,450,000", "350,000", "1,350,000", "1,350,000", "1,610,000", "1,630,000", "1,970,000", "1,575,000"]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": ["3,150,000", "350,000", "1,350,000", "1,350,000", "2,050,000", "2,080,000", "2,520,000", "2,025,000"]}, {"min": 50000001, "max": 100000000, "label": "50,000,001 - 100,000,000", "vals": ["5,250,000", "350,000", "1,350,000", "1,350,000", "3,410,000", "3,430,000", "4,200,000", "3,375,000"]}, {"min": 100000001, "max": 150000000, "label": "100,000,001 - 150,000,000", "vals": ["-", "-", "-", "-", "5,660,000", "5,700,000", "6,980,000", "-"]}, {"min": 150000001, "max": 200000000, "label": "150,000,001 - 200,000,000", "vals": ["-", "-", "-", "-", "7,920,000", "7,960,000", "9,740,000", "-"]}, {"min": 200000001, "max": 250000000, "label": "200,000,001 - 250,000,000", "vals": ["-", "-", "-", "-", "10,200,000", "10,220,000", "12,530,000", "-"]}, {"min": 250000001, "max": 300000000, "label": "250,000,001 - 300,000,000", "vals": ["-", "-", "-", "-", "12,460,000", "12,480,000", "15,310,000", "-"]}], "groupsBhmr": ["Tivi", "Máy lạnh, Máy nước nóng", "Máy giặt, Máy sấy, Máy rửa chén", "Tủ lạnh, tủ mát, tủ đông", "Máy lọc nước, Máy nước nóng lạnh, Lọc nước dạng tủ đứng, Lọc nước âm tủ/trên bàn"], "rowsBhmr": [{"min": 0, "max": 5000000, "label": "0 - 5,000,000", "vals": [["280,000", "530,000", "745,000"], ["240,000", "460,000", "640,000"], ["270,000", "510,000", "715,000"], ["220,000", "420,000", "595,000"], ["250,000", "475,000", "465,000"]]}, {"min": 5000001, "max": 10000000, "label": "5,000,001 - 10,000,000", "vals": [["500,000", "950,000", "1,330,000"], ["420,000", "800,000", "1,125,000"], ["440,000", "850,000", "1,200,000"], ["390,000", "740,000", "1,040,000"], ["375,000", "712,500", "985,000"]]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": [["750,000", "1,450,000", "2,025,000"], ["640,000", "1,250,000", "1,755,000"], ["660,000", "1,250,000", "1,755,000"], ["600,000", "1,150,000", "1,610,000"], ["625,000", "1,187,500", "1,645,000"]]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": [["1,050,000", "2,000,000", "2,805,000"], ["920,000", "1,750,000", "2,455,000"], ["950,000", "1,800,000", "2,535,000"], ["880,000", "1,680,000", "2,360,000"], ["875,000", "1,662,500", "2,305,000"]]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": [["1,250,000", "2,380,000", "3,345,000"], ["1,150,000", "2,300,000", "3,225,000"], ["1,200,000", "2,300,000", "3,225,000"], ["1,100,000", "2,100,000", "2,945,000"], ["1,125,000", "2,137,500", "2,955,000"]]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": [["1,550,000", "2,950,000", "4,145,000"], ["1,300,000", "2,500,000", "3,520,000"], ["1,450,000", "2,750,000", "3,865,000"], ["1,200,000", "2,300,000", "3,225,000"], ["1,375,000", "2,612,500", "3,615,000"]]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": [["2,000,000", "3,800,000", "5,335,000"], ["1,650,000", "3,150,000", "4,415,000"], ["1,750,000", "3,350,000", "4,700,000"], ["1,550,000", "2,950,000", "4,145,000"], ["1,750,000", "3,325,000", "4,600,000"]]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": [["2,500,000", "4,750,000", "6,670,000"], ["2,100,000", "4,000,000", "5,620,000"], ["2,200,000", "4,200,000", "5,890,000"], ["2,000,000", "3,800,000", "5,335,000"], ["-", "-", "-"]]}, {"min": 50000001, "max": 100000000, "label": "50,000,001 - 100,000,000", "vals": [["4,300,000", "8,150,000", "11,430,000"], ["3,200,000", "6,100,000", "8,560,000"], ["3,300,000", "6,300,000", "8,830,000"], ["3,100,000", "5,900,000", "8,280,000"], ["-", "-", "-"]]}, {"min": 100000001, "max": 150000000, "label": "100,000,001 - 150,000,000", "vals": [["6,630,000", "12,500,000", "17,490,000"], ["-", "-", "-"], ["-", "-", "-"], ["4,250,000", "8,080,000", "11,180,000"], ["-", "-", "-"]]}, {"min": 150000001, "max": 200000000, "label": "150,000,001 - 200,000,000", "vals": [["9,280,000", "17,500,000", "24,480,000"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"]]}, {"min": 200000001, "max": 250000000, "label": "200,000,001 - 250,000,000", "vals": [["11,930,000", "22,500,000", "31,580,000"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"]]}, {"min": 250000001, "max": 300000000, "label": "250,000,001 - 300,000,000", "vals": [["15,330,000", "28,930,000", "40,740,000"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"]]}]}, "ict": {"cols": ["Điện thoại android", "Laptop (trừ hãng Apple)", "Tablet (trừ hãng Apple)", "iPhone", "MacBook", "iPad", "AppleWatch"], "rows1doi1": [{"min": 0, "max": 3000000, "label": "0 - 3,000,000", "vals": ["200,000", "180,000", "145,000", "700,000", "-", "-", "-"]}, {"min": 3000001, "max": 5000000, "label": "3,000,001 - 5,000,000", "vals": ["200,000", "300,000", "245,000", "700,000", "-", "-", "270,000"]}, {"min": 5000001, "max": 7000000, "label": "5,000,001 - 7,000,000", "vals": ["250,000", "420,000", "450,000", "700,000", "-", "360,000", "270,000"]}, {"min": 7000001, "max": 10000000, "label": "7,000,001 - 10,000,000", "vals": ["355,000", "600,000", "450,000", "700,000", "-", "360,000", "270,000"]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": ["495,000", "900,000", "720,000", "700,000", "-", "400,000", "270,000"]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": ["710,000", "1,200,000", "850,000", "700,000", "630,000", "400,000", "270,000"]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": ["945,000", "1,500,000", "1,165,000", "700,000", "630,000", "400,000", "270,000"]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": ["1,155,000", "1,800,000", "1,460,000", "700,000", "630,000", "400,000", "-"]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": ["1,470,000", "2,400,000", "1,700,000", "700,000", "630,000", "400,000", "-"]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": ["1,840,000", "3,000,000", "2,430,000", "700,000", "630,000", "400,000", "-"]}, {"min": 50000001, "max": 80000000, "label": "50,000,001 - 80,000,000", "vals": ["2,430,000", "4,800,000", "3,890,000", "700,000", "1,890,000", "400,000", "-"]}, {"min": 80000001, "max": 110000000, "label": "80,000,001 - 110,000,000", "vals": ["-", "-", "-", "-", "-", "-", "-"]}, {"min": -1, "max": -1, "label": "IP18 Pro/ Pro Max", "vals": ["-", "-", "-", "480,000", "-", "-", "-"]}], "rowsBhmr": [{"min": 0, "max": 3000000, "label": "0 - 3,000,000", "vals": ["90,000", "280,000", "80,000", "590,000", "-", "-", "-"]}, {"min": 3000001, "max": 5000000, "label": "3,000,001 - 5,000,000", "vals": ["300,000", "280,000", "245,000", "590,000", "-", "-", "405,000"]}, {"min": 5000001, "max": 7000000, "label": "5,000,001 - 7,000,000", "vals": ["550,000", "500,000", "450,000", "590,000", "-", "630,000", "405,000"]}, {"min": 7000001, "max": 10000000, "label": "7,000,001 - 10,000,000", "vals": ["550,000", "500,000", "450,000", "590,000", "-", "630,000", "405,000"]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": ["750,000", "700,000", "610,000", "590,000", "-", "675,000", "405,000"]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": ["1,050,000", "1,050,000", "855,000", "590,000", "990,000", "945,000", "405,000"]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": ["1,250,000", "1,250,000", "1,015,000", "590,000", "990,000", "1,125,000", "405,000"]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": ["1,550,000", "1,550,000", "1,260,000", "590,000", "990,000", "1,395,000", "-"]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": ["2,000,000", "1,900,000", "1,620,000", "590,000", "1,260,000", "1,800,000", "-"]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": ["2,500,000", "2,400,000", "2,025,000", "590,000", "1,260,000", "2,250,000", "-"]}, {"min": 50000001, "max": 80000000, "label": "50,000,001 - 80,000,000", "vals": ["3,565,000", "3,400,000", "4,320,000", "590,000", "1,800,000", "2,750,000", "-"]}, {"min": 80000001, "max": 110000000, "label": "80,000,001 - 110,000,000", "vals": ["-", "-", "-", "-", "-", "-", "-"]}, {"min": -1, "max": -1, "label": "IP18 Pro/ Pro Max", "vals": ["-", "-", "-", "575,000", "-", "-", "-"]}], "rowsRoivo": [{"min": 0, "max": 3000000, "label": "0 - 3,000,000", "vals": [["160,000", "260,000"], ["180,000", "295,000"], ["145,000", "240,000"], ["150,000", "270,000"], ["-", "-"], ["-", "-"], ["-", "-"]]}, {"min": 3000001, "max": 5000000, "label": "3,000,001 - 5,000,000", "vals": [["225,000", "380,000"], ["295,000", "495,000"], ["245,000", "295,000"], ["200,000", "350,000"], ["-", "-"], ["-", "-"], ["220,000", "390,000"]]}, {"min": 5000001, "max": 7000000, "label": "5,000,001 - 7,000,000", "vals": [["335,000", "555,000"], ["415,000", "690,000"], ["450,000", "620,000"], ["310,000", "530,000"], ["-", "-"], ["310,000", "560,000"], ["360,000", "600,000"]]}, {"min": 7000001, "max": 10000000, "label": "7,000,001 - 10,000,000", "vals": [["455,000", "760,000"], ["595,000", "990,000"], ["450,000", "620,000"], ["430,000", "770,000"], ["-", "-"], ["430,000", "780,000"], ["430,000", "805,000"]]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": [["660,000", "1,120,000"], ["890,000", "1,480,000"], ["610,000", "915,000"], ["640,000", "1,140,000"], ["-", "-"], ["755,000", "1,160,000"], ["595,000", "988,000"]]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": [["945,000", "1,640,000"], ["1,185,000", "1,950,000"], ["850,000", "1,280,000"], ["1,135,000", "1,775,000"], ["930,000", "1,755,000"], ["840,000", "1,540,000"], ["840,000", "1,580,000"]]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": [["1,120,000", "1,980,000"], ["1,340,000", "2,270,000"], ["1,015,000", "1,640,000"], ["1,150,000", "2,185,000"], ["1,305,000", "2,170,000"], ["1,070,000", "2,010,000"], ["1,070,000", "2,010,000"]]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": [["1,380,000", "2,365,000"], ["2,575,000", "2,930,000"], ["1,260,000", "2,005,000"], ["1,730,000", "2,560,000"], ["1,425,000", "2,700,000"], ["1,290,000", "2,430,000"], ["-", "-"]]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": [["1,970,000", "3,100,000"], ["2,725,000", "3,910,000"], ["1,620,000", "2,555,000"], ["2,085,000", "3,775,000"], ["1,845,000", "3,555,000"], ["1,670,000", "3,160,000"], ["-", "-"]]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": [["2,520,000", "4,620,000"], ["2,960,000", "4,885,000"], ["2,025,000", "3,280,000"], ["2,290,000", "4,420,000"], ["2,340,000", "4,445,000"], ["2,110,000", "4,010,000"], ["-", "-"]]}, {"min": 50000001, "max": 80000000, "label": "50,000,001 - 80,000,000", "vals": [["3,425,000", "4,965,000"], ["4,735,000", "7,895,000"], ["2,025,000", "4,740,000"], ["3,310,000", "6,315,000"], ["3,530,000", "5,970,000"], ["3,180,000", "6,050,000"], ["-", "-"]]}, {"min": 80000001, "max": 110000000, "label": "80,000,001 - 110,000,000", "vals": [["-", "-"], ["-", "-"], ["-", "-"], ["4,555,000", "8,685,000"], ["-", "-"], ["-", "-"], ["-", "-"]]}, {"min": -1, "max": -1, "label": "IP18 Pro/ Pro Max", "vals": [["-", "-"], ["-", "-"], ["-", "-"], ["-", "1,775,000"], ["-", "-"], ["-", "-"], ["-", "-"]]}, {"min": -2, "max": -2, "label": "IP Duo", "vals": [["-", "-"], ["-", "-"], ["-", "-"], ["-", "3,220,000"], ["-", "-"], ["-", "-"], ["-", "-"]]}]}, "thayloi": [{"brand": "Hòa Phát", "pkg": "Hòa Phát Gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (6 lõi)_MLN Hòa Phát Gói 1", "listPrice": "656,000", "discount": "10%", "finalPrice": "590,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát Gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (12 lõi)_MLN Hòa Phát Gói 1", "listPrice": "1,229,000", "discount": "15%", "finalPrice": "1,045,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát Gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (20 lõi)_MLN Hòa Phát Gói 1", "listPrice": "2,063,000", "discount": "20%", "finalPrice": "1,650,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát Gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (26 lõi)_MLN Hòa Phát Gói 1", "listPrice": "2,893,000", "discount": "25%", "finalPrice": "2,170,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát gói 2", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi thô thường)_MLN Hòa Phát gói 2", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát gói 2", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi thô thường)_MLN Hòa Phát gói 2", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát gói 2", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi thô thường)_MLN Hòa Phát gói 2", "listPrice": "1,338,000", "discount": "20%", "finalPrice": "1,070,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát gói 2", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi thô thường)_MLN Hòa Phát gói 2", "listPrice": "1,880,000", "discount": "25%", "finalPrice": "1,410,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi đúc", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Hòa Phát lõi đúc", "listPrice": "550,000", "discount": "10%", "finalPrice": "495,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi đúc", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Hòa Phát lõi đúc", "listPrice": "1,100,000", "discount": "15%", "finalPrice": "935,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi đúc", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Hòa Phát lõi đúc", "listPrice": "1,650,000", "discount": "20%", "finalPrice": "1,320,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi đúc", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Hòa Phát lõi đúc", "listPrice": "2,347,000", "discount": "25%", "finalPrice": "1,760,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi thường", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Hòa Phát lõi thường", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi thường", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Hòa Phát lõi thường", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi thường", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Hòa Phát lõi thường", "listPrice": "1,300,000", "discount": "20%", "finalPrice": "1,040,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi thường", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Hòa Phát lõi thường", "listPrice": "1,827,000", "discount": "25%", "finalPrice": "1,370,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (6 lõi)_MLN Kangaroo Gói 1", "listPrice": "744,000", "discount": "10%", "finalPrice": "670,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (12 lõi)_MLN Kangaroo Gói 1", "listPrice": "1,424,000", "discount": "15%", "finalPrice": "1,210,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (19 lõi)_MLN Kangaroo Gói 1", "listPrice": "2,225,000", "discount": "20%", "finalPrice": "1,780,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (25 lõi)_MLN Kangaroo Gói 1", "listPrice": "3,160,000", "discount": "25%", "finalPrice": "2,370,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 2", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi thô thường)_MLN Kangaroo Gói 2", "listPrice": "293,000", "discount": "10%", "finalPrice": "264,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 2", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi thô thường)_MLN Kangaroo Gói 2", "listPrice": "621,000", "discount": "15%", "finalPrice": "528,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 2", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi thô thường)_MLN Kangaroo Gói 2", "listPrice": "990,000", "discount": "20%", "finalPrice": "792,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 2", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi thô thường)_MLN Kangaroo Gói 2", "listPrice": "1,408,000", "discount": "25%", "finalPrice": "1,056,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi đúc", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Kangaroo lõi đúc", "listPrice": "550,000", "discount": "10%", "finalPrice": "495,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi đúc", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Kangaroo lõi đúc", "listPrice": "1,100,000", "discount": "15%", "finalPrice": "935,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi đúc", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (13 lõi)_MLN Kangaroo lõi đúc", "listPrice": "1,650,000", "discount": "20%", "finalPrice": "1,320,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi đúc", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (17 lõi)_MLN Kangaroo lõi đúc", "listPrice": "2,347,000", "discount": "25%", "finalPrice": "1,760,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi thường", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Kangaroo lõi thường", "listPrice": "433,000", "discount": "10%", "finalPrice": "390,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi thường", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Kangaroo lõi thường", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi thường", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (13 lõi)_MLN Kangaroo lõi thường", "listPrice": "1,300,000", "discount": "20%", "finalPrice": "1,040,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi thường", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (17 lõi)_MLN Kangaroo lõi thường", "listPrice": "1,853,000", "discount": "25%", "finalPrice": "1,390,000"}, {"brand": "Karofi", "pkg": "Karofi", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Karofi", "listPrice": "428,000", "discount": "10%", "finalPrice": "385,000"}, {"brand": "Karofi", "pkg": "Karofi", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Karofi", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Karofi", "pkg": "Karofi", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Karofi", "listPrice": "1,225,000", "discount": "20%", "finalPrice": "980,000"}, {"brand": "Karofi", "pkg": "Karofi", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Karofi", "listPrice": "1,747,000", "discount": "25%", "finalPrice": "1,310,000"}, {"brand": "Karofi", "pkg": "Karofi Gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Karofi Gói 1", "listPrice": "644,000", "discount": "10%", "finalPrice": "580,000"}, {"brand": "Karofi", "pkg": "Karofi Gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Karofi Gói 1", "listPrice": "1,259,000", "discount": "15%", "finalPrice": "1,070,000"}, {"brand": "Karofi", "pkg": "Karofi Gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Karofi Gói 1", "listPrice": "1,925,000", "discount": "20%", "finalPrice": "1,540,000"}, {"brand": "Karofi", "pkg": "Karofi Gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Karofi Gói 1", "listPrice": "2,733,000", "discount": "25%", "finalPrice": "2,050,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Korihome Gói 1", "listPrice": "511,000", "discount": "10%", "finalPrice": "460,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Korihome Gói 1", "listPrice": "1,000,000", "discount": "15%", "finalPrice": "850,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Korihome Gói 1", "listPrice": "1,525,000", "discount": "20%", "finalPrice": "1,220,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Korihome Gói 1", "listPrice": "2,160,000", "discount": "25%", "finalPrice": "1,620,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 2", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Korihome Gói 2", "listPrice": "667,000", "discount": "10%", "finalPrice": "600,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 2", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Korihome Gói 2", "listPrice": "1,306,000", "discount": "15%", "finalPrice": "1,110,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 2", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (12 lõi)_MLN Korihome Gói 2", "listPrice": "2,000,000", "discount": "20%", "finalPrice": "1,600,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 2", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (16 lõi)_MLN Korihome Gói 2", "listPrice": "2,840,000", "discount": "25%", "finalPrice": "2,130,000"}, {"brand": "Livotec", "pkg": "Livotec", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Livotec", "listPrice": "428,000", "discount": "10%", "finalPrice": "385,000"}, {"brand": "Livotec", "pkg": "Livotec", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Livotec", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Livotec", "pkg": "Livotec", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Livotec", "listPrice": "1,188,000", "discount": "20%", "finalPrice": "950,000"}, {"brand": "Livotec", "pkg": "Livotec", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Livotec", "listPrice": "1,687,000", "discount": "25%", "finalPrice": "1,265,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (6 lõi thô thường)_MLN Mutosi gói 1", "listPrice": "844,000", "discount": "10%", "finalPrice": "760,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (12 lõi thô thường)_MLN Mutosi gói 1", "listPrice": "1,588,000", "discount": "15%", "finalPrice": "1,350,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (20 lõi thô thường)_MLN Mutosi gói 1", "listPrice": "2,688,000", "discount": "20%", "finalPrice": "2,150,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (26 lõi thô thường)_MLN Mutosi gói 1", "listPrice": "3,760,000", "discount": "25%", "finalPrice": "2,820,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 2", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi gói 2", "listPrice": "544,000", "discount": "10%", "finalPrice": "490,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 2", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi gói 2", "listPrice": "1,000,000", "discount": "15%", "finalPrice": "850,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 2", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Mutosi gói 2", "listPrice": "1,788,000", "discount": "20%", "finalPrice": "1,430,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 2", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Mutosi gói 2", "listPrice": "2,480,000", "discount": "25%", "finalPrice": "1,860,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 3", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (2 lõi)_MLN Mutosi gói 3", "listPrice": "322,000", "discount": "10%", "finalPrice": "290,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 3", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi gói 3", "listPrice": "635,000", "discount": "15%", "finalPrice": "540,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 3", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (6 lõi)_MLN Mutosi gói 3", "listPrice": "963,000", "discount": "20%", "finalPrice": "770,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 3", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi gói 3", "listPrice": "1,360,000", "discount": "25%", "finalPrice": "1,020,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 4", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi thô thường)_MLN Mutosi gói 4", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 4", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi thô thường)_MLN Mutosi gói 4", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 4", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (10 lõi thô thường)_MLN Mutosi gói 4", "listPrice": "1,375,000", "discount": "20%", "finalPrice": "1,100,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 4", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (13 lõi thô thường)_MLN Mutosi gói 4", "listPrice": "1,933,000", "discount": "25%", "finalPrice": "1,450,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 5", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi gói 5", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 5", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi gói 5", "listPrice": "847,000", "discount": "15%", "finalPrice": "720,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 5", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Mutosi gói 5", "listPrice": "1,475,000", "discount": "20%", "finalPrice": "1,180,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 5", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Mutosi gói 5", "listPrice": "2,067,000", "discount": "25%", "finalPrice": "1,550,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi đúc", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi lõi đúc", "listPrice": "633,000", "discount": "10%", "finalPrice": "570,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi đúc", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi lõi đúc", "listPrice": "1,176,000", "discount": "15%", "finalPrice": "1,000,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi đúc", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Mutosi lõi đúc", "listPrice": "1,925,000", "discount": "20%", "finalPrice": "1,540,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi đúc", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Mutosi lõi đúc", "listPrice": "2,733,000", "discount": "25%", "finalPrice": "2,050,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi thường", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi lõi thường", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi thường", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi lõi thường", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi thường", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Mutosi lõi thường", "listPrice": "1,413,000", "discount": "20%", "finalPrice": "1,130,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi thường", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Mutosi lõi thường", "listPrice": "1,987,000", "discount": "25%", "finalPrice": "1,490,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Sunhouse gói 1", "listPrice": "428,000", "discount": "10%", "finalPrice": "385,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Sunhouse gói 1", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Sunhouse gói 1", "listPrice": "1,238,000", "discount": "20%", "finalPrice": "990,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Sunhouse gói 1", "listPrice": "1,760,000", "discount": "25%", "finalPrice": "1,320,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi đúc", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Sunhouse lõi đúc", "listPrice": "550,000", "discount": "10%", "finalPrice": "495,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi đúc", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Sunhouse lõi đúc", "listPrice": "1,100,000", "discount": "15%", "finalPrice": "935,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi đúc", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Sunhouse lõi đúc", "listPrice": "1,688,000", "discount": "20%", "finalPrice": "1,350,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi đúc", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Sunhouse lõi đúc", "listPrice": "2,360,000", "discount": "25%", "finalPrice": "1,770,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi thường", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Sunhouse lõi thường", "listPrice": "418,000", "discount": "10%", "finalPrice": "376,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi thường", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Sunhouse lõi thường", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi thường", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Sunhouse lõi thường", "listPrice": "1,400,000", "discount": "20%", "finalPrice": "1,120,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi thường", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Sunhouse lõi thường", "listPrice": "1,973,000", "discount": "25%", "finalPrice": "1,480,000"}, {"brand": "Toshiba", "pkg": "Toshiba", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (1 lõi)_MLN Toshiba", "listPrice": "306,000", "discount": "10%", "finalPrice": "275,000"}, {"brand": "Toshiba", "pkg": "Toshiba", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (2 lõi)_MLN Toshiba", "listPrice": "582,000", "discount": "15%", "finalPrice": "495,000"}, {"brand": "Toshiba", "pkg": "Toshiba", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (3 lõi)_MLN Toshiba", "listPrice": "825,000", "discount": "20%", "finalPrice": "660,000"}, {"brand": "Toshiba", "pkg": "Toshiba", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (4 lõi)_MLN Toshiba", "listPrice": "1,247,000", "discount": "25%", "finalPrice": "935,000"}, {"brand": "Toshiba", "pkg": "Toshiba gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Toshiba gói 1", "listPrice": "428,000", "discount": "10%", "finalPrice": "385,000"}, {"brand": "Toshiba", "pkg": "Toshiba gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Toshiba gói 1", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Toshiba", "pkg": "Toshiba gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Toshiba gói 1", "listPrice": "1,238,000", "discount": "20%", "finalPrice": "990,000"}, {"brand": "Toshiba", "pkg": "Toshiba gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Toshiba gói 1", "listPrice": "1,760,000", "discount": "25%", "finalPrice": "1,320,000"}]};
     const LS_PMH_KEY = 'dmx_pmh_list_v1';
@@ -4345,6 +3985,7 @@
       if (mod === 'care' || mod === 'profiles') renderCrmAll();
     }
     document.body.classList.add('mode-crm');
+
     function switchLookupTab(ltab) {
       if (!ltab) return;
       document.querySelectorAll('#lookupTabsBar .tab-btn, #bnav-lookup .bnav-btn').forEach(b => {
@@ -4373,7 +4014,6 @@
       document.querySelectorAll('#lookupTabsBar .tab-btn, #bnav-lookup .bnav-btn').forEach(b => b.addEventListener('click', () => switchLookupTab(b.dataset.ltab)));
       window.addEventListener('resize', () => switchModule(currentModule));
 
-      // BH Thợ ĐMX Segmented + Pills
       document.querySelectorAll('[data-bhview]').forEach(b => {
         b.addEventListener('click', () => {
           document.querySelectorAll('[data-bhview]').forEach(x => x.classList.remove('active'));
@@ -4416,7 +4056,6 @@
       renderBhProductPills();
       renderBhFullTables();
 
-      // BH PVI
       document.querySelectorAll('[data-pviview]').forEach(b => {
         b.addEventListener('click', () => {
           document.querySelectorAll('[data-pviview]').forEach(x => x.classList.remove('active'));
@@ -4437,7 +4076,6 @@
       renderPviFullTable();
       renderPviQuickResult();
 
-      // PMH
       document.getElementById('btnOpenPmhScanModal').addEventListener('click', openPmhScanModal);
       document.getElementById('btnClosePmhScanModal').addEventListener('click', () => document.getElementById('pmhScanModal').classList.remove('open'));
       document.getElementById('btnClosePmhScanX').addEventListener('click', () => document.getElementById('pmhScanModal').classList.remove('open'));
@@ -4470,7 +4108,6 @@
       document.getElementById('btnPmhAddManual').addEventListener('click', addPmhManual);
       renderPmhUI();
 
-      // QR
       document.getElementById('btnQrNewPage').addEventListener('click', createEmptyQrPage);
       document.getElementById('qrMultiInput').addEventListener('change', handleQrMultiUpload);
       document.getElementById('btnQrCloseModal').addEventListener('click', () => document.getElementById('qrViewModal').classList.remove('open'));
@@ -4481,7 +4118,6 @@
       document.getElementById('btnQrBatchSave').addEventListener('click', saveQrBatch);
       renderQrUI();
 
-      // Thay lõi lọc
       document.querySelectorAll('[data-tlview]').forEach(b => {
         b.addEventListener('click', () => {
           document.querySelectorAll('[data-tlview]').forEach(x => x.classList.remove('active'));
@@ -5202,56 +4838,16 @@
       try { await fetch(getGasUrl(), { method: 'POST', body: JSON.stringify({ action: 'savePmhList', pmhList: list }) }); } catch (e) {}
     }
 
-    // --- MÃ QR (SINGLE FOCUSED TAB VIEW) ---
+    // --- MÃ QR ---
     const DEFAULT_QR_PAGES = [
-      {
-        id: 'qr_def_sim400',
-        name: 'Sim Data 400K',
-        content: '🎉 SIM SIÊU ƯU ĐÃI\nTặng ngay PMH 400K khi mua gói Sim dài kỳ 12 tháng.\n📍 Quét QRCode trên App Quà Tặng VIP.',
-        img: ''
-      },
-      {
-        id: 'qr_def_nlmt',
-        name: 'Đèn NLMT',
-        content: '🎉 QUÉT MÃ QR TẶNG NGAY ĐẾN 200.000Đ\nÁp dụng cho Camera & Đèn Năng Lượng Mặt Trời.\n📍 Quét mã tại App Quà Tặng VIP trước khi thanh toán.',
-        img: ''
-      },
-      {
-        id: 'qr_def_locnuoc',
-        name: 'Thu Cũ Lọc Nước',
-        content: '🎉 BỎ CŨ LẤY MỚI MÁY LỌC NƯỚC\nGiảm thêm từ 1 - 3 Triệu.\n📍 Bắt wifi ST ĐMX → Mở App Quà Tặng VIP quét mã.',
-        img: ''
-      },
-      {
-        id: 'qr_def_noicom',
-        name: 'Thu Cũ Nồi Cơm',
-        content: '🎉 ĐỔI NỒI CŨ RƯỚC NỒI XỊN\nGiảm thêm 300K (Áp dụng model chỉ định).\n📍 Bắt wifi ĐMX → Quét mã QR trên App Quà Tặng VIP.',
-        img: ''
-      },
-      {
-        id: 'qr_def_maylanh',
-        name: 'Thu Cũ Máy Lạnh',
-        content: '🎉 THU CŨ ĐỔI MỚI MÁY LẠNH\nTài trợ thêm đến 1 - 2 Triệu + Miễn phí công lắp đặt.\n📍 Quét mã tại App Quà Tặng VIP trước khi lên đơn.',
-        img: ''
-      },
-      {
-        id: 'qr_def_tulanh_mg',
-        name: 'Thu Cũ Tủ Lạnh / MG',
-        content: '🎉 ĐỔI CŨ LẤY MỚI TỦ LẠNH & MÁY GIẶT\nTrợ giá thêm 500K - 1.5 Triệu khi đổi máy cũ.\n📍 Mở App Quà Tặng VIP quét QR tại quầy.',
-        img: ''
-      },
-      {
-        id: 'qr_def_giadung',
-        name: 'QR Gia Dụng / Bếp',
-        content: '🎉 ƯU ĐÃI GIA DỤNG & BẾP ĐIỆN\nQuét mã nhận PMH giảm thêm 100K - 300K.\n📍 Bắt wifi ĐMX → Quét trên App Quà Tặng VIP.',
-        img: ''
-      },
-      {
-        id: 'qr_def_tracham0',
-        name: 'QR Trả Chậm 0%',
-        content: '🎉 ƯU ĐÃI TRẢ CHẬM 0% LÃI SUẤT\nQuét mã kiểm tra hạn mức Home Credit / Ví trả sau / Thẻ tín dụng.\n📍 Quét QR trực tiếp trên điện thoại khách.',
-        img: ''
-      }
+      { id: 'qr_def_sim400', name: 'Sim Data 400K', content: '🎉 SIM SIÊU ƯU ĐÃI\nTặng ngay PMH 400K khi mua gói Sim dài kỳ 12 tháng.\n📍 Quét QRCode trên App Quà Tặng VIP.', img: '' },
+      { id: 'qr_def_nlmt', name: 'Đèn NLMT', content: '🎉 QUÉT MÃ QR TẶNG NGAY ĐẾN 200.000Đ\nÁp dụng cho Camera & Đèn Năng Lượng Mặt Trời.\n📍 Quét mã tại App Quà Tặng VIP trước khi thanh toán.', img: '' },
+      { id: 'qr_def_locnuoc', name: 'Thu Cũ Lọc Nước', content: '🎉 BỎ CŨ LẤY MỚI MÁY LỌC NƯỚC\nGiảm thêm từ 1 - 3 Triệu.\n📍 Bắt wifi ST ĐMX → Mở App Quà Tặng VIP quét mã.', img: '' },
+      { id: 'qr_def_noicom', name: 'Thu Cũ Nồi Cơm', content: '🎉 ĐỔI NỒI CŨ RƯỚC NỒI XỊN\nGiảm thêm 300K (Áp dụng model chỉ định).\n📍 Bắt wifi ĐMX → Quét mã QR trên App Quà Tặng VIP.', img: '' },
+      { id: 'qr_def_maylanh', name: 'Thu Cũ Máy Lạnh', content: '🎉 THU CŨ ĐỔI MỚI MÁY LẠNH\nTài trợ thêm đến 1 - 2 Triệu + Miễn phí công lắp đặt.\n📍 Quét mã tại App Quà Tặng VIP trước khi lên đơn.', img: '' },
+      { id: 'qr_def_tulanh_mg', name: 'Thu Cũ Tủ Lạnh / MG', content: '🎉 ĐỔI CŨ LẤY MỚI TỦ LẠNH & MÁY GIẶT\nTrợ giá thêm 500K - 1.5 Triệu khi đổi máy cũ.\n📍 Mở App Quà Tặng VIP quét QR tại quầy.', img: '' },
+      { id: 'qr_def_giadung', name: 'QR Gia Dụng / Bếp', content: '🎉 ƯU ĐÃI GIA DỤNG & BẾP ĐIỆN\nQuét mã nhận PMH giảm thêm 100K - 300K.\n📍 Bắt wifi ĐMX → Quét trên App Quà Tặng VIP.', img: '' },
+      { id: 'qr_def_tracham0', name: 'QR Trả Chậm 0%', content: '🎉 ƯU ĐÃI TRẢ CHẬM 0% LÃI SUẤT\nQuét mã kiểm tra hạn mức Home Credit / Ví trả sau / Thẻ tín dụng.\n📍 Quét QR trực tiếp trên điện thoại khách.', img: '' }
     ];
     function getQrPages() {
       let pages = [];
@@ -5399,7 +4995,7 @@
       showToast('Đã lưu ' + pendingQrBatch.length + ' mã QR!');
     }
 
-    // --- THAY LÕI LỌC (2-TIER PILLS + 2x2 CARDS) ---
+    // --- THAY LÕI LỌC ---
     function renderThayLoiQuick() {
       const brands = [...new Set(LOOKUP_DATA.thayloi.map(x => x.brand))];
       if (!brands.includes(activeTlBrand)) activeTlBrand = brands[0];
@@ -5463,19 +5059,37 @@
     };
 
     const CRM_DEFAULT_POLICIES = {
-      newStd: `Dạ em chào {salutation} {name}, em là nhân viên tư vấn tại Điện Máy Xanh đã hỗ trợ đơn hàng {products} cho mình ạ. Em xin gửi thông tin bảo hành để {salutation} yên tâm sử dụng:\n- 30 ngày đầu: 1 đổi 1 tận nhà nếu có lỗi kỹ thuật từ nhà sản xuất (giữ giúp em thùng/phụ kiện đi kèm).\n- Từ ngày 31 trở đi: Hỗ trợ gửi hãng bảo hành chính hãng miễn phí đến hết hạn {warrantyDates}.\n- Đổi trả theo nhu cầu (không lỗi): Thu phí 20% tháng đầu (+10% mỗi tháng tiếp theo).\nCần hỗ trợ kỹ thuật hay hướng dẫn sử dụng {salutation} cứ nhắn trực tiếp cho em nhé!`,
-      special1to1: `Dạ em chào {salutation} {name}, em gửi thông tin bảo hành đặc quyền cho sản phẩm {products} mình vừa mua tại Điện Máy Xanh ạ:\n- Áp dụng chế độ BẢO HÀNH 1 ĐỔI 1 suốt thời hạn bảo hành ({warrantyDates}) nếu phát sinh lỗi kỹ thuật từ nhà sản xuất.\nCần hỗ trợ gì {salutation} cứ nhắn em ngay nhé!`,
-      usedDisplay: `Dạ em chào {salutation} {name}, em xin gửi chính sách bảo hành cho sản phẩm hàng trưng bày / đã sử dụng ({products}) mình vừa chọn tại Điện Máy Xanh:\n- 7 ngày đầu tiên: Lỗi kỹ thuật NSX hoàn tiền 100% hoặc đổi sang sản phẩm khác.\n- Từ ngày 8 đến ngày 30: Gửi hãng bảo hành miễn phí, hoặc trả hàng theo nhu cầu phí 10%.\n- Sau 30 ngày: Bảo hành chính hãng theo thời hạn còn lại trên hệ thống ({warrantyDates}).\nCần hỗ trợ gì {salutation} cứ nhắn trực tiếp cho em ạ!`
+      newStd: `Dạ em chào {salutation} {name}, em là nhân viên tư vấn tại Điện Máy Xanh đã hỗ trợ đơn hàng {products} cho mình ạ. Em xin gửi thông tin bảo hành để {salutation} yên tâm sử dụng:
+- 30 ngày đầu: 1 đổi 1 tận nhà nếu có lỗi kỹ thuật từ nhà sản xuất (giữ giúp em thùng/phụ kiện đi kèm).
+- Từ ngày 31 trở đi: Hỗ trợ gửi hãng bảo hành chính hãng miễn phí đến hết hạn {warrantyDates}.
+- Đổi trả theo nhu cầu (không lỗi): Thu phí 20% tháng đầu (+10% mỗi tháng tiếp theo).
+Cần hỗ trợ kỹ thuật hay hướng dẫn sử dụng {salutation} cứ nhắn trực tiếp cho em nhé!`,
+
+      special1to1: `Dạ em chào {salutation} {name}, em gửi thông tin bảo hành đặc quyền cho sản phẩm {products} mình vừa mua tại Điện Máy Xanh ạ:
+- Áp dụng chế độ BẢO HÀNH 1 ĐỔI 1 suốt thời hạn bảo hành ({warrantyDates}) nếu phát sinh lỗi kỹ thuật từ nhà sản xuất.
+Cần hỗ trợ gì {salutation} cứ nhắn em ngay nhé!`,
+
+      usedDisplay: `Dạ em chào {salutation} {name}, em xin gửi chính sách bảo hành cho sản phẩm hàng trưng bày / đã sử dụng ({products}) mình vừa chọn tại Điện Máy Xanh:
+- 7 ngày đầu tiên: Lỗi kỹ thuật NSX hoàn tiền 100% hoặc đổi sang sản phẩm khác.
+- Từ ngày 8 đến ngày 30: Gửi hãng bảo hành miễn phí, hoặc trả hàng theo nhu cầu phí 10%.
+- Sau 30 ngày: Bảo hành chính hãng theo thời hạn còn lại trên hệ thống ({warrantyDates}).
+Cần hỗ trợ gì {salutation} cứ nhắn trực tiếp cho em ạ!`
     };
 
     const CRM_EXTRA_SCRIPTS = {
       day7: `Dạ em chào {salutation} {name}, em bên Điện Máy Xanh hỏi thăm mình dùng {products} sau 1 tuần thấy máy chạy êm và ổn định chưa ạ? Nếu cần em hướng dẫn thêm tính năng gì {salutation} cứ nhắn em hỗ trợ ngay nhé!`,
       cleanAc: `Dạ em chào {salutation} {name}, máy lạnh {products} nhà mình đã sử dụng được {cycle} rồi ạ. Định kỳ 6 tháng mình nên vệ sinh lưới lọc & dàn lạnh để máy làm lạnh sâu, tiết kiệm điện và bền máy hơn. Hiện ĐMX đang có gói vệ sinh + kiểm tra gas chuẩn hãng chỉ 320K, {salutation} có muốn em đặt lịch thợ qua kiểm tra giúp mình không ạ?`,
-      filterWater: `Dạ em chào {salutation} {name}, máy lọc nước {products} nhà mình đã đến kỳ kiểm tra thay lõi định kỳ {cycle} để đảm bảo nguồn nước tinh khiết nhất cho gia đình ạ. Hiện ĐMX đang ưu đãi giảm đến 25% gói bảo dưỡng thay lõi chính hãng tận nhà (thay lõi thô 1-2-3), {salutation} để em đặt lịch kỹ thuật qua kiểm tra miễn phí nhé!`,
+      filterWater: `Dạ em chào {salutation} {name}, máy lọc nước {products} nhà mình đã đến kỳ kiểm tra thay lõi định kỳ {cycle} để đảm bảo nguồn nước tinh khiết nhất cho gia đình ạ. Hiện ĐMX đang ưu đãi giảm đến 25% gói bảo dưỡng thay lõi chính hãng tận nhà, {salutation} để em đặt lịch kỹ thuật qua kiểm tra miễn phí nhé!`,
       periodicOther: `Dạ em chào {salutation} {name}, sản phẩm {products} nhà mình đã dùng được {cycle}. Trong quá trình sử dụng nếu cần vệ sinh, bảo dưỡng hoặc tư vấn thêm {salutation} cứ nhắn em hỗ trợ nhé!`,
       expSoon: `Dạ em chào {salutation} {name}, sản phẩm {products} nhà mình sắp hết hạn bảo hành chính hãng vào ngày {warrantyEnd}. Trước khi hết hạn BH, nếu {salutation} thấy máy có dấu hiệu hoạt động chưa êm thì báo em ngay để em đặt lịch kỹ thuật kiểm tra miễn phí kịp thời cho mình nhé!`,
       expired: `Dạ em chào {salutation} {name}, sản phẩm {products} nhà mình vừa hết hạn bảo hành hãng ngày {warrantyEnd}. Sau thời gian này nếu cần sửa chữa hoặc bảo dưỡng định kỳ, Điện Máy Xanh vẫn luôn có đội ngũ Thợ ĐMX hỗ trợ tận nhà với chi phí ưu đãi ạ!`
     };
+
+    const CRM_SPECIAL_1TO1_KW = [
+      'den nang luong', 'nlmt', 'phu kien', 'sac du phong', 'tai nghe',
+      'adapter', 'cu sac', 'cap sac', 'loa bluetooth', 'loa vi tinh',
+      'loa mini', 'the nho', 'chuot', 'ban phim'
+    ];
 
     let crmCustomers = [];
     let crmOrders = [];
@@ -5492,7 +5106,8 @@
 
     const crmTodayIso = () => {
       const d = new Date();
-      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      const tz = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+      return tz.toISOString().slice(0, 10);
     };
     const crmAddDays = (iso, days) => {
       if (!iso || !iso.includes('-')) return '';
@@ -5513,19 +5128,87 @@
       const [y, m, d] = iso.split('-');
       return `${d}/${m}/${y}`;
     };
+    const crmSalutation = (c) => (c?.salutation === 'Khác' && c?.customSalutation) ? c.customSalutation.trim() : (c?.salutation || 'Anh/Chị');
     const crmCleanPhone = (p) => String(p || '').replace(/[^\d+]/g, '');
-    const crmSalutation = (c) => (c.salutation === 'Khác' && c.customSalutation) ? c.customSalutation.trim() : (c.salutation || 'Anh/Chị');
     const crmFill = (tpl, vars) => {
       let s = String(tpl || '');
       Object.keys(vars).forEach(k => { s = s.split(`{${k}}`).join(vars[k] ?? ''); });
       return s;
     };
 
-    const CRM_SPECIAL_1TO1_KW = [
-      'den nang luong', 'nlmt', 'phu kien', 'sac du phong', 'tai nghe',
-      'adapter', 'cu sac', 'cap sac', 'loa bluetooth', 'loa vi tinh',
-      'loa mini', 'the nho', 'chuot', 'ban phim'
+    async function persistCrmState() {
+      try {
+        localStorage.setItem(CRM_KEYS.policies, JSON.stringify(crmPolicies));
+        localStorage.setItem(CRM_KEYS.completed, JSON.stringify(crmCompletedTasks));
+        if (window.localforage) {
+          await Promise.all([
+            localforage.setItem(CRM_KEYS.customers, crmCustomers),
+            localforage.setItem(CRM_KEYS.orders, crmOrders),
+            localforage.setItem(CRM_KEYS.catalog, crmCatalog),
+            localforage.setItem(CRM_KEYS.contacts, crmContacts)
+          ]);
+        }
+      } catch (e) {
+        console.warn('Persist CRM warning:', e);
+      }
+      updateCrmBadges();
+    }
+
+    function updateCrmBadges() {
+      const tStr = crmTodayIso();
+      const tasks = generateCareTasks(crmCustomers, crmOrders, tStr, crmPolicies);
+      const done = crmCompletedTasks[tStr] || [];
+      const pendingCount = tasks.filter(t => !done.includes(t.taskId)).length;
+      ['crmTopCareBadge', 'crmBotCareBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = pendingCount;
+        el.style.display = pendingCount > 0 ? 'inline-block' : 'none';
+      });
+    }
+
+    const LEGACY_CUSTOMER_DATA = [
+      { name: "Nguyễn thanh Cao", title: "Anh", phone: "0325745789", address: "Nữ Dân Công", orders: [{ group: "Iphone 17 promax 36tr990", pur: "2026-04-22", war: "2027-04-25" }, { group: "Phụ kiện Camera", pur: "2026-07-17", war: "2027-07-16" }] },
+      { name: "Trần Thị Hoàng Hoanh", title: "Chị", phone: "0786333108", address: "C5/6 tổ 7 Nữ Dân Công", orders: [{ group: "Máy lạnh Aqua 1hp 8tr290", pur: "2026-07-18", war: "2028-07-17" }] },
+      { name: "Hải", title: "Anh", phone: "0376383555", address: "Mua ở st", orders: [{ group: "Đồng hồ thông minh oppo x1( 2 cái) 7tr580", pur: "2026-07-18", war: "2027-07-18" }, { group: "Điện thoại Reno15 pro 5g 12-256gb nâu 18tr890", pur: "2026-07-18", war: "2027-07-18" }] },
+      { name: "Trung", title: "Anh", phone: "0372475947", address: "B3/87t Lấp 10", orders: [{ group: "Máy giặt panasonic 8.2kg 5tr440", pur: "2026-07-19", war: "2028-07-18" }, { group: "Bếp điện đôi comfee 4tr851", pur: "2026-07-19", war: "2028-07-19" }, { group: "Tivi TCL 55 inch 6tr390", pur: "2026-07-19", war: "2028-08-09" }, { group: "Máy lạnh 2HP SUNHOUSE 12tr790", pur: "2026-07-19", war: "2028-07-19" }] },
+      { name: "Cường", title: "Anh", phone: "0326495066", address: "E13/20B ấp 4?, Phạm Văn Sáng", orders: [{ group: "Máy lạnh Daikin 2hp 18tr990", pur: "2026-07-21", war: "2028-07-20" }] },
+      { name: "Trinh", title: "Chị", phone: "0365032025", address: "F1/14A, ấp 14(thới hòa)", orders: [{ group: "Máy giặt panasonic 9kg 7tr590", pur: "2026-07-21", war: "2028-07-20" }] },
+      { name: "Dia", title: "Anh", phone: "0348870797", address: "Mua ở siêu thị", orders: [{ group: "Điện thoại vivo Y11d 6-128 7tr290", pur: "2026-07-21", war: "2027-07-21" }] },
+      { name: "Hạnh", title: "Chị", phone: "0903708439", address: "Mua tại st", orders: [{ group: "Quạt kangaroo 590k", pur: "2026-07-21", war: "2027-07-21" }] },
+      { name: "Huy", title: "Anh", phone: "0865922245", address: "Nguyễn thị sưa", orders: [{ group: "Điện thoại vivo y31d 7tr680", pur: "2026-07-19", war: "2027-07-19" }, { group: "Đèn năng lượng mặt trời 250k", pur: "2026-07-19", war: "2028-07-18" }, { group: "Phụ kiện sạc dự phòng", pur: "2026-07-19", war: "2027-07-19" }] },
+      { name: "Thủy", title: "Chị", phone: "0979256269", address: "Lại st", orders: [{ group: "3 lốc vi sóng samsung 4tr170(đã cọc 170k)", pur: "2026-07-27", war: "2028-08-05" }, { group: "Máy nước nóng winstar 3tr410", pur: "2026-07-25", war: "2028-08-04" }, { group: "Máy giặt Toshiba 10kg 5tr490", pur: "2026-07-25", war: "2028-08-05" }] },
+      { name: "Thơ", title: "Cô", phone: "0908425529", address: "Đồng nai", orders: [{ group: "Máy lạnh LG 1HP 9tr990", pur: "2026-07-25", war: "2028-08-15" }] },
+      { name: "Vũ", title: "Chị", phone: "0973285291", address: "Lấy tại siêu thị", orders: [{ group: "Nồi chiên không dầu sunhouse", pur: "2026-07-24", war: "2027-08-04", exVal: "1", exUnit: "years" }] },
+      { name: "Mai", title: "Chị", phone: "0909000408", address: "Ở cho nũ dân công hẻm trại hòm ngọc vân", orders: [{ group: "Máy lạnh LG 10tr390", pur: "2026-07-24", war: "2028-08-05" }] },
+      { name: "Tuyên", title: "Chị", phone: "0938072551", address: "Lấy tại siêu thị", orders: [{ group: "Điện thoại A23 5g", pur: "2026-07-24", war: "2027-08-05" }] },
+      { name: "Thêm", title: "Anh", phone: "0976555804", address: "Mua tại siêu thị", orders: [{ group: "Phụ kiện loa mini 790k", pur: "2026-07-23", war: "2027-08-02" }] },
+      { name: "Hồng", title: "Chị", phone: "0396427845", address: "Thới Hòa", orders: [{ group: "Máy lạnh nagakawa 1.5hp 11tr990", pur: "2026-07-23", war: "2028-08-03", exVal: "1", exUnit: "years" }, { group: "Phụ kiện camera", pur: "2026-07-23", war: "2027-07-22" }] },
+      { name: "Như", title: "Cô", phone: "0388863577", address: "Phạm văn sáng", orders: [{ group: "Máy ép chậm sunhouse 1tr690", pur: "2026-07-27", war: "2027-07-27" }, { group: "Tivi 55 inch samsung 15tr390", pur: "2026-07-27", war: "2028-07-26" }] },
+      { name: "Hải", title: "Anh", phone: "0903777443", address: "Lê thị dung", orders: [{ group: "Máy lạnh casper 1hp", pur: "2026-08-04", war: "2029-08-03", exVal: "1", exUnit: "years" }, { group: "Máy lạnh Casper 1hp", pur: "2026-07-29", war: "2029-07-28", exVal: "1", exUnit: "years" }] },
+      { name: "Khoa", title: "Chị", phone: "0989162153", address: "C5/8e Tổ 7 Ấp 16, Nữ Dân Công", orders: [{ group: "Loa sumico 250w 8tr5", pur: "2026-08-03", war: "2027-08-03" }] },
+      { name: "Trình", title: "Anh", phone: "0967890491", address: "60 Nguyễn Thị Lắng", orders: [{ group: "Máy giặt Aqua 9.5kg 6tr990", pur: "2026-07-28", war: "2028-07-27" }] },
+      { name: "Huynh", title: "Anh", phone: "0975222483", address: "141 Nguyễn thị lẽ", orders: [{ group: "Tivi samsung 55 inch 13tr890", pur: "2026-07-27", war: "2028-07-26" }, { group: "Máy lạnh lg 1hp", pur: "2026-07-27", war: "2028-07-26", exVal: "1", exUnit: "years" }] },
+      { name: "Phương", title: "Anh", phone: "0931400603", address: "C6/7A Nguyễn Thị Sưa", orders: [{ group: "Máy lọc nước sunhouse 6tr690", pur: "2026-07-31", war: "2028-07-30" }, { group: "Điện Thoại Oppo A6 8-128 8tr990", pur: "2026-07-31", war: "2027-07-31" }] },
+      { name: "Phát", title: "Anh", phone: "0966300079", address: "Hẻm 17 Lê Thị Dung", orders: [{ group: "Tivi Trưng bày bỏ mẫu hisense 40 inch", pur: "2026-08-14", war: "2028-08-13", cond: "display" }, { group: "Máy lạnh casper 1.5hp 6tr291", pur: "2026-07-30", war: "2028-07-29" }, { group: "2 Máy lạnh Nagakawa 1hp", pur: "2026-07-30", war: "2028-07-29", exVal: "1", exUnit: "years" }, { group: "Máy hút mùi sunhouse 2tr151", pur: "2026-07-30", war: "2028-07-29" }, { group: "Máy giặt toshiba 10kg", pur: "2026-07-30", war: "2028-07-29" }] },
+      { name: "Thắm", title: "Chị", phone: "0938057041", address: "Lấy tại siêu thị", orders: [{ group: "Đồng hồ trẻ em", pur: "2026-07-30", war: "2027-01-29", exVal: "6", exUnit: "months" }, { group: "Phụ kiện Thẻ nhớ 64gb", pur: "2026-07-30", war: "2027-07-30" }] },
+      { name: "Huệ", title: "Cô", phone: "0933412389", address: "Nữ Dân Công", orders: [{ group: "Bình đun siêu tốc sunhouse 430k", pur: "2026-07-30", war: "2027-07-30" }, { group: "Máy lọc nước", pur: "2026-07-30", war: "2028-07-29", exVal: "1", exUnit: "years" }] },
+      { name: "Vy", title: "Anh", phone: "0901108908", address: "Lấy tại siêu thị", orders: [{ group: "Điện thoại realme 4tr990", pur: "2026-08-03", war: "2027-08-02" }] },
+      { name: "Hà", title: "Chị", phone: "0349381657", address: "Thới Hòa", orders: [{ group: "Máy giặt Aqua", pur: "2026-08-02", war: "2028-08-01" }] },
+      { name: "Vũ", title: "Anh", phone: "0987156906", address: "Hẻm vú bò thới hòa", orders: [{ group: "Tủ lạnh toshiba 189 lit", pur: "2026-08-02", war: "2028-08-01" }] },
+      { name: "Phố", title: "Chị", phone: "0903670036", address: "Kênh trung ương", orders: [{ group: "Tham khảo máy rửa chén", pur: "2026-08-01", war: "2026-08-08" }] },
+      { name: "Thức", title: "Anh", phone: "0906797405", address: "Chợ Thới Hòa", orders: [{ group: "Đèn năng lượng mặt trời sl27 30 315k", pur: "2026-08-01", war: "2028-07-31" }, { group: "Phụ kiện adapter baseus", pur: "2026-08-01", war: "2027-07-31" }, { group: "Máy giặt toshiba 10kg", pur: "2026-08-01", war: "2028-07-30" }] },
+      { name: "Bin", title: "Anh", phone: "0787699926", address: "111 tân thới hiệp 21 quận 12", orders: [{ group: "Máy sấy electrolux", pur: "2026-08-04", war: "2028-08-03", cond: "display" }] },
+      { name: "Công", title: "Anh", phone: "0369850832", address: "Bún bò vĩ dạ, Nữ dân công", orders: [{ group: "Máy lạnh casper 1hp", pur: "2026-08-04", war: "2030-08-03", exVal: "1", exUnit: "years" }] },
+      { name: "Sương", title: "Chị", phone: "0333687005", address: "Lấy tại siêu thị", orders: [{ group: "Nồi cơm panasonic 1tr210", pur: "2026-08-04", war: "2027-08-03" }] },
+      { name: "Hạnh", title: "Anh", phone: "0987477473", address: "Liên ấp 234", orders: [{ group: "Robot hút bụi", pur: "2026-08-03", war: "2028-08-02" }, { group: "Tủ lạnh hitachi 11tr490", pur: "2026-08-03", war: "2028-08-02" }] },
+      { name: "Tuyền", title: "Chị", phone: "0923308702", address: "Thới Hòa", orders: [{ group: "Nồi cơm sunhouse", pur: "2026-08-03", war: "2027-08-02", exVal: "1", exUnit: "years" }, { group: "Máy tạo độ ẩm", pur: "2026-08-03", war: "2027-08-02" }] },
+      { name: "Tới", title: "Anh", phone: "0978632418", address: "Nữ dân công", orders: [{ group: "Màn hình máy tính 24.5 inch", pur: "2026-08-08", war: "2028-08-07" }] },
+      { name: "Thuận", title: "Chị", phone: "0789736809", address: "Ấp 3a tổ 10", orders: [{ group: "Phụ kiện camera ngoài trời", pur: "2026-08-09", war: "2027-08-09" }, { group: "Phụ kiện Camera trong nhà", pur: "2026-08-09", war: "2027-08-09" }] },
+      { name: "Linh", title: "Chị", phone: "0968635767", address: "C19/13b tổ 13 15 ấp 3 đường sư đoàn 9", orders: [{ group: "Máy lọc nước karofi x-68", pur: "2026-08-08", war: "2028-08-07" }, { group: "Máy lạnh Toshiba 1.5hp", pur: "2026-08-18", war: "2028-08-17" }] },
+      { name: "Công", title: "Anh", phone: "0799329913", address: "Nữ dân công", orders: [{ group: "Máy lạnh Nagakawa 6tr090", pur: "2026-08-05", war: "2028-08-04" }] }
     ];
+
     function crmClassifyPolicy(ord) {
       if (ord.productCondition === 'display') return 'usedDisplay';
       const n = normViPmh(ord.productGroup);
@@ -5540,6 +5223,7 @@
     }
 
     function generateCareTasks(customersList, ordersList, targetDateIso, policiesObj) {
+      const pol = policiesObj || CRM_DEFAULT_POLICIES;
       const custMap = {};
       (customersList || []).forEach(c => { if (!c.deletedAt) custMap[c.id] = c; });
       const activeOrds = (ordersList || []).filter(o => !o.deletedAt && custMap[o.customerId]);
@@ -5634,34 +5318,41 @@
         }
       });
 
+      // Xử lý gộp đơn +1 ngày: Gửi CSBH
       Object.values(day1Groups).forEach(grp => {
         const { customer, baseDate, items } = grp;
         const sal = crmSalutation(customer);
-        const prodList = items.length > 1
-          ? items.map((it, idx) => `${idx + 1}. ${it.productGroup}`).join('; ')
+        const prodListText = items.length > 1
+          ? items.map((it, i) => `${i + 1}. ${it.productGroup}`).join('; ')
           : items[0].productGroup;
-        const wDates = items.map(it => it.warrantyEndDate ? `${it.productGroup}: ${crmFmtDate(it.warrantyEndDate)}` : '').filter(Boolean).join(', ') || 'theo hóa đơn điện tử';
-        const pKeys = [...new Set(items.map(it => crmClassifyPolicy(it)))];
+        const warrantyDatesText = items
+          .map(it => (it.warrantyEndDate ? `${it.productGroup}: ${crmFmtDate(it.warrantyEndDate)}` : ''))
+          .filter(Boolean)
+          .join(', ') || 'theo hóa đơn điện tử';
+
+        const policyTypes = [...new Set(items.map(it => crmClassifyPolicy(it)))];
         let msg = '';
-        if (pKeys.length === 1) {
-          msg = crmFill(policiesObj[pKeys[0]] || CRM_DEFAULT_POLICIES[pKeys[0]], {
+        if (policyTypes.length === 1) {
+          msg = crmFill(pol[policyTypes[0]] || CRM_DEFAULT_POLICIES[policyTypes[0]], {
             salutation: sal,
             name: customer.name,
-            products: prodList,
-            warrantyDates: wDates
+            products: prodListText,
+            warrantyDates: warrantyDatesText
           });
         } else {
-          const lines = items.map((it, idx) => {
-            const pk = crmClassifyPolicy(it);
-            const desc = pk === 'usedDisplay'
+          const sections = items.map((it, i) => {
+            const pKey = crmClassifyPolicy(it);
+            const tag = pKey === 'usedDisplay'
               ? 'Hàng trưng bày/đã sử dụng (7 ngày đầu lỗi NSX hoàn 100%, ngày 8-30 gửi hãng miễn phí hoặc trả phí 10%)'
-              : pk === 'special1to1'
+              : pKey === 'special1to1'
                 ? 'Đặc quyền BẢO HÀNH 1 ĐỔI 1 suốt thời hạn bảo hành'
                 : 'Hàng mới 100% (30 ngày đầu 1 đổi 1 lỗi NSX; từ ngày 31 gửi hãng miễn phí; đổi trả không lỗi phí 20% tháng đầu)';
-            return `${idx + 1}. ${it.productGroup}: ${desc}${it.warrantyEndDate ? ` (Hết BH: ${crmFmtDate(it.warrantyEndDate)})` : ''}`;
+            const expStr = it.warrantyEndDate ? ` — Hết hạn BH: ${crmFmtDate(it.warrantyEndDate)}` : '';
+            return `${i + 1}. ${it.productGroup}: ${tag}${expStr}`;
           });
-          msg = `Dạ em chào ${sal} ${customer.name}, em gửi chính sách bảo hành cho đơn hàng của mình tại Điện Máy Xanh ạ:\n${lines.join('\n')}\nCần hỗ trợ gì ${sal} cứ nhắn em ngay nhé!`;
+          msg = `Dạ em chào ${sal} ${customer.name}, em là nhân viên tư vấn tại Điện Máy Xanh xin gửi thông tin chính sách bảo hành cho đơn hàng của mình ạ:\n${sections.join('\n')}\nCần hỗ trợ kỹ thuật hay hướng dẫn sử dụng ${sal} cứ nhắn trực tiếp cho em nhé!`;
         }
+
         tasks.unshift({
           taskId: `day_1_${customer.id}_${baseDate}`,
           type: 'day_1',
@@ -5673,8 +5364,11 @@
         });
       });
 
+      // Xử lý gộp đơn +7 ngày: Hỏi thăm
       Object.values(day7Groups).forEach(grp => {
         const { customer, baseDate, items } = grp;
+        const sal = crmSalutation(customer);
+        const prodListText = items.map(it => it.productGroup).join(', ');
         tasks.push({
           taskId: `day_7_${customer.id}_${baseDate}`,
           type: 'day_7',
@@ -5683,9 +5377,9 @@
           customer,
           orders: items,
           message: crmFill(CRM_EXTRA_SCRIPTS.day7, {
-            salutation: crmSalutation(customer),
+            salutation: sal,
             name: customer.name,
-            products: items.map(it => it.productGroup).join(', ')
+            products: prodListText
           })
         });
       });
@@ -5693,31 +5387,85 @@
       return tasks;
     }
 
-    async function persistCrmState() {
-      if (window.localforage) {
-        await Promise.all([
-          localforage.setItem(CRM_KEYS.customers, crmCustomers),
-          localforage.setItem(CRM_KEYS.orders, crmOrders),
-          localforage.setItem(CRM_KEYS.catalog, crmCatalog),
-          localforage.setItem(CRM_KEYS.contacts, crmContacts)
-        ]);
-      }
-      localStorage.setItem(CRM_KEYS.policies, JSON.stringify(crmPolicies));
-      localStorage.setItem(CRM_KEYS.completed, JSON.stringify(crmCompletedTasks));
-      updateCrmBadges();
-    }
+    async function seedLegacyCustomersToCrm(showNotify = false) {
+      const existingPhones = new Set(
+        crmCustomers.map(c => String(c.phone || '').replace(/\s+/g, '')).filter(Boolean)
+      );
+      let addedCustCount = 0;
+      let addedOrdCount = 0;
+      const baseTs = Date.now();
 
-    function updateCrmBadges() {
-      const tStr = crmTodayIso();
-      const tasks = generateCareTasks(crmCustomers, crmOrders, tStr, crmPolicies);
-      const doneList = crmCompletedTasks[tStr] || [];
-      const pending = tasks.filter(t => !doneList.includes(t.taskId)).length;
-      ['crmTopCareBadge', 'crmBotCareBadge'].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.textContent = pending;
-        el.style.display = pending > 0 ? 'inline-block' : 'none';
+      LEGACY_CUSTOMER_DATA.forEach((item, idx) => {
+        const cleanP = String(item.phone || '').replace(/\s+/g, '');
+        if (!cleanP || existingPhones.has(cleanP)) return;
+        existingPhones.add(cleanP);
+
+        const custId = `CUS_LEG_${idx}_${baseTs}`;
+        crmCustomers.push({
+          id: custId,
+          salutation: item.title || 'Anh',
+          customSalutation: '',
+          name: item.name || 'Khách hàng ĐMX',
+          phone: cleanP,
+          address: item.address || '',
+          dob: '',
+          privateNote: '',
+          voucherNote: '',
+          csbhSent: true,
+          csbhSentAt: baseTs,
+          deletedAt: null,
+          createdAt: baseTs - (LEGACY_CUSTOMER_DATA.length - idx) * 1000
+        });
+        addedCustCount++;
+
+        (item.orders || []).forEach((o, oIdx) => {
+          const purParts = String(o.pur || '2026-07-01').split('-');
+          const mmdd = (purParts[1] || '07') + (purParts[2] || '01');
+          const seq6 = String(100000 + ((idx * 137 + oIdx * 29 + Number(mmdd)) % 899999));
+          const generatedOrderCode = `03797SO26${mmdd}${seq6}`;
+
+          crmOrders.push({
+            id: `ORD_LEG_${idx}_${oIdx}_${baseTs}`,
+            customerId: custId,
+            orderCode: generatedOrderCode,
+            purchaseDate: o.pur || '',
+            deliveryDate: o.pur || '',
+            productGroup: o.group || 'Sản phẩm ĐMX',
+            productCondition: o.cond || 'new',
+            warrantyEndDate: o.war || '',
+            exchangeValue: o.exVal || '30',
+            exchangeUnit: o.exUnit || 'days',
+            note: '',
+            deletedAt: null
+          });
+          addedOrdCount++;
+
+          if (o.group && !crmCatalog.some(cat => normViPmh(cat.name) === normViPmh(o.group))) {
+            let estMonths = 12;
+            if (o.pur && o.war && o.pur.includes('-') && o.war.includes('-')) {
+              const [py, pm] = o.pur.split('-').map(Number);
+              const [wy, wm] = o.war.split('-').map(Number);
+              const diffM = (wy - py) * 12 + (wm - pm);
+              if (diffM >= 20) estMonths = 24;
+              else if (diffM <= 7) estMonths = 6;
+            }
+            crmCatalog.push({ name: o.group, warrantyMonths: estMonths });
+          }
+        });
       });
+
+      if (addedCustCount > 0) {
+        await persistCrmState();
+        renderCrmAll();
+      }
+      if (showNotify) {
+        showToast(
+          addedCustCount > 0
+            ? `✅ Đã nạp ${addedCustCount} khách hàng & ${addedOrdCount} đơn hàng gốc!`
+            : 'ℹ️ Toàn bộ 39 khách hàng gốc đã có sẵn trong danh sách!'
+        );
+      }
+      return { addedCustCount, addedOrdCount };
     }
 
     async function initCrmModule() {
@@ -5736,18 +5484,22 @@
           ]);
           crmCustomers = Array.isArray(c) ? c : [];
           crmOrders = Array.isArray(o) ? o : [];
-          crmCatalog = Array.isArray(cat) && cat.length ? cat : [
-            { name: 'Máy lạnh Daikin 1.5HP 11tr990', warrantyMonths: 24 },
-            { name: 'Máy lọc nước Karofi 10 lõi', warrantyMonths: 24 }
-          ];
+          crmCatalog = Array.isArray(cat) && cat.length ? cat : [];
           crmContacts = Array.isArray(cnt) && cnt.length ? cnt : [
             { id: 'CNT_1', name: 'Tổ Kỹ Thuật Lắp Đặt ĐMX', phone: '1900232461', role: 'Kỹ thuật lắp đặt' },
             { id: 'CNT_2', name: 'Điều Phối Kho Giao Nhận', phone: '18001061', role: 'Giao nhận kho' },
             { id: 'CNT_3', name: 'Tổng Đài Bảo Hành Hãng', phone: '18001783', role: 'Tổng đài hãng' }
           ];
         }
+
+        if (crmCustomers.length === 0) {
+          await seedLegacyCustomersToCrm(false);
+        }
       } catch (e) {
         console.warn('CRM init fallback:', e);
+        if (crmCustomers.length === 0) {
+          await seedLegacyCustomersToCrm(false);
+        }
       }
 
       try {
@@ -5775,7 +5527,6 @@
       const noCsbhEl = document.getElementById('crmStatNoCsbh');
       if (noCsbhEl) noCsbhEl.textContent = activeCusts.filter(c => !c.csbhSent).length;
 
-      // Nhắc sinh nhật tháng hiện tại
       const bdayBanner = document.getElementById('crmBirthdayBanner');
       if (bdayBanner) {
         const curMonth = new Date().getMonth() + 1;
@@ -6036,7 +5787,6 @@
       ].join('');
     }
 
-    // Đồng bộ 2 chiều Google Sheet (CRM_DB)
     async function pushCrmToSheet() {
       const url = getGasUrl();
       if (!url) { showToast('Chưa cấu hình Web App URL'); return; }
@@ -6132,7 +5882,6 @@
       ev.target.value = '';
     }
 
-    // Modal Khách Hàng
     function openCrmCustomerModal(custId) {
       crmEditingCustId = custId || null;
       const c = custId ? crmCustomers.find(x => x.id === custId) : null;
@@ -6175,7 +5924,6 @@
       document.getElementById('crmCustomerModal').classList.remove('open');
     }
 
-    // Modal Lên Đơn Tay
     function openCrmOrderModal(preselectCustId) {
       const activeCusts = crmCustomers.filter(c => !c.deletedAt);
       const sel = document.getElementById('crmOrderSelectCust');
@@ -6285,7 +6033,6 @@
       showToast(`✅ Đã lên đơn thành công (${validItems.length} sản phẩm)!`);
     }
 
-    // Modal AI Quét Ảnh Hóa Đơn
     function openCrmAiModal() {
       document.getElementById('crmAiScanStatus').textContent = '';
       document.getElementById('crmAiJsonTextarea').value = '';
@@ -6424,13 +6171,11 @@
         const emp = getSelectedEmp();
         const tStr = crmTodayIso();
 
-        // 1. Tiêu đề & Lời chào theo nhân viên đang chọn
         const dateLbl = document.getElementById('crmTodayDateLabel');
         if (dateLbl) dateLbl.textContent = `TỔNG QUAN CA LÀM • ${crmFmtDate(tStr)}`;
         const greetEl = document.getElementById('ovEmpGreeting');
         if (greetEl && emp) greetEl.textContent = `🏠 ${emp.name} (${emp.id})`;
 
-        // 2. Dữ liệu từ Module 1: Đổ Số & Thi Đua
         const t = emp ? emp.targetTotal : { actual: 0, target: 0, projected: 0, rate: 0 };
         const inst = emp ? emp.installment : { rate: 0, rank: 0, over100Count: 0, catRank: 0 };
         const totalCats = (appData.store && appData.store.categories) ? appData.store.categories.length : 21;
@@ -6484,7 +6229,6 @@
           }
         }
 
-        // 3. Dữ liệu từ Module 2: Tra Cứu Nhanh & Kho PMH
         const pmhAll = getPmhList();
         const pmhAvail = pmhAll.filter(x => (x.qty === undefined ? 1 : Number(x.qty)) > 0);
         const topPmhEl = document.getElementById('ovTopPmhCount');
@@ -6492,7 +6236,6 @@
         const pmhBadge = document.getElementById('ovPmhSummaryBadge');
         if (pmhBadge) pmhBadge.textContent = `${pmhAvail.length}/${pmhAll.length} PMH còn`;
 
-        // 4. Dữ liệu từ Module 3: CRM Khách Hàng & Chăm Sóc
         const activeCusts = crmCustomers.filter(c => !c.deletedAt);
         const activeOrds = crmOrders.filter(o => !o.deletedAt);
         const vipCount = activeCusts.filter(c => activeOrds.filter(o => o.customerId === c.id).length >= 2).length;
@@ -6558,7 +6301,6 @@
     async function sendCrmZaloNow(custId, encodedMsg, markCsbh, taskId) {
       const cust = crmCustomers.find(c => c.id === custId);
       if (!cust) return;
-      const msg = decodeURIComponent(encodedMsg || '');
       copyCrmEncodedMsg(encodedMsg);
 
       const tStr = crmTodayIso();
@@ -6590,13 +6332,11 @@
     }
 
     function bindCrmEvents() {
-      // Sync tất cả dữ liệu từ Google Sheet (Đổ số + PMH + CRM)
       document.getElementById('btnCrmQuickSync')?.addEventListener('click', async () => {
         await Promise.all([fetchFromGas(true), pullCrmFromSheet()]);
         renderCrmAll();
       });
 
-      // Sub-tabs & Bộ lọc khách hàng
       document.querySelectorAll('#crmSubTabsBar .tab-btn').forEach(btn => {
         btn.addEventListener('click', () => setCrmSubTab(btn.dataset.crmsub));
       });
@@ -6615,20 +6355,18 @@
         renderCrmProfiles();
       });
 
-      // Đồng bộ & Sao lưu CRM
       document.getElementById('btnCrmPushSheet')?.addEventListener('click', pushCrmToSheet);
       document.getElementById('btnCrmPullSheet')?.addEventListener('click', pullCrmFromSheet);
       document.getElementById('btnCrmExportCsv')?.addEventListener('click', exportCrmCsv);
       document.getElementById('btnCrmBackupJson')?.addEventListener('click', exportCrmJson);
       document.getElementById('crmRestoreJsonInput')?.addEventListener('change', importCrmJson);
-
-      // Lịch CSKH
+      document.getElementById('btnRestoreLegacyInCrm')?.addEventListener('click', () => seedLegacyCustomersToCrm(true));
+      document.getElementById('btnRestoreLegacyInSettings')?.addEventListener('click', () => seedLegacyCustomersToCrm(true));
       document.getElementById('btnCrmCalToday')?.addEventListener('click', () => { crmCalendarDate = crmTodayIso(); renderCrmCalendar(); });
       document.getElementById('btnCrmCalPrev')?.addEventListener('click', () => { crmCalendarDate = crmAddDays(crmCalendarDate, -1); renderCrmCalendar(); });
       document.getElementById('btnCrmCalNext')?.addEventListener('click', () => { crmCalendarDate = crmAddDays(crmCalendarDate, 1); renderCrmCalendar(); });
       document.getElementById('crmCalendarDateInput')?.addEventListener('change', (e) => { if (e.target.value) { crmCalendarDate = e.target.value; renderCrmCalendar(); } });
 
-      // Kho SP, Danh bạ, Thùng rác
       document.getElementById('btnCrmAddCatalog')?.addEventListener('click', async () => {
         const name = prompt('Tên sản phẩm mới:');
         if (!name || !name.trim()) return;
@@ -6656,7 +6394,6 @@
         showToast('Đã dọn sạch thùng rác');
       });
 
-      // Nút (+) Nổi
       const fabBtn = document.getElementById('btnCrmFabToggle');
       const fabMenu = document.getElementById('crmFabMenu');
       fabBtn?.addEventListener('click', () => {
@@ -6679,14 +6416,12 @@
         openCrmCustomerModal(null);
       });
 
-      // Modal AI Quét Hóa Đơn
       document.getElementById('btnCloseCrmAiModal')?.addEventListener('click', () => document.getElementById('crmAiInvoiceModal').classList.remove('open'));
       document.getElementById('btnCancelCrmAi')?.addEventListener('click', () => document.getElementById('crmAiInvoiceModal').classList.remove('open'));
       document.getElementById('crmInvoiceFilesInput')?.addEventListener('change', handleCrmInvoiceScan);
       document.getElementById('crmAiJsonTextarea')?.addEventListener('input', renderCrmAiPreviewCards);
       document.getElementById('btnConfirmSaveCrmAi')?.addEventListener('click', confirmSaveCrmAiInvoices);
 
-      // Modal Lên Đơn Tay
       document.getElementById('btnCloseCrmOrderModal')?.addEventListener('click', () => document.getElementById('crmOrderModal').classList.remove('open'));
       document.getElementById('btnCancelCrmOrder')?.addEventListener('click', () => document.getElementById('crmOrderModal').classList.remove('open'));
       document.querySelectorAll('#crmOrderCustModeSeg .seg-btn').forEach(b => {
@@ -6703,7 +6438,6 @@
       });
       document.getElementById('btnSaveCrmOrder')?.addEventListener('click', saveCrmOrderForm);
 
-      // Modal Thêm/Sửa Khách Hàng
       document.getElementById('btnCloseCrmCustModal')?.addEventListener('click', () => document.getElementById('crmCustomerModal').classList.remove('open'));
       document.getElementById('btnCancelCrmCust')?.addEventListener('click', () => document.getElementById('crmCustomerModal').classList.remove('open'));
       document.getElementById('crmCustSalutation')?.addEventListener('change', (e) => {
@@ -6711,7 +6445,6 @@
       });
       document.getElementById('btnSaveCrmCust')?.addEventListener('click', saveCrmCustomerForm);
 
-      // Modal Chỉnh sửa Mẫu CSBH
       document.getElementById('btnOpenCrmTplModal')?.addEventListener('click', () => {
         document.getElementById('crmTplNewStd').value = crmPolicies.newStd || '';
         document.getElementById('crmTplSpecial').value = crmPolicies.special1to1 || '';
