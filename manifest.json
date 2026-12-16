@@ -1,12 +1,12 @@
 {
   "name": "Sổ Tay ĐMX",
   "short_name": "Sổ Tay ĐMX",
-  "description": "Sổ Tay ĐMX — Theo dõi số cá nhân, siêu thị, gợi ý chạy ngành hàng, so sánh đồng đội, Push Sale và các công cụ hỗ trợ bán hàng.",
+  "description": "Ứng dụng Sổ Tay ĐMX - Đổ Số Thi Đua, Tra Cứu Nhanh & CRM CSKH",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f1f5f9",
+  "background_color": "#004494",
   "theme_color": "#004494",
   "icons": [
     {
