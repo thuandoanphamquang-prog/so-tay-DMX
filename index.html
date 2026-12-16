@@ -4790,6 +4790,7 @@
     function savePmhLocal(list) {
       appData.pmhList = list;
       localStorage.setItem(LS_PMH_KEY, JSON.stringify(list));
+      if (typeof renderOverviewDashboard === 'function') renderOverviewDashboard();
     }
     function renderPmhUI() {
       const all = getPmhList();
@@ -6416,6 +6417,324 @@
       renderCrmAll();
       document.getElementById('crmAiInvoiceModal').classList.remove('open');
       showToast(`✅ Đã lưu ${newOrds} sản phẩm (${newCusts} khách mới)!`);
+    }
+
+    function renderOverviewDashboard() {
+      try {
+        const emp = getSelectedEmp();
+        const tStr = crmTodayIso();
+
+        // 1. Tiêu đề & Lời chào theo nhân viên đang chọn
+        const dateLbl = document.getElementById('crmTodayDateLabel');
+        if (dateLbl) dateLbl.textContent = `TỔNG QUAN CA LÀM • ${crmFmtDate(tStr)}`;
+        const greetEl = document.getElementById('ovEmpGreeting');
+        if (greetEl && emp) greetEl.textContent = `🏠 ${emp.name} (${emp.id})`;
+
+        // 2. Dữ liệu từ Module 1: Đổ Số & Thi Đua
+        const t = emp ? emp.targetTotal : { actual: 0, target: 0, projected: 0, rate: 0 };
+        const inst = emp ? emp.installment : { rate: 0, rank: 0, over100Count: 0, catRank: 0 };
+        const totalCats = (appData.store && appData.store.categories) ? appData.store.categories.length : 21;
+        const remDays = Math.max(1, (appData.meta && appData.meta.remainingDays) || 1);
+
+        const topProjEl = document.getElementById('ovTopProjPct');
+        if (topProjEl) topProjEl.textContent = `${pct(t.rate)}%`;
+
+        const salesKpiRow = document.getElementById('ovSalesKpiRow');
+        if (salesKpiRow) {
+          salesKpiRow.innerHTML = `
+            <div class="ov-mini-box" onclick="switchModule('sales')" style="cursor:pointer;">
+              <div class="lbl">DT QĐ Lũy kế</div>
+              <div class="val" style="color:var(--dmx-blue);">${fmt(t.actual)}<span style="font-size:10.5px;font-weight:600;color:var(--muted);">/${fmt(t.target, 0)}</span></div>
+            </div>
+            <div class="ov-mini-box" onclick="switchModule('sales')" style="cursor:pointer;">
+              <div class="lbl">Ngành ≥100%</div>
+              <div class="val" style="color:var(--green);">${inst.over100Count}/${totalCats} <span style="font-size:10.5px;color:var(--muted);">(#${inst.catRank})</span></div>
+            </div>
+            <div class="ov-mini-box" onclick="switchModule('sales')" style="cursor:pointer;">
+              <div class="lbl">Trả chậm</div>
+              <div class="val" style="color:var(--amber);">${pct(inst.rate)}% <span style="font-size:10.5px;color:var(--muted);">(#${inst.rank})</span></div>
+            </div>
+          `;
+        }
+
+        const focusListEl = document.getElementById('ovSalesFocusList');
+        if (focusListEl && emp && appData.store && Array.isArray(appData.store.categories)) {
+          const nearCats = appData.store.categories
+            .map(sc => {
+              const c = emp.categories[sc.name] || { actual: 0, target: 0, rate: 0 };
+              const gap = Math.max(0, c.target - c.actual);
+              return { name: sc.name, rate: c.rate, gap, daily: gap / remDays };
+            })
+            .filter(x => x.rate >= 0.4 && x.rate < 1)
+            .sort((a, b) => b.rate - a.rate)
+            .slice(0, 3);
+
+          if (nearCats.length) {
+            focusListEl.innerHTML = `
+              <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;">🔥 Top ngành cận đích cần đẩy hôm nay:</div>
+              ${nearCats.map(c => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:var(--bg);border-radius:8px;margin-bottom:4px;">
+                  <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:58%;">${c.name}</span>
+                  <span><span class="badge ${rateBadgeClass(c.rate)}">${pct(c.rate)}%</span> <b style="color:var(--red);font-size:11px;">+${fmt(c.daily)}/ng</b></span>
+                </div>
+              `).join('')}
+            `;
+          } else {
+            focusListEl.innerHTML = `<div style="font-size:11.5px;color:var(--muted);">Chạm "Chi tiết →" để xem tiến độ 21 ngành hàng.</div>`;
+          }
+        }
+
+        // 3. Dữ liệu từ Module 2: Tra Cứu Nhanh & Kho PMH
+        const pmhAll = getPmhList();
+        const pmhAvail = pmhAll.filter(x => (x.qty === undefined ? 1 : Number(x.qty)) > 0);
+        const topPmhEl = document.getElementById('ovTopPmhCount');
+        if (topPmhEl) topPmhEl.textContent = pmhAvail.length;
+        const pmhBadge = document.getElementById('ovPmhSummaryBadge');
+        if (pmhBadge) pmhBadge.textContent = `${pmhAvail.length}/${pmhAll.length} PMH còn`;
+
+        // 4. Dữ liệu từ Module 3: CRM Khách Hàng & Chăm Sóc
+        const activeCusts = crmCustomers.filter(c => !c.deletedAt);
+        const activeOrds = crmOrders.filter(o => !o.deletedAt);
+        const vipCount = activeCusts.filter(c => activeOrds.filter(o => o.customerId === c.id).length >= 2).length;
+        const vipEl = document.getElementById('ovStatVipCust');
+        if (vipEl) vipEl.textContent = vipCount;
+      } catch (e) {
+        console.warn('Overview sync warning:', e);
+      }
+    }
+
+    function setCrmSubTab(subName) {
+      crmSubTab = subName || 'list';
+      document.querySelectorAll('#crmSubTabsBar .tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.crmsub === crmSubTab);
+      });
+      ['list', 'dashboard', 'calendar', 'catalog', 'contacts', 'trash'].forEach(s => {
+        const sec = document.getElementById('crmsub-' + s);
+        if (sec) sec.classList.toggle('active', s === crmSubTab);
+      });
+      if (crmSubTab === 'dashboard') renderCrmDashboard();
+      if (crmSubTab === 'calendar') renderCrmCalendar();
+      if (crmSubTab === 'catalog') renderCrmCatalog();
+      if (crmSubTab === 'contacts') renderCrmContacts();
+      if (crmSubTab === 'trash') renderCrmTrash();
+    }
+
+    function setCrmProfileFilter(filterKey) {
+      crmProfileFilter = filterKey || 'all';
+      document.querySelectorAll('#crmFilterChips .ui-pill').forEach(p => {
+        p.classList.toggle('active-dark', p.dataset.crmfilter === crmProfileFilter);
+      });
+      renderCrmProfiles();
+    }
+
+    async function toggleCrmCompleteTask(taskId, custId, isDay1) {
+      const tStr = crmTodayIso();
+      const list = crmCompletedTasks[tStr] || [];
+      const exists = list.includes(taskId);
+      crmCompletedTasks[tStr] = exists ? list.filter(x => x !== taskId) : [...list, taskId];
+      if (!exists && isDay1 && custId) {
+        crmCustomers = crmCustomers.map(c => c.id === custId ? { ...c, csbhSent: true, csbhSentAt: Date.now() } : c);
+      }
+      await persistCrmState();
+      renderCrmAll();
+    }
+
+    function copyCrmEncodedMsg(encodedTxt) {
+      const txt = decodeURIComponent(encodedTxt || '');
+      if (!txt) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('📋 Đã sao chép vào bộ nhớ tạm!'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('📋 Đã sao chép vào bộ nhớ tạm!');
+      }
+    }
+
+    async function sendCrmZaloNow(custId, encodedMsg, markCsbh, taskId) {
+      const cust = crmCustomers.find(c => c.id === custId);
+      if (!cust) return;
+      const msg = decodeURIComponent(encodedMsg || '');
+      copyCrmEncodedMsg(encodedMsg);
+
+      const tStr = crmTodayIso();
+      if (markCsbh) {
+        crmCustomers = crmCustomers.map(c => c.id === custId ? { ...c, csbhSent: true, csbhSentAt: Date.now() } : c);
+      }
+      if (taskId) {
+        const list = crmCompletedTasks[tStr] || [];
+        if (!list.includes(taskId)) crmCompletedTasks[tStr] = [...list, taskId];
+      }
+      await persistCrmState();
+      renderCrmAll();
+
+      const phone = crmCleanPhone(cust.phone);
+      setTimeout(() => {
+        window.open(`https://zalo.me/${phone}`, '_blank');
+      }, 250);
+    }
+
+    function renderCrmAll() {
+      renderOverviewDashboard();
+      renderCrmCareToday();
+      renderCrmProfiles();
+      if (crmSubTab === 'dashboard') renderCrmDashboard();
+      if (crmSubTab === 'calendar') renderCrmCalendar();
+      if (crmSubTab === 'catalog') renderCrmCatalog();
+      if (crmSubTab === 'contacts') renderCrmContacts();
+      if (crmSubTab === 'trash') renderCrmTrash();
+    }
+
+    function bindCrmEvents() {
+      // Sync tất cả dữ liệu từ Google Sheet (Đổ số + PMH + CRM)
+      document.getElementById('btnCrmQuickSync')?.addEventListener('click', async () => {
+        await Promise.all([fetchFromGas(true), pullCrmFromSheet()]);
+        renderCrmAll();
+      });
+
+      // Sub-tabs & Bộ lọc khách hàng
+      document.querySelectorAll('#crmSubTabsBar .tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => setCrmSubTab(btn.dataset.crmsub));
+      });
+      document.querySelectorAll('#crmFilterChips .ui-pill').forEach(pill => {
+        pill.addEventListener('click', () => setCrmProfileFilter(pill.dataset.crmfilter));
+      });
+      document.getElementById('crmSearchInput')?.addEventListener('input', (e) => {
+        const clr = document.getElementById('btnClearCrmSearch');
+        if (clr) clr.style.display = e.target.value.trim() ? 'block' : 'none';
+        renderCrmProfiles();
+      });
+      document.getElementById('btnClearCrmSearch')?.addEventListener('click', () => {
+        const inp = document.getElementById('crmSearchInput');
+        if (inp) inp.value = '';
+        document.getElementById('btnClearCrmSearch').style.display = 'none';
+        renderCrmProfiles();
+      });
+
+      // Đồng bộ & Sao lưu CRM
+      document.getElementById('btnCrmPushSheet')?.addEventListener('click', pushCrmToSheet);
+      document.getElementById('btnCrmPullSheet')?.addEventListener('click', pullCrmFromSheet);
+      document.getElementById('btnCrmExportCsv')?.addEventListener('click', exportCrmCsv);
+      document.getElementById('btnCrmBackupJson')?.addEventListener('click', exportCrmJson);
+      document.getElementById('crmRestoreJsonInput')?.addEventListener('change', importCrmJson);
+
+      // Lịch CSKH
+      document.getElementById('btnCrmCalToday')?.addEventListener('click', () => { crmCalendarDate = crmTodayIso(); renderCrmCalendar(); });
+      document.getElementById('btnCrmCalPrev')?.addEventListener('click', () => { crmCalendarDate = crmAddDays(crmCalendarDate, -1); renderCrmCalendar(); });
+      document.getElementById('btnCrmCalNext')?.addEventListener('click', () => { crmCalendarDate = crmAddDays(crmCalendarDate, 1); renderCrmCalendar(); });
+      document.getElementById('crmCalendarDateInput')?.addEventListener('change', (e) => { if (e.target.value) { crmCalendarDate = e.target.value; renderCrmCalendar(); } });
+
+      // Kho SP, Danh bạ, Thùng rác
+      document.getElementById('btnCrmAddCatalog')?.addEventListener('click', async () => {
+        const name = prompt('Tên sản phẩm mới:');
+        if (!name || !name.trim()) return;
+        const m = Number(prompt('Số tháng bảo hành mặc định (6, 12, 24, 36):', '24') || 24);
+        crmCatalog.unshift({ name: name.trim(), warrantyMonths: m });
+        await persistCrmState();
+        renderCrmCatalog();
+      });
+      document.getElementById('btnCrmAddContact')?.addEventListener('click', async () => {
+        const name = prompt('Tên liên hệ (vd: Anh Tuấn Kỹ Thuật):');
+        if (!name || !name.trim()) return;
+        const phone = prompt('Số điện thoại:');
+        if (!phone || !phone.trim()) return;
+        const role = prompt('Vai trò (Kỹ thuật lắp đặt / Giao nhận kho / Tổng đài hãng):', 'Kỹ thuật lắp đặt') || '';
+        crmContacts.unshift({ id: 'CNT_' + Date.now(), name: name.trim(), phone: phone.trim(), role });
+        await persistCrmState();
+        renderCrmContacts();
+      });
+      document.getElementById('btnCrmEmptyTrash')?.addEventListener('click', async () => {
+        if (!confirm('Xóa vĩnh viễn toàn bộ dữ liệu trong thùng rác?')) return;
+        crmCustomers = crmCustomers.filter(c => !c.deletedAt);
+        crmOrders = crmOrders.filter(o => !o.deletedAt);
+        await persistCrmState();
+        renderCrmAll();
+        showToast('Đã dọn sạch thùng rác');
+      });
+
+      // Nút (+) Nổi
+      const fabBtn = document.getElementById('btnCrmFabToggle');
+      const fabMenu = document.getElementById('crmFabMenu');
+      fabBtn?.addEventListener('click', () => {
+        const open = fabMenu.classList.toggle('open');
+        fabBtn.textContent = open ? '✕' : '+';
+      });
+      document.getElementById('btnFabAiInvoice')?.addEventListener('click', () => {
+        fabMenu.classList.remove('open');
+        fabBtn.textContent = '+';
+        openCrmAiModal();
+      });
+      document.getElementById('btnFabManualOrder')?.addEventListener('click', () => {
+        fabMenu.classList.remove('open');
+        fabBtn.textContent = '+';
+        openCrmOrderModal(null);
+      });
+      document.getElementById('btnFabNewCustomer')?.addEventListener('click', () => {
+        fabMenu.classList.remove('open');
+        fabBtn.textContent = '+';
+        openCrmCustomerModal(null);
+      });
+
+      // Modal AI Quét Hóa Đơn
+      document.getElementById('btnCloseCrmAiModal')?.addEventListener('click', () => document.getElementById('crmAiInvoiceModal').classList.remove('open'));
+      document.getElementById('btnCancelCrmAi')?.addEventListener('click', () => document.getElementById('crmAiInvoiceModal').classList.remove('open'));
+      document.getElementById('crmInvoiceFilesInput')?.addEventListener('change', handleCrmInvoiceScan);
+      document.getElementById('crmAiJsonTextarea')?.addEventListener('input', renderCrmAiPreviewCards);
+      document.getElementById('btnConfirmSaveCrmAi')?.addEventListener('click', confirmSaveCrmAiInvoices);
+
+      // Modal Lên Đơn Tay
+      document.getElementById('btnCloseCrmOrderModal')?.addEventListener('click', () => document.getElementById('crmOrderModal').classList.remove('open'));
+      document.getElementById('btnCancelCrmOrder')?.addEventListener('click', () => document.getElementById('crmOrderModal').classList.remove('open'));
+      document.querySelectorAll('#crmOrderCustModeSeg .seg-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          crmOrderMode = b.dataset.ocmode;
+          document.querySelectorAll('#crmOrderCustModeSeg .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.ocmode === crmOrderMode));
+          document.getElementById('crmOrderNewCustBox').style.display = crmOrderMode === 'new' ? 'block' : 'none';
+          document.getElementById('crmOrderExistingCustBox').style.display = crmOrderMode === 'existing' ? 'block' : 'none';
+        });
+      });
+      document.getElementById('btnCrmAddOrderItemRow')?.addEventListener('click', () => {
+        crmOrderDraftItems.push({ productGroup: '', productCondition: 'new', warrantyMonths: 12, note: '' });
+        renderCrmOrderItemRows();
+      });
+      document.getElementById('btnSaveCrmOrder')?.addEventListener('click', saveCrmOrderForm);
+
+      // Modal Thêm/Sửa Khách Hàng
+      document.getElementById('btnCloseCrmCustModal')?.addEventListener('click', () => document.getElementById('crmCustomerModal').classList.remove('open'));
+      document.getElementById('btnCancelCrmCust')?.addEventListener('click', () => document.getElementById('crmCustomerModal').classList.remove('open'));
+      document.getElementById('crmCustSalutation')?.addEventListener('change', (e) => {
+        document.getElementById('crmCustCustomSal').style.display = e.target.value === 'Khác' ? 'block' : 'none';
+      });
+      document.getElementById('btnSaveCrmCust')?.addEventListener('click', saveCrmCustomerForm);
+
+      // Modal Chỉnh sửa Mẫu CSBH
+      document.getElementById('btnOpenCrmTplModal')?.addEventListener('click', () => {
+        document.getElementById('crmTplNewStd').value = crmPolicies.newStd || '';
+        document.getElementById('crmTplSpecial').value = crmPolicies.special1to1 || '';
+        document.getElementById('crmTplDisplay').value = crmPolicies.usedDisplay || '';
+        document.getElementById('crmTemplateModal').classList.add('open');
+      });
+      document.getElementById('btnCloseCrmTplModal')?.addEventListener('click', () => document.getElementById('crmTemplateModal').classList.remove('open'));
+      document.getElementById('btnResetCrmTpl')?.addEventListener('click', () => {
+        document.getElementById('crmTplNewStd').value = CRM_DEFAULT_POLICIES.newStd;
+        document.getElementById('crmTplSpecial').value = CRM_DEFAULT_POLICIES.special1to1;
+        document.getElementById('crmTplDisplay').value = CRM_DEFAULT_POLICIES.usedDisplay;
+      });
+      document.getElementById('btnSaveCrmTpl')?.addEventListener('click', async () => {
+        crmPolicies = {
+          newStd: document.getElementById('crmTplNewStd').value,
+          special1to1: document.getElementById('crmTplSpecial').value,
+          usedDisplay: document.getElementById('crmTplDisplay').value
+        };
+        await persistCrmState();
+        renderCrmAll();
+        document.getElementById('crmTemplateModal').classList.remove('open');
+        showToast('💾 Đã lưu mẫu chính sách bảo hành!');
+      });
     }
 
     initCrmModule();
