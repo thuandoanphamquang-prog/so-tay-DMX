@@ -4572,8 +4572,71 @@
     }
 
     // --- MÃ QR (SINGLE FOCUSED TAB VIEW) ---
+    const DEFAULT_QR_PAGES = [
+      {
+        id: 'qr_def_sim400',
+        name: 'Sim Data 400K',
+        content: '🎉 SIM SIÊU ƯU ĐÃI\nTặng ngay PMH 400K khi mua gói Sim dài kỳ 12 tháng.\n📍 Quét QRCode trên App Quà Tặng VIP.',
+        img: ''
+      },
+      {
+        id: 'qr_def_nlmt',
+        name: 'Đèn NLMT',
+        content: '🎉 QUÉT MÃ QR TẶNG NGAY ĐẾN 200.000Đ\nÁp dụng cho Camera & Đèn Năng Lượng Mặt Trời.\n📍 Quét mã tại App Quà Tặng VIP trước khi thanh toán.',
+        img: ''
+      },
+      {
+        id: 'qr_def_locnuoc',
+        name: 'Thu Cũ Lọc Nước',
+        content: '🎉 BỎ CŨ LẤY MỚI MÁY LỌC NƯỚC\nGiảm thêm từ 1 - 3 Triệu.\n📍 Bắt wifi ST ĐMX → Mở App Quà Tặng VIP quét mã.',
+        img: ''
+      },
+      {
+        id: 'qr_def_noicom',
+        name: 'Thu Cũ Nồi Cơm',
+        content: '🎉 ĐỔI NỒI CŨ RƯỚC NỒI XỊN\nGiảm thêm 300K (Áp dụng model chỉ định).\n📍 Bắt wifi ĐMX → Quét mã QR trên App Quà Tặng VIP.',
+        img: ''
+      },
+      {
+        id: 'qr_def_maylanh',
+        name: 'Thu Cũ Máy Lạnh',
+        content: '🎉 THU CŨ ĐỔI MỚI MÁY LẠNH\nTài trợ thêm đến 1 - 2 Triệu + Miễn phí công lắp đặt.\n📍 Quét mã tại App Quà Tặng VIP trước khi lên đơn.',
+        img: ''
+      },
+      {
+        id: 'qr_def_tulanh_mg',
+        name: 'Thu Cũ Tủ Lạnh / MG',
+        content: '🎉 ĐỔI CŨ LẤY MỚI TỦ LẠNH & MÁY GIẶT\nTrợ giá thêm 500K - 1.5 Triệu khi đổi máy cũ.\n📍 Mở App Quà Tặng VIP quét QR tại quầy.',
+        img: ''
+      },
+      {
+        id: 'qr_def_giadung',
+        name: 'QR Gia Dụng / Bếp',
+        content: '🎉 ƯU ĐÃI GIA DỤNG & BẾP ĐIỆN\nQuét mã nhận PMH giảm thêm 100K - 300K.\n📍 Bắt wifi ĐMX → Quét trên App Quà Tặng VIP.',
+        img: ''
+      },
+      {
+        id: 'qr_def_tracham0',
+        name: 'QR Trả Chậm 0%',
+        content: '🎉 ƯU ĐÃI TRẢ CHẬM 0% LÃI SUẤT\nQuét mã kiểm tra hạn mức Home Credit / Ví trả sau / Thẻ tín dụng.\n📍 Quét QR trực tiếp trên điện thoại khách.',
+        img: ''
+      }
+    ];
     function getQrPages() {
-      try { return JSON.parse(localStorage.getItem(LS_QR_KEY) || '[]'); } catch (e) { return []; }
+      let pages = [];
+      try { pages = JSON.parse(localStorage.getItem(LS_QR_KEY) || '[]'); } catch (e) { pages = []; }
+      if (!Array.isArray(pages)) pages = [];
+      if (!localStorage.getItem('dmx_qr_defaults_8tabs_v1')) {
+        const existingNames = new Set(pages.map(p => (p.name || '').trim().toLowerCase()));
+        DEFAULT_QR_PAGES.forEach(def => {
+          if (!existingNames.has(def.name.trim().toLowerCase())) {
+            pages.push({ ...def });
+          }
+        });
+        localStorage.setItem(LS_QR_KEY, JSON.stringify(pages));
+        localStorage.setItem('dmx_qr_defaults_8tabs_v1', '1');
+      }
+      return pages;
     }
     function saveQrPages(pages) { localStorage.setItem(LS_QR_KEY, JSON.stringify(pages)); }
     function renderQrUI() {
