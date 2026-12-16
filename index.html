@@ -1735,6 +1735,62 @@
       grid-template-columns: repeat(4, 1fr) !important;
       gap: 4px !important;
     }
+    .ov-sec-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+    .ov-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .ov-sec-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ov-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .ov-mini-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 9px;
+    }
+    .ov-mini-box .lbl { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .ov-mini-box .val { font-size: 15px; font-weight: 900; margin-top: 2px; }
+    .ov-shortcut-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .ov-shortcut-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .ov-shortcut-btn span:first-child { font-size: 17px; }
     .mod-btn {
       position: relative;
       padding: 7px 4px !important;
@@ -1998,9 +2054,9 @@
         <button class="btn btn-ghost" id="btnSettings">⚙ Cài đặt</button>
       </div>
       <div class="mod-switcher">
-        <button class="mod-btn active" data-mod="sales">📊 Đổ Số</button>
+        <button class="mod-btn active" data-mod="care">🏠 Tổng quan <span class="crm-nav-badge" id="crmTopCareBadge" style="display:none;">0</span></button>
+        <button class="mod-btn" data-mod="sales">📊 Đổ Số</button>
         <button class="mod-btn" data-mod="lookup">🔎 Tra Cứu</button>
-        <button class="mod-btn" data-mod="care">🔔 Hôm nay <span class="crm-nav-badge" id="crmTopCareBadge" style="display:none;">0</span></button>
         <button class="mod-btn" data-mod="profiles">👥 Khách hàng</button>
       </div>
     </div>
@@ -2017,7 +2073,7 @@
     </div>
 
     <!-- MODULE 1: ĐỔ SỐ & THI ĐUA -->
-    <div id="mod-sales" class="mod-panel active">
+    <div id="mod-sales" class="mod-panel">
     <div class="tabs">
       <button class="tab-btn active" data-tab="personal">👤 Cá nhân & Gợi ý</button>
       <button class="tab-btn" data-tab="store">🏪 Toàn Siêu thị</button>
@@ -2506,31 +2562,77 @@
       </section>
     </div><!-- END MODULE 2 -->
 
-    <!-- MODULE 3A: CRM HÔM NAY (care) -->
-    <div id="mod-care" class="mod-panel">
+    <!-- MODULE 3A: TỔNG QUAN TOÀN DIỆN (care) -->
+    <div id="mod-care" class="mod-panel active">
       <div class="crm-hero">
         <div class="crm-hero-top">
           <div>
-            <div style="font-size:11px;opacity:0.88;font-weight:700;" id="crmTodayDateLabel">HÔM NAY</div>
-            <h2 style="font-size:16px;font-weight:800;margin-top:2px;">🔔 Lịch Chăm Sóc Khách Hàng</h2>
+            <div style="font-size:11px;opacity:0.88;font-weight:700;" id="crmTodayDateLabel">TỔNG QUAN CA LÀM</div>
+            <h2 style="font-size:16px;font-weight:800;margin-top:2px;" id="ovEmpGreeting">🏠 Trung Tâm Điều Hành ĐMX</h2>
           </div>
           <div style="display:flex;gap:6px;">
-            <button class="btn btn-yellow" id="btnCrmQuickSync" style="padding:5px 9px;font-size:11.5px;min-height:32px;">↻ Sync Sheet</button>
+            <button class="btn btn-yellow" id="btnCrmQuickSync" style="padding:5px 9px;font-size:11.5px;min-height:32px;">↻ Sync Tất Cả</button>
             <button class="btn btn-ghost" id="btnOpenCrmTplModal" style="padding:5px 9px;font-size:11.5px;min-height:32px;">✏️ Mẫu CSBH</button>
           </div>
         </div>
         <div class="crm-hero-stats">
+          <div class="crm-hero-stat" onclick="switchModule('sales')">
+            <div class="num" id="ovTopProjPct">--%</div>
+            <div class="lbl">Dự kiến QĐ</div>
+          </div>
+          <div class="crm-hero-stat" onclick="switchModule('lookup');switchLookupTab('pmh')">
+            <div class="num" id="ovTopPmhCount">0</div>
+            <div class="lbl">Mã PMH sẵn có</div>
+          </div>
           <div class="crm-hero-stat">
-            <div class="num" id="crmStatCareProgress">0/0</div>
-            <div class="lbl">Cần chăm sóc</div>
+            <div class="num" style="color:#fde047;" id="crmStatCareProgress">0/0</div>
+            <div class="lbl">CSKH hôm nay</div>
           </div>
-          <div class="crm-hero-stat" onclick="switchModule('profiles');setCrmSubTab('list');">
-            <div class="num" id="crmStatTotalCust">0</div>
+        </div>
+      </div>
+
+      <!-- KHỐI 1: TÓM TẮT ĐỔ SỐ & THI ĐUA -->
+      <div class="ov-sec-card">
+        <div class="ov-sec-head">
+          <div class="ov-sec-title">📊 Thi Đua &amp; Doanh Thu Cá Nhân</div>
+          <button type="button" class="btn btn-outline" style="min-height:28px;padding:3px 9px;font-size:11.5px;color:var(--dmx-blue);" onclick="switchModule('sales')">Chi tiết →</button>
+        </div>
+        <div class="ov-kpi-row" id="ovSalesKpiRow"></div>
+        <div id="ovSalesFocusList" style="font-size:12px;"></div>
+      </div>
+
+      <!-- KHỐI 2: TRA CỨU NHANH & KHO PMH -->
+      <div class="ov-sec-card">
+        <div class="ov-sec-head">
+          <div class="ov-sec-title">🔎 Tra Cứu Nhanh Tại Quầy</div>
+          <span class="badge b-blue" id="ovPmhSummaryBadge">-- PMH</span>
+        </div>
+        <div class="ov-shortcut-grid">
+          <button type="button" class="ov-shortcut-btn" onclick="switchModule('lookup');switchLookupTab('bhdmx')"><span>🛡️</span><span>BH ĐMX</span></button>
+          <button type="button" class="ov-shortcut-btn" onclick="switchModule('lookup');switchLookupTab('pmh')"><span>🎟️</span><span>Tra PMH</span></button>
+          <button type="button" class="ov-shortcut-btn" onclick="switchModule('lookup');switchLookupTab('qr')"><span>📱</span><span>Mã QR</span></button>
+          <button type="button" class="ov-shortcut-btn" onclick="switchModule('lookup');switchLookupTab('thayloi')"><span>💧</span><span>Thay Lõi</span></button>
+        </div>
+      </div>
+
+      <!-- KHỐI 3: TỔNG QUAN KHÁCH HÀNG & CHĂM SÓC HÔM NAY -->
+      <div class="ov-sec-card" style="margin-bottom:8px;">
+        <div class="ov-sec-head" style="margin-bottom:6px;">
+          <div class="ov-sec-title">👥 Khách Hàng &amp; Chăm Sóc Hôm Nay</div>
+          <button type="button" class="btn btn-outline" style="min-height:28px;padding:3px 9px;font-size:11.5px;color:var(--dmx-blue);" onclick="switchModule('profiles')">Hồ sơ KH →</button>
+        </div>
+        <div class="ov-kpi-row" style="margin-bottom:0;">
+          <div class="ov-mini-box" onclick="switchModule('profiles');setCrmSubTab('list');setCrmProfileFilter('all');" style="cursor:pointer;">
             <div class="lbl">Tổng khách</div>
+            <div class="val" id="crmStatTotalCust">0</div>
           </div>
-          <div class="crm-hero-stat" onclick="switchModule('profiles');setCrmSubTab('list');setCrmProfileFilter('no_csbh');">
-            <div class="num" style="color:#fde047;" id="crmStatNoCsbh">0</div>
+          <div class="ov-mini-box" onclick="switchModule('profiles');setCrmSubTab('list');setCrmProfileFilter('no_csbh');" style="cursor:pointer;">
             <div class="lbl">Chưa gửi CSBH</div>
+            <div class="val" style="color:var(--red);" id="crmStatNoCsbh">0</div>
+          </div>
+          <div class="ov-mini-box" onclick="switchModule('profiles');setCrmSubTab('list');setCrmProfileFilter('vip');" style="cursor:pointer;">
+            <div class="lbl">Khách VIP (≥2)</div>
+            <div class="val" style="color:var(--amber);" id="ovStatVipCust">0</div>
           </div>
         </div>
       </div>
@@ -2660,9 +2762,9 @@
 
   <!-- Unified 4-Tab Bottom Navigation Bar -->
   <nav class="global-bottom-nav" aria-label="Điều hướng chính">
-    <button class="bnav-btn active" data-mod="sales"><span class="bnav-ico">📊</span><span>Đổ số</span></button>
+    <button class="bnav-btn active" data-mod="care" style="position:relative;"><span class="bnav-ico">🏠</span><span>Tổng quan</span><span class="crm-nav-badge" id="crmBotCareBadge" style="position:absolute;top:2px;right:14px;display:none;">0</span></button>
+    <button class="bnav-btn" data-mod="sales"><span class="bnav-ico">📊</span><span>Đổ số</span></button>
     <button class="bnav-btn" data-mod="lookup"><span class="bnav-ico">🔎</span><span>Tra cứu</span></button>
-    <button class="bnav-btn" data-mod="care" style="position:relative;"><span class="bnav-ico">🔔</span><span>Hôm nay</span><span class="crm-nav-badge" id="crmBotCareBadge" style="position:absolute;top:2px;right:14px;display:none;">0</span></button>
     <button class="bnav-btn" data-mod="profiles"><span class="bnav-ico">👥</span><span>Khách hàng</span></button>
   </nav>
 
@@ -3205,6 +3307,7 @@
       renderPushSale();
       renderPresets();
       renderNotebook();
+      if (typeof renderOverviewDashboard === 'function') renderOverviewDashboard();
     }
 
     function renderSyncBar() {
@@ -4217,7 +4320,7 @@
     const LOOKUP_DATA = {"pvi": [{"min": 0, "max": 2000000, "label": "≤ 2 triệu", "price": "210K", "pmh": "100K", "final": "110K", "pmhText": "TẶNG PMH MUA BH 1 ĐỔI 1 TRỊ GIÁ 100K"}, {"min": 2000001, "max": 5000000, "label": "> 2 triệu - 5 triệu", "price": "270K", "pmh": "100K", "final": "170K", "pmhText": "TẶNG PMH MUA BH 1 ĐỔI 1 TRỊ GIÁ 100K"}, {"min": 5000001, "max": 10000000, "label": "> 5 triệu - 10 triệu", "price": "680K", "pmh": "200K", "final": "480K", "pmhText": "TẶNG PMH MUA BH 1 ĐỔI 1 TRỊ GIÁ 200K"}, {"min": 10000001, "max": 999999999, "label": "> 10 triệu", "price": "1.360K", "pmh": "400K", "final": "960K", "pmhText": "TẶNG PMH MUA BH 1 ĐỔI 1 TRỊ GIÁ 400K"}], "ce": {"cols1doi1": ["Tivi", "Máy lạnh", "Máy giặt, Máy sấy, Máy rửa chén", "Tủ lạnh, tủ mát, tủ đông", "Lọc nước âm tủ/trên bàn/ Lọc nước dạng tủ đứng", "Máy lọc tổng đầu nguồn", "Máy nước nóng lạnh", "Máy nước nóng"], "rows1doi1": [{"min": 0, "max": 5000000, "label": "0 - 5,000,000", "vals": ["200,000", "200,000", "400,000", "400,000", "280,000", "290,000", "280,000", "0-2tr: 90,000 | 2-4tr: 135,000 | 4-5tr: 205,000"]}, {"min": 5000001, "max": 10000000, "label": "5,000,001 - 10,000,000", "vals": ["525,000", "250,000", "400,000", "400,000", "350,000", "380,000", "380,000", "340,000"]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": ["875,000", "350,000", "700,000", "700,000", "580,000", "600,000", "710,000", "565,000"]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": ["1,225,000", "350,000", "700,000", "700,000", "740,000", "830,000", "910,000", "790,000"]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": ["1,575,000", "350,000", "1,350,000", "1,350,000", "1,010,000", "1,060,000", "1,250,000", "1,015,000"]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": ["1,925,000", "350,000", "1,350,000", "1,350,000", "1,260,000", "1,280,000", "1,550,000", "1,240,000"]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": ["2,450,000", "350,000", "1,350,000", "1,350,000", "1,610,000", "1,630,000", "1,970,000", "1,575,000"]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": ["3,150,000", "350,000", "1,350,000", "1,350,000", "2,050,000", "2,080,000", "2,520,000", "2,025,000"]}, {"min": 50000001, "max": 100000000, "label": "50,000,001 - 100,000,000", "vals": ["5,250,000", "350,000", "1,350,000", "1,350,000", "3,410,000", "3,430,000", "4,200,000", "3,375,000"]}, {"min": 100000001, "max": 150000000, "label": "100,000,001 - 150,000,000", "vals": ["-", "-", "-", "-", "5,660,000", "5,700,000", "6,980,000", "-"]}, {"min": 150000001, "max": 200000000, "label": "150,000,001 - 200,000,000", "vals": ["-", "-", "-", "-", "7,920,000", "7,960,000", "9,740,000", "-"]}, {"min": 200000001, "max": 250000000, "label": "200,000,001 - 250,000,000", "vals": ["-", "-", "-", "-", "10,200,000", "10,220,000", "12,530,000", "-"]}, {"min": 250000001, "max": 300000000, "label": "250,000,001 - 300,000,000", "vals": ["-", "-", "-", "-", "12,460,000", "12,480,000", "15,310,000", "-"]}], "groupsBhmr": ["Tivi", "Máy lạnh, Máy nước nóng", "Máy giặt, Máy sấy, Máy rửa chén", "Tủ lạnh, tủ mát, tủ đông", "Máy lọc nước, Máy nước nóng lạnh, Lọc nước dạng tủ đứng, Lọc nước âm tủ/trên bàn"], "rowsBhmr": [{"min": 0, "max": 5000000, "label": "0 - 5,000,000", "vals": [["280,000", "530,000", "745,000"], ["240,000", "460,000", "640,000"], ["270,000", "510,000", "715,000"], ["220,000", "420,000", "595,000"], ["250,000", "475,000", "465,000"]]}, {"min": 5000001, "max": 10000000, "label": "5,000,001 - 10,000,000", "vals": [["500,000", "950,000", "1,330,000"], ["420,000", "800,000", "1,125,000"], ["440,000", "850,000", "1,200,000"], ["390,000", "740,000", "1,040,000"], ["375,000", "712,500", "985,000"]]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": [["750,000", "1,450,000", "2,025,000"], ["640,000", "1,250,000", "1,755,000"], ["660,000", "1,250,000", "1,755,000"], ["600,000", "1,150,000", "1,610,000"], ["625,000", "1,187,500", "1,645,000"]]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": [["1,050,000", "2,000,000", "2,805,000"], ["920,000", "1,750,000", "2,455,000"], ["950,000", "1,800,000", "2,535,000"], ["880,000", "1,680,000", "2,360,000"], ["875,000", "1,662,500", "2,305,000"]]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": [["1,250,000", "2,380,000", "3,345,000"], ["1,150,000", "2,300,000", "3,225,000"], ["1,200,000", "2,300,000", "3,225,000"], ["1,100,000", "2,100,000", "2,945,000"], ["1,125,000", "2,137,500", "2,955,000"]]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": [["1,550,000", "2,950,000", "4,145,000"], ["1,300,000", "2,500,000", "3,520,000"], ["1,450,000", "2,750,000", "3,865,000"], ["1,200,000", "2,300,000", "3,225,000"], ["1,375,000", "2,612,500", "3,615,000"]]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": [["2,000,000", "3,800,000", "5,335,000"], ["1,650,000", "3,150,000", "4,415,000"], ["1,750,000", "3,350,000", "4,700,000"], ["1,550,000", "2,950,000", "4,145,000"], ["1,750,000", "3,325,000", "4,600,000"]]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": [["2,500,000", "4,750,000", "6,670,000"], ["2,100,000", "4,000,000", "5,620,000"], ["2,200,000", "4,200,000", "5,890,000"], ["2,000,000", "3,800,000", "5,335,000"], ["-", "-", "-"]]}, {"min": 50000001, "max": 100000000, "label": "50,000,001 - 100,000,000", "vals": [["4,300,000", "8,150,000", "11,430,000"], ["3,200,000", "6,100,000", "8,560,000"], ["3,300,000", "6,300,000", "8,830,000"], ["3,100,000", "5,900,000", "8,280,000"], ["-", "-", "-"]]}, {"min": 100000001, "max": 150000000, "label": "100,000,001 - 150,000,000", "vals": [["6,630,000", "12,500,000", "17,490,000"], ["-", "-", "-"], ["-", "-", "-"], ["4,250,000", "8,080,000", "11,180,000"], ["-", "-", "-"]]}, {"min": 150000001, "max": 200000000, "label": "150,000,001 - 200,000,000", "vals": [["9,280,000", "17,500,000", "24,480,000"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"]]}, {"min": 200000001, "max": 250000000, "label": "200,000,001 - 250,000,000", "vals": [["11,930,000", "22,500,000", "31,580,000"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"]]}, {"min": 250000001, "max": 300000000, "label": "250,000,001 - 300,000,000", "vals": [["15,330,000", "28,930,000", "40,740,000"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"], ["-", "-", "-"]]}]}, "ict": {"cols": ["Điện thoại android", "Laptop (trừ hãng Apple)", "Tablet (trừ hãng Apple)", "iPhone", "MacBook", "iPad", "AppleWatch"], "rows1doi1": [{"min": 0, "max": 3000000, "label": "0 - 3,000,000", "vals": ["200,000", "180,000", "145,000", "700,000", "-", "-", "-"]}, {"min": 3000001, "max": 5000000, "label": "3,000,001 - 5,000,000", "vals": ["200,000", "300,000", "245,000", "700,000", "-", "-", "270,000"]}, {"min": 5000001, "max": 7000000, "label": "5,000,001 - 7,000,000", "vals": ["250,000", "420,000", "450,000", "700,000", "-", "360,000", "270,000"]}, {"min": 7000001, "max": 10000000, "label": "7,000,001 - 10,000,000", "vals": ["355,000", "600,000", "450,000", "700,000", "-", "360,000", "270,000"]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": ["495,000", "900,000", "720,000", "700,000", "-", "400,000", "270,000"]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": ["710,000", "1,200,000", "850,000", "700,000", "630,000", "400,000", "270,000"]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": ["945,000", "1,500,000", "1,165,000", "700,000", "630,000", "400,000", "270,000"]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": ["1,155,000", "1,800,000", "1,460,000", "700,000", "630,000", "400,000", "-"]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": ["1,470,000", "2,400,000", "1,700,000", "700,000", "630,000", "400,000", "-"]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": ["1,840,000", "3,000,000", "2,430,000", "700,000", "630,000", "400,000", "-"]}, {"min": 50000001, "max": 80000000, "label": "50,000,001 - 80,000,000", "vals": ["2,430,000", "4,800,000", "3,890,000", "700,000", "1,890,000", "400,000", "-"]}, {"min": 80000001, "max": 110000000, "label": "80,000,001 - 110,000,000", "vals": ["-", "-", "-", "-", "-", "-", "-"]}, {"min": -1, "max": -1, "label": "IP18 Pro/ Pro Max", "vals": ["-", "-", "-", "480,000", "-", "-", "-"]}], "rowsBhmr": [{"min": 0, "max": 3000000, "label": "0 - 3,000,000", "vals": ["90,000", "280,000", "80,000", "590,000", "-", "-", "-"]}, {"min": 3000001, "max": 5000000, "label": "3,000,001 - 5,000,000", "vals": ["300,000", "280,000", "245,000", "590,000", "-", "-", "405,000"]}, {"min": 5000001, "max": 7000000, "label": "5,000,001 - 7,000,000", "vals": ["550,000", "500,000", "450,000", "590,000", "-", "630,000", "405,000"]}, {"min": 7000001, "max": 10000000, "label": "7,000,001 - 10,000,000", "vals": ["550,000", "500,000", "450,000", "590,000", "-", "630,000", "405,000"]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": ["750,000", "700,000", "610,000", "590,000", "-", "675,000", "405,000"]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": ["1,050,000", "1,050,000", "855,000", "590,000", "990,000", "945,000", "405,000"]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": ["1,250,000", "1,250,000", "1,015,000", "590,000", "990,000", "1,125,000", "405,000"]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": ["1,550,000", "1,550,000", "1,260,000", "590,000", "990,000", "1,395,000", "-"]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": ["2,000,000", "1,900,000", "1,620,000", "590,000", "1,260,000", "1,800,000", "-"]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": ["2,500,000", "2,400,000", "2,025,000", "590,000", "1,260,000", "2,250,000", "-"]}, {"min": 50000001, "max": 80000000, "label": "50,000,001 - 80,000,000", "vals": ["3,565,000", "3,400,000", "4,320,000", "590,000", "1,800,000", "2,750,000", "-"]}, {"min": 80000001, "max": 110000000, "label": "80,000,001 - 110,000,000", "vals": ["-", "-", "-", "-", "-", "-", "-"]}, {"min": -1, "max": -1, "label": "IP18 Pro/ Pro Max", "vals": ["-", "-", "-", "575,000", "-", "-", "-"]}], "rowsRoivo": [{"min": 0, "max": 3000000, "label": "0 - 3,000,000", "vals": [["160,000", "260,000"], ["180,000", "295,000"], ["145,000", "240,000"], ["150,000", "270,000"], ["-", "-"], ["-", "-"], ["-", "-"]]}, {"min": 3000001, "max": 5000000, "label": "3,000,001 - 5,000,000", "vals": [["225,000", "380,000"], ["295,000", "495,000"], ["245,000", "295,000"], ["200,000", "350,000"], ["-", "-"], ["-", "-"], ["220,000", "390,000"]]}, {"min": 5000001, "max": 7000000, "label": "5,000,001 - 7,000,000", "vals": [["335,000", "555,000"], ["415,000", "690,000"], ["450,000", "620,000"], ["310,000", "530,000"], ["-", "-"], ["310,000", "560,000"], ["360,000", "600,000"]]}, {"min": 7000001, "max": 10000000, "label": "7,000,001 - 10,000,000", "vals": [["455,000", "760,000"], ["595,000", "990,000"], ["450,000", "620,000"], ["430,000", "770,000"], ["-", "-"], ["430,000", "780,000"], ["430,000", "805,000"]]}, {"min": 10000001, "max": 15000000, "label": "10,000,001 - 15,000,000", "vals": [["660,000", "1,120,000"], ["890,000", "1,480,000"], ["610,000", "915,000"], ["640,000", "1,140,000"], ["-", "-"], ["755,000", "1,160,000"], ["595,000", "988,000"]]}, {"min": 15000001, "max": 20000000, "label": "15,000,001 - 20,000,000", "vals": [["945,000", "1,640,000"], ["1,185,000", "1,950,000"], ["850,000", "1,280,000"], ["1,135,000", "1,775,000"], ["930,000", "1,755,000"], ["840,000", "1,540,000"], ["840,000", "1,580,000"]]}, {"min": 20000001, "max": 25000000, "label": "20,000,001 - 25,000,000", "vals": [["1,120,000", "1,980,000"], ["1,340,000", "2,270,000"], ["1,015,000", "1,640,000"], ["1,150,000", "2,185,000"], ["1,305,000", "2,170,000"], ["1,070,000", "2,010,000"], ["1,070,000", "2,010,000"]]}, {"min": 25000001, "max": 30000000, "label": "25,000,001 - 30,000,000", "vals": [["1,380,000", "2,365,000"], ["2,575,000", "2,930,000"], ["1,260,000", "2,005,000"], ["1,730,000", "2,560,000"], ["1,425,000", "2,700,000"], ["1,290,000", "2,430,000"], ["-", "-"]]}, {"min": 30000001, "max": 40000000, "label": "30,000,001 - 40,000,000", "vals": [["1,970,000", "3,100,000"], ["2,725,000", "3,910,000"], ["1,620,000", "2,555,000"], ["2,085,000", "3,775,000"], ["1,845,000", "3,555,000"], ["1,670,000", "3,160,000"], ["-", "-"]]}, {"min": 40000001, "max": 50000000, "label": "40,000,001 - 50,000,000", "vals": [["2,520,000", "4,620,000"], ["2,960,000", "4,885,000"], ["2,025,000", "3,280,000"], ["2,290,000", "4,420,000"], ["2,340,000", "4,445,000"], ["2,110,000", "4,010,000"], ["-", "-"]]}, {"min": 50000001, "max": 80000000, "label": "50,000,001 - 80,000,000", "vals": [["3,425,000", "4,965,000"], ["4,735,000", "7,895,000"], ["2,025,000", "4,740,000"], ["3,310,000", "6,315,000"], ["3,530,000", "5,970,000"], ["3,180,000", "6,050,000"], ["-", "-"]]}, {"min": 80000001, "max": 110000000, "label": "80,000,001 - 110,000,000", "vals": [["-", "-"], ["-", "-"], ["-", "-"], ["4,555,000", "8,685,000"], ["-", "-"], ["-", "-"], ["-", "-"]]}, {"min": -1, "max": -1, "label": "IP18 Pro/ Pro Max", "vals": [["-", "-"], ["-", "-"], ["-", "-"], ["-", "1,775,000"], ["-", "-"], ["-", "-"], ["-", "-"]]}, {"min": -2, "max": -2, "label": "IP Duo", "vals": [["-", "-"], ["-", "-"], ["-", "-"], ["-", "3,220,000"], ["-", "-"], ["-", "-"], ["-", "-"]]}]}, "thayloi": [{"brand": "Hòa Phát", "pkg": "Hòa Phát Gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (6 lõi)_MLN Hòa Phát Gói 1", "listPrice": "656,000", "discount": "10%", "finalPrice": "590,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát Gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (12 lõi)_MLN Hòa Phát Gói 1", "listPrice": "1,229,000", "discount": "15%", "finalPrice": "1,045,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát Gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (20 lõi)_MLN Hòa Phát Gói 1", "listPrice": "2,063,000", "discount": "20%", "finalPrice": "1,650,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát Gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (26 lõi)_MLN Hòa Phát Gói 1", "listPrice": "2,893,000", "discount": "25%", "finalPrice": "2,170,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát gói 2", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi thô thường)_MLN Hòa Phát gói 2", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát gói 2", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi thô thường)_MLN Hòa Phát gói 2", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát gói 2", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi thô thường)_MLN Hòa Phát gói 2", "listPrice": "1,338,000", "discount": "20%", "finalPrice": "1,070,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát gói 2", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi thô thường)_MLN Hòa Phát gói 2", "listPrice": "1,880,000", "discount": "25%", "finalPrice": "1,410,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi đúc", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Hòa Phát lõi đúc", "listPrice": "550,000", "discount": "10%", "finalPrice": "495,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi đúc", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Hòa Phát lõi đúc", "listPrice": "1,100,000", "discount": "15%", "finalPrice": "935,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi đúc", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Hòa Phát lõi đúc", "listPrice": "1,650,000", "discount": "20%", "finalPrice": "1,320,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi đúc", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Hòa Phát lõi đúc", "listPrice": "2,347,000", "discount": "25%", "finalPrice": "1,760,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi thường", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Hòa Phát lõi thường", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi thường", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Hòa Phát lõi thường", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi thường", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Hòa Phát lõi thường", "listPrice": "1,300,000", "discount": "20%", "finalPrice": "1,040,000"}, {"brand": "Hòa Phát", "pkg": "Hòa Phát lõi thường", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Hòa Phát lõi thường", "listPrice": "1,827,000", "discount": "25%", "finalPrice": "1,370,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (6 lõi)_MLN Kangaroo Gói 1", "listPrice": "744,000", "discount": "10%", "finalPrice": "670,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (12 lõi)_MLN Kangaroo Gói 1", "listPrice": "1,424,000", "discount": "15%", "finalPrice": "1,210,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (19 lõi)_MLN Kangaroo Gói 1", "listPrice": "2,225,000", "discount": "20%", "finalPrice": "1,780,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (25 lõi)_MLN Kangaroo Gói 1", "listPrice": "3,160,000", "discount": "25%", "finalPrice": "2,370,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 2", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi thô thường)_MLN Kangaroo Gói 2", "listPrice": "293,000", "discount": "10%", "finalPrice": "264,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 2", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi thô thường)_MLN Kangaroo Gói 2", "listPrice": "621,000", "discount": "15%", "finalPrice": "528,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 2", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi thô thường)_MLN Kangaroo Gói 2", "listPrice": "990,000", "discount": "20%", "finalPrice": "792,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo Gói 2", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi thô thường)_MLN Kangaroo Gói 2", "listPrice": "1,408,000", "discount": "25%", "finalPrice": "1,056,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi đúc", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Kangaroo lõi đúc", "listPrice": "550,000", "discount": "10%", "finalPrice": "495,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi đúc", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Kangaroo lõi đúc", "listPrice": "1,100,000", "discount": "15%", "finalPrice": "935,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi đúc", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (13 lõi)_MLN Kangaroo lõi đúc", "listPrice": "1,650,000", "discount": "20%", "finalPrice": "1,320,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi đúc", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (17 lõi)_MLN Kangaroo lõi đúc", "listPrice": "2,347,000", "discount": "25%", "finalPrice": "1,760,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi thường", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Kangaroo lõi thường", "listPrice": "433,000", "discount": "10%", "finalPrice": "390,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi thường", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Kangaroo lõi thường", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi thường", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (13 lõi)_MLN Kangaroo lõi thường", "listPrice": "1,300,000", "discount": "20%", "finalPrice": "1,040,000"}, {"brand": "Kangaroo", "pkg": "Kangaroo lõi thường", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (17 lõi)_MLN Kangaroo lõi thường", "listPrice": "1,853,000", "discount": "25%", "finalPrice": "1,390,000"}, {"brand": "Karofi", "pkg": "Karofi", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Karofi", "listPrice": "428,000", "discount": "10%", "finalPrice": "385,000"}, {"brand": "Karofi", "pkg": "Karofi", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Karofi", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Karofi", "pkg": "Karofi", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Karofi", "listPrice": "1,225,000", "discount": "20%", "finalPrice": "980,000"}, {"brand": "Karofi", "pkg": "Karofi", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Karofi", "listPrice": "1,747,000", "discount": "25%", "finalPrice": "1,310,000"}, {"brand": "Karofi", "pkg": "Karofi Gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Karofi Gói 1", "listPrice": "644,000", "discount": "10%", "finalPrice": "580,000"}, {"brand": "Karofi", "pkg": "Karofi Gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Karofi Gói 1", "listPrice": "1,259,000", "discount": "15%", "finalPrice": "1,070,000"}, {"brand": "Karofi", "pkg": "Karofi Gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Karofi Gói 1", "listPrice": "1,925,000", "discount": "20%", "finalPrice": "1,540,000"}, {"brand": "Karofi", "pkg": "Karofi Gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Karofi Gói 1", "listPrice": "2,733,000", "discount": "25%", "finalPrice": "2,050,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Korihome Gói 1", "listPrice": "511,000", "discount": "10%", "finalPrice": "460,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Korihome Gói 1", "listPrice": "1,000,000", "discount": "15%", "finalPrice": "850,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Korihome Gói 1", "listPrice": "1,525,000", "discount": "20%", "finalPrice": "1,220,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Korihome Gói 1", "listPrice": "2,160,000", "discount": "25%", "finalPrice": "1,620,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 2", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Korihome Gói 2", "listPrice": "667,000", "discount": "10%", "finalPrice": "600,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 2", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Korihome Gói 2", "listPrice": "1,306,000", "discount": "15%", "finalPrice": "1,110,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 2", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (12 lõi)_MLN Korihome Gói 2", "listPrice": "2,000,000", "discount": "20%", "finalPrice": "1,600,000"}, {"brand": "Korihome", "pkg": "Korihome Gói 2", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (16 lõi)_MLN Korihome Gói 2", "listPrice": "2,840,000", "discount": "25%", "finalPrice": "2,130,000"}, {"brand": "Livotec", "pkg": "Livotec", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Livotec", "listPrice": "428,000", "discount": "10%", "finalPrice": "385,000"}, {"brand": "Livotec", "pkg": "Livotec", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Livotec", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Livotec", "pkg": "Livotec", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Livotec", "listPrice": "1,188,000", "discount": "20%", "finalPrice": "950,000"}, {"brand": "Livotec", "pkg": "Livotec", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Livotec", "listPrice": "1,687,000", "discount": "25%", "finalPrice": "1,265,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (6 lõi thô thường)_MLN Mutosi gói 1", "listPrice": "844,000", "discount": "10%", "finalPrice": "760,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (12 lõi thô thường)_MLN Mutosi gói 1", "listPrice": "1,588,000", "discount": "15%", "finalPrice": "1,350,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (20 lõi thô thường)_MLN Mutosi gói 1", "listPrice": "2,688,000", "discount": "20%", "finalPrice": "2,150,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (26 lõi thô thường)_MLN Mutosi gói 1", "listPrice": "3,760,000", "discount": "25%", "finalPrice": "2,820,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 2", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi gói 2", "listPrice": "544,000", "discount": "10%", "finalPrice": "490,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 2", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi gói 2", "listPrice": "1,000,000", "discount": "15%", "finalPrice": "850,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 2", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Mutosi gói 2", "listPrice": "1,788,000", "discount": "20%", "finalPrice": "1,430,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 2", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Mutosi gói 2", "listPrice": "2,480,000", "discount": "25%", "finalPrice": "1,860,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 3", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (2 lõi)_MLN Mutosi gói 3", "listPrice": "322,000", "discount": "10%", "finalPrice": "290,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 3", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi gói 3", "listPrice": "635,000", "discount": "15%", "finalPrice": "540,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 3", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (6 lõi)_MLN Mutosi gói 3", "listPrice": "963,000", "discount": "20%", "finalPrice": "770,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 3", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi gói 3", "listPrice": "1,360,000", "discount": "25%", "finalPrice": "1,020,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 4", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi thô thường)_MLN Mutosi gói 4", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 4", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi thô thường)_MLN Mutosi gói 4", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 4", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (10 lõi thô thường)_MLN Mutosi gói 4", "listPrice": "1,375,000", "discount": "20%", "finalPrice": "1,100,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 4", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (13 lõi thô thường)_MLN Mutosi gói 4", "listPrice": "1,933,000", "discount": "25%", "finalPrice": "1,450,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 5", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi gói 5", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 5", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi gói 5", "listPrice": "847,000", "discount": "15%", "finalPrice": "720,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 5", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Mutosi gói 5", "listPrice": "1,475,000", "discount": "20%", "finalPrice": "1,180,000"}, {"brand": "Mutosi", "pkg": "Mutosi gói 5", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Mutosi gói 5", "listPrice": "2,067,000", "discount": "25%", "finalPrice": "1,550,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi đúc", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi lõi đúc", "listPrice": "633,000", "discount": "10%", "finalPrice": "570,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi đúc", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi lõi đúc", "listPrice": "1,176,000", "discount": "15%", "finalPrice": "1,000,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi đúc", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Mutosi lõi đúc", "listPrice": "1,925,000", "discount": "20%", "finalPrice": "1,540,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi đúc", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Mutosi lõi đúc", "listPrice": "2,733,000", "discount": "25%", "finalPrice": "2,050,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi thường", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Mutosi lõi thường", "listPrice": "400,000", "discount": "10%", "finalPrice": "360,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi thường", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Mutosi lõi thường", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi thường", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Mutosi lõi thường", "listPrice": "1,413,000", "discount": "20%", "finalPrice": "1,130,000"}, {"brand": "Mutosi", "pkg": "Mutosi lõi thường", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Mutosi lõi thường", "listPrice": "1,987,000", "discount": "25%", "finalPrice": "1,490,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Sunhouse gói 1", "listPrice": "428,000", "discount": "10%", "finalPrice": "385,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Sunhouse gói 1", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Sunhouse gói 1", "listPrice": "1,238,000", "discount": "20%", "finalPrice": "990,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Sunhouse gói 1", "listPrice": "1,760,000", "discount": "25%", "finalPrice": "1,320,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi đúc", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Sunhouse lõi đúc", "listPrice": "550,000", "discount": "10%", "finalPrice": "495,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi đúc", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Sunhouse lõi đúc", "listPrice": "1,100,000", "discount": "15%", "finalPrice": "935,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi đúc", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Sunhouse lõi đúc", "listPrice": "1,688,000", "discount": "20%", "finalPrice": "1,350,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi đúc", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Sunhouse lõi đúc", "listPrice": "2,360,000", "discount": "25%", "finalPrice": "1,770,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi thường", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (4 lõi)_MLN Sunhouse lõi thường", "listPrice": "418,000", "discount": "10%", "finalPrice": "376,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi thường", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (8 lõi)_MLN Sunhouse lõi thường", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi thường", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (14 lõi)_MLN Sunhouse lõi thường", "listPrice": "1,400,000", "discount": "20%", "finalPrice": "1,120,000"}, {"brand": "Sunhouse", "pkg": "Sunhouse lõi thường", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (18 lõi)_MLN Sunhouse lõi thường", "listPrice": "1,973,000", "discount": "25%", "finalPrice": "1,480,000"}, {"brand": "Toshiba", "pkg": "Toshiba", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (1 lõi)_MLN Toshiba", "listPrice": "306,000", "discount": "10%", "finalPrice": "275,000"}, {"brand": "Toshiba", "pkg": "Toshiba", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (2 lõi)_MLN Toshiba", "listPrice": "582,000", "discount": "15%", "finalPrice": "495,000"}, {"brand": "Toshiba", "pkg": "Toshiba", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (3 lõi)_MLN Toshiba", "listPrice": "825,000", "discount": "20%", "finalPrice": "660,000"}, {"brand": "Toshiba", "pkg": "Toshiba", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (4 lõi)_MLN Toshiba", "listPrice": "1,247,000", "discount": "25%", "finalPrice": "935,000"}, {"brand": "Toshiba", "pkg": "Toshiba gói 1", "year": "1 năm", "desc": "Dịch vụ thay lõi lọc nước trong 1 năm bởi Thợ ĐMX (3 lõi)_MLN Toshiba gói 1", "listPrice": "428,000", "discount": "10%", "finalPrice": "385,000"}, {"brand": "Toshiba", "pkg": "Toshiba gói 1", "year": "2 năm", "desc": "Dịch vụ thay lõi lọc nước trong 2 năm bởi Thợ ĐMX (6 lõi)_MLN Toshiba gói 1", "listPrice": "841,000", "discount": "15%", "finalPrice": "715,000"}, {"brand": "Toshiba", "pkg": "Toshiba gói 1", "year": "3 năm", "desc": "Dịch vụ thay lõi lọc nước trong 3 năm bởi Thợ ĐMX (9 lõi)_MLN Toshiba gói 1", "listPrice": "1,238,000", "discount": "20%", "finalPrice": "990,000"}, {"brand": "Toshiba", "pkg": "Toshiba gói 1", "year": "4 năm", "desc": "Dịch vụ thay lõi lọc nước trong 4 năm bởi Thợ ĐMX (12 lõi)_MLN Toshiba gói 1", "listPrice": "1,760,000", "discount": "25%", "finalPrice": "1,320,000"}]};
     const LS_PMH_KEY = 'dmx_pmh_list_v1';
     const LS_QR_KEY = 'dmx_qr_pages_v1';
-    let currentModule = 'sales';
+    let currentModule = 'care';
     let activeBhGroup = 'CE';
     let activeBhProdIdx = 0;
     let activeBhTableTab = 'CE';
@@ -4241,7 +4344,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (mod === 'care' || mod === 'profiles') renderCrmAll();
     }
-
+    document.body.classList.add('mode-crm');
     function switchLookupTab(ltab) {
       if (!ltab) return;
       document.querySelectorAll('#lookupTabsBar .tab-btn, #bnav-lookup .bnav-btn').forEach(b => {
@@ -5642,417 +5745,300 @@
             { id: 'CNT_3', name: 'Tổng Đài Bảo Hành Hãng', phone: '18001783', role: 'Tổng đài hãng' }
           ];
         }
-      } catch (e) {}
+      } catch (e) {
+        console.warn('CRM init fallback:', e);
+      }
 
-      bindCrmEvents();
-      updateCrmBadges();
-      renderCrmAll();
-    }
-
-    function setCrmSubTab(sub) {
-      crmSubTab = sub;
-      document.querySelectorAll('#crmSubTabsBar .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.crmsub === sub));
-      document.querySelectorAll('#mod-profiles .tab-panel').forEach(p => p.classList.remove('active'));
-      const panel = document.getElementById('crmsub-' + sub);
-      if (panel) panel.classList.add('active');
-      renderCrmAll();
-    }
-
-    function setCrmProfileFilter(f) {
-      crmProfileFilter = f;
-      document.querySelectorAll('#crmFilterChips .ui-pill').forEach(b => b.classList.toggle('active-dark', b.dataset.crmfilter === f));
-      renderCrmProfiles();
-    }
-
-    function bindCrmEvents() {
-      document.querySelectorAll('#crmSubTabsBar .tab-btn').forEach(b => {
-        b.addEventListener('click', () => setCrmSubTab(b.dataset.crmsub));
-      });
-      document.querySelectorAll('#crmFilterChips .ui-pill').forEach(b => {
-        b.addEventListener('click', () => setCrmProfileFilter(b.dataset.crmfilter));
-      });
-      document.getElementById('crmSearchInput').addEventListener('input', (e) => {
-        document.getElementById('btnClearCrmSearch').style.display = e.target.value ? 'block' : 'none';
-        renderCrmProfiles();
-      });
-      document.getElementById('btnClearCrmSearch').addEventListener('click', () => {
-        document.getElementById('crmSearchInput').value = '';
-        document.getElementById('btnClearCrmSearch').style.display = 'none';
-        renderCrmProfiles();
-      });
-
-      const fabMenu = document.getElementById('crmFabMenu');
-      const fabBtn = document.getElementById('btnCrmFabToggle');
-      fabBtn.addEventListener('click', () => {
-        const open = fabMenu.classList.toggle('open');
-        fabBtn.textContent = open ? '✕' : '+';
-      });
-      document.getElementById('btnFabAiInvoice').addEventListener('click', () => {
-        fabMenu.classList.remove('open'); fabBtn.textContent = '+';
-        openCrmAiModal();
-      });
-      document.getElementById('btnFabManualOrder').addEventListener('click', () => {
-        fabMenu.classList.remove('open'); fabBtn.textContent = '+';
-        openCrmOrderModal(null);
-      });
-      document.getElementById('btnFabNewCustomer').addEventListener('click', () => {
-        fabMenu.classList.remove('open'); fabBtn.textContent = '+';
-        openCrmCustomerModal(null);
-      });
-
-      document.getElementById('btnCrmQuickSync').addEventListener('click', pullCrmFromSheet);
-      document.getElementById('btnCrmPushSheet').addEventListener('click', pushCrmToSheet);
-      document.getElementById('btnCrmPullSheet').addEventListener('click', pullCrmFromSheet);
-
-      document.getElementById('btnCrmExportCsv').addEventListener('click', exportCrmCsv);
-      document.getElementById('btnCrmBackupJson').addEventListener('click', exportCrmJson);
-      document.getElementById('crmRestoreJsonInput').addEventListener('change', importCrmJson);
-
-      document.getElementById('crmCalendarDateInput').addEventListener('change', (e) => {
-        crmCalendarDate = e.target.value || crmTodayIso();
-        renderCrmCalendar();
-      });
-      document.getElementById('btnCrmCalToday').addEventListener('click', () => { crmCalendarDate = crmTodayIso(); renderCrmCalendar(); });
-      document.getElementById('btnCrmCalPrev').addEventListener('click', () => { crmCalendarDate = crmAddDays(crmCalendarDate, -1); renderCrmCalendar(); });
-      document.getElementById('btnCrmCalNext').addEventListener('click', () => { crmCalendarDate = crmAddDays(crmCalendarDate, 1); renderCrmCalendar(); });
-
-      document.getElementById('btnCrmAddCatalog').addEventListener('click', () => {
-        const name = prompt('Tên sản phẩm mới:');
-        if (!name || !name.trim()) return;
-        const m = Number(prompt('Số tháng bảo hành (6, 12, 24, 36):', '24') || 24);
-        crmCatalog.unshift({ name: name.trim(), warrantyMonths: m });
-        persistCrmState(); renderCrmCatalog();
-        showToast('Đã thêm sản phẩm vào Kho SP');
-      });
-      document.getElementById('btnCrmAddContact').addEventListener('click', () => {
-        const name = prompt('Tên liên hệ (vd: Anh Tuấn Kỹ Thuật):');
-        if (!name || !name.trim()) return;
-        const phone = prompt('Số điện thoại:');
-        if (!phone || !phone.trim()) return;
-        const role = prompt('Vai trò (Kỹ thuật lắp đặt / Giao nhận kho / Tổng đài hãng):', 'Kỹ thuật lắp đặt') || '';
-        crmContacts.unshift({ id: 'CNT_' + Date.now(), name: name.trim(), phone: phone.trim(), role });
-        persistCrmState(); renderCrmContacts();
-        showToast('Đã thêm liên hệ');
-      });
-      document.getElementById('btnCrmEmptyTrash').addEventListener('click', () => {
-        crmCustomers = crmCustomers.filter(c => !c.deletedAt);
-        crmOrders = crmOrders.filter(o => !o.deletedAt);
-        persistCrmState(); renderCrmTrash();
-        showToast('Đã dọn sạch thùng rác');
-      });
-
-      document.getElementById('btnOpenCrmTplModal').addEventListener('click', () => {
-        document.getElementById('crmTplNewStd').value = crmPolicies.newStd;
-        document.getElementById('crmTplSpecial').value = crmPolicies.special1to1;
-        document.getElementById('crmTplDisplay').value = crmPolicies.usedDisplay;
-        document.getElementById('crmTemplateModal').classList.add('open');
-      });
-      document.getElementById('btnCloseCrmTplModal').addEventListener('click', () => document.getElementById('crmTemplateModal').classList.remove('open'));
-      document.getElementById('btnResetCrmTpl').addEventListener('click', () => {
-        document.getElementById('crmTplNewStd').value = CRM_DEFAULT_POLICIES.newStd;
-        document.getElementById('crmTplSpecial').value = CRM_DEFAULT_POLICIES.special1to1;
-        document.getElementById('crmTplDisplay').value = CRM_DEFAULT_POLICIES.usedDisplay;
-      });
-      document.getElementById('btnSaveCrmTpl').addEventListener('click', () => {
-        crmPolicies = {
-          newStd: document.getElementById('crmTplNewStd').value,
-          special1to1: document.getElementById('crmTplSpecial').value,
-          usedDisplay: document.getElementById('crmTplDisplay').value
-        };
-        persistCrmState();
-        document.getElementById('crmTemplateModal').classList.remove('open');
+      try {
+        bindCrmEvents();
+        updateCrmBadges();
         renderCrmAll();
-        showToast('Đã lưu mẫu chính sách bảo hành!');
-      });
-
-      document.getElementById('crmCustSalutation').addEventListener('change', (e) => {
-        document.getElementById('crmCustCustomSal').style.display = e.target.value === 'Khác' ? 'block' : 'none';
-      });
-      document.getElementById('btnCloseCrmCustModal').addEventListener('click', () => document.getElementById('crmCustomerModal').classList.remove('open'));
-      document.getElementById('btnCancelCrmCust').addEventListener('click', () => document.getElementById('crmCustomerModal').classList.remove('open'));
-      document.getElementById('btnSaveCrmCust').addEventListener('click', saveCrmCustomerForm);
-
-      document.querySelectorAll('#crmOrderCustModeSeg .seg-btn').forEach(b => {
-        b.addEventListener('click', () => {
-          crmOrderMode = b.dataset.ocmode;
-          document.querySelectorAll('#crmOrderCustModeSeg .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.ocmode === crmOrderMode));
-          document.getElementById('crmOrderNewCustBox').style.display = crmOrderMode === 'new' ? 'block' : 'none';
-          document.getElementById('crmOrderExistingCustBox').style.display = crmOrderMode === 'existing' ? 'block' : 'none';
-        });
-      });
-      document.getElementById('btnCrmAddOrderItemRow').addEventListener('click', () => {
-        crmOrderDraftItems.push({ productGroup: '', productCondition: 'new', warrantyMonths: 12, note: '' });
-        renderCrmOrderItemRows();
-      });
-      document.getElementById('btnCloseCrmOrderModal').addEventListener('click', () => document.getElementById('crmOrderModal').classList.remove('open'));
-      document.getElementById('btnCancelCrmOrder').addEventListener('click', () => document.getElementById('crmOrderModal').classList.remove('open'));
-      document.getElementById('btnSaveCrmOrder').addEventListener('click', saveCrmOrderForm);
-
-      document.getElementById('btnCloseCrmAiModal').addEventListener('click', () => document.getElementById('crmAiInvoiceModal').classList.remove('open'));
-      document.getElementById('btnCancelCrmAi').addEventListener('click', () => document.getElementById('crmAiInvoiceModal').classList.remove('open'));
-      document.getElementById('crmInvoiceFilesInput').addEventListener('change', handleCrmInvoiceScan);
-      document.getElementById('crmAiJsonTextarea').addEventListener('input', renderCrmAiPreviewCards);
-      document.getElementById('btnConfirmSaveCrmAi').addEventListener('click', confirmSaveCrmAiInvoices);
-    }
-
-    function renderCrmAll() {
-      updateCrmBadges();
-      renderCrmCareToday();
-      renderCrmProfiles();
-      renderCrmDashboard();
-      renderCrmCalendar();
-      renderCrmCatalog();
-      renderCrmContacts();
-      renderCrmTrash();
-    }
-
-    function copyCrmText(txt, toastMessage) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast(toastMessage || 'Đã sao chép!'));
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = txt;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(toastMessage || 'Đã sao chép!');
+      } catch (err) {
+        console.error('CRM render error:', err);
       }
     }
 
     function renderCrmCareToday() {
       const tStr = crmTodayIso();
-      document.getElementById('crmTodayDateLabel').textContent = `HÔM NAY • ${crmFmtDate(tStr)}`;
+      const dateLbl = document.getElementById('crmTodayDateLabel');
+      if (dateLbl) dateLbl.textContent = `HÔM NAY • ${crmFmtDate(tStr)}`;
+
       const activeCusts = crmCustomers.filter(c => !c.deletedAt);
       const tasks = generateCareTasks(crmCustomers, crmOrders, tStr, crmPolicies);
       const doneList = crmCompletedTasks[tStr] || [];
-      const noCsbh = activeCusts.filter(c => !c.csbhSent).length;
 
-      document.getElementById('crmStatCareProgress').textContent = `${doneList.length}/${tasks.length}`;
-      document.getElementById('crmStatTotalCust').textContent = activeCusts.length;
-      document.getElementById('crmStatNoCsbh').textContent = noCsbh;
+      const progEl = document.getElementById('crmStatCareProgress');
+      if (progEl) progEl.textContent = `${doneList.length}/${tasks.length}`;
+      const totEl = document.getElementById('crmStatTotalCust');
+      if (totEl) totEl.textContent = activeCusts.length;
+      const noCsbhEl = document.getElementById('crmStatNoCsbh');
+      if (noCsbhEl) noCsbhEl.textContent = activeCusts.filter(c => !c.csbhSent).length;
 
-      const curM = new Date().getMonth() + 1;
-      const bdays = activeCusts.filter(c => c.dob && c.dob.includes('-') && Number(c.dob.split('-')[1]) === curM);
-      const bdayEl = document.getElementById('crmBirthdayBanner');
-      if (bdays.length) {
-        bdayEl.style.display = 'flex';
-        bdayEl.innerHTML = `
-          <div>
-            <strong>🎂 Sinh nhật tháng ${curM}: ${bdays.length} khách hàng</strong>
-            <div style="margin-top:2px;">${bdays.map(c => `${crmSalutation(c)} ${c.name} (${crmFmtDate(c.dob).slice(0, 5)})`).join(' • ')}</div>
-          </div>
-          <button class="btn btn-yellow" style="padding:5px 10px;font-size:11.5px;min-height:30px;" onclick="switchModule('profiles');setCrmSubTab('list');setCrmProfileFilter('birthday');">Xem</button>
-        `;
-      } else {
-        bdayEl.style.display = 'none';
+      // Nhắc sinh nhật tháng hiện tại
+      const bdayBanner = document.getElementById('crmBirthdayBanner');
+      if (bdayBanner) {
+        const curMonth = new Date().getMonth() + 1;
+        const bdayCusts = activeCusts.filter(c => c.dob && c.dob.includes('-') && Number(c.dob.split('-')[1]) === curMonth);
+        if (bdayCusts.length) {
+          bdayBanner.style.display = 'flex';
+          bdayBanner.innerHTML = `
+            <div>
+              <strong>🎂 Sinh nhật tháng ${curMonth}: ${bdayCusts.length} khách hàng</strong>
+              <div style="margin-top:2px;">${bdayCusts.map(c => `${crmSalutation(c)} ${c.name} (${crmFmtDate(c.dob).slice(0, 5)})`).join(' • ')}</div>
+            </div>
+            <button type="button" class="btn btn-yellow" style="padding:4px 10px;min-height:30px;font-size:11.5px;" onclick="switchModule('profiles');setCrmSubTab('list');setCrmProfileFilter('birthday');">Xem</button>
+          `;
+        } else {
+          bdayBanner.style.display = 'none';
+        }
       }
 
       const wrap = document.getElementById('crmCareTasksList');
+      if (!wrap) return;
       if (!tasks.length) {
-        wrap.innerHTML = `<div class="card" style="text-align:center;padding:28px 14px;color:var(--muted);">
-          <div style="font-size:28px;margin-bottom:6px;">🎉</div>
-          <div style="font-weight:800;color:var(--text);">Hôm nay chưa có lịch chăm sóc tự động!</div>
-          <div style="font-size:12px;margin-top:4px;">Bấm nút <b>+</b> góc dưới phải để quét hóa đơn AI hoặc lên đơn tay.</div>
-        </div>`;
+        wrap.innerHTML = `<div class="card" style="text-align:center;padding:20px;color:var(--muted);">🎉 Hôm nay chưa có lịch chăm sóc tự động nào. Bấm nút <b>+</b> góc dưới phải để quét hóa đơn AI hoặc lên đơn mới!</div>`;
         return;
       }
 
-      wrap.innerHTML = tasks.map((t, idx) => {
+      wrap.innerHTML = tasks.map(t => {
         const isDone = doneList.includes(t.taskId);
+        const enc = encodeURIComponent(t.message);
+        const isDay1 = t.type === 'day_1';
         return `
           <div class="crm-task-card ${isDone ? 'is-done' : ''}">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-              <div style="display:flex;gap:8px;align-items:flex-start;">
-                <button type="button" class="crm-check-btn ${isDone ? 'checked' : ''}" onclick="toggleCrmTaskDone(${idx})">${isDone ? '✓' : ''}</button>
+              <div style="display:flex;align-items:flex-start;gap:9px;">
+                <button type="button" class="crm-check-btn ${isDone ? 'checked' : ''}" onclick="toggleCrmCompleteTask('${t.taskId}', '${t.customer.id}', ${isDay1})">${isDone ? '✓' : ''}</button>
                 <div>
                   <div style="font-weight:800;font-size:14px;">${crmSalutation(t.customer)} ${t.customer.name} <span style="color:var(--dmx-blue);font-size:12.5px;">• ${t.customer.phone}</span></div>
-                  <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;">
+                  <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;">
                     <span class="badge b-blue">${t.typeLabel}</span>
                     ${t.crossSellBadge ? `<span class="badge b-amber">${t.crossSellBadge}</span>` : ''}
                   </div>
                 </div>
               </div>
-              <a href="tel:${crmCleanPhone(t.customer.phone)}" class="btn btn-outline" style="padding:5px 9px;min-height:32px;font-size:12px;color:var(--green);text-decoration:none;">📞 Gọi</a>
+              <a href="tel:${crmCleanPhone(t.customer.phone)}" class="btn btn-outline" style="min-height:32px;padding:4px 9px;font-size:12px;color:var(--green);text-decoration:none;">📞 Gọi</a>
             </div>
             <div class="crm-msg-preview">${t.message}</div>
             <div class="crm-actions-2">
-              <button type="button" class="btn btn-outline" style="justify-content:center;" onclick="copyCrmTaskMsg(${idx})">📋 Copy Tin Nhắn</button>
-              <button type="button" class="btn btn-primary" style="justify-content:center;" onclick="sendCrmTaskZalo(${idx})">💬 Gửi Zalo Ngay</button>
+              <button type="button" class="btn btn-outline" style="justify-content:center;" onclick="copyCrmEncodedMsg('${enc}')">📋 Copy Tin Nhắn</button>
+              <button type="button" class="btn btn-primary" style="justify-content:center;" onclick="sendCrmZaloNow('${t.customer.id}', '${enc}', ${isDay1}, '${t.taskId}')">💬 Gửi Zalo Ngay</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function toggleCrmTaskDone(idx) {
-      const tStr = crmTodayIso();
-      const tasks = generateCareTasks(crmCustomers, crmOrders, tStr, crmPolicies);
-      const t = tasks[idx];
-      if (!t) return;
-      const list = crmCompletedTasks[tStr] || [];
-      if (list.includes(t.taskId)) {
-        crmCompletedTasks[tStr] = list.filter(x => x !== t.taskId);
-      } else {
-        crmCompletedTasks[tStr] = [...list, t.taskId];
-        if (t.type === 'day_1') {
-          crmCustomers = crmCustomers.map(c => c.id === t.customer.id ? { ...c, csbhSent: true, csbhSentAt: Date.now() } : c);
-        }
-      }
+    function toggleCrmCsbhBadge(custId) {
+      crmCustomers = crmCustomers.map(c => c.id === custId ? { ...c, csbhSent: !c.csbhSent, csbhSentAt: !c.csbhSent ? Date.now() : null } : c);
       persistCrmState();
-      renderCrmCareToday();
+      renderCrmAll();
     }
 
-    function copyCrmTaskMsg(idx) {
-      const tasks = generateCareTasks(crmCustomers, crmOrders, crmTodayIso(), crmPolicies);
-      if (tasks[idx]) copyCrmText(tasks[idx].message, 'Đã copy tin nhắn chăm sóc!');
+    function softDeleteCrmCustomer(custId) {
+      crmCustomers = crmCustomers.map(c => c.id === custId ? { ...c, deletedAt: Date.now() } : c);
+      persistCrmState();
+      renderCrmAll();
+      showToast('Đã chuyển khách hàng vào Thùng rác');
     }
 
-    function sendCrmTaskZalo(idx) {
-      const tStr = crmTodayIso();
-      const tasks = generateCareTasks(crmCustomers, crmOrders, tStr, crmPolicies);
-      const t = tasks[idx];
-      if (!t) return;
-      copyCrmText(t.message, 'Đã copy tin nhắn & mở Zalo...');
-      const list = crmCompletedTasks[tStr] || [];
-      if (!list.includes(t.taskId)) crmCompletedTasks[tStr] = [...list, t.taskId];
-      if (t.type === 'day_1') {
-        crmCustomers = crmCustomers.map(c => c.id === t.customer.id ? { ...c, csbhSent: true, csbhSentAt: Date.now() } : c);
-      }
+    function softDeleteCrmOrder(ordId) {
+      crmOrders = crmOrders.map(o => o.id === ordId ? { ...o, deletedAt: Date.now() } : o);
       persistCrmState();
-      renderCrmCareToday();
-      setTimeout(() => {
-        window.open(`https://zalo.me/${crmCleanPhone(t.customer.phone)}`, '_blank');
-      }, 250);
+      renderCrmAll();
+      showToast('Đã chuyển đơn hàng vào Thùng rác');
     }
 
     function renderCrmProfiles() {
-      const q = normViPmh(document.getElementById('crmSearchInput').value);
+      const wrap = document.getElementById('crmCustomerListWrap');
+      if (!wrap) return;
+      const q = normViPmh(document.getElementById('crmSearchInput')?.value || '');
       const tStr = crmTodayIso();
       const soonLimit = crmAddDays(tStr, 30);
-      const curM = new Date().getMonth() + 1;
+      const curMonth = new Date().getMonth() + 1;
 
-      const list = crmCustomers.filter(c => {
-        if (c.deletedAt) return false;
-        const ords = crmOrders.filter(o => !o.deletedAt && o.customerId === c.id);
+      const activeCusts = crmCustomers.filter(c => !c.deletedAt);
+      const activeOrds = crmOrders.filter(o => !o.deletedAt);
+
+      const list = activeCusts.filter(c => {
+        const custOrds = activeOrds.filter(o => o.customerId === c.id);
         if (crmProfileFilter === 'no_csbh' && c.csbhSent) return false;
-        if (crmProfileFilter === 'vip' && ords.length < 2) return false;
-        if (crmProfileFilter === 'exp_soon' && !ords.some(o => o.warrantyEndDate && o.warrantyEndDate >= tStr && o.warrantyEndDate <= soonLimit)) return false;
-        if (crmProfileFilter === 'birthday' && (!c.dob || Number(c.dob.split('-')[1]) !== curM)) return false;
+        if (crmProfileFilter === 'vip' && custOrds.length < 2) return false;
+        if (crmProfileFilter === 'exp_soon' && !custOrds.some(o => o.warrantyEndDate && o.warrantyEndDate >= tStr && o.warrantyEndDate <= soonLimit)) return false;
+        if (crmProfileFilter === 'birthday' && (!c.dob || !c.dob.includes('-') || Number(c.dob.split('-')[1]) !== curMonth)) return false;
         if (crmProfileFilter === 'voucher' && !c.voucherNote) return false;
         if (q) {
-          const hay = normViPmh([c.name, c.phone, c.address, c.privateNote, ...ords.map(o => `${o.productGroup} ${o.orderCode}`)].join(' '));
+          const hay = normViPmh([c.name, c.phone, c.address, c.privateNote, ...custOrds.map(o => `${o.productGroup} ${o.orderCode}`)].join(' '));
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      const wrap = document.getElementById('crmCustomerListWrap');
       if (!list.length) {
-        wrap.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:24px;">Không tìm thấy khách hàng nào phù hợp.</div>`;
+        wrap.innerHTML = `<div class="card" style="text-align:center;padding:24px;color:var(--muted);">Chưa có khách hàng phù hợp. Bấm nút <b>+</b> góc dưới phải để thêm khách hoặc quét hóa đơn AI.</div>`;
         return;
       }
 
       wrap.innerHTML = list.map(c => {
-        const ords = crmOrders.filter(o => !o.deletedAt && o.customerId === c.id);
-        const isVip = ords.length >= 2;
+        const custOrds = activeOrds.filter(o => o.customerId === c.id);
+        const isVip = custOrds.length >= 2;
+        const quickMsg = encodeURIComponent(`Dạ em chào ${crmSalutation(c)} ${c.name}, em bên Điện Máy Xanh hỗ trợ mình ạ!`);
+        const copyInfo = encodeURIComponent(`${crmSalutation(c)} ${c.name} - ${c.phone}${c.address ? ' - ' + c.address : ''}`);
         return `
           <div class="crm-cust-card">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
-              <div>
-                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;">
-                  <strong style="font-size:15px;">${crmSalutation(c)} ${c.name}</strong>
-                  ${isVip ? `<span class="badge b-amber">👑 VIP (${ords.length} SP)</span>` : ''}
-                  <span class="badge ${c.csbhSent ? 'b-green' : 'b-red'}" style="cursor:pointer;" onclick="toggleCustCsbh('${c.id}')">${c.csbhSent ? '✓ Đã gửi CSBH' : 'Chưa gửi CSBH'}</span>
-                </div>
-                <div style="font-size:12.5px;margin-top:4px;display:flex;align-items:center;gap:6px;">
-                  <b style="color:var(--dmx-blue);">${c.phone}</b>
-                  <button type="button" class="pill" style="padding:2px 8px;min-height:22px;font-size:11px;" onclick="copyCrmText('${c.phone}','Đã copy SĐT!')">Copy SĐT</button>
-                  ${c.dob ? `<span style="color:var(--muted);font-size:11.5px;">🎂 ${crmFmtDate(c.dob)}</span>` : ''}
-                </div>
-                ${c.address ? `<div style="font-size:12px;color:var(--muted);margin-top:3px;">📍 ${c.address}</div>` : ''}
-                ${c.voucherNote ? `<div style="font-size:11.5px;color:#7c3aed;font-weight:700;margin-top:3px;">🎟️ ${c.voucherNote}</div>` : ''}
-                ${c.privateNote ? `<div style="font-size:11.5px;color:var(--amber);margin-top:3px;">📝 ${c.privateNote}</div>` : ''}
-              </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+              <strong style="font-size:15px;">${crmSalutation(c)} ${c.name}</strong>
+              ${isVip ? `<span class="badge b-amber">👑 VIP (${custOrds.length} SP)</span>` : ''}
+              <span class="badge ${c.csbhSent ? 'b-green' : 'b-red'}" style="cursor:pointer;" onclick="toggleCrmCsbhBadge('${c.id}')">${c.csbhSent ? '✓ Đã gửi CSBH' : 'Chưa gửi CSBH'}</span>
             </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12.5px;">
+              <b style="color:var(--dmx-blue);">${c.phone}</b>
+              <button type="button" class="btn btn-outline" style="min-height:24px;padding:1px 8px;font-size:11px;" onclick="copyCrmEncodedMsg('${encodeURIComponent(c.phone)}')">Copy SĐT</button>
+              ${c.dob ? `<span style="color:var(--muted);">• 🎂 ${crmFmtDate(c.dob)}</span>` : ''}
+            </div>
+            ${c.address ? `<div style="font-size:12px;color:var(--muted);margin-top:4px;">📍 ${c.address}</div>` : ''}
+            ${c.voucherNote ? `<div style="font-size:12px;color:#7c3aed;font-weight:700;margin-top:3px;">🎟️ ${c.voucherNote}</div>` : ''}
+            ${c.privateNote ? `<div style="font-size:12px;color:var(--amber);margin-top:3px;">📝 ${c.privateNote}</div>` : ''}
 
             <div class="crm-actions-3">
-              <a href="tel:${crmCleanPhone(c.phone)}" class="btn btn-outline" style="justify-content:center;color:var(--green);text-decoration:none;font-size:12px;">📞 Gọi</a>
-              <button type="button" class="btn btn-outline" style="justify-content:center;color:var(--dmx-blue);font-size:12px;" onclick="openCustZaloQuick('${c.id}')">💬 Zalo 1 Chạm</button>
-              <button type="button" class="btn btn-outline" style="justify-content:center;font-size:12px;" onclick="copyCustInfo('${c.id}')">📋 Copy</button>
+              <a href="tel:${crmCleanPhone(c.phone)}" class="btn btn-outline" style="justify-content:center;color:var(--green);text-decoration:none;min-height:34px;">📞 Gọi</a>
+              <button type="button" class="btn btn-outline" style="justify-content:center;color:var(--dmx-blue);min-height:34px;" onclick="sendCrmZaloNow('${c.id}', '${quickMsg}', false, null)">💬 Zalo 1 Chạm</button>
+              <button type="button" class="btn btn-outline" style="justify-content:center;min-height:34px;" onclick="copyCrmEncodedMsg('${copyInfo}')">📋 Copy TT</button>
             </div>
 
-            <div>
-              ${ords.map(o => `
-                <div class="crm-ord-item">
-                  <div>
-                    <div style="font-weight:700;">${o.productGroup} ${o.productCondition === 'display' ? '<span class="badge b-amber">Trưng bày</span>' : ''}</div>
-                    <div style="font-size:11px;color:var(--muted);margin-top:2px;">
-                      Giao: <b>${crmFmtDate(o.deliveryDate || o.purchaseDate)}</b>
-                      ${o.warrantyEndDate ? ` • Hết BH: <b style="color:var(--green);">${crmFmtDate(o.warrantyEndDate)}</b>` : ''}
-                      ${o.orderCode ? ` • Mã: ${o.orderCode}` : ''}
-                    </div>
-                    ${o.note ? `<div style="font-size:11px;color:var(--dmx-blue);">🎁 ${o.note}</div>` : ''}
+            ${custOrds.map(o => `
+              <div class="crm-ord-item">
+                <div>
+                  <div style="font-weight:700;">${o.productGroup} ${o.productCondition === 'display' ? '<span class="badge b-amber">Trưng bày</span>' : ''}</div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px;">
+                    Giao: <b>${crmFmtDate(o.deliveryDate || o.purchaseDate)}</b>
+                    ${o.warrantyEndDate ? ` • Hết BH: <b style="color:var(--green);">${crmFmtDate(o.warrantyEndDate)}</b>` : ''}
                   </div>
-                  <button type="button" style="border:none;background:none;color:var(--muted);cursor:pointer;padding:2px 5px;" onclick="softDeleteCrmOrder('${o.id}')" title="Xóa đơn">✕</button>
+                  ${o.orderCode ? `<div style="font-size:10.5px;color:var(--muted);">Mã đơn: ${o.orderCode}</div>` : ''}
+                  ${o.note ? `<div style="font-size:11px;color:var(--dmx-blue);">🎁 ${o.note}</div>` : ''}
                 </div>
-              `).join('')}
-            </div>
+                <button type="button" style="background:none;border:none;color:var(--muted);cursor:pointer;padding:2px 6px;" onclick="softDeleteCrmOrder('${o.id}')">✕</button>
+              </div>
+            `).join('')}
 
             <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px;">
-              <button type="button" class="btn btn-outline" style="min-height:30px;padding:4px 10px;font-size:12px;color:var(--dmx-blue);" onclick="openCrmOrderModal('${c.id}')">+ Thêm đơn</button>
-              <button type="button" class="btn btn-outline" style="min-height:30px;padding:4px 10px;font-size:12px;" onclick="openCrmCustomerModal('${c.id}')">✏️ Sửa</button>
-              <button type="button" class="btn btn-outline" style="min-height:30px;padding:4px 10px;font-size:12px;color:var(--red);" onclick="softDeleteCrmCustomer('${c.id}')">🗑️ Xóa</button>
+              <button type="button" class="btn btn-outline" style="min-height:32px;padding:4px 10px;font-size:12px;color:var(--dmx-blue);" onclick="openCrmOrderModal('${c.id}')">+ Thêm đơn</button>
+              <button type="button" class="btn btn-outline" style="min-height:32px;padding:4px 10px;font-size:12px;" onclick="openCrmCustomerModal('${c.id}')">✏️ Sửa</button>
+              <button type="button" class="btn btn-outline" style="min-height:32px;padding:4px 10px;font-size:12px;color:var(--red);" onclick="softDeleteCrmCustomer('${c.id}')">🗑️ Xóa</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function toggleCustCsbh(cid) {
-      crmCustomers = crmCustomers.map(c => c.id === cid ? { ...c, csbhSent: !c.csbhSent, csbhSentAt: !c.csbhSent ? Date.now() : null } : c);
-      persistCrmState();
-      renderCrmAll();
-    }
-    function openCustZaloQuick(cid) {
-      const c = crmCustomers.find(x => x.id === cid);
-      if (!c) return;
-      const msg = `Dạ em chào ${crmSalutation(c)} ${c.name}, em bên Điện Máy Xanh hỗ trợ mình ạ!`;
-      copyCrmText(msg, 'Đã copy lời chào & mở Zalo...');
-      setTimeout(() => window.open(`https://zalo.me/${crmCleanPhone(c.phone)}`, '_blank'), 200);
-    }
-    function copyCustInfo(cid) {
-      const c = crmCustomers.find(x => x.id === cid);
-      if (!c) return;
-      copyCrmText(`${crmSalutation(c)} ${c.name} - ${c.phone} - ${c.address}`, 'Đã copy thông tin khách!');
-    }
-    function softDeleteCrmOrder(oid) {
-      crmOrders = crmOrders.map(o => o.id === oid ? { ...o, deletedAt: Date.now() } : o);
-      persistCrmState(); renderCrmAll();
-      showToast('Đã chuyển đơn hàng vào Thùng rác');
-    }
-    function softDeleteCrmCustomer(cid) {
-      crmCustomers = crmCustomers.map(c => c.id === cid ? { ...c, deletedAt: Date.now() } : c);
-      persistCrmState(); renderCrmAll();
-      showToast('Đã chuyển khách hàng vào Thùng rác');
-    }
-
     function renderCrmDashboard() {
-      const activeC = crmCustomers.filter(c => !c.deletedAt);
-      const activeO = crmOrders.filter(o => !o.deletedAt);
-      const vipCount = activeC.filter(c => activeO.filter(o => o.customerId === c.id).length >= 2).length;
-      const noCsbh = activeC.filter(c => !c.csbhSent).length;
-      document.getElementById('crmOverviewKpis').innerHTML = `
-        <div class="kpi-card"><div class="kpi-label">Tổng Khách Hàng</div><div class="kpi-value">${activeC.length}</div></div>
-        <div class="kpi-card"><div class="kpi-label">Tổng Sản Phẩm Đã Bán</div><div class="kpi-value" style="color:var(--green);">${activeO.length}</div></div>
-        <div class="kpi-card"><div class="kpi-label">Khách VIP (≥2 SP)</div><div class="kpi-value" style="color:var(--amber);">${vipCount}</div></div>
+      const box = document.getElementById('crmOverviewKpis');
+      if (!box) return;
+      const activeCusts = crmCustomers.filter(c => !c.deletedAt);
+      const activeOrds = crmOrders.filter(o => !o.deletedAt);
+      const vip = activeCusts.filter(c => activeOrds.filter(o => o.customerId === c.id).length >= 2).length;
+      const noCsbh = activeCusts.filter(c => !c.csbhSent).length;
+      box.innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Tổng Khách Hàng</div><div class="kpi-value" style="color:var(--dmx-blue);">${activeCusts.length}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Sản Phẩm Đã Giao</div><div class="kpi-value" style="color:var(--green);">${activeOrds.length}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Khách VIP (≥2 SP)</div><div class="kpi-value" style="color:var(--amber);">${vip}</div></div>
         <div class="kpi-card"><div class="kpi-label">Chưa Gửi CSBH</div><div class="kpi-value" style="color:var(--red);">${noCsbh}</div></div>
       `;
     }
 
+    function renderCrmCalendar() {
+      const inp = document.getElementById('crmCalendarDateInput');
+      if (inp) inp.value = crmCalendarDate;
+      const tStr = crmTodayIso();
+      const offsetsEl = document.getElementById('crmCalQuickOffsets');
+      if (offsetsEl) {
+        offsetsEl.innerHTML = [0, 1, 7, 180].map(off => {
+          const d = crmAddDays(tStr, off);
+          const lbl = off === 0 ? 'Hôm nay' : off === 1 ? 'Ngày mai (+1)' : `+${off} ngày`;
+          return `<button type="button" class="price-chip ${crmCalendarDate === d ? 'active' : ''}" onclick="crmCalendarDate='${d}';renderCrmCalendar();">${lbl} (${crmFmtDate(d).slice(0, 5)})</button>`;
+        }).join('');
+      }
+      const wrap = document.getElementById('crmCalendarTasksWrap');
+      if (!wrap) return;
+      const tasks = generateCareTasks(crmCustomers, crmOrders, crmCalendarDate, crmPolicies);
+      if (!tasks.length) {
+        wrap.innerHTML = `<div class="card" style="text-align:center;padding:20px;color:var(--muted);">Không có lịch chăm sóc nào phát sinh vào ngày <b>${crmFmtDate(crmCalendarDate)}</b>.</div>`;
+        return;
+      }
+      wrap.innerHTML = tasks.map(t => {
+        const enc = encodeURIComponent(t.message);
+        return `
+          <div class="crm-task-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${crmSalutation(t.customer)} ${t.customer.name} (${t.customer.phone})</strong>
+              <span class="badge b-blue">${t.typeLabel}</span>
+            </div>
+            <div class="crm-msg-preview">${t.message}</div>
+            <button type="button" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="sendCrmZaloNow('${t.customer.id}', '${enc}', false, null)">💬 Copy &amp; Mở Zalo</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCrmCatalog() {
+      const cnt = document.getElementById('crmCatalogCount');
+      if (cnt) cnt.textContent = crmCatalog.length;
+      const wrap = document.getElementById('crmCatalogListWrap');
+      if (!wrap) return;
+      if (!crmCatalog.length) {
+        wrap.innerHTML = '<div style="font-size:12px;color:var(--muted);">Chưa có sản phẩm nào trong kho.</div>';
+        return;
+      }
+      wrap.innerHTML = crmCatalog.map((item, i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:12.5px;">
+          <div><b>${item.name}</b><div style="font-size:11px;color:var(--muted);">Bảo hành mặc định: ${item.warrantyMonths} tháng</div></div>
+          <button type="button" style="background:none;border:none;color:var(--red);font-weight:700;cursor:pointer;" onclick="crmCatalog.splice(${i},1);persistCrmState();renderCrmCatalog();">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function renderCrmContacts() {
+      const wrap = document.getElementById('crmContactsListWrap');
+      if (!wrap) return;
+      wrap.innerHTML = crmContacts.map((ct, i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px;background:var(--bg);border-radius:10px;margin-bottom:7px;">
+          <div>
+            <div style="font-weight:800;font-size:13.5px;">${ct.name}</div>
+            <div style="font-size:12px;color:var(--muted);">${ct.role} • <b style="color:var(--dmx-blue);">${ct.phone}</b></div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <a href="tel:${crmCleanPhone(ct.phone)}" class="btn btn-primary" style="min-height:32px;padding:4px 10px;font-size:12px;background:var(--green);text-decoration:none;">📞 Gọi</a>
+            <button type="button" style="background:none;border:none;color:var(--muted);cursor:pointer;" onclick="crmContacts.splice(${i},1);persistCrmState();renderCrmContacts();">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCrmTrash() {
+      const wrap = document.getElementById('crmTrashListWrap');
+      if (!wrap) return;
+      const delC = crmCustomers.filter(c => !!c.deletedAt);
+      const delO = crmOrders.filter(o => !!o.deletedAt);
+      if (!delC.length && !delO.length) {
+        wrap.innerHTML = '<div style="font-size:12px;color:var(--muted);">Thùng rác đang trống.</div>';
+        return;
+      }
+      wrap.innerHTML = [
+        ...delC.map(c => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--bg);border-radius:9px;margin-bottom:6px;font-size:12px;">
+          <span>👤 <b>${crmSalutation(c)} ${c.name}</b> (${c.phone})</span>
+          <button type="button" class="btn btn-primary" style="min-height:28px;padding:3px 9px;font-size:11.5px;background:var(--green);" onclick="crmCustomers=crmCustomers.map(x=>x.id==='${c.id}'?{...x,deletedAt:null}:x);persistCrmState();renderCrmAll();">Khôi phục</button>
+        </div>`),
+        ...delO.map(o => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--bg);border-radius:9px;margin-bottom:6px;font-size:12px;">
+          <span>🛒 <b>${o.productGroup}</b> (${crmFmtDate(o.deliveryDate || o.purchaseDate)})</span>
+          <button type="button" class="btn btn-primary" style="min-height:28px;padding:3px 9px;font-size:11.5px;background:var(--green);" onclick="crmOrders=crmOrders.map(x=>x.id==='${o.id}'?{...x,deletedAt:null}:x);persistCrmState();renderCrmAll();">Khôi phục</button>
+        </div>`)
+      ].join('');
+    }
+
+    // Đồng bộ 2 chiều Google Sheet (CRM_DB)
     async function pushCrmToSheet() {
       const url = getGasUrl();
-      if (!url) { showToast('Chưa cấu hình Web App URL trong Cài đặt'); return; }
+      if (!url) { showToast('Chưa cấu hình Web App URL'); return; }
       try {
         showToast('⏳ Đang đẩy dữ liệu CRM lên Google Sheet...');
         const res = await fetch(url, {
@@ -6067,8 +6053,8 @@
           })
         });
         const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Lỗi đồng bộ Sheet');
-        showToast(`✅ Đã đẩy ${crmCustomers.filter(c => !c.deletedAt).length} khách lên Google Sheet!`);
+        if (!json.ok) throw new Error(json.error || 'Lỗi đồng bộ');
+        showToast('✅ Đã đẩy dữ liệu CRM lên Google Sheet!');
       } catch (e) {
         showToast('⚠️ Lỗi đẩy Sheet: ' + e.message);
       }
@@ -6076,42 +6062,36 @@
 
     async function pullCrmFromSheet() {
       const url = getGasUrl();
-      if (!url) { showToast('Chưa cấu hình Web App URL trong Cài đặt'); return; }
+      if (!url) return;
       try {
-        showToast('⏳ Đang tải dữ liệu CRM từ Google Sheet...');
         const sep = url.includes('?') ? '&' : '?';
         const res = await fetch(`${url}${sep}action=getCrmData`);
         const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'Lỗi tải Sheet');
+        if (!json.ok) throw new Error(json.error || 'Lỗi tải CRM');
         if (Array.isArray(json.customers)) crmCustomers = json.customers;
         if (Array.isArray(json.orders)) crmOrders = json.orders;
         if (Array.isArray(json.catalog) && json.catalog.length) crmCatalog = json.catalog;
         if (Array.isArray(json.contacts) && json.contacts.length) crmContacts = json.contacts;
-        if (json.warrantyPolicies && typeof json.warrantyPolicies === 'object') {
-          crmPolicies = { ...CRM_DEFAULT_POLICIES, ...json.warrantyPolicies };
-        }
+        if (json.warrantyPolicies) crmPolicies = { ...CRM_DEFAULT_POLICIES, ...json.warrantyPolicies };
         await persistCrmState();
         renderCrmAll();
-        showToast(`✅ Đã tải ${crmCustomers.filter(c => !c.deletedAt).length} khách từ Google Sheet!`);
+        showToast(`✅ Đã đồng bộ ${crmCustomers.filter(c => !c.deletedAt).length} khách hàng!`);
       } catch (e) {
-        showToast('⚠️ Lỗi tải Sheet: ' + e.message);
+        showToast('⚠️ Lỗi tải CRM: ' + e.message);
       }
     }
 
     function exportCrmCsv() {
-      const header = ['Mã KH', 'Danh xưng', 'Họ tên', 'SĐT', 'Địa chỉ', 'Ngày sinh', 'Đã gửi CSBH', 'Mã đơn', 'Ngày giao', 'Sản phẩm', 'Tình trạng', 'Hết hạn BH', 'Ghi chú'];
-      const rows = [header];
+      const rows = [['Mã KH', 'Danh xưng', 'Họ tên', 'SĐT', 'Địa chỉ', 'Ngày sinh', 'CSBH', 'Mã đơn', 'Ngày giao', 'Sản phẩm', 'Tình trạng', 'Hết hạn BH', 'Ghi chú']];
       crmCustomers.filter(c => !c.deletedAt).forEach(c => {
         const ords = crmOrders.filter(o => !o.deletedAt && o.customerId === c.id);
         if (!ords.length) {
           rows.push([c.id, crmSalutation(c), c.name, `'${c.phone}`, c.address, c.dob, c.csbhSent ? 'Đã gửi' : 'Chưa gửi', '', '', '', '', '', c.privateNote]);
         } else {
-          ords.forEach(o => {
-            rows.push([c.id, crmSalutation(c), c.name, `'${c.phone}`, c.address, c.dob, c.csbhSent ? 'Đã gửi' : 'Chưa gửi', o.orderCode, o.deliveryDate || o.purchaseDate, o.productGroup, o.productCondition === 'display' ? 'Trưng bày' : 'Mới 100%', o.warrantyEndDate, o.note]);
-          });
+          ords.forEach(o => rows.push([c.id, crmSalutation(c), c.name, `'${c.phone}`, c.address, c.dob, c.csbhSent ? 'Đã gửi' : 'Chưa gửi', o.orderCode, o.deliveryDate || o.purchaseDate, o.productGroup, o.productCondition === 'display' ? 'Trưng bày' : 'Mới 100%', o.warrantyEndDate, o.note]));
         }
       });
-      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const csv = '\uFEFF' + rows.map(r => r.map(x => `"${String(x || '').replace(/"/g, '""')}"`).join(',')).join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
       a.download = `CRM_DMX_${crmTodayIso()}.csv`;
@@ -6120,19 +6100,19 @@
     }
 
     function exportCrmJson() {
-      const data = { exportedAt: new Date().toISOString(), customers: crmCustomers, orders: crmOrders, catalog: crmCatalog, contacts: crmContacts, warrantyPolicies: crmPolicies };
+      const payload = { exportedAt: new Date().toISOString(), customers: crmCustomers, orders: crmOrders, catalog: crmCatalog, contacts: crmContacts, warrantyPolicies: crmPolicies };
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
       a.download = `CRM_DMX_Backup_${crmTodayIso()}.json`;
       a.click();
       showToast('Đã tải file sao lưu JSON!');
     }
 
     function importCrmJson(ev) {
-      const file = ev.target.files && ev.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (e) => {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = async (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
           if (Array.isArray(parsed.customers)) crmCustomers = parsed.customers;
@@ -6142,121 +6122,37 @@
           if (parsed.warrantyPolicies) crmPolicies = { ...CRM_DEFAULT_POLICIES, ...parsed.warrantyPolicies };
           await persistCrmState();
           renderCrmAll();
-          showToast('✅ Khôi phục dữ liệu JSON thành công!');
+          showToast('✅ Đã khôi phục dữ liệu JSON thành công!');
         } catch (err) {
           showToast('⚠️ File JSON không hợp lệ!');
         }
       };
-      reader.readAsText(file);
+      r.readAsText(f);
       ev.target.value = '';
     }
 
-    function renderCrmCalendar() {
-      const inp = document.getElementById('crmCalendarDateInput');
-      if (inp) inp.value = crmCalendarDate;
-      const tStr = crmTodayIso();
-      document.getElementById('crmCalQuickOffsets').innerHTML = [0, 1, 7, 180].map(off => {
-        const d = crmAddDays(tStr, off);
-        const lbl = off === 0 ? 'Hôm nay' : off === 1 ? 'Ngày mai (+1)' : `+${off} ngày`;
-        return `<button type="button" class="price-chip ${crmCalendarDate === d ? 'active' : ''}" onclick="crmCalendarDate='${d}';renderCrmCalendar();">${lbl} (${crmFmtDate(d).slice(0, 5)})</button>`;
-      }).join('');
-
-      const tasks = generateCareTasks(crmCustomers, crmOrders, crmCalendarDate, crmPolicies);
-      const wrap = document.getElementById('crmCalendarTasksWrap');
-      if (!tasks.length) {
-        wrap.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:22px;">Không có tin nhắn CSKH nào vào ngày <b>${crmFmtDate(crmCalendarDate)}</b>.</div>`;
-        return;
-      }
-      wrap.innerHTML = tasks.map(t => `
-        <div class="crm-task-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <strong>${crmSalutation(t.customer)} ${t.customer.name} (${t.customer.phone})</strong>
-            <span class="badge b-blue">${t.typeLabel}</span>
-          </div>
-          <div class="crm-msg-preview">${t.message}</div>
-          <a href="https://zalo.me/${crmCleanPhone(t.customer.phone)}" target="_blank" class="btn btn-primary" style="width:100%;justify-content:center;text-decoration:none;">💬 Mở Zalo Khách Hàng</a>
-        </div>
-      `).join('');
-    }
-
-    function renderCrmCatalog() {
-      document.getElementById('crmCatalogCount').textContent = crmCatalog.length;
-      const wrap = document.getElementById('crmCatalogListWrap');
-      if (!crmCatalog.length) {
-        wrap.innerHTML = '<div style="font-size:12px;color:var(--muted);">Chưa có sản phẩm nào trong kho.</div>';
-        return;
-      }
-      wrap.innerHTML = crmCatalog.map((it, idx) => `
-        <div class="crm-ord-item">
-          <div>
-            <strong>${it.name}</strong>
-            <div style="font-size:11px;color:var(--muted);">Bảo hành mặc định: <b>${it.warrantyMonths} tháng</b></div>
-          </div>
-          <button type="button" style="border:none;background:none;color:var(--red);cursor:pointer;font-weight:700;" onclick="crmCatalog.splice(${idx},1);persistCrmState();renderCrmCatalog();">✕</button>
-        </div>
-      `).join('');
-    }
-
-    function renderCrmContacts() {
-      const wrap = document.getElementById('crmContactsListWrap');
-      wrap.innerHTML = crmContacts.map((ct, idx) => `
-        <div class="crm-ord-item" style="align-items:center;">
-          <div>
-            <strong>${ct.name}</strong>
-            <div style="font-size:11.5px;color:var(--muted);">${ct.role} • <b style="color:var(--dmx-blue);">${ct.phone}</b></div>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <a href="tel:${crmCleanPhone(ct.phone)}" class="btn btn-primary" style="min-height:32px;padding:4px 10px;font-size:12px;background:#16a34a;text-decoration:none;">📞 Gọi</a>
-            <button type="button" style="border:none;background:none;color:var(--muted);cursor:pointer;" onclick="crmContacts.splice(${idx},1);persistCrmState();renderCrmContacts();">✕</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderCrmTrash() {
-      const delC = crmCustomers.filter(c => !!c.deletedAt);
-      const delO = crmOrders.filter(o => !!o.deletedAt);
-      const wrap = document.getElementById('crmTrashListWrap');
-      if (!delC.length && !delO.length) {
-        wrap.innerHTML = '<div style="font-size:12px;color:var(--muted);">Thùng rác trống.</div>';
-        return;
-      }
-      wrap.innerHTML = [
-        ...delC.map(c => `<div class="crm-ord-item" style="align-items:center;"><div>👤 <b>${crmSalutation(c)} ${c.name}</b> (${c.phone})</div><button class="btn btn-primary" style="min-height:28px;padding:3px 9px;font-size:11.5px;background:#16a34a;" onclick="restoreCrmCust('${c.id}')">Khôi phục</button></div>`),
-        ...delO.map(o => `<div class="crm-ord-item" style="align-items:center;"><div>🛒 <b>${o.productGroup}</b> (${crmFmtDate(o.deliveryDate || o.purchaseDate)})</div><button class="btn btn-primary" style="min-height:28px;padding:3px 9px;font-size:11.5px;background:#16a34a;" onclick="restoreCrmOrd('${o.id}')">Khôi phục</button></div>`)
-      ].join('');
-    }
-    function restoreCrmCust(id) {
-      crmCustomers = crmCustomers.map(c => c.id === id ? { ...c, deletedAt: null } : c);
-      persistCrmState(); renderCrmAll(); showToast('Đã khôi phục khách hàng!');
-    }
-    function restoreCrmOrd(id) {
-      crmOrders = crmOrders.map(o => o.id === id ? { ...o, deletedAt: null } : o);
-      persistCrmState(); renderCrmAll(); showToast('Đã khôi phục đơn hàng!');
-    }
-
-    // --- CUSTOMER MODAL ---
-    function openCrmCustomerModal(cid) {
-      crmEditingCustId = cid;
-      const c = cid ? crmCustomers.find(x => x.id === cid) : null;
+    // Modal Khách Hàng
+    function openCrmCustomerModal(custId) {
+      crmEditingCustId = custId || null;
+      const c = custId ? crmCustomers.find(x => x.id === custId) : null;
       document.getElementById('crmCustModalTitle').textContent = c ? '✏️ Sửa Khách Hàng' : '👤 Thêm Khách Hàng Mới';
-      document.getElementById('crmCustSalutation').value = c ? (c.salutation || 'Anh') : 'Anh';
-      document.getElementById('crmCustCustomSal').value = c ? (c.customSalutation || '') : '';
-      document.getElementById('crmCustCustomSal').style.display = (c && c.salutation === 'Khác') ? 'block' : 'none';
-      document.getElementById('crmCustName').value = c ? c.name : '';
-      document.getElementById('crmCustPhone').value = c ? c.phone : '';
-      document.getElementById('crmCustDob').value = c ? (c.dob || '') : '';
-      document.getElementById('crmCustAddr').value = c ? (c.address || '') : '';
-      document.getElementById('crmCustVoucher').value = c ? (c.voucherNote || '') : '';
-      document.getElementById('crmCustNote').value = c ? (c.privateNote || '') : '';
+      document.getElementById('crmCustSalutation').value = c?.salutation || 'Anh';
+      document.getElementById('crmCustCustomSal').value = c?.customSalutation || '';
+      document.getElementById('crmCustCustomSal').style.display = (c?.salutation === 'Khác') ? 'block' : 'none';
+      document.getElementById('crmCustName').value = c?.name || '';
+      document.getElementById('crmCustPhone').value = c?.phone || '';
+      document.getElementById('crmCustDob').value = c?.dob || '';
+      document.getElementById('crmCustAddr').value = c?.address || '';
+      document.getElementById('crmCustVoucher').value = c?.voucherNote || '';
+      document.getElementById('crmCustNote').value = c?.privateNote || '';
       document.getElementById('crmCustomerModal').classList.add('open');
     }
 
-    function saveCrmCustomerForm() {
+    async function saveCrmCustomerForm() {
       const name = document.getElementById('crmCustName').value.trim();
       const phone = crmCleanPhone(document.getElementById('crmCustPhone').value);
       if (!name || !phone) { showToast('Vui lòng nhập Tên và SĐT khách hàng!'); return; }
-      const payload = {
+      const data = {
         salutation: document.getElementById('crmCustSalutation').value,
         customSalutation: document.getElementById('crmCustCustomSal').value.trim(),
         name,
@@ -6267,46 +6163,37 @@
         privateNote: document.getElementById('crmCustNote').value.trim()
       };
       if (crmEditingCustId) {
-        crmCustomers = crmCustomers.map(c => c.id === crmEditingCustId ? { ...c, ...payload } : c);
+        crmCustomers = crmCustomers.map(c => c.id === crmEditingCustId ? { ...c, ...data } : c);
         showToast('Đã cập nhật khách hàng!');
       } else {
-        crmCustomers.unshift({
-          id: 'CUS_' + Date.now(),
-          ...payload,
-          csbhSent: false,
-          csbhSentAt: null,
-          deletedAt: null,
-          createdAt: Date.now()
-        });
+        crmCustomers.unshift({ id: 'CUS_' + Date.now(), ...data, csbhSent: false, csbhSentAt: null, deletedAt: null, createdAt: Date.now() });
         showToast('Đã thêm khách hàng mới!');
       }
-      persistCrmState();
-      document.getElementById('crmCustomerModal').classList.remove('open');
+      await persistCrmState();
       renderCrmAll();
+      document.getElementById('crmCustomerModal').classList.remove('open');
     }
 
-    // --- MANUAL ORDER MODAL ---
+    // Modal Lên Đơn Tay
     function openCrmOrderModal(preselectCustId) {
-      const activeC = crmCustomers.filter(c => !c.deletedAt);
+      const activeCusts = crmCustomers.filter(c => !c.deletedAt);
       const sel = document.getElementById('crmOrderSelectCust');
-      sel.innerHTML = activeC.map(c => `<option value="${c.id}">${crmSalutation(c)} ${c.name} - ${c.phone}</option>`).join('');
-      if (preselectCustId && activeC.some(c => c.id === preselectCustId)) {
+      sel.innerHTML = activeCusts.map(c => `<option value="${c.id}">${crmSalutation(c)} ${c.name} - ${c.phone}</option>`).join('');
+      if (preselectCustId && activeCusts.some(c => c.id === preselectCustId)) {
         crmOrderMode = 'existing';
         sel.value = preselectCustId;
       } else {
         crmOrderMode = 'new';
       }
-      document.querySelectorAll('#crmOrderCustModeSeg .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.ocmode === crmOrderMode));
+      document.querySelectorAll('#crmOrderCustModeSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.ocmode === crmOrderMode));
       document.getElementById('crmOrderNewCustBox').style.display = crmOrderMode === 'new' ? 'block' : 'none';
       document.getElementById('crmOrderExistingCustBox').style.display = crmOrderMode === 'existing' ? 'block' : 'none';
-
       document.getElementById('crmOrdCustName').value = '';
       document.getElementById('crmOrdCustPhone').value = '';
       document.getElementById('crmOrdCustDob').value = '';
       document.getElementById('crmOrdCustAddr').value = '';
       document.getElementById('crmOrdDeliveryDate').value = crmTodayIso();
       document.getElementById('crmOrdCode').value = '';
-
       document.getElementById('crmCatalogDatalist').innerHTML = crmCatalog.map(c => `<option value="${c.name}">`).join('');
       crmOrderDraftItems = [{ productGroup: '', productCondition: 'new', warrantyMonths: 24, note: '' }];
       renderCrmOrderItemRows();
@@ -6318,53 +6205,51 @@
       wrap.innerHTML = crmOrderDraftItems.map((it, idx) => `
         <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px;">
           <div style="display:flex;gap:6px;margin-bottom:6px;">
-            <input list="crmCatalogDatalist" class="crm-field" style="margin-bottom:0;flex:1;font-weight:700;" value="${it.productGroup.replace(/"/g, '&quot;')}" oninput="onCrmDraftNameChange(${idx}, this.value)" placeholder="Tên sản phẩm ${idx + 1} (vd: Máy lạnh Daikin 1.5HP)" />
-            ${crmOrderDraftItems.length > 1 ? `<button type="button" class="btn btn-outline" style="color:var(--red);padding:4px 8px;" onclick="crmOrderDraftItems.splice(${idx},1);renderCrmOrderItemRows();">✕</button>` : ''}
+            <input list="crmCatalogDatalist" class="crm-field" style="margin-bottom:0;" value="${it.productGroup.replace(/"/g, '&quot;')}" placeholder="Tên SP ${idx + 1} (vd: Máy lạnh Daikin 1.5HP)" oninput="crmOrderDraftItems[${idx}].productGroup=this.value" />
+            ${crmOrderDraftItems.length > 1 ? `<button type="button" style="background:none;border:none;color:var(--red);font-weight:800;" onclick="crmOrderDraftItems.splice(${idx},1);renderCrmOrderItemRows();">✕</button>` : ''}
           </div>
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-bottom:6px;">
             <div style="display:flex;gap:4px;">
-              ${[6, 12, 24, 36].map(m => `<button type="button" class="pill ${Number(it.warrantyMonths) === m ? 'active' : ''}" style="padding:3px 8px;min-height:26px;" onclick="crmOrderDraftItems[${idx}].warrantyMonths=${m};renderCrmOrderItemRows();">BH ${m}T</button>`).join('')}
+              ${[6, 12, 24, 36].map(m => `<button type="button" class="ui-pill ${Number(it.warrantyMonths) === m ? 'active-dark' : ''}" style="padding:4px 9px;font-size:11px;" onclick="crmOrderDraftItems[${idx}].warrantyMonths=${m};renderCrmOrderItemRows();">BH ${m}T</button>`).join('')}
             </div>
             <div style="display:flex;gap:4px;">
-              <button type="button" class="pill ${it.productCondition === 'new' ? 'active' : ''}" style="padding:3px 8px;min-height:26px;" onclick="crmOrderDraftItems[${idx}].productCondition='new';renderCrmOrderItemRows();">Mới 100%</button>
-              <button type="button" class="pill ${it.productCondition === 'display' ? 'active' : ''}" style="padding:3px 8px;min-height:26px;" onclick="crmOrderDraftItems[${idx}].productCondition='display';renderCrmOrderItemRows();">Trưng bày</button>
+              <button type="button" class="ui-pill ${it.productCondition === 'new' ? 'active-teal' : ''}" style="padding:4px 9px;font-size:11px;" onclick="crmOrderDraftItems[${idx}].productCondition='new';renderCrmOrderItemRows();">Mới 100%</button>
+              <button type="button" class="ui-pill ${it.productCondition === 'display' ? 'active-amber' : ''}" style="padding:4px 9px;font-size:11px;" onclick="crmOrderDraftItems[${idx}].productCondition='display';renderCrmOrderItemRows();">Trưng bày</button>
             </div>
           </div>
-          <input type="text" class="crm-field" style="margin-bottom:0;" value="${it.note.replace(/"/g, '&quot;')}" oninput="crmOrderDraftItems[${idx}].note=this.value" placeholder="Quà tặng / Ghi chú (vd: Tặng ống đồng + công lắp)" />
+          <input type="text" class="crm-field" style="margin-bottom:0;" value="${it.note.replace(/"/g, '&quot;')}" placeholder="Quà tặng / Ghi chú" oninput="crmOrderDraftItems[${idx}].note=this.value" />
         </div>
       `).join('');
     }
 
-    function onCrmDraftNameChange(idx, val) {
-      crmOrderDraftItems[idx].productGroup = val;
-      const found = crmCatalog.find(c => normViPmh(c.name) === normViPmh(val));
-      if (found) crmOrderDraftItems[idx].warrantyMonths = found.warrantyMonths;
-    }
-
-    function saveCrmOrderForm() {
+    async function saveCrmOrderForm() {
       const validItems = crmOrderDraftItems.filter(it => it.productGroup.trim());
       if (!validItems.length) { showToast('Vui lòng nhập ít nhất 1 sản phẩm!'); return; }
-
       let custId = '';
       if (crmOrderMode === 'new') {
         const name = document.getElementById('crmOrdCustName').value.trim();
         const phone = crmCleanPhone(document.getElementById('crmOrdCustPhone').value);
         if (!name || !phone) { showToast('Vui lòng nhập Tên và SĐT khách hàng!'); return; }
-        custId = 'CUS_' + Date.now();
-        crmCustomers.unshift({
-          id: custId,
-          salutation: document.getElementById('crmOrdSalutation').value,
-          customSalutation: '',
-          name,
-          phone,
-          dob: document.getElementById('crmOrdCustDob').value,
-          address: document.getElementById('crmOrdCustAddr').value.trim(),
-          privateNote: '',
-          csbhSent: false,
-          csbhSentAt: null,
-          deletedAt: null,
-          createdAt: Date.now()
-        });
+        const existing = crmCustomers.find(c => !c.deletedAt && crmCleanPhone(c.phone) === phone && phone.length >= 8);
+        if (existing) {
+          custId = existing.id;
+        } else {
+          custId = 'CUS_' + Date.now();
+          crmCustomers.unshift({
+            id: custId,
+            salutation: document.getElementById('crmOrdSalutation').value,
+            customSalutation: '',
+            name,
+            phone,
+            address: document.getElementById('crmOrdCustAddr').value.trim(),
+            dob: document.getElementById('crmOrdCustDob').value,
+            privateNote: '',
+            csbhSent: false,
+            csbhSentAt: null,
+            deletedAt: null,
+            createdAt: Date.now()
+          });
+        }
       } else {
         custId = document.getElementById('crmOrderSelectCust').value;
         if (!custId) { showToast('Hãy chọn khách hàng!'); return; }
@@ -6372,8 +6257,8 @@
 
       const dDate = document.getElementById('crmOrdDeliveryDate').value || crmTodayIso();
       const oCode = document.getElementById('crmOrdCode').value.trim();
-
       validItems.forEach((it, idx) => {
+        const wMonths = Number(it.warrantyMonths || 12);
         crmOrders.unshift({
           id: `ORD_${Date.now()}_${idx}`,
           customerId: custId,
@@ -6382,72 +6267,29 @@
           deliveryDate: dDate,
           productGroup: it.productGroup.trim(),
           productCondition: it.productCondition,
-          warrantyEndDate: crmAddMonths(dDate, Number(it.warrantyMonths || 12)),
+          warrantyEndDate: crmAddMonths(dDate, wMonths),
+          exchangeValue: it.productCondition === 'display' ? '7' : '30',
+          exchangeUnit: 'days',
           note: it.note.trim(),
           deletedAt: null
         });
         if (!crmCatalog.some(c => normViPmh(c.name) === normViPmh(it.productGroup))) {
-          crmCatalog.unshift({ name: it.productGroup.trim(), warrantyMonths: Number(it.warrantyMonths || 12) });
+          crmCatalog.unshift({ name: it.productGroup.trim(), warrantyMonths: wMonths });
         }
       });
 
-      persistCrmState();
-      document.getElementById('crmOrderModal').classList.remove('open');
+      await persistCrmState();
       renderCrmAll();
-      showToast(`✅ Đã lên đơn thành công (${validItems.length} SP)!`);
+      document.getElementById('crmOrderModal').classList.remove('open');
+      showToast(`✅ Đã lên đơn thành công (${validItems.length} sản phẩm)!`);
     }
 
-    // --- AI QUÉT ẢNH HÓA ĐƠN ---
+    // Modal AI Quét Ảnh Hóa Đơn
     function openCrmAiModal() {
       document.getElementById('crmAiScanStatus').textContent = '';
-      document.getElementById('crmAiCardsPreview').innerHTML = '';
       document.getElementById('crmAiJsonTextarea').value = '';
+      document.getElementById('crmAiCardsPreview').innerHTML = '';
       document.getElementById('crmAiInvoiceModal').classList.add('open');
-    }
-
-    async function handleCrmInvoiceScan(ev) {
-      const files = Array.from(ev.target.files || []);
-      if (!files.length) return;
-      const statusEl = document.getElementById('crmAiScanStatus');
-      const jsonBox = document.getElementById('crmAiJsonTextarea');
-      const cloudAiKey = (localStorage.getItem(LS_CLOUD_AI_KEY) || '').trim();
-
-      const promptText = `Bạn là trợ lý bóc tách hóa đơn Điện Máy Xanh (ĐMX). Hãy đọc toàn bộ thông tin trên các hình ảnh hóa đơn/phiếu giao hàng và trả về DUY NHẤT 1 mảng JSON hợp lệ (không giải thích thêm, không bọc markdown):
-[{"salutation":"Anh","name":"Họ tên khách hàng","phone":"09xxxxxxxx","dob":"","address":"Địa chỉ giao hàng","orderCode":"Mã đơn 03797SO... nếu có","purchaseDate":"YYYY-MM-DD","deliveryDate":"YYYY-MM-DD","products":[{"productName":"Tên đầy đủ sản phẩm + giá bán","productCondition":"new","warrantyMonths":12,"exchangeValue":30,"exchangeUnit":"days","note":"Quà tặng hoặc ghi chú nếu có"}]}]
-Lưu ý: Máy lạnh, Tủ lạnh, Máy giặt, Tivi, Máy lọc nước thường bảo hành 24 tháng; Điện thoại, Gia dụng nhỏ bảo hành 12 tháng. Nếu là hàng trưng bày/đã sử dụng thì productCondition là "display".`;
-
-      try {
-        statusEl.textContent = `⏳ Đang nén ${files.length} ảnh hóa đơn (1280px, JPEG 0.85)...`;
-        const imageParts = [];
-        for (const f of files) {
-          const dataUrl = await compressImageToBase64(f, 1280, 0.85, 3200);
-          const b64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
-          imageParts.push({ inline_data: { mime_type: 'image/jpeg', data: b64 } });
-        }
-
-        statusEl.textContent = '⏳ Đang gửi ảnh sang AI bóc tách hóa đơn...';
-        const res = await fetch(getGasUrl(), {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'ai_scan',
-            apiKey: cloudAiKey,
-            promptText,
-            imageParts
-          })
-        });
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.error || 'AI không đọc được ảnh hóa đơn');
-
-        const cleaned = String(json.text || '').replace(/^```(json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-        jsonBox.value = cleaned;
-        renderCrmAiPreviewCards();
-        statusEl.textContent = `✅ Đã bóc tách xong hóa đơn${json.model ? ` (${json.model})` : ''}! Kiểm tra và bấm Xác Nhận.`;
-      } catch (err) {
-        statusEl.textContent = '⚠️ ' + err.message;
-        showToast('Lỗi quét hóa đơn: ' + err.message);
-      } finally {
-        ev.target.value = '';
-      }
     }
 
     function renderCrmAiPreviewCards() {
@@ -6457,54 +6299,80 @@ Lưu ý: Máy lạnh, Tủ lạnh, Máy giặt, Tivi, Máy lọc nước thườ
       try {
         const cleaned = raw.replace(/^```(json)?\s*/i, '').replace(/\s*```$/i, '').trim();
         const parsed = JSON.parse(cleaned);
-        const list = Array.isArray(parsed) ? parsed : [parsed];
-        wrap.innerHTML = list.map(inv => `
+        const arr = Array.isArray(parsed) ? parsed : [parsed];
+        wrap.innerHTML = arr.map(inv => `
           <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px;font-size:12px;">
             <div style="font-weight:800;font-size:13.5px;">${inv.salutation || 'Anh'} ${inv.name || 'Khách hàng'} • <span style="color:var(--dmx-blue);">${inv.phone || ''}</span></div>
-            ${inv.address ? `<div style="color:var(--muted);margin-top:2px;">📍 ${inv.address}</div>` : ''}
-            <div style="color:var(--muted);font-size:11px;">Ngày giao: ${crmFmtDate(inv.deliveryDate || inv.purchaseDate)} ${inv.orderCode ? `• Mã: ${inv.orderCode}` : ''}</div>
-            <div style="margin-top:6px;display:grid;gap:4px;">
-              ${(inv.products || []).map(p => `
-                <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 8px;display:flex;justify-content:space-between;">
-                  <b>${p.productName}</b>
-                  <span class="badge b-green">BH ${p.warrantyMonths || 12}T</span>
-                </div>
-              `).join('')}
-            </div>
+            ${inv.address ? `<div style="color:var(--muted);">📍 ${inv.address}</div>` : ''}
+            <div style="color:var(--muted);">Ngày giao: ${crmFmtDate(inv.deliveryDate || inv.purchaseDate || crmTodayIso())}</div>
+            ${(inv.products || []).map(p => `<div style="margin-top:4px;padding:5px 8px;background:var(--card);border-radius:8px;display:flex;justify-content:space-between;"><b>${p.productName}</b><span style="color:var(--green);font-weight:700;">BH ${p.warrantyMonths || 12}T</span></div>`).join('')}
           </div>
         `).join('');
       } catch (e) {
-        wrap.innerHTML = '<div style="color:var(--red);font-size:12px;">⚠️ JSON chưa đúng định dạng, vui lòng kiểm tra lại bên dưới.</div>';
+        wrap.innerHTML = '<div style="font-size:11.5px;color:var(--red);">JSON chưa hợp lệ, vui lòng kiểm tra lại định dạng.</div>';
       }
     }
 
-    function confirmSaveCrmAiInvoices() {
+    async function handleCrmInvoiceScan(ev) {
+      const files = Array.from(ev.target.files || []);
+      if (!files.length) return;
+      const statusEl = document.getElementById('crmAiScanStatus');
+      try {
+        statusEl.textContent = `⏳ Đang nén ${files.length} ảnh hóa đơn (1280px, JPEG 0.85)...`;
+        const imageParts = [];
+        for (const f of files) {
+          const dataUrl = await compressImageToBase64(f, 1280, 0.85, 3200);
+          const b64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+          imageParts.push({ inline_data: { mime_type: 'image/jpeg', data: b64 } });
+        }
+
+        const promptText = `Bạn là trợ lý bóc tách hóa đơn Điện Máy Xanh (ĐMX). Hãy đọc toàn bộ thông tin trên các hình ảnh hóa đơn/phiếu giao hàng và trả về DUY NHẤT 1 mảng JSON hợp lệ (không giải thích thêm, không bọc markdown):\n[{"salutation":"Anh","name":"Họ tên khách hàng","phone":"09xxxxxxxx","dob":"","address":"Địa chỉ giao hàng","orderCode":"Mã đơn 03797SO... nếu có","purchaseDate":"YYYY-MM-DD","deliveryDate":"YYYY-MM-DD","products":[{"productName":"Tên đầy đủ sản phẩm + giá bán","productCondition":"new","warrantyMonths":12,"exchangeValue":30,"exchangeUnit":"days","note":"Quà tặng hoặc ghi chú nếu có"}]}]\nLưu ý: Máy lạnh, Tủ lạnh, Máy giặt, Tivi, Máy lọc nước thường bảo hành 24 tháng; Điện thoại, Gia dụng nhỏ bảo hành 12 tháng. Nếu là hàng trưng bày/đã sử dụng thì productCondition là "display".`;
+
+        statusEl.textContent = '⏳ Đang gửi sang AI bóc tách hóa đơn...';
+        const apiKey = (localStorage.getItem(LS_CLOUD_AI_KEY) || '').trim();
+        const res = await fetch(getGasUrl(), {
+          method: 'POST',
+          body: JSON.stringify({ action: 'ai_scan', apiKey, promptText, imageParts })
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'AI không đọc được ảnh hóa đơn');
+
+        const cleaned = String(json.text || '').replace(/^```(json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        document.getElementById('crmAiJsonTextarea').value = cleaned;
+        renderCrmAiPreviewCards();
+        statusEl.textContent = `✅ Đã đọc xong hóa đơn${json.model ? ` (${json.model})` : ''}! Kiểm tra và bấm Xác Nhận.`;
+      } catch (err) {
+        statusEl.textContent = '⚠️ ' + err.message;
+        showToast('Lỗi quét hóa đơn: ' + err.message);
+      } finally {
+        ev.target.value = '';
+      }
+    }
+
+    async function confirmSaveCrmAiInvoices() {
       const raw = document.getElementById('crmAiJsonTextarea').value.trim();
       if (!raw) { showToast('Chưa có dữ liệu hóa đơn để lưu!'); return; }
-      let list = [];
+      let arr = [];
       try {
         const cleaned = raw.replace(/^```(json)?\s*/i, '').replace(/\s*```$/i, '').trim();
         const parsed = JSON.parse(cleaned);
-        list = Array.isArray(parsed) ? parsed : [parsed];
+        arr = Array.isArray(parsed) ? parsed : [parsed];
       } catch (e) {
         showToast('JSON chưa đúng định dạng!');
         return;
       }
 
-      let newCustCount = 0;
-      let newOrdCount = 0;
-      const tStr = crmTodayIso();
-
-      list.forEach((inv, iIdx) => {
-        const ph = crmCleanPhone(inv.phone);
-        let cust = crmCustomers.find(c => !c.deletedAt && crmCleanPhone(c.phone) === ph && ph.length >= 8);
+      let newCusts = 0, newOrds = 0;
+      arr.forEach((inv, iIdx) => {
+        const phone = crmCleanPhone(inv.phone);
+        let cust = crmCustomers.find(c => !c.deletedAt && crmCleanPhone(c.phone) === phone && phone.length >= 8);
         if (!cust) {
           cust = {
             id: `CUS_${Date.now()}_${iIdx}`,
             salutation: inv.salutation || 'Anh',
             customSalutation: '',
             name: inv.name || 'Khách hàng ĐMX',
-            phone: ph || inv.phone || '',
+            phone: phone || inv.phone || '',
             address: inv.address || '',
             dob: inv.dob || '',
             privateNote: '',
@@ -6514,13 +6382,13 @@ Lưu ý: Máy lạnh, Tủ lạnh, Máy giặt, Tivi, Máy lọc nước thườ
             createdAt: Date.now()
           };
           crmCustomers.unshift(cust);
-          newCustCount++;
+          newCusts++;
         } else {
           if (inv.address && !cust.address) cust.address = inv.address;
           if (inv.dob && !cust.dob) cust.dob = inv.dob;
         }
 
-        const bDate = inv.deliveryDate || inv.purchaseDate || tStr;
+        const bDate = inv.deliveryDate || inv.purchaseDate || crmTodayIso();
         (inv.products || []).forEach((p, pIdx) => {
           const wMonths = Number(p.warrantyMonths || 12);
           crmOrders.unshift({
@@ -6532,20 +6400,22 @@ Lưu ý: Máy lạnh, Tủ lạnh, Máy giặt, Tivi, Máy lọc nước thườ
             productGroup: p.productName || 'Sản phẩm ĐMX',
             productCondition: p.productCondition === 'display' ? 'display' : 'new',
             warrantyEndDate: crmAddMonths(bDate, wMonths),
+            exchangeValue: String(p.exchangeValue || (p.productCondition === 'display' ? '7' : '30')),
+            exchangeUnit: p.exchangeUnit || 'days',
             note: p.note || '',
             deletedAt: null
           });
-          newOrdCount++;
+          newOrds++;
           if (p.productName && !crmCatalog.some(c => normViPmh(c.name) === normViPmh(p.productName))) {
             crmCatalog.unshift({ name: p.productName, warrantyMonths: wMonths });
           }
         });
       });
 
-      persistCrmState();
-      document.getElementById('crmAiInvoiceModal').classList.remove('open');
+      await persistCrmState();
       renderCrmAll();
-      showToast(`✅ Đã lưu ${newOrdCount} sản phẩm (${newCustCount} khách mới)!`);
+      document.getElementById('crmAiInvoiceModal').classList.remove('open');
+      showToast(`✅ Đã lưu ${newOrds} sản phẩm (${newCusts} khách mới)!`);
     }
 
     initCrmModule();

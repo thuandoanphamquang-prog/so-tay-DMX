@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dmx-sotay-pwa-v6';
+const CACHE_NAME = 'dmx-sotay-pwa-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -25,7 +25,6 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = event.request.url;
-  // Luôn ưu tiên mạng cho API Google Apps Script và các trang HTML để cập nhật số mới nhất
   if (url.includes('script.google.com') || event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
@@ -39,7 +38,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Các file tĩnh: ưu tiên mạng, fallback về cache khi mất mạng
   event.respondWith(
     fetch(event.request).catch(() => caches.match(event.request))
   );
