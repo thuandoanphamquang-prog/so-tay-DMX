@@ -51,7 +51,6 @@
     @keyframes sheetSlideUp { from { transform: translateY(100%); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
     @keyframes pulseRed { 0%,100% { box-shadow: 0 4px 14px rgba(220,38,38,0.35); } 50% { box-shadow: 0 4px 24px rgba(220,38,38,0.68); } }
 
-    /* Red Alert Banner for Tracked Orders */
     .track-alert-banner {
       background: linear-gradient(135deg, #b91c1c, #dc2626);
       color: #fff;
@@ -78,11 +77,10 @@
     }
     .track-card.overdue { border-left-color: #dc2626; background: #fef2f2; }
     .track-card.soon { border-left-color: #f59e0b; background: #fffbeb; }
-    .track-card.done { border-left-color: #16a34a; opacity: 0.68; }
+    .track-card.done { border-left-color: #16a34a; opacity: 0.72; }
     body.dark-mode .track-card.overdue { background: rgba(220,38,38,0.14); }
     body.dark-mode .track-card.soon { background: rgba(245,158,11,0.12); }
 
-    /* Topbar */
     .topbar {
       background: linear-gradient(135deg, #003575 0%, #005bb5 60%, #0073e6 100%);
       color: #fff;
@@ -177,7 +175,7 @@
     .modal h2 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
-    .toast { position: fixed; bottom: calc(84px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.94); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700; z-index: 220; display: none; }
+    .toast { position: fixed; bottom: calc(84px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.94); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700; z-index: 220; display: none; max-width: 92vw; text-align: center; }
     .toast.show { display: block; }
     .chart-box { position: relative; height: 250px; width: 100%; }
 
@@ -348,7 +346,7 @@
       <div class="crm-hero">
         <div class="crm-hero-top">
           <div>
-            <div style="font-size:11px;opacity:0.88;font-weight:700;" id="crmTodayDateLabel">TỔNG QUAN</div>
+            <div style="font-size:11px;opacity:0.88;font-weight:700;" id="crmTodayDateLabel">TỔNG QUAN • AUTO BACKUP</div>
             <h2 style="font-size:17px;font-weight:900;margin-top:2px;" id="ovEmpGreeting">🏠 Trung Tâm Điều Hành</h2>
           </div>
           <button class="btn btn-yellow" id="btnOvSyncAll" style="padding:6px 10px;font-size:11.5px;">↻ Sync Tất Cả</button>
@@ -386,7 +384,7 @@
       <div class="crm-hero" style="background:linear-gradient(135deg,#991b1b,#dc2626);">
         <div class="crm-hero-top">
           <div>
-            <div style="font-size:11px;opacity:0.9;font-weight:700;">NHẮC VIỆC &amp; HẸN GIAO HÀNG</div>
+            <div style="font-size:11px;opacity:0.9;font-weight:700;">TỰ ĐỘNG SAO LƯU &amp; CHUYỂN CRM KHI TICK ✓</div>
             <h2 style="font-size:17px;font-weight:900;margin-top:2px;">📦 Đơn Hàng Cần Theo Dõi</h2>
           </div>
           <button class="btn btn-yellow" id="btnOpenAddTrack" style="padding:7px 12px;font-size:12px;">+ Thêm đơn</button>
@@ -461,7 +459,7 @@
         </div>
         <div class="card"><div class="ps-poster-wrap"><div class="ps-poster" id="psPoster"></div></div></div>
       </section>
-      <section id="tab-notebook" class="tab-panel"><div class="card"><div class="card-title">📝 Ghi chú ca làm</div><textarea id="quickNotes" style="width:100%;min-height:150px;margin-top:8px;" placeholder="Ghi chú CTKM, dặn dò của quản lý..."></textarea></div></section>
+      <section id="tab-notebook" class="tab-panel"><div class="card"><div class="card-title">📝 Ghi chú ca làm (tự động sao lưu Sheet)</div><textarea id="quickNotes" style="width:100%;min-height:150px;margin-top:8px;" placeholder="Ghi chú CTKM, dặn dò của quản lý..."></textarea></div></section>
       <section id="tab-history" class="tab-panel"><div class="card"><div class="chart-box"><canvas id="historyChart"></canvas></div></div></section>
     </div>
 
@@ -523,7 +521,9 @@
       </section>
       <section id="crmsub-dashboard" class="tab-panel">
         <div class="card">
+          <div class="card-title" style="margin-bottom:8px;">☁️ Đồng bộ toàn bộ CRM, Đơn Theo Dõi &amp; Ghi Chú lên Sheet</div>
           <div class="crm-actions-2"><button class="btn btn-primary" id="btnCrmPushSheet">⬆️ Đẩy lên Sheet</button><button class="btn btn-yellow" id="btnCrmPullSheet">⬇️ Tải từ Sheet</button></div>
+          <div id="cloudBackupStatusText" style="font-size:11.5px;color:var(--muted);margin-top:8px;">Tự động sao lưu mỗi khi có thay đổi.</div>
           <button class="btn btn-outline" id="btnRestoreLegacyInCrm" style="width:100%;margin-top:8px;">📥 Nạp lại 39 Khách Hàng Gốc</button>
         </div>
       </section>
@@ -531,7 +531,7 @@
     </div>
   </main>
 
-  <!-- Modal Thêm / Sửa Đơn Theo Dõi -->
+  <!-- Modal Thêm / Sửa Đơn Theo Dõi (đã bổ sung thông tin để tự chuyển CRM khi tick ✓) -->
   <div class="modal-backdrop" id="trackModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -539,14 +539,32 @@
         <button class="btn btn-outline" id="btnCloseTrackModal" style="padding:4px 10px;">✕</button>
       </div>
       <div class="crm-row-2">
+        <select id="trSalutation" class="crm-field">
+          <option value="Anh">Anh</option>
+          <option value="Chị">Chị</option>
+          <option value="Cô">Cô</option>
+          <option value="Chú">Chú</option>
+        </select>
+        <input type="text" id="trCustomerName" class="crm-field" placeholder="Tên khách hàng (để chuyển CRM)" />
+      </div>
+      <div class="crm-row-2">
         <input type="tel" id="trPhone" class="crm-field" placeholder="Số điện thoại *" />
         <input type="text" id="trOrderCode" class="crm-field" placeholder="Mã đơn hàng *" />
       </div>
+      <input type="text" id="trProductName" class="crm-field" placeholder="Tên sản phẩm (vd: Máy lạnh Daikin 1.5HP)" />
+      <input type="text" id="trAddress" class="crm-field" placeholder="Địa chỉ giao hàng (nếu có)" />
       <div class="crm-row-2">
         <div><label style="font-size:11px;font-weight:700;color:var(--muted);">Ngày đợi giao / hạn xử lý *</label><input type="date" id="trDueDate" class="crm-field" /></div>
-        <div><label style="font-size:11px;font-weight:700;color:var(--muted);">Báo trước (ngày)</label><input type="number" id="trRemindDays" class="crm-field" value="1" min="0" max="14" /></div>
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--muted);">BH (tháng) • Báo trước (ngày)</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+            <select id="trWarrantyMonths" class="crm-field"><option value="6">6T</option><option value="12" selected>12T</option><option value="24">24T</option><option value="36">36T</option></select>
+            <input type="number" id="trRemindDays" class="crm-field" value="1" min="0" max="14" title="Số ngày báo trước" />
+          </div>
+        </div>
       </div>
-      <textarea id="trNote" class="crm-field" rows="3" placeholder="Cần lưu ý gì (vd: Giao sau 17h, đổi trả thiếu phụ kiện, nhắc thu tiền cọc...)"></textarea>
+      <textarea id="trNote" class="crm-field" rows="2" placeholder="Cần lưu ý gì (vd: Giao sau 17h, đổi trả thiếu phụ kiện...)"></textarea>
+      <div style="font-size:11px;color:var(--green);font-weight:600;margin-bottom:8px;">✨ Khi tick hoàn thành (✓), thông tin khách &amp; sản phẩm sẽ tự động đưa sang CRM!</div>
       <div class="crm-actions-2">
         <button class="btn btn-outline" id="btnCancelTrack">Hủy</button>
         <button class="btn btn-primary" id="btnSaveTrack" style="background:#dc2626;">💾 Lưu Đơn</button>
@@ -577,7 +595,7 @@
   <script>
     document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); }));
 
-    const LS_URL_KEY='dmx_gas_webapp_url_v1', LS_DATA_KEY='dmx_cached_payload_v1', LS_EMP_KEY='dmx_selected_emp_id_v1', LS_THEME_KEY='dmx_theme_dark_v1', LS_TRACK_KEY='dmx_tracked_orders_v1', LS_PMH_KEY='dmx_pmh_list_v1', LS_QR_KEY='dmx_qr_pages_v1';
+    const LS_URL_KEY='dmx_gas_webapp_url_v1', LS_DATA_KEY='dmx_cached_payload_v1', LS_EMP_KEY='dmx_selected_emp_id_v1', LS_THEME_KEY='dmx_theme_dark_v1', LS_TRACK_KEY='dmx_tracked_orders_v1', LS_PMH_KEY='dmx_pmh_list_v1', LS_QR_KEY='dmx_qr_pages_v1', LS_NOTES_KEY='dmx_notebook_notes_v1';
     const DEFAULT_GAS_URL='https://script.google.com/macros/s/AKfycbwck0CTfY8_oZGhY02Q42f9KmmnK0bKBTGN05J99Rrr-kbDEBuMInGWHBMIbp4lN390/exec';
     const getGasUrl=()=>localStorage.getItem(LS_URL_KEY)||DEFAULT_GAS_URL;
     const fmt=(n,d=2)=>Number(n||0).toLocaleString('vi-VN',{minimumFractionDigits:0,maximumFractionDigits:d});
@@ -586,16 +604,67 @@
     const rateBarColor=(r)=>r>=1?'#16a34a':(r>=0.7?'#d97706':'#dc2626');
     const normVi=(s)=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
     const todayIso=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);};
+    const addMonthsIso=(iso,months)=>{const[y,m,d]=(iso||todayIso()).split('-').map(Number);const dt=new Date(y,m-1+Number(months||12),d);dt.setDate(dt.getDate()-1);return`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;};
     const fmtDateVi=(iso)=>(!iso||!iso.includes('-'))?(iso||''):`${iso.split('-')[2]}/${iso.split('-')[1]}/${iso.split('-')[0]}`;
     const diffDaysFromToday=(iso)=>{if(!iso)return 999;const[y,m,d]=iso.split('-').map(Number);const[ty,tm,td]=todayIso().split('-').map(Number);return Math.round((new Date(y,m-1,d)-new Date(ty,tm-1,td))/86400000);};
     const cleanPhone=(p)=>String(p||'').replace(/[^\d+]/g,'');
 
-    function showToast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2500);}
+    function showToast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2700);}
 
-    // === 1. DỮ LIỆU & LOGIC THEO DÕI ĐƠN HÀNG ===
+    // === AUTO BACKUP LÊN GOOGLE SHEET (CRM_DB) ===
+    let autoBackupTimer=null;
+    function scheduleAutoCloudBackup(){
+      clearTimeout(autoBackupTimer);
+      autoBackupTimer=setTimeout(()=>pushCloudBackup(true),1500);
+    }
+    async function pushCloudBackup(silent=false){
+      const url=getGasUrl(); if(!url)return;
+      const st=document.getElementById('cloudBackupStatusText');
+      if(st) st.textContent='⏳ Đang sao lưu lên Google Sheet...';
+      try{
+        const payload={
+          action:'saveCrmData',
+          customers:crmCustomers,
+          orders:crmOrders,
+          trackedOrders:trackedOrders,
+          quickNotes:localStorage.getItem(LS_NOTES_KEY)||''
+        };
+        const res=await fetch(url,{method:'POST',body:JSON.stringify(payload)});
+        const j=await res.json();
+        if(!j.ok) throw new Error(j.error||'Lỗi lưu');
+        if(st) st.textContent='✅ Đã sao lưu tự động lúc '+(j.updatedAt||new Date().toLocaleTimeString('vi-VN'));
+        if(!silent) showToast('✅ Đã đẩy toàn bộ CRM, Đơn Theo Dõi & Ghi chú lên Sheet!');
+      }catch(e){
+        if(st) st.textContent='⚠️ Chưa sao lưu được: '+e.message;
+        if(!silent) showToast('⚠️ Lỗi đẩy Sheet: '+e.message);
+      }
+    }
+    async function pullCloudBackup(silent=false){
+      const url=getGasUrl(); if(!url)return;
+      try{
+        const res=await fetch(`${url}${url.includes('?')?'&':'?'}action=getCrmData`);
+        const j=await res.json();
+        if(!j.ok) throw new Error(j.error||'Lỗi tải');
+        if(Array.isArray(j.customers)&&j.customers.length){crmCustomers=j.customers;await localforage.setItem('super_crm_customers_v4',crmCustomers);}
+        if(Array.isArray(j.orders)&&j.orders.length){crmOrders=j.orders;await localforage.setItem('super_crm_orders_v4',crmOrders);}
+        if(Array.isArray(j.trackedOrders)&&j.trackedOrders.length){trackedOrders=j.trackedOrders;localStorage.setItem(LS_TRACK_KEY,JSON.stringify(trackedOrders));}
+        if(typeof j.quickNotes==='string'&&j.quickNotes){localStorage.setItem(LS_NOTES_KEY,j.quickNotes);const qn=document.getElementById('quickNotes');if(qn)qn.value=j.quickNotes;}
+        renderCrmCustomers(); renderTrackingModule(); updateTrackAlertBanner(); renderOverview();
+        if(!silent) showToast(`✅ Đã tải ${crmCustomers.length} khách & ${trackedOrders.length} đơn theo dõi từ Sheet!`);
+      }catch(e){
+        if(!silent) showToast('⚠️ Lỗi tải Sheet: '+e.message);
+      }
+    }
+
+    // === 1. DỮ LIỆU & LOGIC THEO DÕI ĐƠN HÀNG + TỰ CHUYỂN CRM KHI TICK ✓ ===
     let trackedOrders=[], trackFilter='pending', editingTrackId=null;
     function loadTrackedOrders(){try{trackedOrders=JSON.parse(localStorage.getItem(LS_TRACK_KEY)||'[]');}catch(e){trackedOrders=[];}if(!Array.isArray(trackedOrders))trackedOrders=[];}
-    function saveTrackedOrders(){localStorage.setItem(LS_TRACK_KEY,JSON.stringify(trackedOrders));renderTrackingModule();updateTrackAlertBanner();}
+    function saveTrackedOrders(syncCloud=true){
+      localStorage.setItem(LS_TRACK_KEY,JSON.stringify(trackedOrders));
+      renderTrackingModule();
+      updateTrackAlertBanner();
+      if(syncCloud) scheduleAutoCloudBackup();
+    }
     function getTrackUrgency(item){if(item.done)return'done';const d=diffDaysFromToday(item.dueDate);if(d<0)return'overdue';if(d<=Number(item.remindDays??1))return'soon';return'normal';}
     function updateTrackAlertBanner(){
       const pending=trackedOrders.filter(x=>!x.done);
@@ -606,7 +675,7 @@
       if(banner&&urgent.length>0){
         banner.style.display='flex'; document.getElementById('trackAlertCount').textContent=urgent.length;
         const first=urgent[0], d=diffDaysFromToday(first.dueDate);
-        document.getElementById('trackAlertSub').textContent=`Đơn ${first.orderCode} (${first.phone}) ${d<0?`quá hạn ${Math.abs(d)} ngày`:(d===0?'đến hạn HÔM NAY':`còn ${d} ngày`)}${first.note?' • '+first.note:''}`;
+        document.getElementById('trackAlertSub').textContent=`Đơn ${first.orderCode} (${first.phone}) ${d<0?`quá hạn ${Math.abs(d)} ngày`:(d===0?'đến hạn HÔM NAY':`còn ${d} ngày`)}${first.productName?' • '+first.productName:''}`;
       } else if(banner) banner.style.display='none';
     }
     function setTrackFilter(f){trackFilter=f;document.querySelectorAll('#trackFilterChips .ui-pill').forEach(p=>p.classList.toggle('active-dark',p.dataset.trfilter===f));renderTrackingModule();}
@@ -621,17 +690,99 @@
       wrap.innerHTML=filtered.map(it=>{
         const u=getTrackUrgency(it), d=diffDaysFromToday(it.dueDate);
         const badge=it.done?'<span class="badge b-green">✅ Đã xong</span>':u==='overdue'?`<span class="badge b-red">🚨 Quá hạn ${Math.abs(d)} ngày</span>`:u==='soon'?`<span class="badge b-amber">⏰ ${d===0?'Hôm nay':`Còn ${d} ngày`}</span>`:`<span class="badge b-blue">📅 Còn ${d} ngày</span>`;
-        return `<div class="track-card ${u}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;flex:1;"><button class="crm-check-btn ${it.done?'checked':''}" onclick="toggleTrackDone('${it.id}')">${it.done?'✓':''}</button><div style="flex:1;min-width:0;"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><strong style="font-size:14px;${it.done?'text-decoration:line-through;':''}">${it.orderCode}</strong>${badge}</div><div style="font-size:12px;margin-top:3px;"><a href="tel:${cleanPhone(it.phone)}" style="color:var(--dmx-blue);font-weight:800;text-decoration:none;">📞 ${it.phone}</a> • Hẹn giao: <b>${fmtDateVi(it.dueDate)}</b></div>${it.note?`<div style="margin-top:5px;font-size:12px;background:rgba(0,0,0,0.04);padding:6px 9px;border-radius:8px;">📝 ${it.note}</div>`:''}</div></div><div style="display:flex;flex-direction:column;gap:4px;"><button class="btn btn-outline" style="padding:3px 7px;font-size:11px;" onclick="openTrackModal('${it.id}')">✏️</button><button class="btn btn-outline" style="padding:3px 7px;font-size:11px;color:var(--red);" onclick="deleteTrackOrder('${it.id}')">🗑</button></div></div></div>`;
+        const crmBadge=it.pushedToCrm?'<span class="badge b-blue">✓ Đã sang CRM</span>':'';
+        return `<div class="track-card ${u}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;flex:1;"><button class="crm-check-btn ${it.done?'checked':''}" onclick="toggleTrackDone('${it.id}')">${it.done?'✓':''}</button><div style="flex:1;min-width:0;"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><strong style="font-size:14px;${it.done?'text-decoration:line-through;':''}">${it.orderCode}</strong>${badge}${crmBadge}</div>${it.customerName||it.productName?`<div style="font-size:12px;font-weight:700;margin-top:3px;">${it.customerName?`${it.salutation||'Anh'} ${it.customerName}`:''}${it.productName?` • ${it.productName}`:''}</div>`:''}<div style="font-size:12px;margin-top:3px;"><a href="tel:${cleanPhone(it.phone)}" style="color:var(--dmx-blue);font-weight:800;text-decoration:none;">📞 ${it.phone}</a> • Hẹn giao: <b>${fmtDateVi(it.dueDate)}</b></div>${it.note?`<div style="margin-top:5px;font-size:12px;background:rgba(0,0,0,0.04);padding:6px 9px;border-radius:8px;">📝 ${it.note}</div>`:''}</div></div><div style="display:flex;flex-direction:column;gap:4px;"><button class="btn btn-outline" style="padding:3px 7px;font-size:11px;" onclick="openTrackModal('${it.id}')">✏️</button><button class="btn btn-outline" style="padding:3px 7px;font-size:11px;color:var(--red);" onclick="deleteTrackOrder('${it.id}')">🗑</button></div></div></div>`;
       }).join('');
     }
-    function openTrackModal(id=null){editingTrackId=id;const it=id?trackedOrders.find(x=>x.id===id):null;document.getElementById('trackModalTitle').textContent=it?'✏️ Sửa Đơn Theo Dõi':'📦 Thêm Đơn Hàng Cần Theo Dõi';document.getElementById('trPhone').value=it?.phone||'';document.getElementById('trOrderCode').value=it?.orderCode||'';document.getElementById('trDueDate').value=it?.dueDate||todayIso();document.getElementById('trRemindDays').value=it?.remindDays??1;document.getElementById('trNote').value=it?.note||'';document.getElementById('trackModal').classList.add('open');}
-    function saveTrackOrder(){const phone=document.getElementById('trPhone').value.trim(), orderCode=document.getElementById('trOrderCode').value.trim(), dueDate=document.getElementById('trDueDate').value||todayIso(), remindDays=Number(document.getElementById('trRemindDays').value||1), note=document.getElementById('trNote').value.trim();if(!phone||!orderCode){showToast('Nhập SĐT và Mã đơn hàng!');return;}if(editingTrackId)trackedOrders=trackedOrders.map(x=>x.id===editingTrackId?{...x,phone,orderCode,dueDate,remindDays,note}:x);else trackedOrders.unshift({id:'TRK_'+Date.now(),phone,orderCode,dueDate,remindDays,note,done:false});saveTrackedOrders();document.getElementById('trackModal').classList.remove('open');showToast('Đã lưu đơn theo dõi!');}
-    function toggleTrackDone(id){trackedOrders=trackedOrders.map(x=>x.id===id?{...x,done:!x.done}:x);saveTrackedOrders();}
-    function deleteTrackOrder(id){if(!confirm('Xóa đơn này?'))return;trackedOrders=trackedOrders.filter(x=>x.id!==id);saveTrackedOrders();}
+    function openTrackModal(id=null){
+      editingTrackId=id;
+      const it=id?trackedOrders.find(x=>x.id===id):null;
+      document.getElementById('trackModalTitle').textContent=it?'✏️ Sửa Đơn Theo Dõi':'📦 Thêm Đơn Hàng Cần Theo Dõi';
+      document.getElementById('trSalutation').value=it?.salutation||'Anh';
+      document.getElementById('trCustomerName').value=it?.customerName||'';
+      document.getElementById('trPhone').value=it?.phone||'';
+      document.getElementById('trOrderCode').value=it?.orderCode||'';
+      document.getElementById('trProductName').value=it?.productName||'';
+      document.getElementById('trAddress').value=it?.address||'';
+      document.getElementById('trDueDate').value=it?.dueDate||todayIso();
+      document.getElementById('trWarrantyMonths').value=it?.warrantyMonths||'12';
+      document.getElementById('trRemindDays').value=it?.remindDays??1;
+      document.getElementById('trNote').value=it?.note||'';
+      document.getElementById('trackModal').classList.add('open');
+    }
+    function saveTrackOrder(){
+      const salutation=document.getElementById('trSalutation').value||'Anh';
+      const customerName=document.getElementById('trCustomerName').value.trim();
+      const phone=document.getElementById('trPhone').value.trim();
+      const orderCode=document.getElementById('trOrderCode').value.trim();
+      const productName=document.getElementById('trProductName').value.trim();
+      const address=document.getElementById('trAddress').value.trim();
+      const dueDate=document.getElementById('trDueDate').value||todayIso();
+      const warrantyMonths=Number(document.getElementById('trWarrantyMonths').value||12);
+      const remindDays=Number(document.getElementById('trRemindDays').value||1);
+      const note=document.getElementById('trNote').value.trim();
+      if(!phone||!orderCode){showToast('Nhập SĐT và Mã đơn hàng!');return;}
+      const data={salutation,customerName,phone,orderCode,productName,address,dueDate,warrantyMonths,remindDays,note};
+      if(editingTrackId) trackedOrders=trackedOrders.map(x=>x.id===editingTrackId?{...x,...data}:x);
+      else trackedOrders.unshift({id:'TRK_'+Date.now(),...data,done:false,pushedToCrm:false});
+      saveTrackedOrders(true);
+      document.getElementById('trackModal').classList.remove('open');
+      showToast('Đã lưu & đang tự sao lưu lên Sheet!');
+    }
+    async function pushTrackedOrderToCrm(item){
+      const ph=cleanPhone(item.phone);
+      if(!ph) return false;
+      let cust=crmCustomers.find(c=>cleanPhone(c.phone)===ph);
+      if(!cust){
+        cust={
+          id:'CUS_TRK_'+Date.now(),
+          salutation:item.salutation||'Anh',
+          name:item.customerName||`Khách ${ph.slice(-4)}`,
+          phone:ph,
+          address:item.address||'',
+          csbhSent:false
+        };
+        crmCustomers.unshift(cust);
+      } else if(item.address && !cust.address){
+        cust.address=item.address;
+      }
+      const deliveryDate=todayIso();
+      const warrantyEndDate=addMonthsIso(deliveryDate,Number(item.warrantyMonths||12));
+      const newOrd={
+        id:'ORD_TRK_'+Date.now(),
+        customerId:cust.id,
+        orderCode:item.orderCode||'',
+        purchaseDate:item.dueDate||deliveryDate,
+        deliveryDate:deliveryDate,
+        productGroup:item.productName||(`Đơn ${item.orderCode}`),
+        warrantyEndDate:warrantyEndDate,
+        note:item.note||''
+      };
+      crmOrders.unshift(newOrd);
+      await localforage.setItem('super_crm_customers_v4',crmCustomers);
+      await localforage.setItem('super_crm_orders_v4',crmOrders);
+      renderCrmCustomers();
+      renderOverview();
+      return true;
+    }
+    async function toggleTrackDone(id){
+      const it=trackedOrders.find(x=>x.id===id);
+      if(!it) return;
+      const nextDone=!it.done;
+      let pushed=it.pushedToCrm;
+      if(nextDone && !it.pushedToCrm){
+        await pushTrackedOrderToCrm(it);
+        pushed=true;
+        showToast('✅ Đã hoàn tất & tự động đưa khách sang CRM!');
+      }
+      trackedOrders=trackedOrders.map(x=>x.id===id?{...x,done:nextDone,pushedToCrm:pushed}:x);
+      saveTrackedOrders(true);
+    }
+    function deleteTrackOrder(id){if(!confirm('Xóa đơn này?'))return;trackedOrders=trackedOrders.filter(x=>x.id!==id);saveTrackedOrders(true);}
 
     // === 2. DỮ LIỆU & LOGIC ĐỔ SỐ ===
     const SEED_DATA={"ok":true,"syncedAt":"Mẫu","todayStr":"2026-12-17","meta":{"title":"THI ĐUA THÁNG 12 - 2026","totalDays":31,"elapsedDays":16,"remainingDays":15},"store":{"summary":{"target":16632,"actual":5902.88,"projected":13070.67,"rate":0.7859,"installmentRevenue":3077.92,"installmentRate":0.5205},"categories":[{"name":"T12 - Điện thoại Android","store":{"actual":608.69,"target":1989,"today":81.19,"projected":1347.81,"rate":0.6776}}]},"employees":[{"id":"168806","name":"Đoàn Phạm Quang Thuận","categories":{"T12 - Điện thoại Android":{"actual":44.22,"target":221,"today":10.4,"projected":97.92,"rate":0.4431}},"targetTotal":{"target":1848,"actual":515.71,"projected":1141.94,"rate":0.6179},"installment":{"revenue":254.34,"rate":0.4932,"rank":6,"over100Count":4,"over100Rate":0.2,"catRank":9},"lkNv":{"qty":158,"dtQd":515.71,"dtCash":262.75,"dtInstallment":254.34,"dtReturn":1.38}}],"history":{}};
-    let appData=SEED_DATA, selectedEmpId=localStorage.getItem(LS_EMP_KEY)||'168806', activeFilter='all', sortCol='rate', sortDesc=true, psSelectedCats=[], psSelectedEmps=[], currentModule='care', historyChartInstance=null;
+    let appData=SEED_DATA, selectedEmpId=localStorage.getItem(LS_EMP_KEY)||'168806', activeFilter='all', sortCol='rate', sortDesc=true, psSelectedCats=[], psSelectedEmps=[], currentModule='care';
     const getSelectedEmp=()=>appData.employees.find(e=>e.id===selectedEmpId)||appData.employees[0];
 
     function switchModule(mod){currentModule=mod;document.body.classList.toggle('mode-lookup',mod==='lookup');document.body.classList.toggle('mode-crm',mod==='care'||mod==='profiles');document.body.classList.toggle('mode-tracking',mod==='tracking');document.querySelectorAll('.mod-btn,.global-bottom-nav .bnav-btn').forEach(b=>b.classList.toggle('active',b.dataset.mod===mod));['care','tracking','sales','lookup','profiles'].forEach(m=>document.getElementById('mod-'+m)?.classList.toggle('active',m===mod));window.scrollTo({top:0,behavior:'smooth'});if(mod==='tracking')renderTrackingModule();if(mod==='profiles')renderCrmCustomers();}
@@ -640,10 +791,12 @@
     async function fetchFromGas(force){
       const url=getGasUrl();if(!url)return;
       try{
-        showToast('Đang đồng bộ...');
+        showToast('Đang đồng bộ tất cả...');
         const res=await fetch(`${url}${url.includes('?')?'&':'?'}action=${force?'syncNow':'getData'}&empId=${encodeURIComponent(selectedEmpId)}`);
         const j=await res.json();
-        if(j.ok){appData=j;localStorage.setItem(LS_DATA_KEY,JSON.stringify(j));renderAll();showToast('✅ Đồng bộ thành công!');}
+        if(j.ok){appData=j;localStorage.setItem(LS_DATA_KEY,JSON.stringify(j));renderAll();}
+        await pullCloudBackup(true);
+        showToast('✅ Đã đồng bộ Đổ số, Đơn theo dõi & CRM!');
       }catch(e){showToast('⚠️ Lỗi đồng bộ: '+e.message);}
     }
 
@@ -697,7 +850,7 @@
     function renderPmh(){const all=getPmhList(), q=normVi(document.getElementById('pmhSearchInput')?.value||'');const ov=document.getElementById('ovPmhBadge');if(ov)ov.textContent=all.filter(x=>(x.qty??1)>0).length+' PMH';document.getElementById('pmhCardsContainer').innerHTML=all.filter(x=>!q||normVi(x.value+' '+x.condition).includes(q)).slice(0,25).map(it=>`<div class="card"><div class="pmh-val-red">${it.value}</div><div style="font-size:12px;color:var(--muted);">${it.condition} (SL: ${it.qty??1})</div></div>`).join('')||'<div class="card" style="text-align:center;color:var(--muted);">Chưa có PMH. Bấm ↻ để đồng bộ từ Sheet.</div>';}
     function renderQr(){let pages=[];try{pages=JSON.parse(localStorage.getItem(LS_QR_KEY)||'[]');}catch(e){}if(!pages.length)pages=[{id:'q1',name:'Sim 400K',content:'Tặng PMH 400K',img:''},{id:'q2',name:'Đèn NLMT',content:'Quét QR tặng 200K',img:''}];if(!activeQrId)activeQrId=pages[0].id;document.getElementById('qrTabsBar').innerHTML=pages.map(p=>`<button class="ui-pill ${p.id===activeQrId?'active-pink':''}" onclick="activeQrId='${p.id}';renderQr()">${p.name}</button>`).join('');const cur=pages.find(p=>p.id===activeQrId)||pages[0];document.getElementById('qrSingleView').innerHTML=`<div class="card-title">${cur.name}</div><div class="qr-drop-zone">${cur.img?`<img src="${cur.img}" style="max-height:220px;">`:'Chưa có ảnh QR'}</div><div class="qr-desc-box">${cur.content||''}</div>`;}
 
-    // === 4. CRM KHÁCH HÀNG (39 KHÁCH HÀNG GỐC) ===
+    // === 4. CRM KHÁCH HÀNG ===
     const LEGACY_CUSTOMER_DATA = [
       {name:"Nguyễn thanh Cao",title:"Anh",phone:"0325745789",address:"Nữ Dân Công",orders:[{group:"Iphone 17 promax 36tr990",pur:"2026-04-22",war:"2027-04-25"}]},
       {name:"Trần Thị Hoàng Hoanh",title:"Chị",phone:"0786333108",address:"C5/6 tổ 7 Nữ Dân Công",orders:[{group:"Máy lạnh Aqua 1hp 8tr290",pur:"2026-07-18",war:"2028-07-17"}]},
@@ -727,7 +880,7 @@
       await localforage.setItem('super_crm_customers_v4',crmCustomers);
       await localforage.setItem('super_crm_orders_v4',crmOrders);
       renderCrmCustomers(); renderOverview();
-      if(notify) showToast('✅ Đã nạp danh sách khách hàng gốc!');
+      if(notify){scheduleAutoCloudBackup();showToast('✅ Đã nạp danh sách khách hàng gốc!');}
     }
     function renderCrmCustomers(){
       const q=normVi(document.getElementById('crmSearchInput')?.value||'');
@@ -757,6 +910,8 @@
     function initApp(){
       try{const c=JSON.parse(localStorage.getItem(LS_DATA_KEY)||'null');if(c&&c.employees?.length)appData=c;}catch(e){}
       if(localStorage.getItem(LS_THEME_KEY)==='1'){document.body.classList.add('dark-mode');document.getElementById('btnTheme').textContent='☀️';}
+      const qn=document.getElementById('quickNotes');
+      if(qn){qn.value=localStorage.getItem(LS_NOTES_KEY)||'';qn.addEventListener('input',()=>{localStorage.setItem(LS_NOTES_KEY,qn.value);scheduleAutoCloudBackup();});}
 
       document.querySelectorAll('.mod-btn,.global-bottom-nav .bnav-btn').forEach(b=>b.addEventListener('click',()=>switchModule(b.dataset.mod)));
       document.querySelectorAll('#mod-sales .tab-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#mod-sales .tab-btn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#mod-sales .tab-panel').forEach(p=>p.classList.remove('active'));document.getElementById('tab-'+b.dataset.tab)?.classList.add('active');}));
@@ -786,6 +941,8 @@
       document.getElementById('pmhSearchInput')?.addEventListener('input',renderPmh);
       document.getElementById('crmSearchInput')?.addEventListener('input',renderCrmCustomers);
       document.getElementById('btnRestoreLegacyInCrm')?.addEventListener('click',()=>seedLegacy(true));
+      document.getElementById('btnCrmPushSheet')?.addEventListener('click',()=>pushCloudBackup(false));
+      document.getElementById('btnCrmPullSheet')?.addEventListener('click',()=>pullCloudBackup(false));
       document.getElementById('btnOpenAddTrack').addEventListener('click',()=>openTrackModal(null));
       document.getElementById('btnCloseTrackModal').addEventListener('click',()=>document.getElementById('trackModal').classList.remove('open'));
       document.getElementById('btnCancelTrack').addEventListener('click',()=>document.getElementById('trackModal').classList.remove('open'));
