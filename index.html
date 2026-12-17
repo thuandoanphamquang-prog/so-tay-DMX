@@ -499,7 +499,11 @@
       </div>
       <section id="ltab-bhdmx" class="tab-panel active">
         <div class="bh-promo-bar"><div><b style="color:#b91c1c;font-size:12.5px;">🏷️ CTKM Giảm BH ĐMX (15–25%)</b></div><label class="bh-switch"><input type="checkbox" id="bhPromoToggle" checked /><span class="bh-slider"></span></label></div>
-        <div class="card">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--border);padding:4px;border-radius:12px;margin-bottom:10px;">
+          <button id="btnBhViewQuick" onclick="setBhView('quick')" style="border:none;border-radius:9px;padding:8px;font-size:12.5px;font-weight:700;cursor:pointer;background:#fff;color:#0f172a;">Tra Cứu Nhanh</button>
+          <button id="btnBhViewFull" onclick="setBhView('full')" style="border:none;border-radius:9px;padding:8px;font-size:12.5px;font-weight:700;cursor:pointer;background:transparent;color:#64748b;">Bảng Full Đầy Đủ</button>
+        </div>
+        <div id="bhViewQuick" class="card">
           <div class="pill-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="ui-pill active-amber" data-bhgrp="CE">Nhóm CE</button><button class="ui-pill" data-bhgrp="ICT">Nhóm ICT</button></div>
           <div class="pill-wrap" id="bhProductPills"></div>
           <input type="number" id="bhPriceInput" class="price-input-box" placeholder="Nhập giá máy (vd: 12.5)" />
@@ -507,6 +511,13 @@
             <button class="price-chip" data-price="3">3 Tr</button><button class="price-chip" data-price="5">5 Tr</button><button class="price-chip" data-price="10">10 Tr</button><button class="price-chip" data-price="15">15 Tr</button><button class="price-chip" data-price="20">20 Tr</button><button class="price-chip" data-price="30">30 Tr</button>
           </div>
           <div class="lk-result-grid" id="bhQuickResult"></div>
+        </div>
+        <div id="bhViewFull" class="card" style="display:none;">
+          <div class="pill-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <button id="btnBhTblCe" class="ui-pill active-dark" onclick="setBhTableTab('CE')">Bảng Nhóm CE</button>
+            <button id="btnBhTblIct" class="ui-pill" onclick="setBhTableTab('ICT')">Bảng Nhóm ICT</button>
+          </div>
+          <div id="bhFullTablesWrap"></div>
         </div>
       </section>
       <section id="ltab-bhpvi" class="tab-panel">
@@ -621,52 +632,104 @@
           <div id="crmTrashListWrap"></div>
         </div>
       </section>
-      <section id="ltab-bhdmx" class="tab-panel active">
-        <div style="display:grid;grid-template-columns:1fr 1fr;background:#e2e8f0;padding:4px;border-radius:14px;margin-bottom:10px;">
-          <button class="btn" id="btnBhViewQuick" onclick="setBhView('quick')" style="background:#fff;color:#0f172a;border-radius:10px;padding:7px;font-size:12.5px;">Tra Cứu Nhanh</button>
-          <button class="btn" id="btnBhViewFull" onclick="setBhView('full')" style="background:transparent;color:#64748b;border-radius:10px;padding:7px;font-size:12.5px;">Bảng Full Đầy Đủ</button>
-        </div>
-        <div class="bh-promo-bar">
-          <div><b style="color:#b91c1c;font-size:12.5px;">🏷️ CTKM Giảm BH Thợ ĐMX (15% – 25%)</b><div style="font-size:10.5px;color:var(--muted);">Tự động trừ KM cho BHMR &amp; Rơi vỡ</div></div>
-          <label class="bh-switch"><input type="checkbox" id="bhPromoToggle" checked /><span class="bh-slider"></span></label>
-        </div>
-        <div id="bhViewQuick">
-          <div class="card">
-            <div class="pill-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <button class="ui-pill active-amber" data-bhgrp="CE">Nhóm CE</button>
-              <button class="ui-pill" data-bhgrp="ICT">Nhóm ICT</button>
-            </div>
-            <div class="pill-wrap" id="bhProductPills"></div>
-            <input type="number" id="bhPriceInput" class="price-input-box" placeholder="Nhập giá máy (vd: 12.5 hoặc 12500000)" step="0.1" />
-            <div class="price-chips-row" id="bhPriceChips">
-              <button class="price-chip" data-price="3">3 Tr</button>
-              <button class="price-chip" data-price="5">5 Tr</button>
-              <button class="price-chip" data-price="7">7 Tr</button>
-              <button class="price-chip" data-price="10">10 Tr</button>
-              <button class="price-chip" data-price="12">12 Tr</button>
-              <button class="price-chip" data-price="15">15 Tr</button>
-              <button class="price-chip" data-price="20">20 Tr</button>
-              <button class="price-chip" data-price="25">25 Tr</button>
-              <button class="price-chip" data-price="30">30 Tr</button>
-              <button class="price-chip" data-price="40">40 Tr</button>
-              <button class="price-chip" data-price="50">50 Tr</button>
-            </div>
-            <div class="lk-result-grid" id="bhQuickResult"></div>
-          </div>
-        </div>
-        <div id="bhViewFull" style="display:none;">
-          <div class="card">
-            <div class="pill-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <button class="ui-pill active-dark" id="btnBhTblCe" onclick="setBhTableTab('CE')">Bảng Nhóm CE</button>
-              <button class="ui-pill" id="btnBhTblIct" onclick="setBhTableTab('ICT')">Bảng Nhóm ICT</button>
-            </div>
-            <div id="bhFullTablesWrap"></div>
-          </div>
-        </div>
-      </section>
-
     </div>
   </main>
+
+  <!-- Bottom Navigation Bar (Mobile) -->
+  <nav class="global-bottom-nav" aria-label="Điều hướng chính">
+    <button class="bnav-btn active" data-mod="care"><span class="bnav-ico">🏠</span><span>Tổng quan</span></button>
+    <button class="bnav-btn" data-mod="tracking"><span class="bnav-ico">📦</span><span>Theo dõi</span><span class="crm-nav-badge" id="botTrackBadge" style="display:none;position:absolute;top:2px;right:8px;">0</span></button>
+    <button class="bnav-btn" data-mod="sales"><span class="bnav-ico">📊</span><span>Đổ số</span></button>
+    <button class="bnav-btn" data-mod="lookup"><span class="bnav-ico">🔎</span><span>Tra cứu</span></button>
+    <button class="bnav-btn" data-mod="profiles"><span class="bnav-ico">👥</span><span>Khách hàng</span></button>
+  </nav>
+
+  <!-- Modal Cài Đặt -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;">⚙ Cài đặt Đồng bộ Google Apps Script</h2>
+        <button class="btn btn-outline" id="btnCloseModal" style="padding:4px 10px;">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Dán đường dẫn Web App URL (kết thúc bằng <code>/exec</code>).</p>
+      <input type="url" id="gasUrlInput" class="crm-field" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnSaveSettings">Lưu &amp; Đồng bộ ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa Khách Hàng CRM -->
+  <div class="modal-backdrop" id="crmCustomerModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;" id="crmCustModalTitle">👤 Thêm Khách Hàng Mới</h2>
+        <button class="btn btn-outline" onclick="document.getElementById('crmCustomerModal').classList.remove('open')" style="padding:4px 10px;">✕</button>
+      </div>
+      <div class="crm-row-2">
+        <select id="ccSalutation" class="crm-field"><option value="Anh">Anh</option><option value="Chị">Chị</option><option value="Cô">Cô</option><option value="Chú">Chú</option></select>
+        <input type="text" id="ccName" class="crm-field" placeholder="Họ tên khách *" />
+      </div>
+      <div class="crm-row-2">
+        <input type="tel" id="ccPhone" class="crm-field" placeholder="Số điện thoại *" />
+        <input type="date" id="ccDob" class="crm-field" />
+      </div>
+      <input type="text" id="ccAddress" class="crm-field" placeholder="Địa chỉ giao hàng" />
+      <textarea id="ccNote" class="crm-field" rows="2" placeholder="Ghi chú riêng..."></textarea>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin-bottom:10px;">
+        <input type="checkbox" id="ccCsbhSent" /> Đã gửi Chính sách bảo hành (CSBH)
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="document.getElementById('crmCustomerModal').classList.remove('open')">Hủy</button>
+        <button class="btn btn-green" id="btnSaveCrmCustomer">💾 Lưu Khách Hàng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa Đơn Hàng CRM -->
+  <div class="modal-backdrop" id="crmOrderModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;" id="crmOrderModalTitle">🛒 Thêm Sản Phẩm / Đơn Hàng</h2>
+        <button class="btn btn-outline" onclick="document.getElementById('crmOrderModal').classList.remove('open')" style="padding:4px 10px;">✕</button>
+      </div>
+      <div id="coCustLabel" style="font-size:12px;font-weight:700;color:var(--dmx-blue);margin-bottom:8px;"></div>
+      <input type="text" id="coProductGroup" class="crm-field" placeholder="Tên sản phẩm + giá bán *" />
+      <div class="crm-row-2">
+        <input type="date" id="coDeliveryDate" class="crm-field" />
+        <select id="coWarrantyMonths" class="crm-field"><option value="6">BH 6 Tháng</option><option value="12">BH 12 Tháng</option><option value="24" selected>BH 24 Tháng</option><option value="36">BH 36 Tháng</option></select>
+      </div>
+      <div class="crm-row-2">
+        <select id="coCondition" class="crm-field"><option value="new">Hàng mới 100%</option><option value="display">Hàng trưng bày</option></select>
+        <input type="text" id="coOrderCode" class="crm-field" placeholder="Mã đơn hàng" />
+      </div>
+      <input type="text" id="coNote" class="crm-field" placeholder="Ghi chú / Quà tặng" />
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="document.getElementById('crmOrderModal').classList.remove('open')">Hủy</button>
+        <button class="btn btn-primary" id="btnSaveCrmOrder">💾 Lưu Đơn Hàng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal AI Quét Ảnh Hóa Đơn -->
+  <div class="modal-backdrop" id="crmAiScanModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;color:#7c3aed;">🪄 AI Quét Ảnh Hóa Đơn ĐMX</h2>
+        <button class="btn btn-outline" onclick="document.getElementById('crmAiScanModal').classList.remove('open')" style="padding:4px 10px;">✕</button>
+      </div>
+      <label class="btn btn-purple-grad" style="width:100%;padding:12px;cursor:pointer;margin-bottom:8px;">
+        📷 Chọn ảnh Hóa Đơn / Phiếu Giao
+        <input type="file" id="crmAiImageInput" accept="image/*" multiple style="display:none;" />
+      </label>
+      <div id="crmAiStatus" style="font-size:12px;font-weight:700;color:#7c3aed;margin-bottom:6px;"></div>
+      <textarea id="crmAiJsonBox" class="crm-field" rows="6" placeholder="Kết quả JSON từ AI..."></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="document.getElementById('crmAiScanModal').classList.remove('open')">Đóng</button>
+        <button class="btn btn-purple-grad" id="btnSaveCrmAiJson">✅ Xác Nhận &amp; Lưu</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal Thêm / Sửa Đơn Theo Dõi -->
   <div class="modal-backdrop" id="trackModal">
@@ -695,6 +758,118 @@
           </div>
         </div>
       </div>
+      <textarea id="trNote" class="crm-field" rows="2" placeholder="Lưu ý đơn hàng..."></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="btnCancelTrack">Hủy</button>
+        <button class="btn btn-primary" id="btnSaveTrack">💾 Lưu Đơn Theo Dõi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // === CẤU HÌNH & HÀM TIỆN ÍCH CƠ BẢN ===
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwck0CTfY8_oZGhY02Q42f9KmmnK0bKBTGN05J99Rrr-kbDEBuMInGWHBMIbp4lN390/exec';
+    const LS_URL_KEY = 'dmx_gas_webapp_url_v1';
+    const LS_DATA_KEY = 'dmx_cached_payload_v1';
+    const LS_EMP_KEY = 'dmx_selected_emp_id_v1';
+    const LS_THEME_KEY = 'dmx_theme_dark_v1';
+    const LS_NOTES_KEY = 'dmx_notebook_notes_v1';
+    const LS_TRACK_KEY = 'dmx_tracked_orders_v1';
+    const LS_PMH_KEY = 'dmx_pmh_list_v1';
+    const LS_QR_KEY = 'dmx_qr_pages_v1';
+
+    const getGasUrl = () => localStorage.getItem(LS_URL_KEY) || DEFAULT_GAS_URL;
+    const fmt = (n, d = 2) => Number(n || 0).toLocaleString('vi-VN', { minimumFractionDigits: 0, maximumFractionDigits: d });
+    const pct = (r) => Math.round(Number(r || 0) * 1000) / 10;
+    const rateBadgeClass = (r) => r >= 1 ? 'b-green' : (r >= 0.7 ? 'b-amber' : 'b-red');
+    const rateBarColor = (r) => r >= 1 ? '#16a34a' : (r >= 0.7 ? '#d97706' : '#dc2626');
+    const cleanPhone = (p) => String(p || '').replace(/[^\d+]/g, '');
+    const normVi = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
+    const todayIso = () => {
+      const d = new Date();
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    };
+    const addDaysIso = (iso, days) => {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + Number(days || 0));
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    };
+    const addMonthsIso = (iso, months) => {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1 + Number(months || 0), d);
+      dt.setDate(dt.getDate() - 1);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    };
+    const fmtDateVi = (iso) => (iso && iso.includes('-')) ? iso.split('-').reverse().join('/') : (iso || '');
+    const diffDaysFromToday = (iso) => {
+      if (!iso) return 999;
+      const [y, m, d] = iso.split('-').map(Number);
+      const target = new Date(y, m - 1, d);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((target - today) / 86400000);
+    };
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+    const compressImageToBase64 = (file, maxW = 1280, q = 0.85) => new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+          const cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          cv.getContext('2d').drawImage(img, 0, 0, w, h);
+          const out = cv.toDataURL('image/jpeg', q);
+          resolve(out.includes(',') ? out.split(',')[1] : out);
+        };
+        img.onerror = reject;
+        img.src = ev.target.result;
+      };
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+    let cloudBackupTimer = null;
+    function scheduleAutoCloudBackup() {
+      clearTimeout(cloudBackupTimer);
+      cloudBackupTimer = setTimeout(() => pushCloudBackup(true), 1500);
+    }
+    async function pushCloudBackup(silent = false) {
+      const url = getGasUrl();
+      if (!url) return;
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'saveCrmData',
+            customers: crmCustomers,
+            orders: crmOrders,
+            catalog: crmCatalog,
+            contacts: crmContacts,
+            trackedOrders,
+            quickNotes: localStorage.getItem(LS_NOTES_KEY) || ''
+          })
+        });
+        const j = await res.json();
+        const st = document.getElementById('cloudBackupStatusText');
+        if (j.ok && st) st.textContent = 'Đã sao lưu lên Sheet lúc ' + (j.updatedAt || new Date().toLocaleTimeString('vi-VN'));
+        if (!silent) showToast('✅ Đã đẩy dữ liệu lên Google Sheet!');
+      } catch (e) {
+        if (!silent) showToast('⚠️ Lỗi đẩy Sheet: ' + e.message);
+      }
+    }
+
     // === 3. MODULE TRA CỨU NHANH (ĐẦY ĐỦ BẢNG GIÁ BH THỢ ĐMX CE & ICT) ===
     const LOOKUP_DATA = {
       "pvi": [{"min":0,"max":2000000,"label":"≤ 2tr","price":"210K","pmh":"100K","final":"110K"},{"min":2000001,"max":5000000,"label":"2–5tr","price":"270K","pmh":"100K","final":"170K"},{"min":5000001,"max":10000000,"label":"5–10tr","price":"680K","pmh":"200K","final":"480K"},{"min":10000001,"max":9e8,"label":"> 10tr","price":"1.360K","pmh":"400K","final":"960K"}],
@@ -998,10 +1173,7 @@
       navigator.clipboard?.writeText(lines.join('\n')).then(()=>showToast('✅ Đã copy text Push Sale!'));
     }
 
-    // === 3. MODULE TRA CỨU NHANH (CÓ THÊM / SỬA / XÓA PMH & QR) ===
-    const LOOKUP_DATA={"pvi":[{"min":0,"max":2000000,"label":"≤ 2tr","price":"210K","pmh":"100K","final":"110K"},{"min":2000001,"max":5000000,"label":"2–5tr","price":"270K","pmh":"100K","final":"170K"},{"min":5000001,"max":10000000,"label":"5–10tr","price":"680K","pmh":"200K","final":"480K"},{"min":10000001,"max":9e8,"label":"> 10tr","price":"1.360K","pmh":"400K","final":"960K"}],"ce":{"cols":["Tivi","Máy lạnh","Máy giặt","Tủ lạnh","Lọc nước"],"rows":[[0,5e6,"200,000","280,000"],[5000001,10e6,"400,000","500,000"],[10000001,20e6,"700,000","950,000"],[20000001,9e8,"1,350,000","1,550,000"]]},"ict":{"cols":["Android","Laptop","iPhone","iPad"],"rows":[[0,5e6,"200,000","300,000"],[5000001,10e6,"355,000","550,000"],[10000001,20e6,"710,000","1,050,000"],[20000001,9e8,"1,155,000","1,550,000"]]},"thayloi":[{"brand":"Karofi","pkg":"Gói 1","p":["385K","715K","980K","1.310K"]},{"brand":"Kangaroo","pkg":"Gói 1","p":["495K","935K","1.320K","1.760K"]},{"brand":"Sunhouse","pkg":"Gói 1","p":["385K","715K","990K","1.320K"]}]};
-    let activeBhGroup='CE', activeBhProd=0, bhPromoOn=true, activeTlBrand='Karofi', activeQrId=null;
-    function renderBh(){const list=activeBhGroup==='CE'?LOOKUP_DATA.ce.cols:LOOKUP_DATA.ict.cols;document.getElementById('bhProductPills').innerHTML=list.map((p,i)=>`<button class="ui-pill ${i===activeBhProd?'active-dark':''}" onclick="activeBhProd=${i};renderBh()">${p}</button>`).join('');const v=parseFloat(document.getElementById('bhPriceInput').value||'0'),price=v<1000?v*1e6:v;const box=document.getElementById('bhQuickResult');if(!price){box.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:10px;font-size:12px;">Nhập hoặc chọn nhanh mốc giá máy</div>';return;}const rows=activeBhGroup==='CE'?LOOKUP_DATA.ce.rows:LOOKUP_DATA.ict.rows;const r=rows.find(x=>price>=x[0]&&price<=x[1])||rows[rows.length-1];const raw2=parseFloat(r[3].replace(/,/g,'')),disc=bhPromoOn?Math.round(raw2*0.85):raw2;box.innerHTML=`<div class="lk-result-card"><div class="lbl">BH 1 Đổi 1</div><div class="val">${r[2]}đ</div></div><div class="lk-result-card"><div class="lbl">BHMR 12T ${bhPromoOn?'<span class="bh-disc-badge">-15%</span>':''}</div><div class="val ${bhPromoOn?'val-promo':''}">${disc.toLocaleString('vi-VN')}đ</div>${bhPromoOn?`<div class="val-old">${r[3]}đ</div>`:''}</div>`;}
+    // === 3. MODULE TRA CỨU NHANH (ĐÃ XÓA BẢN KHAI BÁO TRÙNG LOOKUP_DATA) ===
     function renderPvi(){const v=parseFloat(document.getElementById('pviPriceInput').value||'0'),price=v<1000?v*1e6:v;const box=document.getElementById('pviQuickResult');if(!price){box.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:10px;font-size:12px;">Nhập giá SP Gia dụng</div>';return;}const r=LOOKUP_DATA.pvi.find(x=>price>=x.min&&price<=x.max)||LOOKUP_DATA.pvi[3];box.innerHTML=`<div class="lk-result-card"><div class="lbl">Khung giá</div><div class="val">${r.label}</div></div><div class="lk-result-card"><div class="lbl">Giá sau KM</div><div class="val" style="color:var(--green)">${r.final}</div></div>`;}
     function renderThayLoi(){document.getElementById('tlBrandPills').innerHTML=LOOKUP_DATA.thayloi.map(b=>`<button class="ui-pill ${b.brand===activeTlBrand?'active-teal':''}" onclick="activeTlBrand='${b.brand}';renderThayLoi()">${b.brand}</button>`).join('');const item=LOOKUP_DATA.thayloi.find(b=>b.brand===activeTlBrand)||LOOKUP_DATA.thayloi[0];document.getElementById('tlQuickCards').innerHTML=item.p.map((pr,i)=>`<div class="tl-pkg-card"><div style="font-size:11px;font-weight:700;color:var(--muted);">GÓI ${i+1} NĂM</div><div class="tl-price">${pr}</div></div>`).join('');}
     function getPmhList(){try{return JSON.parse(localStorage.getItem(LS_PMH_KEY)||'[]');}catch(e){return[];}}
