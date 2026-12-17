@@ -621,6 +621,50 @@
           <div id="crmTrashListWrap"></div>
         </div>
       </section>
+      <section id="ltab-bhdmx" class="tab-panel active">
+        <div style="display:grid;grid-template-columns:1fr 1fr;background:#e2e8f0;padding:4px;border-radius:14px;margin-bottom:10px;">
+          <button class="btn" id="btnBhViewQuick" onclick="setBhView('quick')" style="background:#fff;color:#0f172a;border-radius:10px;padding:7px;font-size:12.5px;">Tra Cứu Nhanh</button>
+          <button class="btn" id="btnBhViewFull" onclick="setBhView('full')" style="background:transparent;color:#64748b;border-radius:10px;padding:7px;font-size:12.5px;">Bảng Full Đầy Đủ</button>
+        </div>
+        <div class="bh-promo-bar">
+          <div><b style="color:#b91c1c;font-size:12.5px;">🏷️ CTKM Giảm BH Thợ ĐMX (15% – 25%)</b><div style="font-size:10.5px;color:var(--muted);">Tự động trừ KM cho BHMR &amp; Rơi vỡ</div></div>
+          <label class="bh-switch"><input type="checkbox" id="bhPromoToggle" checked /><span class="bh-slider"></span></label>
+        </div>
+        <div id="bhViewQuick">
+          <div class="card">
+            <div class="pill-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button class="ui-pill active-amber" data-bhgrp="CE">Nhóm CE</button>
+              <button class="ui-pill" data-bhgrp="ICT">Nhóm ICT</button>
+            </div>
+            <div class="pill-wrap" id="bhProductPills"></div>
+            <input type="number" id="bhPriceInput" class="price-input-box" placeholder="Nhập giá máy (vd: 12.5 hoặc 12500000)" step="0.1" />
+            <div class="price-chips-row" id="bhPriceChips">
+              <button class="price-chip" data-price="3">3 Tr</button>
+              <button class="price-chip" data-price="5">5 Tr</button>
+              <button class="price-chip" data-price="7">7 Tr</button>
+              <button class="price-chip" data-price="10">10 Tr</button>
+              <button class="price-chip" data-price="12">12 Tr</button>
+              <button class="price-chip" data-price="15">15 Tr</button>
+              <button class="price-chip" data-price="20">20 Tr</button>
+              <button class="price-chip" data-price="25">25 Tr</button>
+              <button class="price-chip" data-price="30">30 Tr</button>
+              <button class="price-chip" data-price="40">40 Tr</button>
+              <button class="price-chip" data-price="50">50 Tr</button>
+            </div>
+            <div class="lk-result-grid" id="bhQuickResult"></div>
+          </div>
+        </div>
+        <div id="bhViewFull" style="display:none;">
+          <div class="card">
+            <div class="pill-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button class="ui-pill active-dark" id="btnBhTblCe" onclick="setBhTableTab('CE')">Bảng Nhóm CE</button>
+              <button class="ui-pill" id="btnBhTblIct" onclick="setBhTableTab('ICT')">Bảng Nhóm ICT</button>
+            </div>
+            <div id="bhFullTablesWrap"></div>
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
 
@@ -651,161 +695,161 @@
           </div>
         </div>
       </div>
-      <textarea id="trNote" class="crm-field" rows="2" placeholder="Cần lưu ý gì..."></textarea>
-      <div class="crm-actions-2">
-        <button class="btn btn-outline" id="btnCancelTrack">Hủy</button>
-        <button class="btn btn-primary" id="btnSaveTrack" style="background:#dc2626;">💾 Lưu Đơn</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Thêm / Sửa Khách Hàng CRM -->
-  <div class="modal-backdrop" id="crmCustomerModal">
-    <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;" id="crmCustModalTitle">👤 Thêm Khách Hàng Mới</h2>
-        <button class="btn btn-outline" onclick="document.getElementById('crmCustomerModal').classList.remove('open')" style="padding:4px 10px;">✕</button>
-      </div>
-      <div class="crm-row-2">
-        <select id="ccSalutation" class="crm-field"><option value="Anh">Anh</option><option value="Chị">Chị</option><option value="Cô">Cô</option><option value="Chú">Chú</option></select>
-        <input type="text" id="ccName" class="crm-field" placeholder="Họ tên khách hàng *" />
-      </div>
-      <div class="crm-row-2">
-        <input type="tel" id="ccPhone" class="crm-field" placeholder="Số điện thoại *" />
-        <input type="date" id="ccDob" class="crm-field" />
-      </div>
-      <input type="text" id="ccAddress" class="crm-field" placeholder="Địa chỉ khách hàng" />
-      <textarea id="ccNote" class="crm-field" rows="2" placeholder="Ghi chú riêng (sở thích, giờ giao...)"></textarea>
-      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:10px;cursor:pointer;">
-        <input type="checkbox" id="ccCsbhSent" /> Đã gửi Chính Sách Bảo Hành (CSBH)
-      </label>
-      <div class="crm-actions-2">
-        <button class="btn btn-outline" onclick="document.getElementById('crmCustomerModal').classList.remove('open')">Hủy</button>
-        <button class="btn btn-green" id="btnSaveCrmCustomer">💾 Lưu Khách Hàng</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Thêm / Sửa Đơn Hàng CRM -->
-  <div class="modal-backdrop" id="crmOrderModal">
-    <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;" id="crmOrderModalTitle">🛒 Thêm Sản Phẩm / Đơn Hàng</h2>
-        <button class="btn btn-outline" onclick="document.getElementById('crmOrderModal').classList.remove('open')" style="padding:4px 10px;">✕</button>
-      </div>
-      <div id="coCustLabel" style="font-size:12.5px;font-weight:800;color:var(--dmx-blue);margin-bottom:8px;"></div>
-      <input type="text" id="coProductGroup" class="crm-field" placeholder="Tên sản phẩm + giá bán *" />
-      <div class="crm-row-2">
-        <div><label style="font-size:11px;font-weight:700;color:var(--muted);">Ngày giao hàng</label><input type="date" id="coDeliveryDate" class="crm-field" /></div>
-        <div><label style="font-size:11px;font-weight:700;color:var(--muted);">Bảo hành (tháng)</label><select id="coWarrantyMonths" class="crm-field"><option value="6">6 tháng</option><option value="12">12 tháng</option><option value="24" selected>24 tháng</option><option value="36">36 tháng</option></select></div>
-      </div>
-      <div class="crm-row-2">
-        <select id="coCondition" class="crm-field"><option value="new">Hàng mới 100%</option><option value="display">Hàng trưng bày / Đã sử dụng</option></select>
-        <input type="text" id="coOrderCode" class="crm-field" placeholder="Mã đơn (nếu có)" />
-      </div>
-      <input type="text" id="coNote" class="crm-field" placeholder="Quà tặng / Ghi chú..." />
-      <div class="crm-actions-2">
-        <button class="btn btn-outline" onclick="document.getElementById('crmOrderModal').classList.remove('open')">Hủy</button>
-        <button class="btn btn-primary" id="btnSaveCrmOrder">💾 Lưu Đơn Hàng</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal AI Quét Ảnh Hóa Đơn CRM -->
-  <div class="modal-backdrop" id="crmAiScanModal">
-    <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;color:#6d28d9;">🪄 AI Quét Ảnh Hóa Đơn ĐMX</h2>
-        <button class="btn btn-outline" onclick="document.getElementById('crmAiScanModal').classList.remove('open')" style="padding:4px 10px;">✕</button>
-      </div>
-      <label class="btn btn-purple-grad" style="width:100%;padding:12px;cursor:pointer;margin-bottom:8px;">
-        📷 Chọn 1 hoặc nhiều ảnh Hóa Đơn / Phiếu Giao
-        <input type="file" id="crmAiImageInput" accept="image/*" multiple style="display:none;" />
-      </label>
-      <div id="crmAiStatus" style="font-size:12px;font-weight:700;color:#6d28d9;margin-bottom:6px;"></div>
-      <textarea id="crmAiJsonBox" class="crm-field" rows="6" style="font-family:monospace;font-size:11.5px;" placeholder='Kết quả JSON hóa đơn sẽ hiện ở đây (hoặc dán JSON thủ công)...'></textarea>
-      <div class="crm-actions-2">
-        <button class="btn btn-outline" onclick="document.getElementById('crmAiScanModal').classList.remove('open')">Hủy</button>
-        <button class="btn btn-purple-grad" id="btnSaveCrmAiJson">✅ Xác Nhận &amp; Lưu</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal">
-      <h2>⚙ Cài đặt Đồng bộ</h2>
-      <input type="url" id="gasUrlInput" class="crm-field" placeholder="https://script.google.com/macros/s/.../exec" />
-      <div class="modal-actions"><button class="btn btn-outline" id="btnCloseModal">Đóng</button><button class="btn btn-primary" id="btnSaveSettings">Lưu &amp; Sync</button></div>
-    </div>
-  </div>
-
-  <!-- Global Bottom Nav -->
-  <nav class="global-bottom-nav">
-    <button class="bnav-btn active" data-mod="care"><span class="bnav-ico">🏠</span><span>Tổng quan</span></button>
-    <button class="bnav-btn" data-mod="tracking"><span class="bnav-ico">📦</span><span>Theo dõi</span><span class="crm-nav-badge" id="botTrackBadge" style="position:absolute;top:2px;right:6px;display:none;">0</span></button>
-    <button class="bnav-btn" data-mod="sales"><span class="bnav-ico">📊</span><span>Đổ số</span></button>
-    <button class="bnav-btn" data-mod="lookup"><span class="bnav-ico">🔎</span><span>Tra cứu</span></button>
-    <button class="bnav-btn" data-mod="profiles"><span class="bnav-ico">👥</span><span>Khách</span></button>
-  </nav>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); }));
-
-    const LS_URL_KEY='dmx_gas_webapp_url_v1', LS_DATA_KEY='dmx_cached_payload_v1', LS_EMP_KEY='dmx_selected_emp_id_v1', LS_THEME_KEY='dmx_theme_dark_v1', LS_TRACK_KEY='dmx_tracked_orders_v1', LS_PMH_KEY='dmx_pmh_list_v1', LS_QR_KEY='dmx_qr_pages_v1', LS_NOTES_KEY='dmx_notebook_notes_v1';
-    const DEFAULT_GAS_URL='https://script.google.com/macros/s/AKfycbwck0CTfY8_oZGhY02Q42f9KmmnK0bKBTGN05J99Rrr-kbDEBuMInGWHBMIbp4lN390/exec';
-    const getGasUrl=()=>localStorage.getItem(LS_URL_KEY)||DEFAULT_GAS_URL;
-    const fmt=(n,d=2)=>Number(n||0).toLocaleString('vi-VN',{minimumFractionDigits:0,maximumFractionDigits:d});
-    const pct=(r)=>Math.round(Number(r||0)*1000)/10;
-    const rateBadgeClass=(r)=>r>=1?'b-green':(r>=0.7?'b-amber':'b-red');
-    const rateBarColor=(r)=>r>=1?'#16a34a':(r>=0.7?'#d97706':'#dc2626');
-    const normVi=(s)=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
-    const todayIso=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);};
-    const addDaysIso=(iso,days)=>{const[y,m,d]=(iso||todayIso()).split('-').map(Number);const dt=new Date(y,m-1,d+Number(days||0));return`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;};
-    const addMonthsIso=(iso,months)=>{const[y,m,d]=(iso||todayIso()).split('-').map(Number);const dt=new Date(y,m-1+Number(months||12),d);dt.setDate(dt.getDate()-1);return`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;};
-    const fmtDateVi=(iso)=>(!iso||!iso.includes('-'))?(iso||''):`${iso.split('-')[2]}/${iso.split('-')[1]}/${iso.split('-')[0]}`;
-    const diffDaysFromToday=(iso)=>{if(!iso)return 999;const[y,m,d]=iso.split('-').map(Number);const[ty,tm,td]=todayIso().split('-').map(Number);return Math.round((new Date(y,m-1,d)-new Date(ty,tm-1,td))/86400000);};
-    const cleanPhone=(p)=>String(p||'').replace(/[^\d+]/g,'');
-
-    function showToast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2700);}
-
-    function compressImageToBase64(file,maxW=1280,quality=0.85){
-      return new Promise((resolve,reject)=>{
-        const reader=new FileReader();
-        reader.onload=ev=>{
-          const img=new Image();
-          img.onload=()=>{
-            let w=img.width,h=img.height;
-            if(w>maxW){h=Math.round(h*maxW/w);w=maxW;}
-            const cv=document.createElement('canvas');cv.width=w;cv.height=h;
-            cv.getContext('2d').drawImage(img,0,0,w,h);
-            const out=cv.toDataURL('image/jpeg',quality);
-            resolve(out.includes(',')?out.split(',')[1]:out);
-          };
-          img.onerror=reject; img.src=ev.target.result;
-        };
-        reader.onerror=reject; reader.readAsDataURL(file);
-      });
+    // === 3. MODULE TRA CỨU NHANH (ĐẦY ĐỦ BẢNG GIÁ BH THỢ ĐMX CE & ICT) ===
+    const LOOKUP_DATA = {
+      "pvi": [{"min":0,"max":2000000,"label":"≤ 2tr","price":"210K","pmh":"100K","final":"110K"},{"min":2000001,"max":5000000,"label":"2–5tr","price":"270K","pmh":"100K","final":"170K"},{"min":5000001,"max":10000000,"label":"5–10tr","price":"680K","pmh":"200K","final":"480K"},{"min":10000001,"max":9e8,"label":"> 10tr","price":"1.360K","pmh":"400K","final":"960K"}],
+      "ce": {
+        "cols1doi1": ["Tivi", "Máy lạnh", "Máy giặt, Máy sấy, Máy rửa chén", "Tủ lạnh, tủ mát, tủ đông", "Lọc nước âm tủ/trên bàn/ dạng tủ đứng", "Máy lọc tổng đầu nguồn", "Máy nước nóng lạnh", "Máy nước nóng"],
+        "rows1doi1": [
+          {"min":0,"max":5000000,"label":"0 - 5,000,000","vals":["200,000","200,000","400,000","400,000","280,000","290,000","280,000","0-2tr: 90,000 | 2-4tr: 135,000 | 4-5tr: 205,000"]},
+          {"min":5000001,"max":10000000,"label":"5,000,001 - 10,000,000","vals":["525,000","250,000","400,000","400,000","350,000","380,000","380,000","340,000"]},
+          {"min":10000001,"max":15000000,"label":"10,000,001 - 15,000,000","vals":["875,000","350,000","700,000","700,000","580,000","600,000","710,000","565,000"]},
+          {"min":15000001,"max":20000000,"label":"15,000,001 - 20,000,000","vals":["1,225,000","350,000","700,000","700,000","740,000","830,000","910,000","790,000"]},
+          {"min":20000001,"max":25000000,"label":"20,000,001 - 25,000,000","vals":["1,575,000","350,000","1,350,000","1,350,000","1,010,000","1,060,000","1,250,000","1,015,000"]},
+          {"min":25000001,"max":30000000,"label":"25,000,001 - 30,000,000","vals":["1,925,000","350,000","1,350,000","1,350,000","1,260,000","1,280,000","1,550,000","1,240,000"]},
+          {"min":30000001,"max":40000000,"label":"30,000,001 - 40,000,000","vals":["2,450,000","350,000","1,350,000","1,350,000","1,610,000","1,630,000","1,970,000","1,575,000"]},
+          {"min":40000001,"max":50000000,"label":"40,000,001 - 50,000,000","vals":["3,150,000","350,000","1,350,000","1,350,000","2,050,000","2,080,000","2,520,000","2,025,000"]},
+          {"min":50000001,"max":100000000,"label":"50,000,001 - 100,000,000","vals":["5,250,000","350,000","1,350,000","1,350,000","3,410,000","3,430,000","4,200,000","3,375,000"]},
+          {"min":100000001,"max":150000000,"label":"100,000,001 - 150,000,000","vals":["-","-","-","-","5,660,000","5,700,000","6,980,000","-"]},
+          {"min":150000001,"max":200000000,"label":"150,000,001 - 200,000,000","vals":["-","-","-","-","7,920,000","7,960,000","9,740,000","-"]},
+          {"min":200000001,"max":250000000,"label":"200,000,001 - 250,000,000","vals":["-","-","-","-","10,200,000","10,220,000","12,530,000","-"]},
+          {"min":250000001,"max":300000000,"label":"250,000,001 - 300,000,000","vals":["-","-","-","-","12,460,000","12,480,000","15,310,000","-"]}
+        ],
+        "groupsBhmr": ["Tivi", "Máy lạnh, Máy nước nóng", "Máy giặt, Máy sấy, Máy rửa chén", "Tủ lạnh, tủ mát, tủ đông", "Máy lọc nước / Nóng lạnh / Âm tủ"],
+        "rowsBhmr": [
+          {"min":0,"max":5000000,"label":"0 - 5,000,000","vals":[["280,000","530,000","745,000"],["240,000","460,000","640,000"],["270,000","510,000","715,000"],["220,000","420,000","595,000"],["250,000","475,000","465,000"]]},
+          {"min":5000001,"max":10000000,"label":"5,000,001 - 10,000,000","vals":[["500,000","950,000","1,330,000"],["420,000","800,000","1,125,000"],["440,000","850,000","1,200,000"],["390,000","740,000","1,040,000"],["375,000","712,500","985,000"]]},
+          {"min":10000001,"max":15000000,"label":"10,000,001 - 15,000,000","vals":[["750,000","1,450,000","2,025,000"],["640,000","1,250,000","1,755,000"],["660,000","1,250,000","1,755,000"],["600,000","1,150,000","1,610,000"],["625,000","1,187,500","1,645,000"]]},
+          {"min":15000001,"max":20000000,"label":"15,000,001 - 20,000,000","vals":[["1,050,000","2,000,000","2,805,000"],["920,000","1,750,000","2,455,000"],["950,000","1,800,000","2,535,000"],["880,000","1,680,000","2,360,000"],["875,000","1,662,500","2,305,000"]]},
+          {"min":20000001,"max":25000000,"label":"20,000,001 - 25,000,000","vals":[["1,250,000","2,380,000","3,345,000"],["1,150,000","2,300,000","3,225,000"],["1,200,000","2,300,000","3,225,000"],["1,100,000","2,100,000","2,945,000"],["1,125,000","2,137,500","2,955,000"]]},
+          {"min":25000001,"max":30000000,"label":"25,000,001 - 30,000,000","vals":[["1,550,000","2,950,000","4,145,000"],["1,300,000","2,500,000","3,520,000"],["1,450,000","2,750,000","3,865,000"],["1,200,000","2,300,000","3,225,000"],["1,375,000","2,612,500","3,615,000"]]},
+          {"min":30000001,"max":40000000,"label":"30,000,001 - 40,000,000","vals":[["2,000,000","3,800,000","5,335,000"],["1,650,000","3,150,000","4,415,000"],["1,750,000","3,350,000","4,700,000"],["1,550,000","2,950,000","4,145,000"],["1,750,000","3,325,000","4,600,000"]]},
+          {"min":40000001,"max":50000000,"label":"40,000,001 - 50,000,000","vals":[["2,500,000","4,750,000","6,670,000"],["2,100,000","4,000,000","5,620,000"],["2,200,000","4,200,000","5,890,000"],["2,000,000","3,800,000","5,335,000"],["-","-","-"]]},
+          {"min":50000001,"max":100000000,"label":"50,000,001 - 100,000,000","vals":[["4,300,000","8,150,000","11,430,000"],["3,200,000","6,100,000","8,560,000"],["3,300,000","6,300,000","8,830,000"],["3,100,000","5,900,000","8,280,000"],["-","-","-"]]},
+          {"min":100000001,"max":150000000,"label":"100,000,001 - 150,000,000","vals":[["6,630,000","12,500,000","17,490,000"],["-","-","-"],["-","-","-"],["4,250,000","8,080,000","11,180,000"],["-","-","-"]]},
+          {"min":150000001,"max":200000000,"label":"150,000,001 - 200,000,000","vals":[["9,280,000","17,500,000","24,480,000"],["-","-","-"],["-","-","-"],["-","-","-"],["-","-","-"]]},
+          {"min":200000001,"max":250000000,"label":"200,000,001 - 250,000,000","vals":[["11,930,000","22,500,000","31,580,000"],["-","-","-"],["-","-","-"],["-","-","-"],["-","-","-"]]},
+          {"min":250000001,"max":300000000,"label":"250,000,001 - 300,000,000","vals":[["15,330,000","28,930,000","40,740,000"],["-","-","-"],["-","-","-"],["-","-","-"],["-","-","-"]]}
+        ]
+      },
+      "ict": {
+        "cols": ["Điện thoại android", "Laptop (trừ Apple)", "Tablet (trừ Apple)", "iPhone", "MacBook", "iPad", "AppleWatch"],
+        "rows1doi1": [
+          {"min":0,"max":3000000,"label":"0 - 3,000,000","vals":["200,000","180,000","145,000","700,000","-","-","-"]},
+          {"min":3000001,"max":5000000,"label":"3,000,001 - 5,000,000","vals":["200,000","300,000","245,000","700,000","-","-","270,000"]},
+          {"min":5000001,"max":7000000,"label":"5,000,001 - 7,000,000","vals":["250,000","420,000","450,000","700,000","-","360,000","270,000"]},
+          {"min":7000001,"max":10000000,"label":"7,000,001 - 10,000,000","vals":["355,000","600,000","450,000","700,000","-","360,000","270,000"]},
+          {"min":10000001,"max":15000000,"label":"10,000,001 - 15,000,000","vals":["495,000","900,000","720,000","700,000","-","400,000","270,000"]},
+          {"min":15000001,"max":20000000,"label":"15,000,001 - 20,000,000","vals":["710,000","1,200,000","850,000","700,000","630,000","400,000","270,000"]},
+          {"min":20000001,"max":25000000,"label":"20,000,001 - 25,000,000","vals":["945,000","1,500,000","1,165,000","700,000","630,000","400,000","270,000"]},
+          {"min":25000001,"max":30000000,"label":"25,000,001 - 30,000,000","vals":["1,155,000","1,800,000","1,460,000","700,000","630,000","400,000","-"]},
+          {"min":30000001,"max":40000000,"label":"30,000,001 - 40,000,000","vals":["1,470,000","2,400,000","1,700,000","700,000","630,000","400,000","-"]},
+          {"min":40000001,"max":50000000,"label":"40,000,001 - 50,000,000","vals":["1,840,000","3,000,000","2,430,000","700,000","630,000","400,000","-"]},
+          {"min":50000001,"max":80000000,"label":"50,000,001 - 80,000,000","vals":["2,430,000","4,800,000","3,890,000","700,000","1,890,000","400,000","-"]},
+          {"min":80000001,"max":110000000,"label":"80,000,001 - 110,000,000","vals":["-","-","-","-","-","-","-"]},
+          {"min":-1,"max":-1,"label":"IP18 Pro/ Pro Max","vals":["-","-","-","480,000","-","-","-"]}
+        ],
+        "rowsBhmr": [
+          {"min":0,"max":3000000,"label":"0 - 3,000,000","vals":["90,000","280,000","80,000","590,000","-","-","-"]},
+          {"min":3000001,"max":5000000,"label":"3,000,001 - 5,000,000","vals":["300,000","280,000","245,000","590,000","-","-","405,000"]},
+          {"min":5000001,"max":7000000,"label":"5,000,001 - 7,000,000","vals":["550,000","500,000","450,000","590,000","-","630,000","405,000"]},
+          {"min":7000001,"max":10000000,"label":"7,000,001 - 10,000,000","vals":["550,000","500,000","450,000","590,000","-","630,000","405,000"]},
+          {"min":10000001,"max":15000000,"label":"10,000,001 - 15,000,000","vals":["750,000","700,000","610,000","590,000","-","675,000","405,000"]},
+          {"min":15000001,"max":20000000,"label":"15,000,001 - 20,000,000","vals":["1,050,000","1,050,000","855,000","590,000","990,000","945,000","405,000"]},
+          {"min":20000001,"max":25000000,"label":"20,000,001 - 25,000,000","vals":["1,250,000","1,250,000","1,015,000","590,000","990,000","1,125,000","405,000"]},
+          {"min":25000001,"max":30000000,"label":"25,000,001 - 30,000,000","vals":["1,550,000","1,550,000","1,260,000","590,000","990,000","1,395,000","-"]},
+          {"min":30000001,"max":40000000,"label":"30,000,001 - 40,000,000","vals":["2,000,000","1,900,000","1,620,000","590,000","1,260,000","1,800,000","-"]},
+          {"min":40000001,"max":50000000,"label":"40,000,001 - 50,000,000","vals":["2,500,000","2,400,000","2,025,000","590,000","1,260,000","2,250,000","-"]},
+          {"min":50000001,"max":80000000,"label":"50,000,001 - 80,000,000","vals":["3,565,000","3,400,000","4,320,000","590,000","1,800,000","2,750,000","-"]},
+          {"min":80000001,"max":110000000,"label":"80,000,001 - 110,000,000","vals":["-","-","-","-","-","-","-"]},
+          {"min":-1,"max":-1,"label":"IP18 Pro/ Pro Max","vals":["-","-","-","575,000","-","-","-"]}
+        ],
+        "rowsRoivo": [
+          {"min":0,"max":3000000,"label":"0 - 3,000,000","vals":[["160,000","260,000"],["180,000","295,000"],["145,000","240,000"],["150,000","270,000"],["-","-"],["-","-"],["-","-"]]},
+          {"min":3000001,"max":5000000,"label":"3,000,001 - 5,000,000","vals":[["225,000","380,000"],["295,000","495,000"],["245,000","295,000"],["200,000","350,000"],["-","-"],["-","-"],["220,000","390,000"]]},
+          {"min":5000001,"max":7000000,"label":"5,000,001 - 7,000,000","vals":[["335,000","555,000"],["415,000","690,000"],["450,000","620,000"],["310,000","530,000"],["-","-"],["310,000","560,000"],["360,000","600,000"]]},
+          {"min":7000001,"max":10000000,"label":"7,000,001 - 10,000,000","vals":[["455,000","760,000"],["595,000","990,000"],["450,000","620,000"],["430,000","770,000"],["-","-"],["430,000","780,000"],["430,000","805,000"]]},
+          {"min":10000001,"max":15000000,"label":"10,000,001 - 15,000,000","vals":[["660,000","1,120,000"],["890,000","1,480,000"],["610,000","915,000"],["640,000","1,140,000"],["-","-"],["755,000","1,160,000"],["595,000","988,000"]]},
+          {"min":15000001,"max":20000000,"label":"15,000,001 - 20,000,000","vals":[["945,000","1,640,000"],["1,185,000","1,950,000"],["850,000","1,280,000"],["1,135,000","1,775,000"],["930,000","1,755,000"],["840,000","1,540,000"],["840,000","1,580,000"]]},
+          {"min":20000001,"max":25000000,"label":"20,000,001 - 25,000,000","vals":[["1,120,000","1,980,000"],["1,340,000","2,270,000"],["1,015,000","1,640,000"],["1,150,000","2,185,000"],["1,305,000","2,170,000"],["1,070,000","2,010,000"],["1,070,000","2,010,000"]]},
+          {"min":25000001,"max":30000000,"label":"25,000,001 - 30,000,000","vals":[["1,380,000","2,365,000"],["2,575,000","2,930,000"],["1,260,000","2,005,000"],["1,730,000","2,560,000"],["1,425,000","2,700,000"],["1,290,000","2,430,000"],["-","-"]]},
+          {"min":30000001,"max":40000000,"label":"30,000,001 - 40,000,000","vals":[["1,970,000","3,100,000"],["2,725,000","3,910,000"],["1,620,000","2,555,000"],["2,085,000","3,775,000"],["1,845,000","3,555,000"],["1,670,000","3,160,000"],["-","-"]]},
+          {"min":40000001,"max":50000000,"label":"40,000,001 - 50,000,000","vals":[["2,520,000","4,620,000"],["2,960,000","4,885,000"],["2,025,000","3,280,000"],["2,290,000","4,420,000"],["2,340,000","4,445,000"],["2,110,000","4,010,000"],["-","-"]]},
+          {"min":50000001,"max":80000000,"label":"50,000,001 - 80,000,000","vals":[["3,425,000","4,965,000"],["4,735,000","7,895,000"],["2,025,000","4,740,000"],["3,310,000","6,315,000"],["3,530,000","5,970,000"],["3,180,000","6,050,000"],["-","-"]]},
+          {"min":80000001,"max":110000000,"label":"80,000,001 - 110,000,000","vals":[["-","-"],["-","-"],["-","-"],["4,555,000","8,685,000"],["-","-"],["-","-"],["-","-"]]},
+          {"min":-1,"max":-1,"label":"IP18 Pro/ Pro Max","vals":[["-","-"],["-","-"],["-","-"],["-","1,775,000"],["-","-"],["-","-"],["-","-"]]},
+          {"min":-2,"max":-2,"label":"IP Duo","vals":[["-","-"],["-","-"],["-","-"],["-","3,220,000"],["-","-"],["-","-"],["-","-"]]}
+        ]
+      },
+      "thayloi": [{"brand":"Karofi","pkg":"Gói 1","p":["385K","715K","980K","1.310K"]},{"brand":"Kangaroo","pkg":"Gói 1","p":["495K","935K","1.320K","1.760K"]},{"brand":"Sunhouse","pkg":"Gói 1","p":["385K","715K","990K","1.320K"]}]
+    };
+    let activeBhGroup='CE', activeBhProd=0, bhPromoOn=true, activeBhTableTab='CE', activeTlBrand='Karofi', activeQrId=null;
+    function setBhView(mode){
+      document.getElementById('bhViewQuick').style.display=mode==='quick'?'block':'none';
+      document.getElementById('bhViewFull').style.display=mode==='full'?'block':'none';
+      const bq=document.getElementById('btnBhViewQuick'), bf=document.getElementById('btnBhViewFull');
+      bq.style.background=mode==='quick'?'#fff':'transparent'; bq.style.color=mode==='quick'?'#0f172a':'#64748b';
+      bf.style.background=mode==='full'?'#fff':'transparent'; bf.style.color=mode==='full'?'#0f172a':'#64748b';
+      if(mode==='full') renderBhFullTables();
     }
-
-    // === AUTO BACKUP LÊN GOOGLE SHEET (CRM_DB) ===
-    let autoBackupTimer=null;
-    function scheduleAutoCloudBackup(){ clearTimeout(autoBackupTimer); autoBackupTimer=setTimeout(()=>pushCloudBackup(true),1500); }
-    async function pushCloudBackup(silent=false){
-      const url=getGasUrl(); if(!url)return;
-      const st=document.getElementById('cloudBackupStatusText');
-      if(st) st.textContent='⏳ Đang sao lưu lên Google Sheet...';
-      try{
-        const res=await fetch(url,{method:'POST',body:JSON.stringify({action:'saveCrmData',customers:crmCustomers,orders:crmOrders,catalog:crmCatalog,contacts:crmContacts,trackedOrders,quickNotes:localStorage.getItem(LS_NOTES_KEY)||''})});
-        const j=await res.json();
-        if(!j.ok) throw new Error(j.error||'Lỗi lưu');
-        if(st) st.textContent='✅ Đã sao lưu tự động lúc '+(j.updatedAt||new Date().toLocaleTimeString('vi-VN'));
-        if(!silent) showToast('✅ Đã đẩy toàn bộ CRM, Đơn Theo Dõi & Ghi chú lên Sheet!');
-      }catch(e){
-        if(st) st.textContent='⚠️ Chưa sao lưu được: '+e.message;
-        if(!silent) showToast('⚠️ Lỗi đẩy Sheet: '+e.message);
+    function setBhTableTab(grp){
+      activeBhTableTab=grp;
+      document.getElementById('btnBhTblCe').classList.toggle('active-dark',grp==='CE');
+      document.getElementById('btnBhTblIct').classList.toggle('active-dark',grp==='ICT');
+      renderBhFullTables();
+    }
+    function calcBhPromo(valStr,pct){
+      if(!bhPromoOn||!pct||!valStr||valStr==='-') return {hasPromo:false,text:valStr||'-'};
+      const num=parseFloat(String(valStr).replace(/,/g,''));
+      if(isNaN(num)||num<=0) return {hasPromo:false,text:valStr};
+      return {hasPromo:true,finalStr:Math.round(num*(100-pct)/100).toLocaleString('en-US'),origStr:valStr,pct};
+    }
+    function bhCardHtml(lbl,valStr,pct){
+      const r=calcBhPromo(valStr,pct);
+      if(r.hasPromo) return `<div class="lk-result-card"><div class="lbl">${lbl}<span class="bh-disc-badge">-${r.pct}%</span></div><div class="val val-promo">${r.finalStr}đ</div><div class="val-old">${r.origStr}đ</div></div>`;
+      return `<div class="lk-result-card"><div class="lbl">${lbl}</div><div class="val">${valStr&&valStr!=='-'?valStr+(/[0-9]$/.test(valStr)?'đ':''):'-'}</div></div>`;
+    }
+    function bhCellHtml(valStr,pct){
+      const r=calcBhPromo(valStr,pct);
+      return r.hasPromo?`<td><b style="color:#dc2626">${r.finalStr}</b><div style="font-size:10px;color:var(--muted);text-decoration:line-through">${r.origStr}</div></td>`:`<td>${valStr}</td>`;
+    }
+    function mapCeBhmrIdx(i){return i===0?0:(i===1||i===7)?1:i===2?2:i===3?3:4;}
+    function getCeBhmrPct(i){return(i===0||i===3)?20:(i===7?0:15);}
+    function renderBh(){
+      const list=activeBhGroup==='CE'?LOOKUP_DATA.ce.cols1doi1:[...LOOKUP_DATA.ict.cols,'iPhone 18 Pro/Pro Max','IP Duo'];
+      document.getElementById('bhProductPills').innerHTML=list.map((p,i)=>`<button class="ui-pill ${i===activeBhProd?'active-dark':''}" onclick="activeBhProd=${i};renderBh()">${p}</button>`).join('');
+      const box=document.getElementById('bhQuickResult');
+      if(activeBhGroup==='ICT'&&activeBhProd===LOOKUP_DATA.ict.cols.length){
+        const r1=LOOKUP_DATA.ict.rows1doi1.find(x=>x.min===-1),r2=LOOKUP_DATA.ict.rowsBhmr.find(x=>x.min===-1),r3=LOOKUP_DATA.ict.rowsRoivo.find(x=>x.min===-1);
+        box.innerHTML=`<div class="lk-result-card" style="grid-column:1/-1"><div class="lbl">Dòng máy</div><div class="val">iPhone 18 Pro / Pro Max</div></div>${bhCardHtml('BH 1 Đổi 1 (12T)',r1.vals[3],0)}${bhCardHtml('BHMR 12 Tháng',r2.vals[3],25)}${bhCardHtml('Rơi vỡ 6 tháng',r3.vals[3][0],15)}${bhCardHtml('Rơi vỡ 12 tháng',r3.vals[3][1],25)}`;
+        return;
+      }
+      if(activeBhGroup==='ICT'&&activeBhProd===LOOKUP_DATA.ict.cols.length+1){
+        const r3=LOOKUP_DATA.ict.rowsRoivo.find(x=>x.min===-2);
+        box.innerHTML=`<div class="lk-result-card" style="grid-column:1/-1"><div class="lbl">Dòng máy</div><div class="val">IP Duo</div></div>${bhCardHtml('Rơi vỡ 12 tháng',r3.vals[3][1],15)}`;
+        return;
+      }
+      const v=parseFloat(document.getElementById('bhPriceInput').value||'0'), price=v<1000?v*1e6:v;
+      if(!price){box.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:10px;font-size:12px;">Nhập hoặc chọn nhanh mốc giá máy để xem phí BH</div>';return;}
+      if(activeBhGroup==='CE'){
+        const r1=LOOKUP_DATA.ce.rows1doi1.find(x=>price>=x.min&&price<=x.max), r2=LOOKUP_DATA.ce.rowsBhmr.find(x=>price>=x.min&&price<=x.max);
+        const bm=r2?r2.vals[mapCeBhmrIdx(activeBhProd)]:['-','-','-'], bp=getCeBhmrPct(activeBhProd);
+        box.innerHTML=`<div class="lk-result-card" style="grid-column:1/-1"><div class="lbl">Khung giá SPC</div><div class="val" style="font-size:14px">${r1?r1.label:'Ngoài khung'}</div></div>${bhCardHtml('BH 1 Đổi 1',r1?r1.vals[activeBhProd]:'-',0)}${bhCardHtml('BHMR 1 Năm (12T)',bm[0],bp)}${bhCardHtml('BHMR 2 Năm (24T)',bm[1],bp)}${bhCardHtml('BHMR 3 Năm (36T)',bm[2],bp)}`;
+      }else{
+        const r1=LOOKUP_DATA.ict.rows1doi1.find(x=>x.min>=0&&price>=x.min&&price<=x.max), r2=LOOKUP_DATA.ict.rowsBhmr.find(x=>x.min>=0&&price>=x.min&&price<=x.max), r3=LOOKUP_DATA.ict.rowsRoivo.find(x=>x.min>=0&&price>=x.min&&price<=x.max);
+        const rv=r3?r3.vals[activeBhProd]:['-','-'];
+        box.innerHTML=`<div class="lk-result-card" style="grid-column:1/-1"><div class="lbl">Khung giá SPC</div><div class="val" style="font-size:14px">${r1?r1.label:'Ngoài khung'}</div></div>${bhCardHtml('BH 1 Đổi 1',r1?r1.vals[activeBhProd]:'-',0)}${bhCardHtml('BHMR 12 Tháng',r2?r2.vals[activeBhProd]:'-',15)}${bhCardHtml('Rơi vỡ 6 tháng',rv[0],15)}${bhCardHtml('Rơi vỡ 12 tháng',rv[1],15)}`;
+      }
+      if(document.getElementById('bhViewFull').style.display==='block') renderBhFullTables();
+    }
+    function renderBhFullTables(){
+      const wrap=document.getElementById('bhFullTablesWrap'); if(!wrap)return;
+      if(activeBhTableTab==='CE'){
+        const ce=LOOKUP_DATA.ce, pcts=[20,15,15,20,15];
+        wrap.innerHTML=`<div style="background:#ffd400;color:#003366;font-weight:800;font-size:12px;padding:7px;text-align:center;border-radius:8px 8px 0 0;">NHÓM CE - GIÁ BÁN BH 1 ĐỔI 1 - THỢ ĐMX</div><div class="table-wrap" style="margin-bottom:14px;"><table><thead><tr><th>Khung giá SPC</th>${ce.cols1doi1.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${ce.rows1doi1.map(r=>`<tr><td><b>${r.label}</b></td>${r.vals.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div style="background:#ffd400;color:#003366;font-weight:800;font-size:12px;padding:7px;text-align:center;border-radius:8px 8px 0 0;">NHÓM CE - GIÁ BÁN BHMR - THỢ ĐMX (1/2/3 NĂM)</div><div class="table-wrap"><table><thead><tr><th rowspan="2">Khung giá SPC</th>${ce.groupsBhmr.map(g=>`<th colspan="3" style="text-align:center">${g}</th>`).join('')}</tr><tr>${ce.groupsBhmr.map(()=>'<th>1N</th><th>2N</th><th>3N</th>').join('')}</tr></thead><tbody>${ce.rowsBhmr.map(r=>`<tr><td><b>${r.label}</b></td>${r.vals.map((gv,gi)=>gv.map(v=>bhCellHtml(v,pcts[gi])).join('')).join('')}</tr>`).join('')}</tbody></table></div>`;
+      }else{
+        const ict=LOOKUP_DATA.ict;
+        wrap.innerHTML=`<div style="background:#ffd400;color:#003366;font-weight:800;font-size:12px;padding:7px;text-align:center;border-radius:8px 8px 0 0;">NHÓM ICT - GIÁ BÁN BH 1 ĐỔI 1 - THỢ ĐMX</div><div class="table-wrap" style="margin-bottom:14px;"><table><thead><tr><th>Khung giá SPC</th>${ict.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${ict.rows1doi1.map(r=>`<tr><td><b>${r.label}</b></td>${r.vals.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div style="background:#ffd400;color:#003366;font-weight:800;font-size:12px;padding:7px;text-align:center;border-radius:8px 8px 0 0;">NHÓM ICT - GIÁ BÁN BHMR - THỢ ĐMX</div><div class="table-wrap" style="margin-bottom:14px;"><table><thead><tr><th>Khung giá SPC</th>${ict.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${ict.rowsBhmr.map(r=>`<tr><td><b>${r.label}</b></td>${r.vals.map(v=>bhCellHtml(v,r.min===-1?25:15)).join('')}</tr>`).join('')}</tbody></table></div><div style="background:#ffd400;color:#003366;font-weight:800;font-size:12px;padding:7px;text-align:center;border-radius:8px 8px 0 0;">GIÁ BÁN SỬA CHỮA RƠI VỠ - THỢ ĐMX - NHÓM ICT</div><div class="table-wrap"><table><thead><tr><th rowspan="2">Khung giá SPC</th>${ict.cols.map(c=>`<th colspan="2" style="text-align:center">${c}</th>`).join('')}</tr><tr>${ict.cols.map(()=>'<th>6T</th><th>12T</th>').join('')}</tr></thead><tbody>${ict.rowsRoivo.map(r=>`<tr><td><b>${r.label}</b></td>${r.vals.map(pair=>bhCellHtml(pair[0],15)+bhCellHtml(pair[1],r.min===-1?25:15)).join('')}</tr>`).join('')}</tbody></table></div>`;
       }
     }
     async function pullCloudBackup(silent=false){
