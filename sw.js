@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dmx-sotay-pwa-v18';
+const CACHE_NAME = 'dmx-sotay-pwa-v20';
 const ASSETS = [
   './',
   './index.html',
