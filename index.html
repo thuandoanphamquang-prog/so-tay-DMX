@@ -109,6 +109,8 @@
     .btn-ghost { background: rgba(255,255,255,0.18); color: #fff; }
     .btn-primary { background: linear-gradient(135deg, #0066cc, #0052a3); color: #fff; }
     .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-purple-grad { background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #fff; border-radius: 12px; }
+    .btn-green { background: #16a34a; color: #fff; }
 
     .container { max-width: 1180px; margin: 12px auto; padding: 0 12px; }
     .sync-bar { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 9px 14px; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
@@ -235,13 +237,10 @@
     .tl-pkg-card { background: var(--bg); border: 1px solid rgba(2,132,199,0.25); border-radius: 14px; padding: 12px; }
     .tl-price { font-size: 19px; font-weight: 900; color: #0284c7; }
     .pmh-top-actions, .qr-top-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 8px; }
-    .btn-purple-grad { background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #fff; border-radius: 14px; min-height: 42px; }
     .btn-indigo { background: linear-gradient(135deg, #4f46e5, #3b82f6); color: #fff; border-radius: 14px; min-height: 42px; }
     .btn-pink { background: #db2777; color: #fff; border-radius: 14px; min-height: 42px; }
     .pmh-item-card { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
     .pmh-val-red { font-size: 16px; font-weight: 900; color: #dc2626; }
-    .pmh-qty-ctrl { display: flex; align-items: center; gap: 5px; }
-    .qty-btn { width: 30px; height: 30px; border-radius: 9px; border: none; background: var(--bg); font-weight: 800; cursor: pointer; }
     .qr-drop-zone { border: 2px dashed var(--border); border-radius: 16px; padding: 18px; min-height: 180px; display: flex; align-items: center; justify-content: center; background: #fff; margin-bottom: 10px; }
     .qr-desc-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 12.5px; white-space: pre-line; }
 
@@ -264,12 +263,12 @@
     .ov-shortcut-btn span:first-child { font-size: 18px; }
 
     .crm-nav-badge { background: #ef4444; color: #fff; font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 999px; }
-    .crm-task-card, .crm-cust-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 13px; margin-bottom: 10px; }
+    .crm-cust-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 13px; margin-bottom: 10px; box-shadow: var(--shadow-sm); }
     .crm-check-btn { width: 26px; height: 26px; border-radius: 8px; border: 2px solid #94a3b8; background: transparent; color: #fff; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
     .crm-check-btn.checked { background: #16a34a; border-color: #16a34a; }
     .crm-actions-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .crm-actions-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
-    .crm-ord-item { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 8px 10px; margin-top: 6px; display: flex; justify-content: space-between; font-size: 12px; }
+    .crm-ord-item { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 8px 10px; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; }
     .crm-subtabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .crm-field { width: 100%; margin-bottom: 8px; }
     .crm-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -510,6 +509,14 @@
 
     <!-- MODULE 3: CRM KHÁCH HÀNG -->
     <div id="mod-profiles" class="mod-panel">
+      <!-- Thanh nút thao tác nhanh Thêm Khách / Quét Ảnh Hóa Đơn AI / Lên Đơn -->
+      <div class="card" style="padding:10px;margin-bottom:10px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="btn btn-purple-grad" id="btnOpenCrmAiScan">🪄 AI Quét Hóa Đơn</button>
+          <button class="btn btn-green" id="btnOpenAddCustomer">➕ Thêm Khách Mới</button>
+        </div>
+      </div>
+
       <div class="crm-subtabs" id="crmSubTabsBar">
         <button class="tab-btn active" data-crmsub="list">👥 Khách Hàng</button>
         <button class="tab-btn" data-crmsub="dashboard">📊 Sao Lưu &amp; Sheet</button>
@@ -524,14 +531,14 @@
           <div class="card-title" style="margin-bottom:8px;">☁️ Đồng bộ toàn bộ CRM, Đơn Theo Dõi &amp; Ghi Chú lên Sheet</div>
           <div class="crm-actions-2"><button class="btn btn-primary" id="btnCrmPushSheet">⬆️ Đẩy lên Sheet</button><button class="btn btn-yellow" id="btnCrmPullSheet">⬇️ Tải từ Sheet</button></div>
           <div id="cloudBackupStatusText" style="font-size:11.5px;color:var(--muted);margin-top:8px;">Tự động sao lưu mỗi khi có thay đổi.</div>
-          <button class="btn btn-outline" id="btnRestoreLegacyInCrm" style="width:100%;margin-top:8px;">📥 Nạp lại 39 Khách Hàng Gốc</button>
+          <button class="btn btn-outline" id="btnRestoreLegacyInCrm" style="width:100%;margin-top:8px;">📥 Nạp lại Khách Hàng Gốc</button>
         </div>
       </section>
       <section id="crmsub-contacts" class="tab-panel"><div class="card" id="crmContactsListWrap"></div></section>
     </div>
   </main>
 
-  <!-- Modal Thêm / Sửa Đơn Theo Dõi (đã bổ sung thông tin để tự chuyển CRM khi tick ✓) -->
+  <!-- Modal Thêm / Sửa Đơn Theo Dõi -->
   <div class="modal-backdrop" id="trackModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -539,12 +546,7 @@
         <button class="btn btn-outline" id="btnCloseTrackModal" style="padding:4px 10px;">✕</button>
       </div>
       <div class="crm-row-2">
-        <select id="trSalutation" class="crm-field">
-          <option value="Anh">Anh</option>
-          <option value="Chị">Chị</option>
-          <option value="Cô">Cô</option>
-          <option value="Chú">Chú</option>
-        </select>
+        <select id="trSalutation" class="crm-field"><option value="Anh">Anh</option><option value="Chị">Chị</option><option value="Cô">Cô</option><option value="Chú">Chú</option></select>
         <input type="text" id="trCustomerName" class="crm-field" placeholder="Tên khách hàng (để chuyển CRM)" />
       </div>
       <div class="crm-row-2">
@@ -559,15 +561,86 @@
           <label style="font-size:11px;font-weight:700;color:var(--muted);">BH (tháng) • Báo trước (ngày)</label>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
             <select id="trWarrantyMonths" class="crm-field"><option value="6">6T</option><option value="12" selected>12T</option><option value="24">24T</option><option value="36">36T</option></select>
-            <input type="number" id="trRemindDays" class="crm-field" value="1" min="0" max="14" title="Số ngày báo trước" />
+            <input type="number" id="trRemindDays" class="crm-field" value="1" min="0" max="14" />
           </div>
         </div>
       </div>
-      <textarea id="trNote" class="crm-field" rows="2" placeholder="Cần lưu ý gì (vd: Giao sau 17h, đổi trả thiếu phụ kiện...)"></textarea>
-      <div style="font-size:11px;color:var(--green);font-weight:600;margin-bottom:8px;">✨ Khi tick hoàn thành (✓), thông tin khách &amp; sản phẩm sẽ tự động đưa sang CRM!</div>
+      <textarea id="trNote" class="crm-field" rows="2" placeholder="Cần lưu ý gì..."></textarea>
       <div class="crm-actions-2">
         <button class="btn btn-outline" id="btnCancelTrack">Hủy</button>
         <button class="btn btn-primary" id="btnSaveTrack" style="background:#dc2626;">💾 Lưu Đơn</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Thêm / Sửa Khách Hàng CRM -->
+  <div class="modal-backdrop" id="crmCustomerModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;" id="crmCustModalTitle">👤 Thêm Khách Hàng Mới</h2>
+        <button class="btn btn-outline" onclick="document.getElementById('crmCustomerModal').classList.remove('open')" style="padding:4px 10px;">✕</button>
+      </div>
+      <div class="crm-row-2">
+        <select id="ccSalutation" class="crm-field"><option value="Anh">Anh</option><option value="Chị">Chị</option><option value="Cô">Cô</option><option value="Chú">Chú</option></select>
+        <input type="text" id="ccName" class="crm-field" placeholder="Họ tên khách hàng *" />
+      </div>
+      <div class="crm-row-2">
+        <input type="tel" id="ccPhone" class="crm-field" placeholder="Số điện thoại *" />
+        <input type="date" id="ccDob" class="crm-field" />
+      </div>
+      <input type="text" id="ccAddress" class="crm-field" placeholder="Địa chỉ khách hàng" />
+      <textarea id="ccNote" class="crm-field" rows="2" placeholder="Ghi chú riêng (sở thích, giờ giao...)"></textarea>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:10px;cursor:pointer;">
+        <input type="checkbox" id="ccCsbhSent" /> Đã gửi Chính Sách Bảo Hành (CSBH)
+      </label>
+      <div class="crm-actions-2">
+        <button class="btn btn-outline" onclick="document.getElementById('crmCustomerModal').classList.remove('open')">Hủy</button>
+        <button class="btn btn-green" id="btnSaveCrmCustomer">💾 Lưu Khách Hàng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Thêm Đơn Hàng Mới Cho Khách CRM -->
+  <div class="modal-backdrop" id="crmOrderModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;">🛒 Thêm Sản Phẩm / Đơn Hàng</h2>
+        <button class="btn btn-outline" onclick="document.getElementById('crmOrderModal').classList.remove('open')" style="padding:4px 10px;">✕</button>
+      </div>
+      <div id="coCustLabel" style="font-size:12.5px;font-weight:800;color:var(--dmx-blue);margin-bottom:8px;"></div>
+      <input type="text" id="coProductGroup" class="crm-field" placeholder="Tên sản phẩm + giá bán *" />
+      <div class="crm-row-2">
+        <div><label style="font-size:11px;font-weight:700;color:var(--muted);">Ngày giao hàng</label><input type="date" id="coDeliveryDate" class="crm-field" /></div>
+        <div><label style="font-size:11px;font-weight:700;color:var(--muted);">Bảo hành (tháng)</label><select id="coWarrantyMonths" class="crm-field"><option value="6">6 tháng</option><option value="12">12 tháng</option><option value="24" selected>24 tháng</option><option value="36">36 tháng</option></select></div>
+      </div>
+      <div class="crm-row-2">
+        <select id="coCondition" class="crm-field"><option value="new">Hàng mới 100%</option><option value="display">Hàng trưng bày / Đã sử dụng</option></select>
+        <input type="text" id="coOrderCode" class="crm-field" placeholder="Mã đơn (nếu có)" />
+      </div>
+      <input type="text" id="coNote" class="crm-field" placeholder="Quà tặng / Ghi chú..." />
+      <div class="crm-actions-2">
+        <button class="btn btn-outline" onclick="document.getElementById('crmOrderModal').classList.remove('open')">Hủy</button>
+        <button class="btn btn-primary" id="btnSaveCrmOrder">💾 Lưu Đơn Hàng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal AI Quét Ảnh Hóa Đơn CRM -->
+  <div class="modal-backdrop" id="crmAiScanModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;color:#6d28d9;">🪄 AI Quét Ảnh Hóa Đơn ĐMX</h2>
+        <button class="btn btn-outline" onclick="document.getElementById('crmAiScanModal').classList.remove('open')" style="padding:4px 10px;">✕</button>
+      </div>
+      <label class="btn btn-purple-grad" style="width:100%;padding:12px;cursor:pointer;margin-bottom:8px;">
+        📷 Chọn 1 hoặc nhiều ảnh Hóa Đơn / Phiếu Giao
+        <input type="file" id="crmAiImageInput" accept="image/*" multiple style="display:none;" />
+      </label>
+      <div id="crmAiStatus" style="font-size:12px;font-weight:700;color:#6d28d9;margin-bottom:6px;"></div>
+      <textarea id="crmAiJsonBox" class="crm-field" rows="6" style="font-family:monospace;font-size:11.5px;" placeholder='Kết quả JSON hóa đơn sẽ hiện ở đây (hoặc dán JSON thủ công)...'></textarea>
+      <div class="crm-actions-2">
+        <button class="btn btn-outline" onclick="document.getElementById('crmAiScanModal').classList.remove('open')">Hủy</button>
+        <button class="btn btn-purple-grad" id="btnSaveCrmAiJson">✅ Xác Nhận &amp; Lưu</button>
       </div>
     </div>
   </div>
@@ -611,6 +684,25 @@
 
     function showToast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2700);}
 
+    function compressImageToBase64(file,maxW=1280,quality=0.85){
+      return new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=ev=>{
+          const img=new Image();
+          img.onload=()=>{
+            let w=img.width,h=img.height;
+            if(w>maxW){h=Math.round(h*maxW/w);w=maxW;}
+            const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+            cv.getContext('2d').drawImage(img,0,0,w,h);
+            const out=cv.toDataURL('image/jpeg',quality);
+            resolve(out.includes(',')?out.split(',')[1]:out);
+          };
+          img.onerror=reject; img.src=ev.target.result;
+        };
+        reader.onerror=reject; reader.readAsDataURL(file);
+      });
+    }
+
     // === AUTO BACKUP LÊN GOOGLE SHEET (CRM_DB) ===
     let autoBackupTimer=null;
     function scheduleAutoCloudBackup(){
@@ -622,14 +714,7 @@
       const st=document.getElementById('cloudBackupStatusText');
       if(st) st.textContent='⏳ Đang sao lưu lên Google Sheet...';
       try{
-        const payload={
-          action:'saveCrmData',
-          customers:crmCustomers,
-          orders:crmOrders,
-          trackedOrders:trackedOrders,
-          quickNotes:localStorage.getItem(LS_NOTES_KEY)||''
-        };
-        const res=await fetch(url,{method:'POST',body:JSON.stringify(payload)});
+        const res=await fetch(url,{method:'POST',body:JSON.stringify({action:'saveCrmData',customers:crmCustomers,orders:crmOrders,trackedOrders,quickNotes:localStorage.getItem(LS_NOTES_KEY)||''})});
         const j=await res.json();
         if(!j.ok) throw new Error(j.error||'Lỗi lưu');
         if(st) st.textContent='✅ Đã sao lưu tự động lúc '+(j.updatedAt||new Date().toLocaleTimeString('vi-VN'));
@@ -651,206 +736,104 @@
         if(typeof j.quickNotes==='string'&&j.quickNotes){localStorage.setItem(LS_NOTES_KEY,j.quickNotes);const qn=document.getElementById('quickNotes');if(qn)qn.value=j.quickNotes;}
         renderCrmCustomers(); renderTrackingModule(); updateTrackAlertBanner(); renderOverview();
         if(!silent) showToast(`✅ Đã tải ${crmCustomers.length} khách & ${trackedOrders.length} đơn theo dõi từ Sheet!`);
-      }catch(e){
-        if(!silent) showToast('⚠️ Lỗi tải Sheet: '+e.message);
-      }
+      }catch(e){ if(!silent) showToast('⚠️ Lỗi tải Sheet: '+e.message); }
     }
 
-    // === 1. DỮ LIỆU & LOGIC THEO DÕI ĐƠN HÀNG + TỰ CHUYỂN CRM KHI TICK ✓ ===
+    // === 1. MODULE THEO DÕI ĐƠN HÀNG ===
     let trackedOrders=[], trackFilter='pending', editingTrackId=null;
     function loadTrackedOrders(){try{trackedOrders=JSON.parse(localStorage.getItem(LS_TRACK_KEY)||'[]');}catch(e){trackedOrders=[];}if(!Array.isArray(trackedOrders))trackedOrders=[];}
-    function saveTrackedOrders(syncCloud=true){
-      localStorage.setItem(LS_TRACK_KEY,JSON.stringify(trackedOrders));
-      renderTrackingModule();
-      updateTrackAlertBanner();
-      if(syncCloud) scheduleAutoCloudBackup();
-    }
+    function saveTrackedOrders(syncCloud=true){localStorage.setItem(LS_TRACK_KEY,JSON.stringify(trackedOrders));renderTrackingModule();updateTrackAlertBanner();if(syncCloud)scheduleAutoCloudBackup();}
     function getTrackUrgency(item){if(item.done)return'done';const d=diffDaysFromToday(item.dueDate);if(d<0)return'overdue';if(d<=Number(item.remindDays??1))return'soon';return'normal';}
     function updateTrackAlertBanner(){
-      const pending=trackedOrders.filter(x=>!x.done);
-      const urgent=pending.filter(x=>['overdue','soon'].includes(getTrackUrgency(x)));
+      const pending=trackedOrders.filter(x=>!x.done), urgent=pending.filter(x=>['overdue','soon'].includes(getTrackUrgency(x)));
       const ovNum=document.getElementById('ovTopTrackPending'); if(ovNum)ovNum.textContent=pending.length;
       [document.getElementById('topTrackBadge'),document.getElementById('botTrackBadge')].forEach(b=>{if(!b)return;b.textContent=urgent.length||pending.length;b.style.display=(urgent.length>0||pending.length>0)?'inline-block':'none';});
       const banner=document.getElementById('globalTrackAlertBanner');
-      if(banner&&urgent.length>0){
-        banner.style.display='flex'; document.getElementById('trackAlertCount').textContent=urgent.length;
-        const first=urgent[0], d=diffDaysFromToday(first.dueDate);
-        document.getElementById('trackAlertSub').textContent=`Đơn ${first.orderCode} (${first.phone}) ${d<0?`quá hạn ${Math.abs(d)} ngày`:(d===0?'đến hạn HÔM NAY':`còn ${d} ngày`)}${first.productName?' • '+first.productName:''}`;
-      } else if(banner) banner.style.display='none';
+      if(banner&&urgent.length>0){banner.style.display='flex';document.getElementById('trackAlertCount').textContent=urgent.length;const first=urgent[0],d=diffDaysFromToday(first.dueDate);document.getElementById('trackAlertSub').textContent=`Đơn ${first.orderCode} (${first.phone}) ${d<0?`quá hạn ${Math.abs(d)} ngày`:(d===0?'đến hạn HÔM NAY':`còn ${d} ngày`)}`;}
+      else if(banner) banner.style.display='none';
     }
     function setTrackFilter(f){trackFilter=f;document.querySelectorAll('#trackFilterChips .ui-pill').forEach(p=>p.classList.toggle('active-dark',p.dataset.trfilter===f));renderTrackingModule();}
     function renderTrackingModule(){
       const pending=trackedOrders.filter(x=>!x.done), urgent=pending.filter(x=>['overdue','soon'].includes(getTrackUrgency(x))), done=trackedOrders.filter(x=>x.done);
-      document.getElementById('trStatPending').textContent=pending.length;
-      document.getElementById('trStatUrgent').textContent=urgent.length;
-      document.getElementById('trStatDone').textContent=done.length;
+      document.getElementById('trStatPending').textContent=pending.length; document.getElementById('trStatUrgent').textContent=urgent.length; document.getElementById('trStatDone').textContent=done.length;
       const filtered=trackedOrders.filter(x=>trackFilter==='pending'?!x.done:trackFilter==='urgent'?(!x.done&&['overdue','soon'].includes(getTrackUrgency(x))):trackFilter==='done'?x.done:true).sort((a,b)=>(a.done-b.done)||String(a.dueDate).localeCompare(String(b.dueDate)));
       const wrap=document.getElementById('trackListWrap');
-      if(!filtered.length){wrap.innerHTML='<div class="card" style="text-align:center;color:var(--muted);padding:24px;">Không có đơn hàng nào. Bấm <b>+ Thêm đơn</b> để ghi chú theo dõi.</div>';return;}
+      if(!filtered.length){wrap.innerHTML='<div class="card" style="text-align:center;color:var(--muted);padding:24px;">Không có đơn hàng nào.</div>';return;}
       wrap.innerHTML=filtered.map(it=>{
         const u=getTrackUrgency(it), d=diffDaysFromToday(it.dueDate);
         const badge=it.done?'<span class="badge b-green">✅ Đã xong</span>':u==='overdue'?`<span class="badge b-red">🚨 Quá hạn ${Math.abs(d)} ngày</span>`:u==='soon'?`<span class="badge b-amber">⏰ ${d===0?'Hôm nay':`Còn ${d} ngày`}</span>`:`<span class="badge b-blue">📅 Còn ${d} ngày</span>`;
-        const crmBadge=it.pushedToCrm?'<span class="badge b-blue">✓ Đã sang CRM</span>':'';
-        return `<div class="track-card ${u}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;flex:1;"><button class="crm-check-btn ${it.done?'checked':''}" onclick="toggleTrackDone('${it.id}')">${it.done?'✓':''}</button><div style="flex:1;min-width:0;"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><strong style="font-size:14px;${it.done?'text-decoration:line-through;':''}">${it.orderCode}</strong>${badge}${crmBadge}</div>${it.customerName||it.productName?`<div style="font-size:12px;font-weight:700;margin-top:3px;">${it.customerName?`${it.salutation||'Anh'} ${it.customerName}`:''}${it.productName?` • ${it.productName}`:''}</div>`:''}<div style="font-size:12px;margin-top:3px;"><a href="tel:${cleanPhone(it.phone)}" style="color:var(--dmx-blue);font-weight:800;text-decoration:none;">📞 ${it.phone}</a> • Hẹn giao: <b>${fmtDateVi(it.dueDate)}</b></div>${it.note?`<div style="margin-top:5px;font-size:12px;background:rgba(0,0,0,0.04);padding:6px 9px;border-radius:8px;">📝 ${it.note}</div>`:''}</div></div><div style="display:flex;flex-direction:column;gap:4px;"><button class="btn btn-outline" style="padding:3px 7px;font-size:11px;" onclick="openTrackModal('${it.id}')">✏️</button><button class="btn btn-outline" style="padding:3px 7px;font-size:11px;color:var(--red);" onclick="deleteTrackOrder('${it.id}')">🗑</button></div></div></div>`;
+        return `<div class="track-card ${u}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;flex:1;"><button class="crm-check-btn ${it.done?'checked':''}" onclick="toggleTrackDone('${it.id}')">${it.done?'✓':''}</button><div style="flex:1;"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><strong style="font-size:14px;${it.done?'text-decoration:line-through;':''}">${it.orderCode}</strong>${badge}${it.pushedToCrm?'<span class="badge b-blue">✓ Đã sang CRM</span>':''}</div>${it.customerName||it.productName?`<div style="font-size:12px;font-weight:700;margin-top:3px;">${it.customerName||''}${it.productName?' • '+it.productName:''}</div>`:''}<div style="font-size:12px;margin-top:3px;"><a href="tel:${cleanPhone(it.phone)}" style="color:var(--dmx-blue);font-weight:800;text-decoration:none;">📞 ${it.phone}</a> • Hẹn: <b>${fmtDateVi(it.dueDate)}</b></div>${it.note?`<div style="margin-top:5px;font-size:12px;background:rgba(0,0,0,0.04);padding:6px 9px;border-radius:8px;">📝 ${it.note}</div>`:''}</div></div><div style="display:flex;flex-direction:column;gap:4px;"><button class="btn btn-outline" style="padding:3px 7px;font-size:11px;" onclick="openTrackModal('${it.id}')">✏️</button><button class="btn btn-outline" style="padding:3px 7px;font-size:11px;color:var(--red);" onclick="deleteTrackOrder('${it.id}')">🗑</button></div></div></div>`;
       }).join('');
     }
     function openTrackModal(id=null){
-      editingTrackId=id;
-      const it=id?trackedOrders.find(x=>x.id===id):null;
+      editingTrackId=id; const it=id?trackedOrders.find(x=>x.id===id):null;
       document.getElementById('trackModalTitle').textContent=it?'✏️ Sửa Đơn Theo Dõi':'📦 Thêm Đơn Hàng Cần Theo Dõi';
-      document.getElementById('trSalutation').value=it?.salutation||'Anh';
-      document.getElementById('trCustomerName').value=it?.customerName||'';
-      document.getElementById('trPhone').value=it?.phone||'';
-      document.getElementById('trOrderCode').value=it?.orderCode||'';
-      document.getElementById('trProductName').value=it?.productName||'';
-      document.getElementById('trAddress').value=it?.address||'';
-      document.getElementById('trDueDate').value=it?.dueDate||todayIso();
-      document.getElementById('trWarrantyMonths').value=it?.warrantyMonths||'12';
-      document.getElementById('trRemindDays').value=it?.remindDays??1;
-      document.getElementById('trNote').value=it?.note||'';
+      document.getElementById('trSalutation').value=it?.salutation||'Anh'; document.getElementById('trCustomerName').value=it?.customerName||'';
+      document.getElementById('trPhone').value=it?.phone||''; document.getElementById('trOrderCode').value=it?.orderCode||'';
+      document.getElementById('trProductName').value=it?.productName||''; document.getElementById('trAddress').value=it?.address||'';
+      document.getElementById('trDueDate').value=it?.dueDate||todayIso(); document.getElementById('trWarrantyMonths').value=it?.warrantyMonths||'12';
+      document.getElementById('trRemindDays').value=it?.remindDays??1; document.getElementById('trNote').value=it?.note||'';
       document.getElementById('trackModal').classList.add('open');
     }
     function saveTrackOrder(){
-      const salutation=document.getElementById('trSalutation').value||'Anh';
-      const customerName=document.getElementById('trCustomerName').value.trim();
-      const phone=document.getElementById('trPhone').value.trim();
-      const orderCode=document.getElementById('trOrderCode').value.trim();
-      const productName=document.getElementById('trProductName').value.trim();
-      const address=document.getElementById('trAddress').value.trim();
-      const dueDate=document.getElementById('trDueDate').value||todayIso();
-      const warrantyMonths=Number(document.getElementById('trWarrantyMonths').value||12);
-      const remindDays=Number(document.getElementById('trRemindDays').value||1);
-      const note=document.getElementById('trNote').value.trim();
-      if(!phone||!orderCode){showToast('Nhập SĐT và Mã đơn hàng!');return;}
-      const data={salutation,customerName,phone,orderCode,productName,address,dueDate,warrantyMonths,remindDays,note};
+      const data={salutation:document.getElementById('trSalutation').value,customerName:document.getElementById('trCustomerName').value.trim(),phone:document.getElementById('trPhone').value.trim(),orderCode:document.getElementById('trOrderCode').value.trim(),productName:document.getElementById('trProductName').value.trim(),address:document.getElementById('trAddress').value.trim(),dueDate:document.getElementById('trDueDate').value||todayIso(),warrantyMonths:Number(document.getElementById('trWarrantyMonths').value||12),remindDays:Number(document.getElementById('trRemindDays').value||1),note:document.getElementById('trNote').value.trim()};
+      if(!data.phone||!data.orderCode){showToast('Nhập SĐT và Mã đơn hàng!');return;}
       if(editingTrackId) trackedOrders=trackedOrders.map(x=>x.id===editingTrackId?{...x,...data}:x);
       else trackedOrders.unshift({id:'TRK_'+Date.now(),...data,done:false,pushedToCrm:false});
-      saveTrackedOrders(true);
-      document.getElementById('trackModal').classList.remove('open');
-      showToast('Đã lưu & đang tự sao lưu lên Sheet!');
-    }
-    async function pushTrackedOrderToCrm(item){
-      const ph=cleanPhone(item.phone);
-      if(!ph) return false;
-      let cust=crmCustomers.find(c=>cleanPhone(c.phone)===ph);
-      if(!cust){
-        cust={
-          id:'CUS_TRK_'+Date.now(),
-          salutation:item.salutation||'Anh',
-          name:item.customerName||`Khách ${ph.slice(-4)}`,
-          phone:ph,
-          address:item.address||'',
-          csbhSent:false
-        };
-        crmCustomers.unshift(cust);
-      } else if(item.address && !cust.address){
-        cust.address=item.address;
-      }
-      const deliveryDate=todayIso();
-      const warrantyEndDate=addMonthsIso(deliveryDate,Number(item.warrantyMonths||12));
-      const newOrd={
-        id:'ORD_TRK_'+Date.now(),
-        customerId:cust.id,
-        orderCode:item.orderCode||'',
-        purchaseDate:item.dueDate||deliveryDate,
-        deliveryDate:deliveryDate,
-        productGroup:item.productName||(`Đơn ${item.orderCode}`),
-        warrantyEndDate:warrantyEndDate,
-        note:item.note||''
-      };
-      crmOrders.unshift(newOrd);
-      await localforage.setItem('super_crm_customers_v4',crmCustomers);
-      await localforage.setItem('super_crm_orders_v4',crmOrders);
-      renderCrmCustomers();
-      renderOverview();
-      return true;
+      saveTrackedOrders(true); document.getElementById('trackModal').classList.remove('open'); showToast('Đã lưu & tự động sao lưu!');
     }
     async function toggleTrackDone(id){
-      const it=trackedOrders.find(x=>x.id===id);
-      if(!it) return;
-      const nextDone=!it.done;
-      let pushed=it.pushedToCrm;
-      if(nextDone && !it.pushedToCrm){
-        await pushTrackedOrderToCrm(it);
-        pushed=true;
-        showToast('✅ Đã hoàn tất & tự động đưa khách sang CRM!');
+      const it=trackedOrders.find(x=>x.id===id); if(!it)return;
+      const nextDone=!it.done; let pushed=it.pushedToCrm;
+      if(nextDone&&!it.pushedToCrm){
+        const ph=cleanPhone(it.phone);
+        let cust=crmCustomers.find(c=>cleanPhone(c.phone)===ph);
+        if(!cust){cust={id:'CUS_TRK_'+Date.now(),salutation:it.salutation||'Anh',name:it.customerName||`Khách ${ph.slice(-4)}`,phone:ph,address:it.address||'',csbhSent:false};crmCustomers.unshift(cust);}
+        const dDate=todayIso();
+        crmOrders.unshift({id:'ORD_TRK_'+Date.now(),customerId:cust.id,orderCode:it.orderCode||'',deliveryDate:dDate,productGroup:it.productName||`Đơn ${it.orderCode}`,warrantyEndDate:addMonthsIso(dDate,it.warrantyMonths||12),note:it.note||''});
+        await persistCrmLocal(); pushed=true; showToast('✅ Hoàn tất & đã chuyển sang CRM!');
       }
       trackedOrders=trackedOrders.map(x=>x.id===id?{...x,done:nextDone,pushedToCrm:pushed}:x);
       saveTrackedOrders(true);
     }
     function deleteTrackOrder(id){if(!confirm('Xóa đơn này?'))return;trackedOrders=trackedOrders.filter(x=>x.id!==id);saveTrackedOrders(true);}
 
-    // === 2. DỮ LIỆU & LOGIC ĐỔ SỐ ===
+    // === 2. MODULE ĐỔ SỐ & THI ĐUA ===
     const SEED_DATA={"ok":true,"syncedAt":"Mẫu","todayStr":"2026-12-17","meta":{"title":"THI ĐUA THÁNG 12 - 2026","totalDays":31,"elapsedDays":16,"remainingDays":15},"store":{"summary":{"target":16632,"actual":5902.88,"projected":13070.67,"rate":0.7859,"installmentRevenue":3077.92,"installmentRate":0.5205},"categories":[{"name":"T12 - Điện thoại Android","store":{"actual":608.69,"target":1989,"today":81.19,"projected":1347.81,"rate":0.6776}}]},"employees":[{"id":"168806","name":"Đoàn Phạm Quang Thuận","categories":{"T12 - Điện thoại Android":{"actual":44.22,"target":221,"today":10.4,"projected":97.92,"rate":0.4431}},"targetTotal":{"target":1848,"actual":515.71,"projected":1141.94,"rate":0.6179},"installment":{"revenue":254.34,"rate":0.4932,"rank":6,"over100Count":4,"over100Rate":0.2,"catRank":9},"lkNv":{"qty":158,"dtQd":515.71,"dtCash":262.75,"dtInstallment":254.34,"dtReturn":1.38}}],"history":{}};
     let appData=SEED_DATA, selectedEmpId=localStorage.getItem(LS_EMP_KEY)||'168806', activeFilter='all', sortCol='rate', sortDesc=true, psSelectedCats=[], psSelectedEmps=[], currentModule='care';
     const getSelectedEmp=()=>appData.employees.find(e=>e.id===selectedEmpId)||appData.employees[0];
-
     function switchModule(mod){currentModule=mod;document.body.classList.toggle('mode-lookup',mod==='lookup');document.body.classList.toggle('mode-crm',mod==='care'||mod==='profiles');document.body.classList.toggle('mode-tracking',mod==='tracking');document.querySelectorAll('.mod-btn,.global-bottom-nav .bnav-btn').forEach(b=>b.classList.toggle('active',b.dataset.mod===mod));['care','tracking','sales','lookup','profiles'].forEach(m=>document.getElementById('mod-'+m)?.classList.toggle('active',m===mod));window.scrollTo({top:0,behavior:'smooth'});if(mod==='tracking')renderTrackingModule();if(mod==='profiles')renderCrmCustomers();}
     function switchLookupTab(ltab){document.querySelectorAll('#lookupTabsBar .tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.ltab===ltab));document.querySelectorAll('#mod-lookup .tab-panel').forEach(p=>p.classList.remove('active'));document.getElementById('ltab-'+ltab)?.classList.add('active');}
-
-    async function fetchFromGas(force){
-      const url=getGasUrl();if(!url)return;
-      try{
-        showToast('Đang đồng bộ tất cả...');
-        const res=await fetch(`${url}${url.includes('?')?'&':'?'}action=${force?'syncNow':'getData'}&empId=${encodeURIComponent(selectedEmpId)}`);
-        const j=await res.json();
-        if(j.ok){appData=j;localStorage.setItem(LS_DATA_KEY,JSON.stringify(j));renderAll();}
-        await pullCloudBackup(true);
-        showToast('✅ Đã đồng bộ Đổ số, Đơn theo dõi & CRM!');
-      }catch(e){showToast('⚠️ Lỗi đồng bộ: '+e.message);}
-    }
-
+    async function fetchFromGas(force){const url=getGasUrl();if(!url)return;try{showToast('Đang đồng bộ...');const res=await fetch(`${url}${url.includes('?')?'&':'?'}action=${force?'syncNow':'getData'}&empId=${encodeURIComponent(selectedEmpId)}`);const j=await res.json();if(j.ok){appData=j;localStorage.setItem(LS_DATA_KEY,JSON.stringify(j));renderAll();}await pullCloudBackup(true);showToast('✅ Đã đồng bộ tất cả!');}catch(e){showToast('⚠️ Lỗi: '+e.message);}}
     function renderSales(){
-      const emp=getSelectedEmp();if(!emp)return;
-      const t=emp.targetTotal, inst=emp.installment, lk=emp.lkNv, rem=Math.max(1,appData.meta.remainingDays);
-      document.getElementById('appTitle').textContent=appData.meta.title;
-      document.getElementById('syncStatusText').textContent='Cập nhật: '+appData.syncedAt;
-      document.getElementById('timeProgressText').textContent=`Tiến độ: ${appData.meta.elapsedDays}/${appData.meta.totalDays} ngày`;
-      document.getElementById('remainingDaysBadge').textContent=`Còn ${rem} ngày`;
+      const emp=getSelectedEmp();if(!emp)return;const t=emp.targetTotal,inst=emp.installment,lk=emp.lkNv,rem=Math.max(1,appData.meta.remainingDays);
+      document.getElementById('appTitle').textContent=appData.meta.title;document.getElementById('syncStatusText').textContent='Cập nhật: '+appData.syncedAt;document.getElementById('timeProgressText').textContent=`Tiến độ: ${appData.meta.elapsedDays}/${appData.meta.totalDays} ngày`;document.getElementById('remainingDaysBadge').textContent=`Còn ${rem} ngày`;
       document.getElementById('personalKpis').innerHTML=`<div class="kpi-card"><div class="kpi-label">DT QĐ LK / Mục tiêu</div><div class="kpi-value">${fmt(t.actual)} <small>/${fmt(t.target,0)}</small></div><div class="kpi-sub"><span>DK: ${fmt(t.projected)}</span><span class="badge ${rateBadgeClass(t.rate)}">${pct(t.rate)}%</span></div></div><div class="kpi-card"><div class="kpi-label">Ngành ≥100%</div><div class="kpi-value">${inst.over100Count}/${appData.store.categories.length}</div><div class="kpi-sub"><span>Hạng NH</span><span class="badge b-blue">#${inst.catRank}</span></div></div><div class="kpi-card"><div class="kpi-label">Trả chậm</div><div class="kpi-value">${pct(inst.rate)}%</div><div class="kpi-sub"><span>DT: ${fmt(inst.revenue)}</span><span class="badge b-blue">#${inst.rank}</span></div></div><div class="kpi-card"><div class="kpi-label">Cơ cấu LK</div><div class="kpi-value">${fmt(lk.qty,0)} SP</div><div class="kpi-sub"><span>Góp: ${fmt(lk.dtInstallment,1)}</span><span>Trả: ${fmt(lk.dtReturn,1)}</span></div></div>`;
       const q=(document.getElementById('catSearch')?.value||'').toLowerCase();
-      const cats=appData.store.categories.map(sc=>({name:sc.name,...(emp.categories[sc.name]||{actual:0,target:0,today:0,projected:0,rate:0}),storeRate:sc.store.rate})).filter(x=>(!q||x.name.toLowerCase().includes(q))&&(activeFilter==='all'||(activeFilter==='urgent'&&x.rate>=0.4&&x.rate<1)||(activeFilter==='danger'&&x.rate<0.4)||(activeFilter==='done'&&x.rate>=1)));
-      document.getElementById('personalCatGrid').innerHTML=cats.map(x=>`<div class="cat-card"><div class="cat-name"><span>${x.name}</span><span class="badge ${rateBadgeClass(x.rate)}">${pct(x.rate)}%</span></div><div class="progress-wrap"><div class="progress-fill" style="width:${Math.min(100,x.rate*100)}%;background:${rateBarColor(x.rate)}"></div></div><div class="cat-metrics"><div>LK: <b>${fmt(x.actual)}</b></div><div>MT: <b>${fmt(x.target,0)}</b></div><div>DK: <b>${fmt(x.projected)}</b></div><div>ST: <b>${pct(x.storeRate)}%</b></div></div></div>`).join('');
-      const s=appData.store.summary;
-      document.getElementById('storeKpis').innerHTML=`<div class="kpi-card"><div class="kpi-label">DT QĐ Toàn ST</div><div class="kpi-value">${fmt(s.actual)}</div><div class="kpi-sub"><span>DK: ${fmt(s.projected)}</span><span class="badge ${rateBadgeClass(s.rate)}">${pct(s.rate)}%</span></div></div><div class="kpi-card"><div class="kpi-label">Trả chậm ST</div><div class="kpi-value">${pct(s.installmentRate)}%</div></div>`;
+      document.getElementById('personalCatGrid').innerHTML=appData.store.categories.map(sc=>({name:sc.name,...(emp.categories[sc.name]||{actual:0,target:0,today:0,projected:0,rate:0}),storeRate:sc.store.rate})).filter(x=>(!q||x.name.toLowerCase().includes(q))&&(activeFilter==='all'||(activeFilter==='urgent'&&x.rate>=0.4&&x.rate<1)||(activeFilter==='danger'&&x.rate<0.4)||(activeFilter==='done'&&x.rate>=1))).map(x=>`<div class="cat-card"><div class="cat-name"><span>${x.name}</span><span class="badge ${rateBadgeClass(x.rate)}">${pct(x.rate)}%</span></div><div class="progress-wrap"><div class="progress-fill" style="width:${Math.min(100,x.rate*100)}%;background:${rateBarColor(x.rate)}"></div></div><div class="cat-metrics"><div>LK: <b>${fmt(x.actual)}</b></div><div>MT: <b>${fmt(x.target,0)}</b></div><div>DK: <b>${fmt(x.projected)}</b></div><div>ST: <b>${pct(x.storeRate)}%</b></div></div></div>`).join('');
+      const s=appData.store.summary;document.getElementById('storeKpis').innerHTML=`<div class="kpi-card"><div class="kpi-label">DT QĐ Toàn ST</div><div class="kpi-value">${fmt(s.actual)}</div><div class="kpi-sub"><span>DK: ${fmt(s.projected)}</span><span class="badge ${rateBadgeClass(s.rate)}">${pct(s.rate)}%</span></div></div><div class="kpi-card"><div class="kpi-label">Trả chậm ST</div><div class="kpi-value">${pct(s.installmentRate)}%</div></div>`;
       document.getElementById('storeCatGrid').innerHTML=[...appData.store.categories].sort((a,b)=>a.store.rate-b.store.rate).map(sc=>`<div class="cat-card"><div class="cat-name"><span>${sc.name}</span><span class="badge ${rateBadgeClass(sc.store.rate)}">${pct(sc.store.rate)}%</span></div><div class="cat-metrics"><div>LK: <b>${fmt(sc.store.actual)}</b></div><div>MT: <b>${fmt(sc.store.target,0)}</b></div></div></div>`).join('');
       const lb=[...appData.employees].sort((a,b)=>{const getV=(e,c)=>c==='name'?e.name:c==='actual'?e.targetTotal.actual:c==='target'?e.targetTotal.target:c==='projected'?e.targetTotal.projected:c==='over100Count'?e.installment.over100Count:c==='catRank'?e.installment.catRank:c==='instRev'?e.installment.revenue:c==='instRate'?e.installment.rate:c==='instRank'?e.installment.rank:e.targetTotal.rate;const va=getV(a,sortCol),vb=getV(b,sortCol);return typeof va==='string'?(sortDesc?vb.localeCompare(va):va.localeCompare(vb)):(sortDesc?vb-va:va-vb);});
       document.querySelector('#leaderboardTable tbody').innerHTML=lb.map((e,i)=>`<tr class="${e.id===selectedEmpId?'me-row':''}"><td>${i+1}</td><td>${e.name}</td><td>${fmt(e.targetTotal.actual)}</td><td>${fmt(e.targetTotal.target,0)}</td><td>${fmt(e.targetTotal.projected)}</td><td><span class="badge ${rateBadgeClass(e.targetTotal.rate)}">${pct(e.targetTotal.rate)}%</span></td><td>${e.installment.over100Count}</td><td>#${e.installment.catRank}</td><td>${fmt(e.installment.revenue)}</td><td>${pct(e.installment.rate)}%</td><td>#${e.installment.rank}</td></tr>`).join('');
       renderPushSale();
     }
-    function renderPushSale(){
-      const allC=appData.store.categories.map(c=>c.name), allE=appData.employees.map(e=>e.id);
-      if(!psSelectedCats.length)psSelectedCats=allC.slice(0,2);
-      if(!psSelectedEmps.length)psSelectedEmps=allE;
-      document.getElementById('psCatChecklist').innerHTML=allC.map(c=>`<label class="ps-check-item"><input type="checkbox" ${psSelectedCats.includes(c)?'checked':''} onchange="togglePsCat('${c.replace(/'/g,"\\'")}',this.checked)"><span>${c}</span></label>`).join('');
-      document.getElementById('psEmpChecklist').innerHTML=appData.employees.map(e=>`<label class="ps-check-item"><input type="checkbox" ${psSelectedEmps.includes(e.id)?'checked':''} onchange="togglePsEmp('${e.id}',this.checked)"><span>${e.name}</span></label>`).join('');
-      renderPushSalePoster();
-    }
+    function renderPushSale(){const allC=appData.store.categories.map(c=>c.name),allE=appData.employees.map(e=>e.id);if(!psSelectedCats.length)psSelectedCats=allC.slice(0,2);if(!psSelectedEmps.length)psSelectedEmps=allE;document.getElementById('psCatChecklist').innerHTML=allC.map(c=>`<label class="ps-check-item"><input type="checkbox" ${psSelectedCats.includes(c)?'checked':''} onchange="togglePsCat('${c.replace(/'/g,"\\'")}',this.checked)"><span>${c}</span></label>`).join('');document.getElementById('psEmpChecklist').innerHTML=appData.employees.map(e=>`<label class="ps-check-item"><input type="checkbox" ${psSelectedEmps.includes(e.id)?'checked':''} onchange="togglePsEmp('${e.id}',this.checked)"><span>${e.name}</span></label>`).join('');renderPushSalePoster();}
     function togglePsCat(c,chk){psSelectedCats=chk?[...new Set([...psSelectedCats,c])]:psSelectedCats.filter(x=>x!==c);renderPushSalePoster();}
     function togglePsEmp(id,chk){psSelectedEmps=chk?[...new Set([...psSelectedEmps,id])]:psSelectedEmps.filter(x=>x!==id);renderPushSalePoster();}
-    function getSortedPsRows(catName,emps){
-      const mode=document.getElementById('psSortSelect')?.value||'rateDesc';
-      return emps.map(e=>{const d=e.categories[catName]||{actual:0,target:0,today:0,projected:0,rate:0};return{id:e.id,name:e.name,...d,gap:Math.max(0,d.target-d.actual)};})
-        .sort((a,b)=>mode==='rateAsc'?a.rate-b.rate:mode==='actualDesc'?b.actual-a.actual:mode==='gapDesc'?b.gap-a.gap:b.rate-a.rate);
-    }
-    function renderPushSalePoster(){
-      const cats=appData.store.categories.filter(c=>psSelectedCats.includes(c.name)), emps=appData.employees.filter(e=>psSelectedEmps.includes(e.id)), poster=document.getElementById('psPoster');
-      if(!cats.length||!emps.length){poster.innerHTML='<div style="padding:20px;text-align:center;">Chọn ít nhất 1 ngành &amp; 1 NV</div>';return;}
-      const title=document.getElementById('psCustomTitle').value.trim()||'BÁO CÁO PUSH SALE';
-      poster.innerHTML=`<div class="ps-poster-header"><div><h2>${title}</h2><p>${appData.meta.title}</p></div><div class="ps-poster-badge">PUSH SALE</div></div><div class="ps-poster-body">${cats.map(sc=>`<div style="margin-bottom:12px;"><div class="ps-cat-title"><span>${sc.name}</span><span>ST: ${pct(sc.store.rate)}%</span></div><table><thead><tr><th>#</th><th>NV</th><th>LK</th><th>MT</th><th>DK</th><th>%</th></tr></thead><tbody>${getSortedPsRows(sc.name,emps).map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${fmt(r.actual)}</td><td>${fmt(r.target,0)}</td><td>${fmt(r.projected)}</td><td><span class="badge ${rateBadgeClass(r.rate)}">${pct(r.rate)}%</span></td></tr>`).join('')}</tbody></table></div>`).join('')}</div><div class="ps-poster-footer"><span>${appData.syncedAt}</span><span>Triệu đồng</span></div>`;
-    }
+    function getSortedPsRows(catName,emps){const mode=document.getElementById('psSortSelect')?.value||'rateDesc';return emps.map(e=>{const d=e.categories[catName]||{actual:0,target:0,today:0,projected:0,rate:0};return{id:e.id,name:e.name,...d,gap:Math.max(0,d.target-d.actual)};}).sort((a,b)=>mode==='rateAsc'?a.rate-b.rate:mode==='actualDesc'?b.actual-a.actual:mode==='gapDesc'?b.gap-a.gap:b.rate-a.rate);}
+    function renderPushSalePoster(){const cats=appData.store.categories.filter(c=>psSelectedCats.includes(c.name)),emps=appData.employees.filter(e=>psSelectedEmps.includes(e.id)),poster=document.getElementById('psPoster');if(!cats.length||!emps.length){poster.innerHTML='<div style="padding:20px;text-align:center;">Chọn ít nhất 1 ngành &amp; 1 NV</div>';return;}const title=document.getElementById('psCustomTitle').value.trim()||'BÁO CÁO PUSH SALE';poster.innerHTML=`<div class="ps-poster-header"><div><h2>${title}</h2><p>${appData.meta.title}</p></div><div class="ps-poster-badge">PUSH SALE</div></div><div class="ps-poster-body">${cats.map(sc=>`<div style="margin-bottom:12px;"><div class="ps-cat-title"><span>${sc.name}</span><span>ST: ${pct(sc.store.rate)}%</span></div><table><thead><tr><th>#</th><th>NV</th><th>LK</th><th>MT</th><th>DK</th><th>%</th></tr></thead><tbody>${getSortedPsRows(sc.name,emps).map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${fmt(r.actual)}</td><td>${fmt(r.target,0)}</td><td>${fmt(r.projected)}</td><td><span class="badge ${rateBadgeClass(r.rate)}">${pct(r.rate)}%</span></td></tr>`).join('')}</tbody></table></div>`).join('')}</div><div class="ps-poster-footer"><span>${appData.syncedAt}</span><span>Triệu đồng</span></div>`;}
 
-    // === 3. TRA CỨU NHANH ===
+    // === 3. MODULE TRA CỨU NHANH ===
     const LOOKUP_DATA={"pvi":[{"min":0,"max":2000000,"label":"≤ 2tr","price":"210K","pmh":"100K","final":"110K"},{"min":2000001,"max":5000000,"label":"2–5tr","price":"270K","pmh":"100K","final":"170K"},{"min":5000001,"max":10000000,"label":"5–10tr","price":"680K","pmh":"200K","final":"480K"},{"min":10000001,"max":9e8,"label":"> 10tr","price":"1.360K","pmh":"400K","final":"960K"}],"ce":{"cols":["Tivi","Máy lạnh","Máy giặt","Tủ lạnh","Lọc nước"],"rows":[[0,5e6,"200,000","280,000"],[5000001,10e6,"400,000","500,000"],[10000001,20e6,"700,000","950,000"],[20000001,9e8,"1,350,000","1,550,000"]]},"ict":{"cols":["Android","Laptop","iPhone","iPad"],"rows":[[0,5e6,"200,000","300,000"],[5000001,10e6,"355,000","550,000"],[10000001,20e6,"710,000","1,050,000"],[20000001,9e8,"1,155,000","1,550,000"]]},"thayloi":[{"brand":"Karofi","pkg":"Gói 1","p":["385K","715K","980K","1.310K"]},{"brand":"Kangaroo","pkg":"Gói 1","p":["495K","935K","1.320K","1.760K"]},{"brand":"Sunhouse","pkg":"Gói 1","p":["385K","715K","990K","1.320K"]}]};
     let activeBhGroup='CE', activeBhProd=0, bhPromoOn=true, activeTlBrand='Karofi', activeQrId=null;
-    function renderBh(){const list=activeBhGroup==='CE'?LOOKUP_DATA.ce.cols:LOOKUP_DATA.ict.cols;document.getElementById('bhProductPills').innerHTML=list.map((p,i)=>`<button class="ui-pill ${i===activeBhProd?'active-dark':''}" onclick="activeBhProd=${i};renderBh()">${p}</button>`).join('');const v=parseFloat(document.getElementById('bhPriceInput').value||'0'), price=v<1000?v*1e6:v;const box=document.getElementById('bhQuickResult');if(!price){box.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:10px;font-size:12px;">Nhập hoặc chọn nhanh mốc giá máy</div>';return;}const rows=activeBhGroup==='CE'?LOOKUP_DATA.ce.rows:LOOKUP_DATA.ict.rows;const r=rows.find(x=>price>=x[0]&&price<=x[1])||rows[rows.length-1];const raw2=parseFloat(r[3].replace(/,/g,'')), disc=bhPromoOn?Math.round(raw2*0.85):raw2;box.innerHTML=`<div class="lk-result-card"><div class="lbl">BH 1 Đổi 1</div><div class="val">${r[2]}đ</div></div><div class="lk-result-card"><div class="lbl">BHMR 12T ${bhPromoOn?'<span class="bh-disc-badge">-15%</span>':''}</div><div class="val ${bhPromoOn?'val-promo':''}">${disc.toLocaleString('vi-VN')}đ</div>${bhPromoOn?`<div class="val-old">${r[3]}đ</div>`:''}</div>`;}
-    function renderPvi(){const v=parseFloat(document.getElementById('pviPriceInput').value||'0'), price=v<1000?v*1e6:v;const box=document.getElementById('pviQuickResult');if(!price){box.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:12px;">Nhập giá SP Gia dụng</div>';return;}const r=LOOKUP_DATA.pvi.find(x=>price>=x.min&&price<=x.max)||LOOKUP_DATA.pvi[3];box.innerHTML=`<div class="lk-result-card"><div class="lbl">Khung giá</div><div class="val">${r.label}</div></div><div class="lk-result-card"><div class="lbl">Giá sau KM</div><div class="val" style="color:var(--green)">${r.final}</div></div>`;}
+    function renderBh(){const list=activeBhGroup==='CE'?LOOKUP_DATA.ce.cols:LOOKUP_DATA.ict.cols;document.getElementById('bhProductPills').innerHTML=list.map((p,i)=>`<button class="ui-pill ${i===activeBhProd?'active-dark':''}" onclick="activeBhProd=${i};renderBh()">${p}</button>`).join('');const v=parseFloat(document.getElementById('bhPriceInput').value||'0'),price=v<1000?v*1e6:v;const box=document.getElementById('bhQuickResult');if(!price){box.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:10px;font-size:12px;">Nhập hoặc chọn nhanh mốc giá máy</div>';return;}const rows=activeBhGroup==='CE'?LOOKUP_DATA.ce.rows:LOOKUP_DATA.ict.rows;const r=rows.find(x=>price>=x[0]&&price<=x[1])||rows[rows.length-1];const raw2=parseFloat(r[3].replace(/,/g,'')),disc=bhPromoOn?Math.round(raw2*0.85):raw2;box.innerHTML=`<div class="lk-result-card"><div class="lbl">BH 1 Đổi 1</div><div class="val">${r[2]}đ</div></div><div class="lk-result-card"><div class="lbl">BHMR 12T ${bhPromoOn?'<span class="bh-disc-badge">-15%</span>':''}</div><div class="val ${bhPromoOn?'val-promo':''}">${disc.toLocaleString('vi-VN')}đ</div>${bhPromoOn?`<div class="val-old">${r[3]}đ</div>`:''}</div>`;}
+    function renderPvi(){const v=parseFloat(document.getElementById('pviPriceInput').value||'0'),price=v<1000?v*1e6:v;const box=document.getElementById('pviQuickResult');if(!price){box.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:10px;font-size:12px;">Nhập giá SP Gia dụng</div>';return;}const r=LOOKUP_DATA.pvi.find(x=>price>=x.min&&price<=x.max)||LOOKUP_DATA.pvi[3];box.innerHTML=`<div class="lk-result-card"><div class="lbl">Khung giá</div><div class="val">${r.label}</div></div><div class="lk-result-card"><div class="lbl">Giá sau KM</div><div class="val" style="color:var(--green)">${r.final}</div></div>`;}
     function renderThayLoi(){document.getElementById('tlBrandPills').innerHTML=LOOKUP_DATA.thayloi.map(b=>`<button class="ui-pill ${b.brand===activeTlBrand?'active-teal':''}" onclick="activeTlBrand='${b.brand}';renderThayLoi()">${b.brand}</button>`).join('');const item=LOOKUP_DATA.thayloi.find(b=>b.brand===activeTlBrand)||LOOKUP_DATA.thayloi[0];document.getElementById('tlQuickCards').innerHTML=item.p.map((pr,i)=>`<div class="tl-pkg-card"><div style="font-size:11px;font-weight:700;color:var(--muted);">GÓI ${i+1} NĂM</div><div class="tl-price">${pr}</div></div>`).join('');}
     function getPmhList(){try{return JSON.parse(localStorage.getItem(LS_PMH_KEY)||'[]');}catch(e){return[];}}
-    function renderPmh(){const all=getPmhList(), q=normVi(document.getElementById('pmhSearchInput')?.value||'');const ov=document.getElementById('ovPmhBadge');if(ov)ov.textContent=all.filter(x=>(x.qty??1)>0).length+' PMH';document.getElementById('pmhCardsContainer').innerHTML=all.filter(x=>!q||normVi(x.value+' '+x.condition).includes(q)).slice(0,25).map(it=>`<div class="card"><div class="pmh-val-red">${it.value}</div><div style="font-size:12px;color:var(--muted);">${it.condition} (SL: ${it.qty??1})</div></div>`).join('')||'<div class="card" style="text-align:center;color:var(--muted);">Chưa có PMH. Bấm ↻ để đồng bộ từ Sheet.</div>';}
+    function renderPmh(){const all=getPmhList(),q=normVi(document.getElementById('pmhSearchInput')?.value||'');const ov=document.getElementById('ovPmhBadge');if(ov)ov.textContent=all.filter(x=>(x.qty??1)>0).length+' PMH';document.getElementById('pmhCardsContainer').innerHTML=all.filter(x=>!q||normVi(x.value+' '+x.condition).includes(q)).slice(0,25).map(it=>`<div class="card"><div class="pmh-val-red">${it.value}</div><div style="font-size:12px;color:var(--muted);">${it.condition} (SL: ${it.qty??1})</div></div>`).join('')||'<div class="card" style="text-align:center;color:var(--muted);">Chưa có PMH. Bấm ↻ để đồng bộ từ Sheet.</div>';}
     function renderQr(){let pages=[];try{pages=JSON.parse(localStorage.getItem(LS_QR_KEY)||'[]');}catch(e){}if(!pages.length)pages=[{id:'q1',name:'Sim 400K',content:'Tặng PMH 400K',img:''},{id:'q2',name:'Đèn NLMT',content:'Quét QR tặng 200K',img:''}];if(!activeQrId)activeQrId=pages[0].id;document.getElementById('qrTabsBar').innerHTML=pages.map(p=>`<button class="ui-pill ${p.id===activeQrId?'active-pink':''}" onclick="activeQrId='${p.id}';renderQr()">${p.name}</button>`).join('');const cur=pages.find(p=>p.id===activeQrId)||pages[0];document.getElementById('qrSingleView').innerHTML=`<div class="card-title">${cur.name}</div><div class="qr-drop-zone">${cur.img?`<img src="${cur.img}" style="max-height:220px;">`:'Chưa có ảnh QR'}</div><div class="qr-desc-box">${cur.content||''}</div>`;}
 
-    // === 4. CRM KHÁCH HÀNG ===
+    // === 4. MODULE CRM KHÁCH HÀNG (ĐÃ BỔ SUNG THÊM / SỬA / XÓA / THÊM ĐƠN / QUÉT ẢNH AI) ===
     const LEGACY_CUSTOMER_DATA = [
       {name:"Nguyễn thanh Cao",title:"Anh",phone:"0325745789",address:"Nữ Dân Công",orders:[{group:"Iphone 17 promax 36tr990",pur:"2026-04-22",war:"2027-04-25"}]},
       {name:"Trần Thị Hoàng Hoanh",title:"Chị",phone:"0786333108",address:"C5/6 tổ 7 Nữ Dân Công",orders:[{group:"Máy lạnh Aqua 1hp 8tr290",pur:"2026-07-18",war:"2028-07-17"}]},
@@ -859,36 +842,92 @@
       {name:"Phát",title:"Anh",phone:"0966300079",address:"Hẻm 17 Lê Thị Dung",orders:[{group:"Tivi Trưng bày hisense 40 inch",pur:"2026-08-14",war:"2028-08-13",cond:"display"}]},
       {name:"Linh",title:"Chị",phone:"0968635767",address:"Ấp 3 đường sư đoàn 9",orders:[{group:"Máy lọc nước karofi x-68",pur:"2026-08-08",war:"2028-08-07"}]}
     ];
-    let crmCustomers=[], crmOrders=[];
-    async function loadCrm(){
-      try{
-        crmCustomers=await localforage.getItem('super_crm_customers_v4')||[];
-        crmOrders=await localforage.getItem('super_crm_orders_v4')||[];
-        if(!crmCustomers.length){await seedLegacy(false);}
-      }catch(e){}
-      renderCrmCustomers(); renderOverview();
-    }
+    let crmCustomers=[], crmOrders=[], editingCrmCustId=null, orderTargetCustId=null;
+    async function persistCrmLocal(){await localforage.setItem('super_crm_customers_v4',crmCustomers);await localforage.setItem('super_crm_orders_v4',crmOrders);renderCrmCustomers();renderOverview();scheduleAutoCloudBackup();}
+    async function loadCrm(){try{crmCustomers=await localforage.getItem('super_crm_customers_v4')||[];crmOrders=await localforage.getItem('super_crm_orders_v4')||[];if(!crmCustomers.length){await seedLegacy(false);}}catch(e){}renderCrmCustomers();renderOverview();}
     async function seedLegacy(notify=true){
-      LEGACY_CUSTOMER_DATA.forEach((lc,i)=>{
-        const ph=lc.phone.replace(/\s+/g,'');
-        if(!crmCustomers.some(c=>c.phone===ph)){
-          const cid='CUS_L_'+i;
-          crmCustomers.push({id:cid,salutation:lc.title,name:lc.name,phone:ph,address:lc.address,csbhSent:false});
-          (lc.orders||[]).forEach((o,j)=>crmOrders.push({id:`ORD_L_${i}_${j}`,customerId:cid,productGroup:o.group,deliveryDate:o.pur,warrantyEndDate:o.war}));
-        }
-      });
-      await localforage.setItem('super_crm_customers_v4',crmCustomers);
-      await localforage.setItem('super_crm_orders_v4',crmOrders);
-      renderCrmCustomers(); renderOverview();
-      if(notify){scheduleAutoCloudBackup();showToast('✅ Đã nạp danh sách khách hàng gốc!');}
+      LEGACY_CUSTOMER_DATA.forEach((lc,i)=>{const ph=lc.phone.replace(/\s+/g,'');if(!crmCustomers.some(c=>c.phone===ph)){const cid='CUS_L_'+i;crmCustomers.push({id:cid,salutation:lc.title,name:lc.name,phone:ph,address:lc.address,dob:'',privateNote:'',csbhSent:false});(lc.orders||[]).forEach((o,j)=>crmOrders.push({id:`ORD_L_${i}_${j}`,customerId:cid,productGroup:o.group,deliveryDate:o.pur,warrantyEndDate:o.war}));}});
+      await persistCrmLocal(); if(notify) showToast('✅ Đã nạp danh sách khách hàng gốc!');
+    }
+    function openCrmCustomerModal(custId=null){
+      editingCrmCustId=custId; const c=custId?crmCustomers.find(x=>x.id===custId):null;
+      document.getElementById('crmCustModalTitle').textContent=c?'✏️ Sửa Thông Tin Khách Hàng':'👤 Thêm Khách Hàng Mới';
+      document.getElementById('ccSalutation').value=c?.salutation||'Anh'; document.getElementById('ccName').value=c?.name||'';
+      document.getElementById('ccPhone').value=c?.phone||''; document.getElementById('ccDob').value=c?.dob||'';
+      document.getElementById('ccAddress').value=c?.address||''; document.getElementById('ccNote').value=c?.privateNote||'';
+      document.getElementById('ccCsbhSent').checked=!!c?.csbhSent;
+      document.getElementById('crmCustomerModal').classList.add('open');
+    }
+    async function saveCrmCustomer(){
+      const name=document.getElementById('ccName').value.trim(), phone=cleanPhone(document.getElementById('ccPhone').value);
+      if(!name||!phone){showToast('Vui lòng nhập Tên và SĐT khách hàng!');return;}
+      const patch={salutation:document.getElementById('ccSalutation').value,name,phone,dob:document.getElementById('ccDob').value,address:document.getElementById('ccAddress').value.trim(),privateNote:document.getElementById('ccNote').value.trim(),csbhSent:document.getElementById('ccCsbhSent').checked};
+      if(editingCrmCustId) crmCustomers=crmCustomers.map(c=>c.id===editingCrmCustId?{...c,...patch}:c);
+      else crmCustomers.unshift({id:'CUS_'+Date.now(),...patch});
+      await persistCrmLocal(); document.getElementById('crmCustomerModal').classList.remove('open'); showToast(editingCrmCustId?'✅ Đã cập nhật thông tin khách!':'✅ Đã thêm khách hàng mới!');
+    }
+    function openCrmOrderModal(custId){
+      orderTargetCustId=custId; const c=crmCustomers.find(x=>x.id===custId); if(!c)return;
+      document.getElementById('coCustLabel').textContent=`Khách: ${c.salutation} ${c.name} (${c.phone})`;
+      document.getElementById('coProductGroup').value=''; document.getElementById('coDeliveryDate').value=todayIso();
+      document.getElementById('coWarrantyMonths').value='24'; document.getElementById('coCondition').value='new';
+      document.getElementById('coOrderCode').value=''; document.getElementById('coNote').value='';
+      document.getElementById('crmOrderModal').classList.add('open');
+    }
+    async function saveCrmOrder(){
+      const prod=document.getElementById('coProductGroup').value.trim(); if(!prod){showToast('Nhập tên sản phẩm!');return;}
+      const dDate=document.getElementById('coDeliveryDate').value||todayIso(), m=Number(document.getElementById('coWarrantyMonths').value||24);
+      crmOrders.unshift({id:'ORD_'+Date.now(),customerId:orderTargetCustId,productGroup:prod,deliveryDate:dDate,warrantyEndDate:addMonthsIso(dDate,m),productCondition:document.getElementById('coCondition').value,orderCode:document.getElementById('coOrderCode').value.trim(),note:document.getElementById('coNote').value.trim()});
+      await persistCrmLocal(); document.getElementById('crmOrderModal').classList.remove('open'); showToast('✅ Đã thêm đơn hàng mới!');
+    }
+    async function deleteCrmOrder(ordId){if(!confirm('Xóa đơn hàng này?'))return;crmOrders=crmOrders.filter(o=>o.id!==ordId);await persistCrmLocal();}
+    async function deleteCrmCustomer(custId){if(!confirm('Xóa khách hàng này và toàn bộ đơn hàng của họ?'))return;crmCustomers=crmCustomers.filter(c=>c.id!==custId);crmOrders=crmOrders.filter(o=>o.customerId!==custId);await persistCrmLocal();}
+    async function handleCrmAiImage(ev){
+      const files=Array.from(ev.target.files||[]); if(!files.length)return;
+      const st=document.getElementById('crmAiStatus'); st.textContent=`⏳ Đang nén ${files.length} ảnh...`;
+      try{
+        const imageParts=[]; for(const f of files){const b64=await compressImageToBase64(f);imageParts.push({inline_data:{mime_type:'image/jpeg',data:b64}});}
+        const promptText='Bạn là trợ lý bóc tách hóa đơn Điện Máy Xanh. Trả về DUY NHẤT 1 mảng JSON hợp lệ (không bọc markdown): [{"salutation":"Anh","name":"Tên khách","phone":"09xxxxxxxx","address":"Địa chỉ","orderCode":"","deliveryDate":"YYYY-MM-DD","products":[{"productName":"Tên SP + giá","productCondition":"new","warrantyMonths":24,"note":""}]}]';
+        st.textContent='⏳ Đang gửi AI bóc tách hóa đơn...';
+        const res=await fetch(getGasUrl(),{method:'POST',body:JSON.stringify({action:'ai_scan',promptText,imageParts})});
+        const j=await res.json(); if(!j.ok) throw new Error(j.error||'AI không đọc được ảnh');
+        document.getElementById('crmAiJsonBox').value=String(j.text||'').replace(/^```(json)?\s*/i,'').replace(/\s*```$/i,'').trim();
+        st.textContent='✅ Đã bóc tách xong! Kiểm tra rồi bấm Xác Nhận & Lưu.';
+      }catch(e){st.textContent='⚠️ '+e.message;}
+      ev.target.value='';
+    }
+    async function saveCrmAiJson(){
+      const raw=document.getElementById('crmAiJsonBox').value.trim(); if(!raw){showToast('Chưa có JSON hóa đơn!');return;}
+      try{
+        const arr=JSON.parse(raw), list=Array.isArray(arr)?arr:[arr];
+        list.forEach((inv,i)=>{
+          const ph=cleanPhone(inv.phone||''); let cust=crmCustomers.find(c=>cleanPhone(c.phone)===ph&&ph.length>=8);
+          if(!cust){cust={id:`CUS_AI_${Date.now()}_${i}`,salutation:inv.salutation||'Anh',name:inv.name||'Khách ĐMX',phone:ph,address:inv.address||'',csbhSent:false};crmCustomers.unshift(cust);}
+          const dDate=inv.deliveryDate||todayIso();
+          (inv.products||[]).forEach((p,j)=>crmOrders.unshift({id:`ORD_AI_${Date.now()}_${i}_${j}`,customerId:cust.id,orderCode:inv.orderCode||'',deliveryDate:dDate,productGroup:p.productName||'SP ĐMX',productCondition:p.productCondition==='display'?'display':'new',warrantyEndDate:addMonthsIso(dDate,Number(p.warrantyMonths||12)),note:p.note||''}));
+        });
+        await persistCrmLocal(); document.getElementById('crmAiScanModal').classList.remove('open'); document.getElementById('crmAiJsonBox').value=''; showToast('✅ Đã lưu hóa đơn vào CRM!');
+      }catch(e){showToast('⚠️ JSON chưa đúng định dạng!');}
     }
     function renderCrmCustomers(){
-      const q=normVi(document.getElementById('crmSearchInput')?.value||'');
-      const wrap=document.getElementById('crmCustomerListWrap'); if(!wrap)return;
+      const q=normVi(document.getElementById('crmSearchInput')?.value||''); const wrap=document.getElementById('crmCustomerListWrap'); if(!wrap)return;
       const list=crmCustomers.filter(c=>!q||normVi(c.name+' '+c.phone+' '+c.address).includes(q));
       wrap.innerHTML=list.map(c=>{
         const ords=crmOrders.filter(o=>o.customerId===c.id);
-        return `<div class="crm-cust-card"><div><b>${c.salutation} ${c.name}</b> • <span style="color:var(--dmx-blue);font-weight:700;">${c.phone}</span></div><div style="font-size:12px;color:var(--muted);">📍 ${c.address||''}</div><div class="crm-actions-3"><a class="btn btn-outline" href="tel:${cleanPhone(c.phone)}">📞 Gọi</a><a class="btn btn-primary" href="https://zalo.me/${cleanPhone(c.phone)}" target="_blank">💬 Zalo</a><button class="btn btn-outline" onclick="navigator.clipboard?.writeText('${c.phone}');showToast('Đã copy SĐT')">📋 Copy</button></div>${ords.map(o=>`<div class="crm-ord-item"><span>${o.productGroup}</span><b style="color:var(--green);">BH: ${fmtDateVi(o.warrantyEndDate)}</b></div>`).join('')}</div>`;
+        return `<div class="crm-cust-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <div><b>${c.salutation} ${c.name}</b> • <span style="color:var(--dmx-blue);font-weight:700;">${c.phone}</span> ${ords.length>=2?'<span class="badge b-amber">👑 VIP</span>':''}</div>
+            <span class="badge ${c.csbhSent?'b-green':'b-red'}">${c.csbhSent?'✓ Đã CSBH':'Chưa CSBH'}</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">📍 ${c.address||'Chưa có địa chỉ'}${c.privateNote?' • 📝 '+c.privateNote:''}</div>
+          <div class="crm-actions-3"><a class="btn btn-outline" href="tel:${cleanPhone(c.phone)}">📞 Gọi</a><a class="btn btn-primary" href="https://zalo.me/${cleanPhone(c.phone)}" target="_blank">💬 Zalo</a><button class="btn btn-outline" onclick="navigator.clipboard?.writeText('${c.phone}');showToast('Đã copy SĐT')">📋 Copy</button></div>
+          ${ords.map(o=>`<div class="crm-ord-item"><div><b>${o.productGroup}</b><div style="font-size:11px;color:var(--muted);">Giao: ${fmtDateVi(o.deliveryDate)} • <span style="color:var(--green);font-weight:700;">BH: ${fmtDateVi(o.warrantyEndDate)}</span></div></div><button onclick="deleteCrmOrder('${o.id}')" style="border:none;background:none;color:var(--red);font-weight:800;cursor:pointer;">✕</button></div>`).join('')}
+          <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px;">
+            <button class="btn btn-outline" style="padding:5px 10px;font-size:11.5px;color:var(--dmx-blue);" onclick="openCrmOrderModal('${c.id}')">+ Thêm đơn</button>
+            <button class="btn btn-outline" style="padding:5px 10px;font-size:11.5px;" onclick="openCrmCustomerModal('${c.id}')">✏️ Sửa</button>
+            <button class="btn btn-outline" style="padding:5px 10px;font-size:11.5px;color:var(--red);" onclick="deleteCrmCustomer('${c.id}')">🗑 Xóa</button>
+          </div>
+        </div>`;
       }).join('')||'<div class="card" style="text-align:center;color:var(--muted);">Không có khách hàng.</div>';
     }
 
@@ -900,19 +939,12 @@
       document.getElementById('ovSalesKpiRow').innerHTML=`<div class="ov-mini-box"><div class="lbl">DT QĐ LK</div><div class="val" style="color:var(--dmx-blue)">${fmt(emp.targetTotal.actual)}</div></div><div class="ov-mini-box"><div class="lbl">Ngành ≥100%</div><div class="val" style="color:var(--green)">${emp.installment.over100Count}</div></div><div class="ov-mini-box"><div class="lbl">Trả chậm</div><div class="val" style="color:var(--amber)">${pct(emp.installment.rate)}%</div></div>`;
       document.getElementById('ovCrmKpiRow').innerHTML=`<div class="ov-mini-box"><div class="lbl">Tổng khách</div><div class="val">${crmCustomers.length}</div></div><div class="ov-mini-box"><div class="lbl">Đơn hàng</div><div class="val">${crmOrders.length}</div></div><div class="ov-mini-box"><div class="lbl">Chưa CSBH</div><div class="val" style="color:var(--red)">${crmCustomers.filter(c=>!c.csbhSent).length}</div></div>`;
     }
-
-    function renderAll(){
-      const es=document.getElementById('empSelect');
-      if(es){es.innerHTML='';appData.employees.forEach(e=>es.add(new Option(e.name,e.id)));es.value=selectedEmpId;}
-      renderSales(); renderOverview(); updateTrackAlertBanner();
-    }
+    function renderAll(){const es=document.getElementById('empSelect');if(es){es.innerHTML='';appData.employees.forEach(e=>es.add(new Option(e.name,e.id)));es.value=selectedEmpId;}renderSales();renderOverview();updateTrackAlertBanner();}
 
     function initApp(){
       try{const c=JSON.parse(localStorage.getItem(LS_DATA_KEY)||'null');if(c&&c.employees?.length)appData=c;}catch(e){}
       if(localStorage.getItem(LS_THEME_KEY)==='1'){document.body.classList.add('dark-mode');document.getElementById('btnTheme').textContent='☀️';}
-      const qn=document.getElementById('quickNotes');
-      if(qn){qn.value=localStorage.getItem(LS_NOTES_KEY)||'';qn.addEventListener('input',()=>{localStorage.setItem(LS_NOTES_KEY,qn.value);scheduleAutoCloudBackup();});}
-
+      const qn=document.getElementById('quickNotes');if(qn){qn.value=localStorage.getItem(LS_NOTES_KEY)||'';qn.addEventListener('input',()=>{localStorage.setItem(LS_NOTES_KEY,qn.value);scheduleAutoCloudBackup();});}
       document.querySelectorAll('.mod-btn,.global-bottom-nav .bnav-btn').forEach(b=>b.addEventListener('click',()=>switchModule(b.dataset.mod)));
       document.querySelectorAll('#mod-sales .tab-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#mod-sales .tab-btn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#mod-sales .tab-panel').forEach(p=>p.classList.remove('active'));document.getElementById('tab-'+b.dataset.tab)?.classList.add('active');}));
       document.querySelectorAll('#lookupTabsBar .tab-btn').forEach(b=>b.addEventListener('click',()=>switchLookupTab(b.dataset.ltab)));
@@ -948,6 +980,12 @@
       document.getElementById('btnCancelTrack').addEventListener('click',()=>document.getElementById('trackModal').classList.remove('open'));
       document.getElementById('btnSaveTrack').addEventListener('click',saveTrackOrder);
       document.querySelectorAll('#trackFilterChips .ui-pill').forEach(p=>p.addEventListener('click',()=>setTrackFilter(p.dataset.trfilter)));
+      document.getElementById('btnOpenAddCustomer').addEventListener('click',()=>openCrmCustomerModal(null));
+      document.getElementById('btnSaveCrmCustomer').addEventListener('click',saveCrmCustomer);
+      document.getElementById('btnSaveCrmOrder').addEventListener('click',saveCrmOrder);
+      document.getElementById('btnOpenCrmAiScan').addEventListener('click',()=>document.getElementById('crmAiScanModal').classList.add('open'));
+      document.getElementById('crmAiImageInput').addEventListener('change',handleCrmAiImage);
+      document.getElementById('btnSaveCrmAiJson').addEventListener('click',saveCrmAiJson);
 
       loadTrackedOrders(); renderAll(); renderBh(); renderPvi(); renderThayLoi(); renderPmh(); renderQr(); loadCrm();
       if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
