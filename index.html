@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Sổ Tay ĐMX</title>
+  <title>Sổ Tay ĐMX Pro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -35,9 +35,7 @@
       --red-bg: #fee2e2;
       --blue-bg: #dbeafe;
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
       --radius-lg: 18px;
-      --radius-md: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; overflow-y: auto; }
@@ -48,13 +46,12 @@
       line-height: 1.45;
       padding-bottom: calc(82px + env(safe-area-inset-bottom));
       overflow-x: clip;
-      -webkit-font-smoothing: antialiased;
     }
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes sheetSlideUp { from { transform: translateY(100%); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
-    @keyframes pulseRed { 0%,100% { box-shadow: 0 4px 16px rgba(220,38,38,0.35); } 50% { box-shadow: 0 4px 26px rgba(220,38,38,0.65); } }
+    @keyframes pulseRed { 0%,100% { box-shadow: 0 4px 14px rgba(220,38,38,0.35); } 50% { box-shadow: 0 4px 24px rgba(220,38,38,0.68); } }
 
-    /* Global Red Alert Banner for Tracking Orders */
+    /* Red Alert Banner for Tracked Orders */
     .track-alert-banner {
       background: linear-gradient(135deg, #b91c1c, #dc2626);
       color: #fff;
@@ -68,7 +65,7 @@
       animation: pulseRed 2.2s infinite;
       cursor: pointer;
     }
-    .track-alert-banner .title { font-size: 13px; font-weight: 900; display: flex; align-items: center; gap: 6px; }
+    .track-alert-banner .title { font-size: 13px; font-weight: 900; }
     .track-alert-banner .sub { font-size: 11.5px; opacity: 0.92; margin-top: 2px; }
     .track-card {
       background: var(--card);
@@ -78,7 +75,6 @@
       padding: 13px;
       margin-bottom: 10px;
       box-shadow: var(--shadow-sm);
-      transition: opacity 0.2s;
     }
     .track-card.overdue { border-left-color: #dc2626; background: #fef2f2; }
     .track-card.soon { border-left-color: #f59e0b; background: #fffbeb; }
@@ -96,30 +92,28 @@
       z-index: 60;
       box-shadow: 0 4px 20px rgba(0, 53, 117, 0.25);
     }
-    .topbar-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .topbar-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-badge { background: linear-gradient(135deg, #ffe033, #ffbe00); color: #002b5c; font-weight: 900; padding: 4px 9px; border-radius: 9px; font-size: 12px; letter-spacing: 0.4px; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
-    .brand-title h1 { font-size: 15px; font-weight: 800; letter-spacing: -0.2px; }
-    .brand-title p { font-size: 11px; opacity: 0.85; font-weight: 500; }
-    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+    .brand-badge { background: linear-gradient(135deg, #ffe033, #ffbe00); color: #002b5c; font-weight: 900; padding: 4px 9px; border-radius: 9px; font-size: 12px; }
+    .brand-title h1 { font-size: 15px; font-weight: 800; }
+    .brand-title p { font-size: 11px; opacity: 0.85; }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; }
 
-    select, input[type="text"], input[type="url"], input[type="date"], input[type="number"], input[type="password"], textarea {
+    select, input[type="text"], input[type="url"], input[type="date"], input[type="number"], input[type="tel"], input[type="password"], textarea {
       font-family: inherit; font-size: 13.5px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border); background: #fff; color: var(--text); outline: none;
     }
-    select:focus, input:focus, textarea:focus { border-color: var(--dmx-blue); box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12); }
     .emp-select { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); font-weight: 700; }
     .emp-select option { color: var(--text); background: #fff; }
 
-    .btn { cursor: pointer; border: none; border-radius: 12px; padding: 8px 13px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: transform 0.12s; user-select: none; }
+    .btn { cursor: pointer; border: none; border-radius: 12px; padding: 8px 13px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: transform 0.12s; }
     .btn:active { transform: scale(0.95); }
-    .btn:disabled { opacity: 0.55; pointer-events: none; }
     .btn-yellow { background: linear-gradient(135deg, #ffe033, #ffcb00); color: #002b5c; }
     .btn-ghost { background: rgba(255,255,255,0.18); color: #fff; }
     .btn-primary { background: linear-gradient(135deg, #0066cc, #0052a3); color: #fff; }
     .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
 
     .container { max-width: 1180px; margin: 12px auto; padding: 0 12px; }
-    .sync-bar { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 9px 14px; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); box-shadow: var(--shadow-sm); }
+    .sync-bar { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 9px 14px; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
     .sync-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--green); }
     .sync-dot.demo { background: var(--amber); }
 
@@ -133,8 +127,8 @@
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 12px; }
     .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-sm); }
     .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
-    .kpi-value { font-size: 21px; font-weight: 900; color: var(--text); }
-    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 5px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .kpi-value { font-size: 21px; font-weight: 900; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 5px; display: flex; justify-content: space-between; align-items: center; }
 
     .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
     .b-green { background: var(--green-bg); color: var(--green); }
@@ -146,13 +140,13 @@
     .card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .card-title { font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
 
-    .coach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; }
+    .coach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
     .coach-box { border-radius: 14px; padding: 12px; border: 1px solid var(--border); }
     .coach-box.urgent { background: #fffbeb; border-color: #fde68a; }
     .coach-box.danger { background: #fef2f2; border-color: #fecaca; }
     .coach-box.done { background: #f0fdf4; border-color: #bbf7d0; }
     .coach-box h3 { font-size: 12.5px; font-weight: 800; margin-bottom: 8px; }
-    .coach-item { background: #fff; border-radius: 10px; padding: 9px 11px; margin-bottom: 6px; border: 1px solid rgba(0,0,0,0.05); font-size: 12px; }
+    .coach-item { background: #fff; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; border: 1px solid rgba(0,0,0,0.05); font-size: 12px; }
     .coach-item-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 3px; }
     .coach-item-sub { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
 
@@ -168,33 +162,33 @@
 
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
     th { background: #f8fafc; color: var(--muted); font-weight: 800; cursor: pointer; }
     th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
     tr.me-row { background: #eff6ff; font-weight: 700; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 120; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--card); border-radius: 22px; max-width: 520px; width: 100%; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28); max-height: 90vh; overflow-y: auto; }
+    .modal { background: var(--card); border-radius: 22px; max-width: 520px; width: 100%; padding: 18px; max-height: 90vh; overflow-y: auto; }
     @media (max-width: 768px) {
       .modal-backdrop { align-items: flex-end; padding: 0; }
-      .modal { border-radius: 24px 24px 0 0; padding: 18px 16px calc(20px + env(safe-area-inset-bottom)); animation: sheetSlideUp 0.24s ease; }
+      .modal { border-radius: 24px 24px 0 0; padding: 18px 16px calc(20px + env(safe-area-inset-bottom)); animation: sheetSlideUp 0.22s ease; }
     }
     .modal h2 { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
-    .toast { position: fixed; bottom: calc(84px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.94); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700; z-index: 220; display: none; max-width: 92vw; text-align: center; }
+    .toast { position: fixed; bottom: calc(84px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, 0.94); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700; z-index: 220; display: none; }
     .toast.show { display: block; }
-    .chart-box { position: relative; height: 260px; width: 100%; }
+    .chart-box { position: relative; height: 250px; width: 100%; }
 
-    .ps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .ps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-bottom: 10px; }
     .ps-box { border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: var(--bg); }
     .ps-box-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .ps-checklist { max-height: 210px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
-    .ps-check-item { display: flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; font-size: 12px; }
+    .ps-checklist { max-height: 200px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; }
+    .ps-check-item { display: flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; font-size: 12px; cursor: pointer; }
     .ps-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .ps-poster-wrap { overflow-x: auto; padding: 4px 0; }
-    .ps-poster { background: #fff; border: 2px solid var(--dmx-blue); border-radius: 16px; overflow: hidden; min-width: 560px; max-width: 820px; margin: 0 auto; }
+    .ps-poster { background: #fff; border: 2px solid var(--dmx-blue); border-radius: 16px; overflow: hidden; min-width: 540px; max-width: 820px; margin: 0 auto; color: #0f172a; }
     .ps-poster-header { background: linear-gradient(135deg, #003575, #0066cc); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
     .ps-poster-badge { background: var(--dmx-yellow); color: #002b5c; font-weight: 900; font-size: 12px; padding: 5px 10px; border-radius: 8px; }
     .ps-poster-body { padding: 14px 16px; }
@@ -205,19 +199,15 @@
     body.dark-mode select, body.dark-mode input, body.dark-mode textarea { background: #0b1120; color: var(--text); border-color: var(--border); }
     body.dark-mode th { background: #0f172a; }
     body.dark-mode .coach-item { background: #1e293b; border-color: #334155; }
-    body.dark-mode .ps-poster { background: #fff; color: #0f172a; }
+    body.dark-mode .coach-box.urgent { background: rgba(217,119,6,0.12); }
+    body.dark-mode .coach-box.danger { background: rgba(220,38,38,0.12); }
+    body.dark-mode .coach-box.done { background: rgba(22,163,74,0.12); }
 
     .mod-switcher { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: rgba(0,0,0,0.24); padding: 4px; border-radius: 13px; margin-top: 6px; width: 100%; }
-    .mod-btn { border: none; background: transparent; color: rgba(255,255,255,0.85); font-weight: 700; font-size: 11px; padding: 8px 4px; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; }
+    .mod-btn { border: none; background: transparent; color: rgba(255,255,255,0.85); font-weight: 700; font-size: 11.5px; padding: 8px 4px; border-radius: 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; }
     .mod-btn.active { background: var(--dmx-yellow); color: #002b5c; }
     .mod-panel { display: none; }
     .mod-panel.active { display: block; animation: fadeInUp 0.2s ease; }
-
-    .seg-control { display: grid; grid-template-columns: 1fr 1fr; background: #e2e8f0; padding: 4px; border-radius: 14px; margin-bottom: 10px; }
-    body.dark-mode .seg-control { background: #1e293b; }
-    .seg-btn { border: none; background: transparent; padding: 8px; border-radius: 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; }
-    .seg-btn.active { background: #fff; color: #b45309; }
-    body.dark-mode .seg-btn.active { background: #0f172a; color: var(--dmx-yellow); }
 
     .pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .ui-pill { border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -233,7 +223,8 @@
     .lk-result-card { background: var(--blue-bg); border: 1px solid rgba(0,102,204,0.2); border-radius: 12px; padding: 10px 12px; }
     .lk-result-card .lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
     .lk-result-card .val { font-size: 16px; font-weight: 900; color: var(--dmx-blue); }
-    .val-promo { color: #dc2626; } .val-old { font-size: 11px; color: var(--muted); text-decoration: line-through; }
+    .val-promo { color: #dc2626 !important; }
+    .val-old { font-size: 11px; color: var(--muted); text-decoration: line-through; }
     .bh-disc-badge { background: #dc2626; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; margin-left: 4px; }
     .bh-promo-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; margin-bottom: 10px; border-radius: 14px; background: #fef2f2; border: 1px solid #fecaca; }
     .bh-switch { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
@@ -254,7 +245,7 @@
     .pmh-qty-ctrl { display: flex; align-items: center; gap: 5px; }
     .qty-btn { width: 30px; height: 30px; border-radius: 9px; border: none; background: var(--bg); font-weight: 800; cursor: pointer; }
     .qr-drop-zone { border: 2px dashed var(--border); border-radius: 16px; padding: 18px; min-height: 180px; display: flex; align-items: center; justify-content: center; background: #fff; margin-bottom: 10px; }
-    .qr-desc-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 12.5px; }
+    .qr-desc-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 12.5px; white-space: pre-line; }
 
     .crm-hero { background: linear-gradient(135deg, #003575 0%, #0066cc 55%, #2563eb 100%); color: #fff; border-radius: 20px; padding: 16px; margin-bottom: 12px; }
     .crm-hero-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
@@ -276,23 +267,14 @@
 
     .crm-nav-badge { background: #ef4444; color: #fff; font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 999px; }
     .crm-task-card, .crm-cust-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 13px; margin-bottom: 10px; }
-    .crm-task-card.is-done { opacity: 0.7; border-color: #86efac; }
     .crm-check-btn { width: 26px; height: 26px; border-radius: 8px; border: 2px solid #94a3b8; background: transparent; color: #fff; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
     .crm-check-btn.checked { background: #16a34a; border-color: #16a34a; }
-    .crm-msg-preview { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 12px; white-space: pre-line; margin: 8px 0; }
     .crm-actions-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .crm-actions-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
     .crm-ord-item { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 8px 10px; margin-top: 6px; display: flex; justify-content: space-between; font-size: 12px; }
     .crm-subtabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .crm-field { width: 100%; margin-bottom: 8px; }
     .crm-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .crm-row-3 { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
-
-    .crm-fab-wrap { position: fixed; right: 14px; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 88; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-    .crm-fab-menu { display: none; flex-direction: column; align-items: flex-end; gap: 7px; }
-    .crm-fab-menu.open { display: flex; }
-    .crm-fab-item { border: none; border-radius: 999px; padding: 10px 15px; font-size: 12.5px; font-weight: 800; color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.25); cursor: pointer; }
-    .crm-fab-main { width: 52px; height: 52px; border-radius: 50%; border: none; background: linear-gradient(135deg, #0066cc, #4f46e5); color: #fff; font-size: 26px; font-weight: 700; box-shadow: 0 8px 22px rgba(0,102,204,0.4); cursor: pointer; }
 
     .global-bottom-nav { display: none; }
     body.mode-lookup .sync-bar, body.mode-lookup #empSelect, body.mode-crm .sync-bar, body.mode-crm #empSelect, body.mode-tracking .sync-bar, body.mode-tracking #empSelect { display: none !important; }
@@ -302,11 +284,11 @@
       .global-bottom-nav {
         display: grid; grid-template-columns: repeat(5, 1fr);
         position: fixed; bottom: 0; left: 0; right: 0; z-index: 95;
-        background: rgba(255,255,255,0.94); backdrop-filter: blur(18px);
+        background: rgba(255,255,255,0.95); backdrop-filter: blur(16px);
         border-top: 1px solid var(--border);
         padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
       }
-      body.dark-mode .global-bottom-nav { background: rgba(15,23,42,0.94); border-top-color: #1f2937; }
+      body.dark-mode .global-bottom-nav { background: rgba(15,23,42,0.95); border-top-color: #1f2937; }
       .global-bottom-nav .bnav-btn { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 2px; color: var(--muted); font-size: 10px; font-weight: 700; cursor: pointer; border-radius: 10px; position: relative; }
       .global-bottom-nav .bnav-ico { font-size: 17px; }
       .global-bottom-nav .bnav-btn.active { color: var(--dmx-blue); background: rgba(0,102,204,0.1); }
@@ -325,8 +307,8 @@
       <div class="brand">
         <div class="brand-badge">ĐMX</div>
         <div class="brand-title">
-          <h1 id="appTitle">SỔ TAY ĐMX PRO</h1>
-          <p id="appSub">Tổng quan • Đổ số • Tra cứu • Theo dõi đơn • CRM</p>
+          <h1 id="appTitle">THI ĐUA THÁNG 12 - 2026</h1>
+          <p id="appSub">Tổng quan • Theo dõi đơn • Đổ số • Tra cứu • CRM</p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -346,13 +328,13 @@
   </header>
 
   <main class="container">
-    <!-- POPUP ĐỎ CẢNH BÁO ĐƠN HÀNG GẦN TỚI HẠN / CHƯA XỬ LÝ -->
+    <!-- POPUP ĐỎ CẢNH BÁO ĐƠN HÀNG -->
     <div id="globalTrackAlertBanner" class="track-alert-banner" style="display:none;" onclick="switchModule('tracking')">
       <div>
         <div class="title">🚨 CẢNH BÁO: <span id="trackAlertCount">0</span> đơn hàng cần xử lý / sắp tới ngày giao!</div>
         <div class="sub" id="trackAlertSub">Chạm để mở danh sách đơn cần theo dõi và tick hoàn thành.</div>
       </div>
-      <span class="btn btn-yellow" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;">Xem ngay →</span>
+      <span class="btn btn-yellow" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;">Xem →</span>
     </div>
 
     <div class="sync-bar">
@@ -361,7 +343,45 @@
       <button class="btn btn-yellow" id="btnInstallApp" style="padding:5px 10px;font-size:11.5px;display:none;">📲 Cài App</button>
     </div>
 
-    <!-- MODULE MỚI: THEO DÕI ĐƠN HÀNG (tracking) -->
+    <!-- MODULE: TỔNG QUAN (care) -->
+    <div id="mod-care" class="mod-panel active">
+      <div class="crm-hero">
+        <div class="crm-hero-top">
+          <div>
+            <div style="font-size:11px;opacity:0.88;font-weight:700;" id="crmTodayDateLabel">TỔNG QUAN</div>
+            <h2 style="font-size:17px;font-weight:900;margin-top:2px;" id="ovEmpGreeting">🏠 Trung Tâm Điều Hành</h2>
+          </div>
+          <button class="btn btn-yellow" id="btnOvSyncAll" style="padding:6px 10px;font-size:11.5px;">↻ Sync Tất Cả</button>
+        </div>
+        <div class="crm-hero-stats">
+          <div class="crm-hero-stat" onclick="switchModule('sales')"><div class="num" id="ovTopProjPct">--%</div><div class="lbl">Dự kiến QĐ</div></div>
+          <div class="crm-hero-stat" onclick="switchModule('tracking')"><div class="num" style="color:#fca5a5;" id="ovTopTrackPending">0</div><div class="lbl">Đơn theo dõi</div></div>
+          <div class="crm-hero-stat" onclick="switchModule('profiles')"><div class="num" style="color:#fde047;" id="ovTopCustCount">0</div><div class="lbl">Khách CRM</div></div>
+        </div>
+      </div>
+
+      <div class="ov-sec-card">
+        <div class="ov-sec-head"><div class="ov-sec-title">📊 Thi Đua Cá Nhân</div><button class="btn btn-outline" style="padding:3px 9px;font-size:11px;" onclick="switchModule('sales')">Chi tiết →</button></div>
+        <div class="ov-kpi-row" id="ovSalesKpiRow"></div>
+      </div>
+
+      <div class="ov-sec-card">
+        <div class="ov-sec-head"><div class="ov-sec-title">🔎 Tra Cứu &amp; Thao Tác Nhanh</div><span class="badge b-blue" id="ovPmhBadge">0 PMH</span></div>
+        <div class="ov-shortcut-grid">
+          <button class="ov-shortcut-btn" onclick="switchModule('tracking')"><span>📦</span><span>Theo dõi</span></button>
+          <button class="ov-shortcut-btn" onclick="switchModule('lookup');switchLookupTab('bhdmx')"><span>🛡️</span><span>BH ĐMX</span></button>
+          <button class="ov-shortcut-btn" onclick="switchModule('lookup');switchLookupTab('pmh')"><span>🎟️</span><span>Tra PMH</span></button>
+          <button class="ov-shortcut-btn" onclick="switchModule('lookup');switchLookupTab('qr')"><span>📱</span><span>Mã QR</span></button>
+        </div>
+      </div>
+
+      <div class="ov-sec-card">
+        <div class="ov-sec-head"><div class="ov-sec-title">👥 Tóm Tắt Khách Hàng CRM</div><button class="btn btn-outline" style="padding:3px 9px;font-size:11px;" onclick="switchModule('profiles')">Mở CRM →</button></div>
+        <div class="ov-kpi-row" id="ovCrmKpiRow"></div>
+      </div>
+    </div>
+
+    <!-- MODULE: THEO DÕI ĐƠN HÀNG (tracking) -->
     <div id="mod-tracking" class="mod-panel">
       <div class="crm-hero" style="background:linear-gradient(135deg,#991b1b,#dc2626);">
         <div class="crm-hero-top">
@@ -387,7 +407,7 @@
       <div id="trackListWrap"></div>
     </div>
 
-    <!-- MODULE 1: ĐỔ SỐ -->
+    <!-- MODULE 1: ĐỔ SỐ & THI ĐUA -->
     <div id="mod-sales" class="mod-panel">
       <div class="tabs">
         <button class="tab-btn active" data-tab="personal">👤 Cá nhân</button>
@@ -399,98 +419,119 @@
       </div>
       <section id="tab-personal" class="tab-panel active">
         <div class="kpi-grid" id="personalKpis"></div>
-        <div class="card"><div class="card-header"><div class="card-title">💡 Gợi ý ngành hàng</div><span class="badge b-blue" id="remainingDaysBadge">--</span></div><div class="coach-grid" id="coachGrid"></div></div>
+        <div class="card"><div class="card-header"><div class="card-title">💡 Gợi ý ngành hàng hôm nay</div><span class="badge b-blue" id="remainingDaysBadge">--</span></div><div class="coach-grid" id="coachGrid"></div></div>
         <div class="card">
-          <div class="card-header"><div class="card-title">📊 Chi tiết 21 Ngành hàng</div><div class="filter-bar"><button class="pill active" data-filter="all">Tất cả</button><button class="pill" data-filter="pinned">⭐</button><button class="pill" data-filter="urgent">40–99%</button><button class="pill" data-filter="danger">&lt;40%</button><button class="pill" data-filter="done">≥100%</button><input type="text" id="catSearch" placeholder="Tìm..." style="width:110px;padding:5px 8px;" /></div></div>
+          <div class="card-header"><div class="card-title">📊 Chi tiết 21 Ngành hàng</div>
+            <div class="filter-bar">
+              <button class="pill active" data-filter="all">Tất cả</button>
+              <button class="pill" data-filter="urgent">40–99%</button>
+              <button class="pill" data-filter="danger">&lt;40%</button>
+              <button class="pill" data-filter="done">≥100%</button>
+              <input type="text" id="catSearch" placeholder="Tìm..." style="width:110px;padding:5px 8px;" />
+            </div>
+          </div>
           <div class="cat-grid" id="personalCatGrid"></div>
         </div>
       </section>
-      <section id="tab-store" class="tab-panel"><div class="kpi-grid" id="storeKpis"></div><div class="card"><div class="cat-grid" id="storeCatGrid"></div></div></section>
-      <section id="tab-team" class="tab-panel"><div class="card"><div class="table-wrap"><table id="leaderboardTable"><thead><tr><th>#</th><th data-sort="name">NV</th><th data-sort="actual">DT QĐ</th><th data-sort="target">MT</th><th data-sort="projected">DK</th><th data-sort="rate">%</th><th data-sort="over100Count">≥100%</th><th data-sort="catRank">Hạng NH</th><th data-sort="instRev">DT TC</th><th data-sort="instRate">% TC</th><th data-sort="instRank">Hạng TC</th></tr></thead><tbody></tbody></table></div></div></section>
+      <section id="tab-store" class="tab-panel">
+        <div class="kpi-grid" id="storeKpis"></div>
+        <div class="card"><div class="card-title" style="margin-bottom:8px;">🏪 Tiến độ Toàn Siêu Thị</div><div class="cat-grid" id="storeCatGrid"></div></div>
+      </section>
+      <section id="tab-team" class="tab-panel">
+        <div class="card"><div class="card-title" style="margin-bottom:8px;">🏆 Bảng xếp hạng Đồng đội</div>
+          <div class="table-wrap"><table id="leaderboardTable"><thead><tr><th>#</th><th data-sort="name">NV</th><th data-sort="actual">DT QĐ</th><th data-sort="target">MT</th><th data-sort="projected">DK</th><th data-sort="rate">%</th><th data-sort="over100Count">≥100%</th><th data-sort="catRank">Hạng NH</th><th data-sort="instRev">DT TC</th><th data-sort="instRate">% TC</th><th data-sort="instRank">Hạng TC</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
       <section id="tab-pushsale" class="tab-panel">
         <div class="card">
-          <div class="card-header"><div class="card-title">📣 Push Sale</div><select id="psSortSelect"><option value="rateDesc">Tỷ lệ % (Cao → Thấp)</option><option value="rateAsc">Tỷ lệ % (Thấp → Cao)</option><option value="actualDesc">Lũy kế (Cao → Thấp)</option><option value="gapDesc">Còn thiếu (Nhiều → Ít)</option></select></div>
+          <div class="card-header"><div class="card-title">📣 Push Sale</div>
+            <select id="psSortSelect">
+              <option value="rateDesc">Tỷ lệ % (Cao → Thấp)</option>
+              <option value="rateAsc">Tỷ lệ % (Thấp → Cao)</option>
+              <option value="actualDesc">Lũy kế (Cao → Thấp)</option>
+              <option value="gapDesc">Còn thiếu (Nhiều → Ít)</option>
+            </select>
+          </div>
           <input type="text" id="psCustomTitle" class="crm-field" placeholder="Tiêu đề báo cáo Push Sale..." />
           <div class="ps-grid">
             <div class="ps-box"><div class="ps-box-head"><b>1. Ngành hàng</b><div><button class="btn btn-outline" id="psCatAll" style="padding:2px 6px;font-size:11px;">Hết</button> <button class="btn btn-outline" id="psCatNone" style="padding:2px 6px;font-size:11px;">Bỏ</button></div></div><div class="ps-checklist" id="psCatChecklist"></div></div>
             <div class="ps-box"><div class="ps-box-head"><b>2. Nhân viên</b><div><button class="btn btn-outline" id="psEmpAll" style="padding:2px 6px;font-size:11px;">Hết</button> <button class="btn btn-outline" id="psEmpNone" style="padding:2px 6px;font-size:11px;">Bỏ</button></div></div><div class="ps-checklist" id="psEmpChecklist"></div></div>
           </div>
-          <div class="ps-actions"><button class="btn btn-primary" id="btnPsShareImg" style="flex:1;">📤 Zalo</button><button class="btn btn-primary" id="btnPsDownloadImg">📸 PNG</button><button class="btn btn-outline" id="btnPsCopyText">💬 Text</button></div>
+          <div class="ps-actions"><button class="btn btn-primary" id="btnPsShareImg" style="flex:1;">📤 Zalo</button><button class="btn btn-primary" id="btnPsDownloadImg">📸 PNG</button><button class="btn btn-outline" id="btnPsCopyText">💬 Copy Text</button></div>
         </div>
         <div class="card"><div class="ps-poster-wrap"><div class="ps-poster" id="psPoster"></div></div></div>
       </section>
-      <section id="tab-notebook" class="tab-panel"><div class="card"><div class="card-title">📝 Ghi chú ca làm</div><textarea id="quickNotes" style="width:100%;min-height:140px;margin-top:8px;" placeholder="Ghi chú CTKM..."></textarea></div></section>
+      <section id="tab-notebook" class="tab-panel"><div class="card"><div class="card-title">📝 Ghi chú ca làm</div><textarea id="quickNotes" style="width:100%;min-height:150px;margin-top:8px;" placeholder="Ghi chú CTKM, dặn dò của quản lý..."></textarea></div></section>
       <section id="tab-history" class="tab-panel"><div class="card"><div class="chart-box"><canvas id="historyChart"></canvas></div></div></section>
     </div>
 
-    <!-- MODULE 2: TRA CỨU -->
+    <!-- MODULE 2: TRA CỨU NHANH -->
     <div id="mod-lookup" class="mod-panel">
       <div class="tabs" id="lookupTabsBar">
         <button class="tab-btn active" data-ltab="bhdmx">🛡️ BH ĐMX</button>
         <button class="tab-btn" data-ltab="bhpvi">📄 BH PVI</button>
         <button class="tab-btn" data-ltab="pmh">🎟️ PMH</button>
-        <button class="tab-btn" data-ltab="qr">📱 QR</button>
+        <button class="tab-btn" data-ltab="qr">📱 Mã QR</button>
         <button class="tab-btn" data-ltab="thayloi">💧 Thay Lõi</button>
       </div>
       <section id="ltab-bhdmx" class="tab-panel active">
         <div class="bh-promo-bar"><div><b style="color:#b91c1c;font-size:12.5px;">🏷️ CTKM Giảm BH ĐMX (15–25%)</b></div><label class="bh-switch"><input type="checkbox" id="bhPromoToggle" checked /><span class="bh-slider"></span></label></div>
-        <div class="card"><div class="pill-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="ui-pill active-amber" data-bhgrp="CE">Nhóm CE</button><button class="ui-pill" data-bhgrp="ICT">Nhóm ICT</button></div><div class="pill-wrap" id="bhProductPills"></div><input type="number" id="bhPriceInput" class="price-input-box" placeholder="Nhập giá máy (vd: 12.5)" /><div class="lk-result-grid" id="bhQuickResult"></div></div>
+        <div class="card">
+          <div class="pill-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="ui-pill active-amber" data-bhgrp="CE">Nhóm CE</button><button class="ui-pill" data-bhgrp="ICT">Nhóm ICT</button></div>
+          <div class="pill-wrap" id="bhProductPills"></div>
+          <input type="number" id="bhPriceInput" class="price-input-box" placeholder="Nhập giá máy (vd: 12.5)" />
+          <div class="price-chips-row" id="bhPriceChips">
+            <button class="price-chip" data-price="3">3 Tr</button><button class="price-chip" data-price="5">5 Tr</button><button class="price-chip" data-price="10">10 Tr</button><button class="price-chip" data-price="15">15 Tr</button><button class="price-chip" data-price="20">20 Tr</button><button class="price-chip" data-price="30">30 Tr</button>
+          </div>
+          <div class="lk-result-grid" id="bhQuickResult"></div>
+        </div>
       </section>
-      <section id="ltab-bhpvi" class="tab-panel"><div class="card"><input type="number" id="pviPriceInput" class="price-input-box" placeholder="Nhập giá SP Gia dụng (vd: 3.5)" /><div class="lk-result-grid" id="pviQuickResult"></div></div></section>
-      <section id="ltab-pmh" class="tab-panel"><div class="pmh-top-actions"><input type="text" id="pmhSearchInput" class="price-input-box" style="margin:0;" placeholder="Tìm PMH..." /><button class="btn btn-outline" id="btnPmhSyncSheet">↻</button></div><div class="price-chips-row" id="pmhGroupPills"></div><div id="pmhCardsContainer"></div></section>
-      <section id="ltab-qr" class="tab-panel"><div class="qr-top-actions"><label class="btn btn-indigo" style="cursor:pointer;">🖼️ Up Ảnh QR <input type="file" id="qrMultiInput" accept="image/*" multiple style="display:none;" /></label><button class="btn btn-pink" id="btnQrNewPage">+ Tab</button></div><div class="price-chips-row" id="qrTabsBar"></div><div class="card" id="qrSingleView"></div></section>
-      <section id="ltab-thayloi" class="tab-panel"><div class="card"><div class="pill-wrap" id="tlBrandPills"></div><div class="tl-cards-grid" id="tlQuickCards"></div></div></section>
+      <section id="ltab-bhpvi" class="tab-panel">
+        <div class="card">
+          <input type="number" id="pviPriceInput" class="price-input-box" placeholder="Nhập giá SP Gia dụng (vd: 3.5)" />
+          <div class="price-chips-row" id="pviPriceChips">
+            <button class="price-chip" data-pviprice="1.5">≤ 2 Tr</button><button class="price-chip" data-pviprice="3.5">2–5 Tr</button><button class="price-chip" data-pviprice="7.5">5–10 Tr</button><button class="price-chip" data-pviprice="12">&gt; 10 Tr</button>
+          </div>
+          <div class="lk-result-grid" id="pviQuickResult"></div>
+        </div>
+      </section>
+      <section id="ltab-pmh" class="tab-panel">
+        <div class="pmh-top-actions"><input type="text" id="pmhSearchInput" class="price-input-box" style="margin:0;" placeholder="Tìm PMH không dấu..." /><button class="btn btn-outline" id="btnPmhSyncSheet">↻</button></div>
+        <div class="price-chips-row" id="pmhGroupPills"></div>
+        <div id="pmhCardsContainer"></div>
+      </section>
+      <section id="ltab-qr" class="tab-panel">
+        <div class="qr-top-actions"><label class="btn btn-indigo" style="cursor:pointer;">🖼️ Up Ảnh QR <input type="file" id="qrMultiInput" accept="image/*" multiple style="display:none;" /></label><button class="btn btn-pink" id="btnQrNewPage">+ Tạo Tab</button></div>
+        <div class="price-chips-row" id="qrTabsBar"></div>
+        <div class="card" id="qrSingleView"></div>
+      </section>
+      <section id="ltab-thayloi" class="tab-panel">
+        <div class="card"><div class="pill-wrap" id="tlBrandPills"></div><div class="pill-wrap" id="tlPkgPills"></div><div class="tl-cards-grid" id="tlQuickCards"></div></div>
+      </section>
     </div>
 
-    <!-- MODULE 3A: TỔNG QUAN (care) -->
-    <div id="mod-care" class="mod-panel active">
-      <div class="crm-hero">
-        <div class="crm-hero-top">
-          <div><div style="font-size:11px;opacity:0.88;font-weight:700;" id="crmTodayDateLabel">TỔNG QUAN</div><h2 style="font-size:17px;font-weight:900;margin-top:2px;" id="ovEmpGreeting">🏠 Trung Tâm Điều Hành</h2></div>
-          <button class="btn btn-yellow" id="btnCrmQuickSync" style="padding:6px 10px;font-size:11.5px;">↻ Sync</button>
-        </div>
-        <div class="crm-hero-stats">
-          <div class="crm-hero-stat" onclick="switchModule('sales')"><div class="num" id="ovTopProjPct">--%</div><div class="lbl">Dự kiến QĐ</div></div>
-          <div class="crm-hero-stat" onclick="switchModule('tracking')"><div class="num" style="color:#fca5a5;" id="ovTopTrackPending">0</div><div class="lbl">Đơn theo dõi</div></div>
-          <div class="crm-hero-stat"><div class="num" style="color:#fde047;" id="crmStatCareProgress">0/0</div><div class="lbl">CSKH hôm nay</div></div>
-        </div>
-      </div>
-
-      <div class="ov-sec-card">
-        <div class="ov-sec-head"><div class="ov-sec-title">📊 Thi Đua Cá Nhân</div><button class="btn btn-outline" style="padding:3px 9px;font-size:11px;" onclick="switchModule('sales')">Chi tiết →</button></div>
-        <div class="ov-kpi-row" id="ovSalesKpiRow"></div>
-      </div>
-      <div class="ov-sec-card">
-        <div class="ov-sec-head"><div class="ov-sec-title">🔎 Phím Tắt Nhanh</div></div>
-        <div class="ov-shortcut-grid">
-          <button class="ov-shortcut-btn" onclick="switchModule('tracking')"><span>📦</span><span>Theo dõi</span></button>
-          <button class="ov-shortcut-btn" onclick="switchModule('lookup');switchLookupTab('bhdmx')"><span>🛡️</span><span>BH ĐMX</span></button>
-          <button class="ov-shortcut-btn" onclick="switchModule('lookup');switchLookupTab('pmh')"><span>🎟️</span><span>Tra PMH</span></button>
-          <button class="ov-shortcut-btn" onclick="switchModule('lookup');switchLookupTab('qr')"><span>📱</span><span>Mã QR</span></button>
-        </div>
-      </div>
-      <div id="crmCareTasksList"></div>
-    </div>
-
-    <!-- MODULE 3B: CRM KHÁCH HÀNG (profiles) -->
+    <!-- MODULE 3: CRM KHÁCH HÀNG -->
     <div id="mod-profiles" class="mod-panel">
       <div class="crm-subtabs" id="crmSubTabsBar">
         <button class="tab-btn active" data-crmsub="list">👥 Khách Hàng</button>
-        <button class="tab-btn" data-crmsub="dashboard">📊 Sao Lưu</button>
+        <button class="tab-btn" data-crmsub="dashboard">📊 Sao Lưu &amp; Sheet</button>
         <button class="tab-btn" data-crmsub="contacts">☎️ Danh Bạ</button>
       </div>
       <section id="crmsub-list" class="tab-panel active">
-        <input type="text" id="crmSearchInput" class="price-input-box" placeholder="Tìm khách hàng (Tên, SĐT, SP)..." />
+        <input type="text" id="crmSearchInput" class="price-input-box" placeholder="Tìm khách hàng (Tên, SĐT, SP, Địa chỉ)..." />
         <div id="crmCustomerListWrap"></div>
       </section>
       <section id="crmsub-dashboard" class="tab-panel">
-        <div class="card"><div class="crm-actions-2"><button class="btn btn-primary" id="btnCrmPushSheet">⬆️ Đẩy Sheet</button><button class="btn btn-yellow" id="btnCrmPullSheet">⬇️ Tải Sheet</button></div><button class="btn btn-outline" id="btnRestoreLegacyInCrm" style="width:100%;margin-top:8px;">📥 Nạp lại 39 Khách Hàng Gốc</button></div>
+        <div class="card">
+          <div class="crm-actions-2"><button class="btn btn-primary" id="btnCrmPushSheet">⬆️ Đẩy lên Sheet</button><button class="btn btn-yellow" id="btnCrmPullSheet">⬇️ Tải từ Sheet</button></div>
+          <button class="btn btn-outline" id="btnRestoreLegacyInCrm" style="width:100%;margin-top:8px;">📥 Nạp lại 39 Khách Hàng Gốc</button>
+        </div>
       </section>
       <section id="crmsub-contacts" class="tab-panel"><div class="card" id="crmContactsListWrap"></div></section>
     </div>
   </main>
 
-  <!-- Modal Thêm / Sửa Đơn Cần Theo Dõi -->
+  <!-- Modal Thêm / Sửa Đơn Theo Dõi -->
   <div class="modal-backdrop" id="trackModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -498,17 +539,17 @@
         <button class="btn btn-outline" id="btnCloseTrackModal" style="padding:4px 10px;">✕</button>
       </div>
       <div class="crm-row-2">
-        <input type="text" id="trPhone" class="crm-field" placeholder="Số điện thoại *" inputmode="tel" />
+        <input type="tel" id="trPhone" class="crm-field" placeholder="Số điện thoại *" />
         <input type="text" id="trOrderCode" class="crm-field" placeholder="Mã đơn hàng *" />
       </div>
       <div class="crm-row-2">
         <div><label style="font-size:11px;font-weight:700;color:var(--muted);">Ngày đợi giao / hạn xử lý *</label><input type="date" id="trDueDate" class="crm-field" /></div>
         <div><label style="font-size:11px;font-weight:700;color:var(--muted);">Báo trước (ngày)</label><input type="number" id="trRemindDays" class="crm-field" value="1" min="0" max="14" /></div>
       </div>
-      <textarea id="trNote" class="crm-field" rows="3" placeholder="Cần lưu ý gì (vd: Khách hẹn giao sau 17h, đổi trả thiếu phụ kiện, nhắc thu tiền cọc...)"></textarea>
+      <textarea id="trNote" class="crm-field" rows="3" placeholder="Cần lưu ý gì (vd: Giao sau 17h, đổi trả thiếu phụ kiện, nhắc thu tiền cọc...)"></textarea>
       <div class="crm-actions-2">
         <button class="btn btn-outline" id="btnCancelTrack">Hủy</button>
-        <button class="btn btn-primary" id="btnSaveTrack" style="background:#dc2626;">💾 Lưu Đơn Theo Dõi</button>
+        <button class="btn btn-primary" id="btnSaveTrack" style="background:#dc2626;">💾 Lưu Đơn</button>
       </div>
     </div>
   </div>
@@ -522,7 +563,7 @@
     </div>
   </div>
 
-  <!-- Global Bottom Nav (5 tabs mobile) -->
+  <!-- Global Bottom Nav -->
   <nav class="global-bottom-nav">
     <button class="bnav-btn active" data-mod="care"><span class="bnav-ico">🏠</span><span>Tổng quan</span></button>
     <button class="bnav-btn" data-mod="tracking"><span class="bnav-ico">📦</span><span>Theo dõi</span><span class="crm-nav-badge" id="botTrackBadge" style="position:absolute;top:2px;right:6px;display:none;">0</span></button>
@@ -536,259 +577,224 @@
   <script>
     document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); }));
 
-    const LS_URL_KEY = 'dmx_gas_webapp_url_v1', LS_DATA_KEY = 'dmx_cached_payload_v1', LS_EMP_KEY = 'dmx_selected_emp_id_v1', LS_THEME_KEY = 'dmx_theme_dark_v1';
-    const LS_TRACK_KEY = 'dmx_tracked_orders_v1';
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwck0CTfY8_oZGhY02Q42f9KmmnK0bKBTGN05J99Rrr-kbDEBuMInGWHBMIbp4lN390/exec';
-    const getGasUrl = () => localStorage.getItem(LS_URL_KEY) || DEFAULT_GAS_URL;
-    const fmt = (n, d=2) => Number(n||0).toLocaleString('vi-VN',{minimumFractionDigits:0,maximumFractionDigits:d});
-    const pct = (r) => Math.round(Number(r||0)*1000)/10;
-    const normVi = (s) => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
-    const todayIso = () => { const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
-    const fmtDateVi = (iso) => (!iso||!iso.includes('-')) ? (iso||'') : `${iso.split('-')[2]}/${iso.split('-')[1]}/${iso.split('-')[0]}`;
-    const diffDaysFromToday = (iso) => {
-      if (!iso) return 999;
-      const [y,m,d] = iso.split('-').map(Number);
-      const target = new Date(y, m-1, d);
-      const [ty,tm,td] = todayIso().split('-').map(Number);
-      const now = new Date(ty, tm-1, td);
-      return Math.round((target - now) / 86400000);
-    };
+    const LS_URL_KEY='dmx_gas_webapp_url_v1', LS_DATA_KEY='dmx_cached_payload_v1', LS_EMP_KEY='dmx_selected_emp_id_v1', LS_THEME_KEY='dmx_theme_dark_v1', LS_TRACK_KEY='dmx_tracked_orders_v1', LS_PMH_KEY='dmx_pmh_list_v1', LS_QR_KEY='dmx_qr_pages_v1';
+    const DEFAULT_GAS_URL='https://script.google.com/macros/s/AKfycbwck0CTfY8_oZGhY02Q42f9KmmnK0bKBTGN05J99Rrr-kbDEBuMInGWHBMIbp4lN390/exec';
+    const getGasUrl=()=>localStorage.getItem(LS_URL_KEY)||DEFAULT_GAS_URL;
+    const fmt=(n,d=2)=>Number(n||0).toLocaleString('vi-VN',{minimumFractionDigits:0,maximumFractionDigits:d});
+    const pct=(r)=>Math.round(Number(r||0)*1000)/10;
+    const rateBadgeClass=(r)=>r>=1?'b-green':(r>=0.7?'b-amber':'b-red');
+    const rateBarColor=(r)=>r>=1?'#16a34a':(r>=0.7?'#d97706':'#dc2626');
+    const normVi=(s)=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+    const todayIso=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);};
+    const fmtDateVi=(iso)=>(!iso||!iso.includes('-'))?(iso||''):`${iso.split('-')[2]}/${iso.split('-')[1]}/${iso.split('-')[0]}`;
+    const diffDaysFromToday=(iso)=>{if(!iso)return 999;const[y,m,d]=iso.split('-').map(Number);const[ty,tm,td]=todayIso().split('-').map(Number);return Math.round((new Date(y,m-1,d)-new Date(ty,tm-1,td))/86400000);};
+    const cleanPhone=(p)=>String(p||'').replace(/[^\d+]/g,'');
 
-    function showToast(msg) {
-      const t = document.getElementById('toast'); if (!t) return;
-      t.textContent = msg; t.classList.add('show');
-      clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.remove('show'), 2500);
+    function showToast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2500);}
+
+    // === 1. DỮ LIỆU & LOGIC THEO DÕI ĐƠN HÀNG ===
+    let trackedOrders=[], trackFilter='pending', editingTrackId=null;
+    function loadTrackedOrders(){try{trackedOrders=JSON.parse(localStorage.getItem(LS_TRACK_KEY)||'[]');}catch(e){trackedOrders=[];}if(!Array.isArray(trackedOrders))trackedOrders=[];}
+    function saveTrackedOrders(){localStorage.setItem(LS_TRACK_KEY,JSON.stringify(trackedOrders));renderTrackingModule();updateTrackAlertBanner();}
+    function getTrackUrgency(item){if(item.done)return'done';const d=diffDaysFromToday(item.dueDate);if(d<0)return'overdue';if(d<=Number(item.remindDays??1))return'soon';return'normal';}
+    function updateTrackAlertBanner(){
+      const pending=trackedOrders.filter(x=>!x.done);
+      const urgent=pending.filter(x=>['overdue','soon'].includes(getTrackUrgency(x)));
+      const ovNum=document.getElementById('ovTopTrackPending'); if(ovNum)ovNum.textContent=pending.length;
+      [document.getElementById('topTrackBadge'),document.getElementById('botTrackBadge')].forEach(b=>{if(!b)return;b.textContent=urgent.length||pending.length;b.style.display=(urgent.length>0||pending.length>0)?'inline-block':'none';});
+      const banner=document.getElementById('globalTrackAlertBanner');
+      if(banner&&urgent.length>0){
+        banner.style.display='flex'; document.getElementById('trackAlertCount').textContent=urgent.length;
+        const first=urgent[0], d=diffDaysFromToday(first.dueDate);
+        document.getElementById('trackAlertSub').textContent=`Đơn ${first.orderCode} (${first.phone}) ${d<0?`quá hạn ${Math.abs(d)} ngày`:(d===0?'đến hạn HÔM NAY':`còn ${d} ngày`)}${first.note?' • '+first.note:''}`;
+      } else if(banner) banner.style.display='none';
     }
-
-    // === MODULE THEO DÕI ĐƠN HÀNG ===
-    let trackedOrders = [], trackFilter = 'pending', editingTrackId = null;
-
-    function loadTrackedOrders() {
-      try { trackedOrders = JSON.parse(localStorage.getItem(LS_TRACK_KEY) || '[]'); } catch(e) { trackedOrders = []; }
-      if (!Array.isArray(trackedOrders)) trackedOrders = [];
-    }
-    function saveTrackedOrders() {
-      localStorage.setItem(LS_TRACK_KEY, JSON.stringify(trackedOrders));
-      renderTrackingModule();
-      updateTrackAlertBanner();
-    }
-
-    function getTrackUrgency(item) {
-      if (item.done) return 'done';
-      const d = diffDaysFromToday(item.dueDate);
-      const remind = Number(item.remindDays ?? 1);
-      if (d < 0) return 'overdue';
-      if (d <= remind) return 'soon';
-      return 'normal';
-    }
-
-    function updateTrackAlertBanner() {
-      const pending = trackedOrders.filter(x => !x.done);
-      const urgent = pending.filter(x => { const u = getTrackUrgency(x); return u === 'overdue' || u === 'soon'; });
-      const banner = document.getElementById('globalTrackAlertBanner');
-      const countEl = document.getElementById('trackAlertCount');
-      const subEl = document.getElementById('trackAlertSub');
-      const topB = document.getElementById('topTrackBadge');
-      const botB = document.getElementById('botTrackBadge');
-      const ovNum = document.getElementById('ovTopTrackPending');
-
-      if (ovNum) ovNum.textContent = pending.length;
-      [topB, botB].forEach(b => {
-        if (!b) return;
-        b.textContent = urgent.length || pending.length;
-        b.style.display = (urgent.length > 0 || pending.length > 0) ? 'inline-block' : 'none';
-      });
-
-      if (banner && urgent.length > 0) {
-        banner.style.display = 'flex';
-        countEl.textContent = urgent.length;
-        const first = urgent[0];
-        const d = diffDaysFromToday(first.dueDate);
-        const dText = d < 0 ? `quá hạn ${Math.abs(d)} ngày` : (d === 0 ? 'đến hạn HÔM NAY' : `còn ${d} ngày`);
-        subEl.textContent = `Đơn ${first.orderCode} (${first.phone}) ${dText}${first.note ? ' • ' + first.note : ''}`;
-      } else if (banner) {
-        banner.style.display = 'none';
-      }
-    }
-
-    function setTrackFilter(f) {
-      trackFilter = f;
-      document.querySelectorAll('#trackFilterChips .ui-pill').forEach(p => p.classList.toggle('active-dark', p.dataset.trfilter === f));
-      renderTrackingModule();
-    }
-
-    function renderTrackingModule() {
-      const pending = trackedOrders.filter(x => !x.done);
-      const urgent = pending.filter(x => { const u = getTrackUrgency(x); return u === 'overdue' || u === 'soon'; });
-      const done = trackedOrders.filter(x => x.done);
-
-      document.getElementById('trStatPending').textContent = pending.length;
-      document.getElementById('trStatUrgent').textContent = urgent.length;
-      document.getElementById('trStatDone').textContent = done.length;
-
-      const filtered = trackedOrders.filter(x => {
-        if (trackFilter === 'pending') return !x.done;
-        if (trackFilter === 'urgent') return !x.done && (getTrackUrgency(x) === 'overdue' || getTrackUrgency(x) === 'soon');
-        if (trackFilter === 'done') return x.done;
-        return true;
-      }).sort((a, b) => (a.done - b.done) || String(a.dueDate).localeCompare(String(b.dueDate)));
-
-      const wrap = document.getElementById('trackListWrap');
-      if (!filtered.length) {
-        wrap.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:24px;">Không có đơn hàng nào trong mục này. Bấm <b>+ Thêm đơn</b> để ghi chú theo dõi.</div>`;
-        return;
-      }
-
-      wrap.innerHTML = filtered.map(it => {
-        const u = getTrackUrgency(it);
-        const d = diffDaysFromToday(it.dueDate);
-        const badgeHtml = it.done
-          ? `<span class="badge b-green">✅ Đã hoàn thành</span>`
-          : u === 'overdue'
-            ? `<span class="badge b-red">🚨 Quá hạn ${Math.abs(d)} ngày</span>`
-            : u === 'soon'
-              ? `<span class="badge b-amber">⏰ ${d === 0 ? 'Hôm nay' : `Còn ${d} ngày`}</span>`
-              : `<span class="badge b-blue">📅 Còn ${d} ngày</span>`;
-
-        return `
-          <div class="track-card ${u}">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-              <div style="display:flex;gap:10px;align-items:flex-start;flex:1;">
-                <button class="crm-check-btn ${it.done ? 'checked' : ''}" onclick="toggleTrackDone('${it.id}')" title="Tick hoàn thành">${it.done ? '✓' : ''}</button>
-                <div style="min-width:0;flex:1;">
-                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
-                    <strong style="font-size:14.5px;${it.done ? 'text-decoration:line-through;' : ''}">${it.orderCode}</strong>
-                    ${badgeHtml}
-                  </div>
-                  <div style="font-size:12.5px;margin-top:3px;">
-                    <a href="tel:${String(it.phone).replace(/[^\d+]/g,'')}" style="color:var(--dmx-blue);font-weight:800;text-decoration:none;">📞 ${it.phone}</a>
-                    <span style="color:var(--muted);"> • Hẹn giao: <b>${fmtDateVi(it.dueDate)}</b></span>
-                  </div>
-                  ${it.note ? `<div style="margin-top:5px;font-size:12px;color:var(--text);background:rgba(0,0,0,0.04);padding:6px 9px;border-radius:8px;">📝 ${it.note}</div>` : ''}
-                </div>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:4px;">
-                <button class="btn btn-outline" style="padding:3px 7px;font-size:11px;" onclick="openTrackModal('${it.id}')">✏️</button>
-                <button class="btn btn-outline" style="padding:3px 7px;font-size:11px;color:var(--red);" onclick="deleteTrackOrder('${it.id}')">🗑</button>
-              </div>
-            </div>
-          </div>
-        `;
+    function setTrackFilter(f){trackFilter=f;document.querySelectorAll('#trackFilterChips .ui-pill').forEach(p=>p.classList.toggle('active-dark',p.dataset.trfilter===f));renderTrackingModule();}
+    function renderTrackingModule(){
+      const pending=trackedOrders.filter(x=>!x.done), urgent=pending.filter(x=>['overdue','soon'].includes(getTrackUrgency(x))), done=trackedOrders.filter(x=>x.done);
+      document.getElementById('trStatPending').textContent=pending.length;
+      document.getElementById('trStatUrgent').textContent=urgent.length;
+      document.getElementById('trStatDone').textContent=done.length;
+      const filtered=trackedOrders.filter(x=>trackFilter==='pending'?!x.done:trackFilter==='urgent'?(!x.done&&['overdue','soon'].includes(getTrackUrgency(x))):trackFilter==='done'?x.done:true).sort((a,b)=>(a.done-b.done)||String(a.dueDate).localeCompare(String(b.dueDate)));
+      const wrap=document.getElementById('trackListWrap');
+      if(!filtered.length){wrap.innerHTML='<div class="card" style="text-align:center;color:var(--muted);padding:24px;">Không có đơn hàng nào. Bấm <b>+ Thêm đơn</b> để ghi chú theo dõi.</div>';return;}
+      wrap.innerHTML=filtered.map(it=>{
+        const u=getTrackUrgency(it), d=diffDaysFromToday(it.dueDate);
+        const badge=it.done?'<span class="badge b-green">✅ Đã xong</span>':u==='overdue'?`<span class="badge b-red">🚨 Quá hạn ${Math.abs(d)} ngày</span>`:u==='soon'?`<span class="badge b-amber">⏰ ${d===0?'Hôm nay':`Còn ${d} ngày`}</span>`:`<span class="badge b-blue">📅 Còn ${d} ngày</span>`;
+        return `<div class="track-card ${u}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;"><div style="display:flex;gap:10px;align-items:flex-start;flex:1;"><button class="crm-check-btn ${it.done?'checked':''}" onclick="toggleTrackDone('${it.id}')">${it.done?'✓':''}</button><div style="flex:1;min-width:0;"><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><strong style="font-size:14px;${it.done?'text-decoration:line-through;':''}">${it.orderCode}</strong>${badge}</div><div style="font-size:12px;margin-top:3px;"><a href="tel:${cleanPhone(it.phone)}" style="color:var(--dmx-blue);font-weight:800;text-decoration:none;">📞 ${it.phone}</a> • Hẹn giao: <b>${fmtDateVi(it.dueDate)}</b></div>${it.note?`<div style="margin-top:5px;font-size:12px;background:rgba(0,0,0,0.04);padding:6px 9px;border-radius:8px;">📝 ${it.note}</div>`:''}</div></div><div style="display:flex;flex-direction:column;gap:4px;"><button class="btn btn-outline" style="padding:3px 7px;font-size:11px;" onclick="openTrackModal('${it.id}')">✏️</button><button class="btn btn-outline" style="padding:3px 7px;font-size:11px;color:var(--red);" onclick="deleteTrackOrder('${it.id}')">🗑</button></div></div></div>`;
       }).join('');
     }
+    function openTrackModal(id=null){editingTrackId=id;const it=id?trackedOrders.find(x=>x.id===id):null;document.getElementById('trackModalTitle').textContent=it?'✏️ Sửa Đơn Theo Dõi':'📦 Thêm Đơn Hàng Cần Theo Dõi';document.getElementById('trPhone').value=it?.phone||'';document.getElementById('trOrderCode').value=it?.orderCode||'';document.getElementById('trDueDate').value=it?.dueDate||todayIso();document.getElementById('trRemindDays').value=it?.remindDays??1;document.getElementById('trNote').value=it?.note||'';document.getElementById('trackModal').classList.add('open');}
+    function saveTrackOrder(){const phone=document.getElementById('trPhone').value.trim(), orderCode=document.getElementById('trOrderCode').value.trim(), dueDate=document.getElementById('trDueDate').value||todayIso(), remindDays=Number(document.getElementById('trRemindDays').value||1), note=document.getElementById('trNote').value.trim();if(!phone||!orderCode){showToast('Nhập SĐT và Mã đơn hàng!');return;}if(editingTrackId)trackedOrders=trackedOrders.map(x=>x.id===editingTrackId?{...x,phone,orderCode,dueDate,remindDays,note}:x);else trackedOrders.unshift({id:'TRK_'+Date.now(),phone,orderCode,dueDate,remindDays,note,done:false});saveTrackedOrders();document.getElementById('trackModal').classList.remove('open');showToast('Đã lưu đơn theo dõi!');}
+    function toggleTrackDone(id){trackedOrders=trackedOrders.map(x=>x.id===id?{...x,done:!x.done}:x);saveTrackedOrders();}
+    function deleteTrackOrder(id){if(!confirm('Xóa đơn này?'))return;trackedOrders=trackedOrders.filter(x=>x.id!==id);saveTrackedOrders();}
 
-    function openTrackModal(id = null) {
-      editingTrackId = id;
-      const item = id ? trackedOrders.find(x => x.id === id) : null;
-      document.getElementById('trackModalTitle').textContent = item ? '✏️ Sửa Đơn Theo Dõi' : '📦 Thêm Đơn Hàng Cần Theo Dõi';
-      document.getElementById('trPhone').value = item?.phone || '';
-      document.getElementById('trOrderCode').value = item?.orderCode || '';
-      document.getElementById('trDueDate').value = item?.dueDate || todayIso();
-      document.getElementById('trRemindDays').value = item?.remindDays ?? 1;
-      document.getElementById('trNote').value = item?.note || '';
-      document.getElementById('trackModal').classList.add('open');
+    // === 2. DỮ LIỆU & LOGIC ĐỔ SỐ ===
+    const SEED_DATA={"ok":true,"syncedAt":"Mẫu","todayStr":"2026-12-17","meta":{"title":"THI ĐUA THÁNG 12 - 2026","totalDays":31,"elapsedDays":16,"remainingDays":15},"store":{"summary":{"target":16632,"actual":5902.88,"projected":13070.67,"rate":0.7859,"installmentRevenue":3077.92,"installmentRate":0.5205},"categories":[{"name":"T12 - Điện thoại Android","store":{"actual":608.69,"target":1989,"today":81.19,"projected":1347.81,"rate":0.6776}}]},"employees":[{"id":"168806","name":"Đoàn Phạm Quang Thuận","categories":{"T12 - Điện thoại Android":{"actual":44.22,"target":221,"today":10.4,"projected":97.92,"rate":0.4431}},"targetTotal":{"target":1848,"actual":515.71,"projected":1141.94,"rate":0.6179},"installment":{"revenue":254.34,"rate":0.4932,"rank":6,"over100Count":4,"over100Rate":0.2,"catRank":9},"lkNv":{"qty":158,"dtQd":515.71,"dtCash":262.75,"dtInstallment":254.34,"dtReturn":1.38}}],"history":{}};
+    let appData=SEED_DATA, selectedEmpId=localStorage.getItem(LS_EMP_KEY)||'168806', activeFilter='all', sortCol='rate', sortDesc=true, psSelectedCats=[], psSelectedEmps=[], currentModule='care', historyChartInstance=null;
+    const getSelectedEmp=()=>appData.employees.find(e=>e.id===selectedEmpId)||appData.employees[0];
+
+    function switchModule(mod){currentModule=mod;document.body.classList.toggle('mode-lookup',mod==='lookup');document.body.classList.toggle('mode-crm',mod==='care'||mod==='profiles');document.body.classList.toggle('mode-tracking',mod==='tracking');document.querySelectorAll('.mod-btn,.global-bottom-nav .bnav-btn').forEach(b=>b.classList.toggle('active',b.dataset.mod===mod));['care','tracking','sales','lookup','profiles'].forEach(m=>document.getElementById('mod-'+m)?.classList.toggle('active',m===mod));window.scrollTo({top:0,behavior:'smooth'});if(mod==='tracking')renderTrackingModule();if(mod==='profiles')renderCrmCustomers();}
+    function switchLookupTab(ltab){document.querySelectorAll('#lookupTabsBar .tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.ltab===ltab));document.querySelectorAll('#mod-lookup .tab-panel').forEach(p=>p.classList.remove('active'));document.getElementById('ltab-'+ltab)?.classList.add('active');}
+
+    async function fetchFromGas(force){
+      const url=getGasUrl();if(!url)return;
+      try{
+        showToast('Đang đồng bộ...');
+        const res=await fetch(`${url}${url.includes('?')?'&':'?'}action=${force?'syncNow':'getData'}&empId=${encodeURIComponent(selectedEmpId)}`);
+        const j=await res.json();
+        if(j.ok){appData=j;localStorage.setItem(LS_DATA_KEY,JSON.stringify(j));renderAll();showToast('✅ Đồng bộ thành công!');}
+      }catch(e){showToast('⚠️ Lỗi đồng bộ: '+e.message);}
     }
 
-    function saveTrackOrder() {
-      const phone = document.getElementById('trPhone').value.trim();
-      const orderCode = document.getElementById('trOrderCode').value.trim();
-      const dueDate = document.getElementById('trDueDate').value || todayIso();
-      const remindDays = Number(document.getElementById('trRemindDays').value || 1);
-      const note = document.getElementById('trNote').value.trim();
-      if (!phone || !orderCode) { showToast('Vui lòng nhập SĐT và Mã đơn hàng!'); return; }
-
-      if (editingTrackId) {
-        trackedOrders = trackedOrders.map(x => x.id === editingTrackId ? { ...x, phone, orderCode, dueDate, remindDays, note } : x);
-        showToast('Đã cập nhật đơn theo dõi!');
-      } else {
-        trackedOrders.unshift({ id: 'TRK_' + Date.now(), phone, orderCode, dueDate, remindDays, note, done: false, createdAt: Date.now() });
-        showToast('Đã thêm đơn cần theo dõi!');
-      }
-      saveTrackedOrders();
-      document.getElementById('trackModal').classList.remove('open');
+    function renderSales(){
+      const emp=getSelectedEmp();if(!emp)return;
+      const t=emp.targetTotal, inst=emp.installment, lk=emp.lkNv, rem=Math.max(1,appData.meta.remainingDays);
+      document.getElementById('appTitle').textContent=appData.meta.title;
+      document.getElementById('syncStatusText').textContent='Cập nhật: '+appData.syncedAt;
+      document.getElementById('timeProgressText').textContent=`Tiến độ: ${appData.meta.elapsedDays}/${appData.meta.totalDays} ngày`;
+      document.getElementById('remainingDaysBadge').textContent=`Còn ${rem} ngày`;
+      document.getElementById('personalKpis').innerHTML=`<div class="kpi-card"><div class="kpi-label">DT QĐ LK / Mục tiêu</div><div class="kpi-value">${fmt(t.actual)} <small>/${fmt(t.target,0)}</small></div><div class="kpi-sub"><span>DK: ${fmt(t.projected)}</span><span class="badge ${rateBadgeClass(t.rate)}">${pct(t.rate)}%</span></div></div><div class="kpi-card"><div class="kpi-label">Ngành ≥100%</div><div class="kpi-value">${inst.over100Count}/${appData.store.categories.length}</div><div class="kpi-sub"><span>Hạng NH</span><span class="badge b-blue">#${inst.catRank}</span></div></div><div class="kpi-card"><div class="kpi-label">Trả chậm</div><div class="kpi-value">${pct(inst.rate)}%</div><div class="kpi-sub"><span>DT: ${fmt(inst.revenue)}</span><span class="badge b-blue">#${inst.rank}</span></div></div><div class="kpi-card"><div class="kpi-label">Cơ cấu LK</div><div class="kpi-value">${fmt(lk.qty,0)} SP</div><div class="kpi-sub"><span>Góp: ${fmt(lk.dtInstallment,1)}</span><span>Trả: ${fmt(lk.dtReturn,1)}</span></div></div>`;
+      const q=(document.getElementById('catSearch')?.value||'').toLowerCase();
+      const cats=appData.store.categories.map(sc=>({name:sc.name,...(emp.categories[sc.name]||{actual:0,target:0,today:0,projected:0,rate:0}),storeRate:sc.store.rate})).filter(x=>(!q||x.name.toLowerCase().includes(q))&&(activeFilter==='all'||(activeFilter==='urgent'&&x.rate>=0.4&&x.rate<1)||(activeFilter==='danger'&&x.rate<0.4)||(activeFilter==='done'&&x.rate>=1)));
+      document.getElementById('personalCatGrid').innerHTML=cats.map(x=>`<div class="cat-card"><div class="cat-name"><span>${x.name}</span><span class="badge ${rateBadgeClass(x.rate)}">${pct(x.rate)}%</span></div><div class="progress-wrap"><div class="progress-fill" style="width:${Math.min(100,x.rate*100)}%;background:${rateBarColor(x.rate)}"></div></div><div class="cat-metrics"><div>LK: <b>${fmt(x.actual)}</b></div><div>MT: <b>${fmt(x.target,0)}</b></div><div>DK: <b>${fmt(x.projected)}</b></div><div>ST: <b>${pct(x.storeRate)}%</b></div></div></div>`).join('');
+      const s=appData.store.summary;
+      document.getElementById('storeKpis').innerHTML=`<div class="kpi-card"><div class="kpi-label">DT QĐ Toàn ST</div><div class="kpi-value">${fmt(s.actual)}</div><div class="kpi-sub"><span>DK: ${fmt(s.projected)}</span><span class="badge ${rateBadgeClass(s.rate)}">${pct(s.rate)}%</span></div></div><div class="kpi-card"><div class="kpi-label">Trả chậm ST</div><div class="kpi-value">${pct(s.installmentRate)}%</div></div>`;
+      document.getElementById('storeCatGrid').innerHTML=[...appData.store.categories].sort((a,b)=>a.store.rate-b.store.rate).map(sc=>`<div class="cat-card"><div class="cat-name"><span>${sc.name}</span><span class="badge ${rateBadgeClass(sc.store.rate)}">${pct(sc.store.rate)}%</span></div><div class="cat-metrics"><div>LK: <b>${fmt(sc.store.actual)}</b></div><div>MT: <b>${fmt(sc.store.target,0)}</b></div></div></div>`).join('');
+      const lb=[...appData.employees].sort((a,b)=>{const getV=(e,c)=>c==='name'?e.name:c==='actual'?e.targetTotal.actual:c==='target'?e.targetTotal.target:c==='projected'?e.targetTotal.projected:c==='over100Count'?e.installment.over100Count:c==='catRank'?e.installment.catRank:c==='instRev'?e.installment.revenue:c==='instRate'?e.installment.rate:c==='instRank'?e.installment.rank:e.targetTotal.rate;const va=getV(a,sortCol),vb=getV(b,sortCol);return typeof va==='string'?(sortDesc?vb.localeCompare(va):va.localeCompare(vb)):(sortDesc?vb-va:va-vb);});
+      document.querySelector('#leaderboardTable tbody').innerHTML=lb.map((e,i)=>`<tr class="${e.id===selectedEmpId?'me-row':''}"><td>${i+1}</td><td>${e.name}</td><td>${fmt(e.targetTotal.actual)}</td><td>${fmt(e.targetTotal.target,0)}</td><td>${fmt(e.targetTotal.projected)}</td><td><span class="badge ${rateBadgeClass(e.targetTotal.rate)}">${pct(e.targetTotal.rate)}%</span></td><td>${e.installment.over100Count}</td><td>#${e.installment.catRank}</td><td>${fmt(e.installment.revenue)}</td><td>${pct(e.installment.rate)}%</td><td>#${e.installment.rank}</td></tr>`).join('');
+      renderPushSale();
+    }
+    function renderPushSale(){
+      const allC=appData.store.categories.map(c=>c.name), allE=appData.employees.map(e=>e.id);
+      if(!psSelectedCats.length)psSelectedCats=allC.slice(0,2);
+      if(!psSelectedEmps.length)psSelectedEmps=allE;
+      document.getElementById('psCatChecklist').innerHTML=allC.map(c=>`<label class="ps-check-item"><input type="checkbox" ${psSelectedCats.includes(c)?'checked':''} onchange="togglePsCat('${c.replace(/'/g,"\\'")}',this.checked)"><span>${c}</span></label>`).join('');
+      document.getElementById('psEmpChecklist').innerHTML=appData.employees.map(e=>`<label class="ps-check-item"><input type="checkbox" ${psSelectedEmps.includes(e.id)?'checked':''} onchange="togglePsEmp('${e.id}',this.checked)"><span>${e.name}</span></label>`).join('');
+      renderPushSalePoster();
+    }
+    function togglePsCat(c,chk){psSelectedCats=chk?[...new Set([...psSelectedCats,c])]:psSelectedCats.filter(x=>x!==c);renderPushSalePoster();}
+    function togglePsEmp(id,chk){psSelectedEmps=chk?[...new Set([...psSelectedEmps,id])]:psSelectedEmps.filter(x=>x!==id);renderPushSalePoster();}
+    function getSortedPsRows(catName,emps){
+      const mode=document.getElementById('psSortSelect')?.value||'rateDesc';
+      return emps.map(e=>{const d=e.categories[catName]||{actual:0,target:0,today:0,projected:0,rate:0};return{id:e.id,name:e.name,...d,gap:Math.max(0,d.target-d.actual)};})
+        .sort((a,b)=>mode==='rateAsc'?a.rate-b.rate:mode==='actualDesc'?b.actual-a.actual:mode==='gapDesc'?b.gap-a.gap:b.rate-a.rate);
+    }
+    function renderPushSalePoster(){
+      const cats=appData.store.categories.filter(c=>psSelectedCats.includes(c.name)), emps=appData.employees.filter(e=>psSelectedEmps.includes(e.id)), poster=document.getElementById('psPoster');
+      if(!cats.length||!emps.length){poster.innerHTML='<div style="padding:20px;text-align:center;">Chọn ít nhất 1 ngành &amp; 1 NV</div>';return;}
+      const title=document.getElementById('psCustomTitle').value.trim()||'BÁO CÁO PUSH SALE';
+      poster.innerHTML=`<div class="ps-poster-header"><div><h2>${title}</h2><p>${appData.meta.title}</p></div><div class="ps-poster-badge">PUSH SALE</div></div><div class="ps-poster-body">${cats.map(sc=>`<div style="margin-bottom:12px;"><div class="ps-cat-title"><span>${sc.name}</span><span>ST: ${pct(sc.store.rate)}%</span></div><table><thead><tr><th>#</th><th>NV</th><th>LK</th><th>MT</th><th>DK</th><th>%</th></tr></thead><tbody>${getSortedPsRows(sc.name,emps).map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${fmt(r.actual)}</td><td>${fmt(r.target,0)}</td><td>${fmt(r.projected)}</td><td><span class="badge ${rateBadgeClass(r.rate)}">${pct(r.rate)}%</span></td></tr>`).join('')}</tbody></table></div>`).join('')}</div><div class="ps-poster-footer"><span>${appData.syncedAt}</span><span>Triệu đồng</span></div>`;
     }
 
-    function toggleTrackDone(id) {
-      trackedOrders = trackedOrders.map(x => x.id === id ? { ...x, done: !x.done } : x);
-      saveTrackedOrders();
-      showToast('Đã cập nhật trạng thái đơn!');
+    // === 3. TRA CỨU NHANH ===
+    const LOOKUP_DATA={"pvi":[{"min":0,"max":2000000,"label":"≤ 2tr","price":"210K","pmh":"100K","final":"110K"},{"min":2000001,"max":5000000,"label":"2–5tr","price":"270K","pmh":"100K","final":"170K"},{"min":5000001,"max":10000000,"label":"5–10tr","price":"680K","pmh":"200K","final":"480K"},{"min":10000001,"max":9e8,"label":"> 10tr","price":"1.360K","pmh":"400K","final":"960K"}],"ce":{"cols":["Tivi","Máy lạnh","Máy giặt","Tủ lạnh","Lọc nước"],"rows":[[0,5e6,"200,000","280,000"],[5000001,10e6,"400,000","500,000"],[10000001,20e6,"700,000","950,000"],[20000001,9e8,"1,350,000","1,550,000"]]},"ict":{"cols":["Android","Laptop","iPhone","iPad"],"rows":[[0,5e6,"200,000","300,000"],[5000001,10e6,"355,000","550,000"],[10000001,20e6,"710,000","1,050,000"],[20000001,9e8,"1,155,000","1,550,000"]]},"thayloi":[{"brand":"Karofi","pkg":"Gói 1","p":["385K","715K","980K","1.310K"]},{"brand":"Kangaroo","pkg":"Gói 1","p":["495K","935K","1.320K","1.760K"]},{"brand":"Sunhouse","pkg":"Gói 1","p":["385K","715K","990K","1.320K"]}]};
+    let activeBhGroup='CE', activeBhProd=0, bhPromoOn=true, activeTlBrand='Karofi', activeQrId=null;
+    function renderBh(){const list=activeBhGroup==='CE'?LOOKUP_DATA.ce.cols:LOOKUP_DATA.ict.cols;document.getElementById('bhProductPills').innerHTML=list.map((p,i)=>`<button class="ui-pill ${i===activeBhProd?'active-dark':''}" onclick="activeBhProd=${i};renderBh()">${p}</button>`).join('');const v=parseFloat(document.getElementById('bhPriceInput').value||'0'), price=v<1000?v*1e6:v;const box=document.getElementById('bhQuickResult');if(!price){box.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:10px;font-size:12px;">Nhập hoặc chọn nhanh mốc giá máy</div>';return;}const rows=activeBhGroup==='CE'?LOOKUP_DATA.ce.rows:LOOKUP_DATA.ict.rows;const r=rows.find(x=>price>=x[0]&&price<=x[1])||rows[rows.length-1];const raw2=parseFloat(r[3].replace(/,/g,'')), disc=bhPromoOn?Math.round(raw2*0.85):raw2;box.innerHTML=`<div class="lk-result-card"><div class="lbl">BH 1 Đổi 1</div><div class="val">${r[2]}đ</div></div><div class="lk-result-card"><div class="lbl">BHMR 12T ${bhPromoOn?'<span class="bh-disc-badge">-15%</span>':''}</div><div class="val ${bhPromoOn?'val-promo':''}">${disc.toLocaleString('vi-VN')}đ</div>${bhPromoOn?`<div class="val-old">${r[3]}đ</div>`:''}</div>`;}
+    function renderPvi(){const v=parseFloat(document.getElementById('pviPriceInput').value||'0'), price=v<1000?v*1e6:v;const box=document.getElementById('pviQuickResult');if(!price){box.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:12px;">Nhập giá SP Gia dụng</div>';return;}const r=LOOKUP_DATA.pvi.find(x=>price>=x.min&&price<=x.max)||LOOKUP_DATA.pvi[3];box.innerHTML=`<div class="lk-result-card"><div class="lbl">Khung giá</div><div class="val">${r.label}</div></div><div class="lk-result-card"><div class="lbl">Giá sau KM</div><div class="val" style="color:var(--green)">${r.final}</div></div>`;}
+    function renderThayLoi(){document.getElementById('tlBrandPills').innerHTML=LOOKUP_DATA.thayloi.map(b=>`<button class="ui-pill ${b.brand===activeTlBrand?'active-teal':''}" onclick="activeTlBrand='${b.brand}';renderThayLoi()">${b.brand}</button>`).join('');const item=LOOKUP_DATA.thayloi.find(b=>b.brand===activeTlBrand)||LOOKUP_DATA.thayloi[0];document.getElementById('tlQuickCards').innerHTML=item.p.map((pr,i)=>`<div class="tl-pkg-card"><div style="font-size:11px;font-weight:700;color:var(--muted);">GÓI ${i+1} NĂM</div><div class="tl-price">${pr}</div></div>`).join('');}
+    function getPmhList(){try{return JSON.parse(localStorage.getItem(LS_PMH_KEY)||'[]');}catch(e){return[];}}
+    function renderPmh(){const all=getPmhList(), q=normVi(document.getElementById('pmhSearchInput')?.value||'');const ov=document.getElementById('ovPmhBadge');if(ov)ov.textContent=all.filter(x=>(x.qty??1)>0).length+' PMH';document.getElementById('pmhCardsContainer').innerHTML=all.filter(x=>!q||normVi(x.value+' '+x.condition).includes(q)).slice(0,25).map(it=>`<div class="card"><div class="pmh-val-red">${it.value}</div><div style="font-size:12px;color:var(--muted);">${it.condition} (SL: ${it.qty??1})</div></div>`).join('')||'<div class="card" style="text-align:center;color:var(--muted);">Chưa có PMH. Bấm ↻ để đồng bộ từ Sheet.</div>';}
+    function renderQr(){let pages=[];try{pages=JSON.parse(localStorage.getItem(LS_QR_KEY)||'[]');}catch(e){}if(!pages.length)pages=[{id:'q1',name:'Sim 400K',content:'Tặng PMH 400K',img:''},{id:'q2',name:'Đèn NLMT',content:'Quét QR tặng 200K',img:''}];if(!activeQrId)activeQrId=pages[0].id;document.getElementById('qrTabsBar').innerHTML=pages.map(p=>`<button class="ui-pill ${p.id===activeQrId?'active-pink':''}" onclick="activeQrId='${p.id}';renderQr()">${p.name}</button>`).join('');const cur=pages.find(p=>p.id===activeQrId)||pages[0];document.getElementById('qrSingleView').innerHTML=`<div class="card-title">${cur.name}</div><div class="qr-drop-zone">${cur.img?`<img src="${cur.img}" style="max-height:220px;">`:'Chưa có ảnh QR'}</div><div class="qr-desc-box">${cur.content||''}</div>`;}
+
+    // === 4. CRM KHÁCH HÀNG (39 KHÁCH HÀNG GỐC) ===
+    const LEGACY_CUSTOMER_DATA = [
+      {name:"Nguyễn thanh Cao",title:"Anh",phone:"0325745789",address:"Nữ Dân Công",orders:[{group:"Iphone 17 promax 36tr990",pur:"2026-04-22",war:"2027-04-25"}]},
+      {name:"Trần Thị Hoàng Hoanh",title:"Chị",phone:"0786333108",address:"C5/6 tổ 7 Nữ Dân Công",orders:[{group:"Máy lạnh Aqua 1hp 8tr290",pur:"2026-07-18",war:"2028-07-17"}]},
+      {name:"Hải",title:"Anh",phone:"0376383555",address:"Mua ở st",orders:[{group:"Điện thoại Reno15 pro 5g 18tr890",pur:"2026-07-18",war:"2027-07-18"}]},
+      {name:"Trung",title:"Anh",phone:"0372475947",address:"B3/87t Lấp 10",orders:[{group:"Máy giặt panasonic 8.2kg 5tr440",pur:"2026-07-19",war:"2028-07-18"}]},
+      {name:"Phát",title:"Anh",phone:"0966300079",address:"Hẻm 17 Lê Thị Dung",orders:[{group:"Tivi Trưng bày hisense 40 inch",pur:"2026-08-14",war:"2028-08-13",cond:"display"}]},
+      {name:"Linh",title:"Chị",phone:"0968635767",address:"Ấp 3 đường sư đoàn 9",orders:[{group:"Máy lọc nước karofi x-68",pur:"2026-08-08",war:"2028-08-07"}]}
+    ];
+    let crmCustomers=[], crmOrders=[];
+    async function loadCrm(){
+      try{
+        crmCustomers=await localforage.getItem('super_crm_customers_v4')||[];
+        crmOrders=await localforage.getItem('super_crm_orders_v4')||[];
+        if(!crmCustomers.length){await seedLegacy(false);}
+      }catch(e){}
+      renderCrmCustomers(); renderOverview();
+    }
+    async function seedLegacy(notify=true){
+      LEGACY_CUSTOMER_DATA.forEach((lc,i)=>{
+        const ph=lc.phone.replace(/\s+/g,'');
+        if(!crmCustomers.some(c=>c.phone===ph)){
+          const cid='CUS_L_'+i;
+          crmCustomers.push({id:cid,salutation:lc.title,name:lc.name,phone:ph,address:lc.address,csbhSent:false});
+          (lc.orders||[]).forEach((o,j)=>crmOrders.push({id:`ORD_L_${i}_${j}`,customerId:cid,productGroup:o.group,deliveryDate:o.pur,warrantyEndDate:o.war}));
+        }
+      });
+      await localforage.setItem('super_crm_customers_v4',crmCustomers);
+      await localforage.setItem('super_crm_orders_v4',crmOrders);
+      renderCrmCustomers(); renderOverview();
+      if(notify) showToast('✅ Đã nạp danh sách khách hàng gốc!');
+    }
+    function renderCrmCustomers(){
+      const q=normVi(document.getElementById('crmSearchInput')?.value||'');
+      const wrap=document.getElementById('crmCustomerListWrap'); if(!wrap)return;
+      const list=crmCustomers.filter(c=>!q||normVi(c.name+' '+c.phone+' '+c.address).includes(q));
+      wrap.innerHTML=list.map(c=>{
+        const ords=crmOrders.filter(o=>o.customerId===c.id);
+        return `<div class="crm-cust-card"><div><b>${c.salutation} ${c.name}</b> • <span style="color:var(--dmx-blue);font-weight:700;">${c.phone}</span></div><div style="font-size:12px;color:var(--muted);">📍 ${c.address||''}</div><div class="crm-actions-3"><a class="btn btn-outline" href="tel:${cleanPhone(c.phone)}">📞 Gọi</a><a class="btn btn-primary" href="https://zalo.me/${cleanPhone(c.phone)}" target="_blank">💬 Zalo</a><button class="btn btn-outline" onclick="navigator.clipboard?.writeText('${c.phone}');showToast('Đã copy SĐT')">📋 Copy</button></div>${ords.map(o=>`<div class="crm-ord-item"><span>${o.productGroup}</span><b style="color:var(--green);">BH: ${fmtDateVi(o.warrantyEndDate)}</b></div>`).join('')}</div>`;
+      }).join('')||'<div class="card" style="text-align:center;color:var(--muted);">Không có khách hàng.</div>';
     }
 
-    function deleteTrackOrder(id) {
-      if (!confirm('Xóa đơn theo dõi này?')) return;
-      trackedOrders = trackedOrders.filter(x => x.id !== id);
-      saveTrackedOrders();
+    function renderOverview(){
+      const emp=getSelectedEmp(); if(!emp)return;
+      document.getElementById('ovEmpGreeting').textContent=`🏠 ${emp.name}`;
+      document.getElementById('ovTopProjPct').textContent=`${pct(emp.targetTotal.rate)}%`;
+      document.getElementById('ovTopCustCount').textContent=crmCustomers.length;
+      document.getElementById('ovSalesKpiRow').innerHTML=`<div class="ov-mini-box"><div class="lbl">DT QĐ LK</div><div class="val" style="color:var(--dmx-blue)">${fmt(emp.targetTotal.actual)}</div></div><div class="ov-mini-box"><div class="lbl">Ngành ≥100%</div><div class="val" style="color:var(--green)">${emp.installment.over100Count}</div></div><div class="ov-mini-box"><div class="lbl">Trả chậm</div><div class="val" style="color:var(--amber)">${pct(emp.installment.rate)}%</div></div>`;
+      document.getElementById('ovCrmKpiRow').innerHTML=`<div class="ov-mini-box"><div class="lbl">Tổng khách</div><div class="val">${crmCustomers.length}</div></div><div class="ov-mini-box"><div class="lbl">Đơn hàng</div><div class="val">${crmOrders.length}</div></div><div class="ov-mini-box"><div class="lbl">Chưa CSBH</div><div class="val" style="color:var(--red)">${crmCustomers.filter(c=>!c.csbhSent).length}</div></div>`;
     }
 
-    // === CORE APP (ĐỔ SỐ, TRA CỨU, CRM RÚT GỌN GỌN NHẸ) ===
-    const SEED_DATA = {"ok":true,"syncedAt":"Mẫu","todayStr":"2026-12-17","meta":{"title":"THI ĐUA THÁNG 12 - 2026","totalDays":31,"elapsedDays":16,"remainingDays":15},"store":{"summary":{"target":16632,"actual":5902.88,"projected":13070.67,"rate":0.7859,"installmentRevenue":3077.92,"installmentRate":0.5205},"categories":[{"name":"T12 - Điện thoại Android","store":{"actual":608,"target":1989,"rate":0.67}}]},"employees":[{"id":"168806","name":"Đoàn Phạm Quang Thuận","categories":{},"targetTotal":{"target":1848,"actual":515.71,"projected":1141.94,"rate":0.6179},"installment":{"revenue":254.34,"rate":0.4932,"rank":6,"over100Count":4,"over100Rate":0.2,"catRank":9},"lkNv":{"qty":158,"dtQd":515.71,"dtCash":262.75,"dtInstallment":254.34,"dtReturn":1.38}}],"history":{}};
-    let appData = SEED_DATA, selectedEmpId = localStorage.getItem(LS_EMP_KEY) || '168806', currentModule = 'care', psSelectedCats = [], psSelectedEmps = [];
-    const getSelectedEmp = () => (appData.employees || []).find(e => e.id === selectedEmpId) || appData.employees[0];
-
-    function switchModule(mod) {
-      currentModule = mod;
-      document.body.classList.toggle('mode-lookup', mod === 'lookup');
-      document.body.classList.toggle('mode-crm', mod === 'care' || mod === 'profiles');
-      document.body.classList.toggle('mode-tracking', mod === 'tracking');
-      document.querySelectorAll('.mod-btn, .global-bottom-nav .bnav-btn').forEach(b => b.classList.toggle('active', b.dataset.mod === mod));
-      ['care', 'tracking', 'sales', 'lookup', 'profiles'].forEach(m => document.getElementById('mod-' + m)?.classList.toggle('active', m === mod));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (mod === 'tracking') renderTrackingModule();
-    }
-    function switchLookupTab(ltab) {
-      document.querySelectorAll('#lookupTabsBar .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.ltab === ltab));
-      document.querySelectorAll('#mod-lookup .tab-panel').forEach(p => p.classList.remove('active'));
-      document.getElementById('ltab-' + ltab)?.classList.add('active');
+    function renderAll(){
+      const es=document.getElementById('empSelect');
+      if(es){es.innerHTML='';appData.employees.forEach(e=>es.add(new Option(e.name,e.id)));es.value=selectedEmpId;}
+      renderSales(); renderOverview(); updateTrackAlertBanner();
     }
 
-    async function fetchFromGas(force) {
-      const url = getGasUrl(); if (!url) return;
-      try {
-        const res = await fetch(`${url}${url.includes('?')?'&':'?'}action=${force?'syncNow':'getData'}&empId=${encodeURIComponent(selectedEmpId)}`);
-        const j = await res.json();
-        if (j.ok) { appData = j; localStorage.setItem(LS_DATA_KEY, JSON.stringify(j)); renderAll(); showToast('✅ Đã đồng bộ số!'); }
-      } catch(e) { showToast('⚠️ Lỗi đồng bộ'); }
+    function initApp(){
+      try{const c=JSON.parse(localStorage.getItem(LS_DATA_KEY)||'null');if(c&&c.employees?.length)appData=c;}catch(e){}
+      if(localStorage.getItem(LS_THEME_KEY)==='1'){document.body.classList.add('dark-mode');document.getElementById('btnTheme').textContent='☀️';}
+
+      document.querySelectorAll('.mod-btn,.global-bottom-nav .bnav-btn').forEach(b=>b.addEventListener('click',()=>switchModule(b.dataset.mod)));
+      document.querySelectorAll('#mod-sales .tab-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#mod-sales .tab-btn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#mod-sales .tab-panel').forEach(p=>p.classList.remove('active'));document.getElementById('tab-'+b.dataset.tab)?.classList.add('active');}));
+      document.querySelectorAll('#lookupTabsBar .tab-btn').forEach(b=>b.addEventListener('click',()=>switchLookupTab(b.dataset.ltab)));
+      document.querySelectorAll('#crmSubTabsBar .tab-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#crmSubTabsBar .tab-btn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#mod-profiles .tab-panel').forEach(p=>p.classList.remove('active'));document.getElementById('crmsub-'+b.dataset.crmsub)?.classList.add('active');}));
+      document.getElementById('empSelect').addEventListener('change',e=>{selectedEmpId=e.target.value;localStorage.setItem(LS_EMP_KEY,selectedEmpId);renderAll();});
+      document.getElementById('btnTheme').addEventListener('click',()=>{const d=document.body.classList.toggle('dark-mode');localStorage.setItem(LS_THEME_KEY,d?'1':'0');document.getElementById('btnTheme').textContent=d?'☀️':'🌙';});
+      document.getElementById('btnSync').addEventListener('click',()=>fetchFromGas(true));
+      document.getElementById('btnOvSyncAll').addEventListener('click',()=>fetchFromGas(true));
+      document.getElementById('btnSettings').addEventListener('click',()=>{document.getElementById('gasUrlInput').value=getGasUrl();document.getElementById('settingsModal').classList.add('open');});
+      document.getElementById('btnCloseModal').addEventListener('click',()=>document.getElementById('settingsModal').classList.remove('open'));
+      document.getElementById('btnSaveSettings').addEventListener('click',()=>{localStorage.setItem(LS_URL_KEY,document.getElementById('gasUrlInput').value.trim());document.getElementById('settingsModal').classList.remove('open');fetchFromGas(true);});
+      document.getElementById('catSearch')?.addEventListener('input',renderSales);
+      document.getElementById('psSortSelect')?.addEventListener('change',renderPushSalePoster);
+      document.getElementById('psCustomTitle')?.addEventListener('input',renderPushSalePoster);
+      document.getElementById('psCatAll')?.addEventListener('click',()=>{psSelectedCats=appData.store.categories.map(c=>c.name);renderPushSale();});
+      document.getElementById('psCatNone')?.addEventListener('click',()=>{psSelectedCats=[];renderPushSale();});
+      document.getElementById('psEmpAll')?.addEventListener('click',()=>{psSelectedEmps=appData.employees.map(e=>e.id);renderPushSale();});
+      document.getElementById('psEmpNone')?.addEventListener('click',()=>{psSelectedEmps=[];renderPushSale();});
+      document.querySelectorAll('#leaderboardTable th[data-sort]').forEach(th=>th.addEventListener('click',()=>{const c=th.dataset.sort;if(sortCol===c)sortDesc=!sortDesc;else{sortCol=c;sortDesc=true;}renderSales();}));
+      document.querySelectorAll('[data-bhgrp]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-bhgrp]').forEach(x=>x.classList.remove('active-amber'));b.classList.add('active-amber');activeBhGroup=b.dataset.bhgrp;activeBhProd=0;renderBh();}));
+      document.getElementById('bhPromoToggle')?.addEventListener('change',e=>{bhPromoOn=e.target.checked;renderBh();});
+      document.getElementById('bhPriceInput')?.addEventListener('input',renderBh);
+      document.querySelectorAll('#bhPriceChips .price-chip').forEach(c=>c.addEventListener('click',()=>{document.getElementById('bhPriceInput').value=c.dataset.price;renderBh();}));
+      document.getElementById('pviPriceInput')?.addEventListener('input',renderPvi);
+      document.querySelectorAll('#pviPriceChips .price-chip').forEach(c=>c.addEventListener('click',()=>{document.getElementById('pviPriceInput').value=c.dataset.pviprice;renderPvi();}));
+      document.getElementById('pmhSearchInput')?.addEventListener('input',renderPmh);
+      document.getElementById('crmSearchInput')?.addEventListener('input',renderCrmCustomers);
+      document.getElementById('btnRestoreLegacyInCrm')?.addEventListener('click',()=>seedLegacy(true));
+      document.getElementById('btnOpenAddTrack').addEventListener('click',()=>openTrackModal(null));
+      document.getElementById('btnCloseTrackModal').addEventListener('click',()=>document.getElementById('trackModal').classList.remove('open'));
+      document.getElementById('btnCancelTrack').addEventListener('click',()=>document.getElementById('trackModal').classList.remove('open'));
+      document.getElementById('btnSaveTrack').addEventListener('click',saveTrackOrder);
+      document.querySelectorAll('#trackFilterChips .ui-pill').forEach(p=>p.addEventListener('click',()=>setTrackFilter(p.dataset.trfilter)));
+
+      loadTrackedOrders(); renderAll(); renderBh(); renderPvi(); renderThayLoi(); renderPmh(); renderQr(); loadCrm();
+      if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
     }
-
-    function renderAll() {
-      const emp = getSelectedEmp(); if (!emp) return;
-      document.getElementById('ovEmpGreeting').textContent = `🏠 ${emp.name}`;
-      document.getElementById('ovTopProjPct').textContent = `${pct(emp.targetTotal.rate)}%`;
-      document.getElementById('ovSalesKpiRow').innerHTML = `
-        <div class="ov-mini-box"><div class="lbl">DT QĐ LK</div><div class="val" style="color:var(--dmx-blue)">${fmt(emp.targetTotal.actual)}</div></div>
-        <div class="ov-mini-box"><div class="lbl">Ngành ≥100%</div><div class="val" style="color:var(--green)">${emp.installment.over100Count}</div></div>
-        <div class="ov-mini-box"><div class="lbl">Trả chậm</div><div class="val" style="color:var(--amber)">${pct(emp.installment.rate)}%</div></div>`;
-      const es = document.getElementById('empSelect');
-      if (es) { es.innerHTML = ''; appData.employees.forEach(e => es.add(new Option(e.name, e.id))); es.value = selectedEmpId; }
-      updateTrackAlertBanner();
-    }
-
-    function initApp() {
-      try { const c = JSON.parse(localStorage.getItem(LS_DATA_KEY)||'null'); if (c && c.employees?.length) appData = c; } catch(e) {}
-      if (localStorage.getItem(LS_THEME_KEY) === '1') { document.body.classList.add('dark-mode'); document.getElementById('btnTheme').textContent = '☀️'; }
-
-      document.querySelectorAll('.mod-btn, .global-bottom-nav .bnav-btn').forEach(b => b.addEventListener('click', () => switchModule(b.dataset.mod)));
-      document.querySelectorAll('#lookupTabsBar .tab-btn').forEach(b => b.addEventListener('click', () => switchLookupTab(b.dataset.ltab)));
-      document.getElementById('btnTheme').addEventListener('click', () => { const d = document.body.classList.toggle('dark-mode'); localStorage.setItem(LS_THEME_KEY, d?'1':'0'); document.getElementById('btnTheme').textContent = d?'☀️':'🌙'; });
-      document.getElementById('btnSync').addEventListener('click', () => fetchFromGas(true));
-      document.getElementById('btnCrmQuickSync').addEventListener('click', () => fetchFromGas(true));
-      document.getElementById('btnSettings').addEventListener('click', () => { document.getElementById('gasUrlInput').value = getGasUrl(); document.getElementById('settingsModal').classList.add('open'); });
-      document.getElementById('btnCloseModal').addEventListener('click', () => document.getElementById('settingsModal').classList.remove('open'));
-      document.getElementById('btnSaveSettings').addEventListener('click', () => { localStorage.setItem(LS_URL_KEY, document.getElementById('gasUrlInput').value.trim()); document.getElementById('settingsModal').classList.remove('open'); fetchFromGas(true); });
-
-      // Tracking events
-      document.getElementById('btnOpenAddTrack').addEventListener('click', () => openTrackModal(null));
-      document.getElementById('btnCloseTrackModal').addEventListener('click', () => document.getElementById('trackModal').classList.remove('open'));
-      document.getElementById('btnCancelTrack').addEventListener('click', () => document.getElementById('trackModal').classList.remove('open'));
-      document.getElementById('btnSaveTrack').addEventListener('click', saveTrackOrder);
-      document.querySelectorAll('#trackFilterChips .ui-pill').forEach(p => p.addEventListener('click', () => setTrackFilter(p.dataset.trfilter)));
-
-      loadTrackedOrders();
-      renderAll();
-      renderTrackingModule();
-      if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-    }
-
     initApp();
   </script>
 </body>
