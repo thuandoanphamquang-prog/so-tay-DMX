@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dmx-sotay-pwa-v13';
+const CACHE_NAME = 'dmx-sotay-pwa-v15';
 const ASSETS = [
   './',
   './index.html',
@@ -37,8 +37,5 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-
-  event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
-  );
+  event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
 });
