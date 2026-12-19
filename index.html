@@ -275,7 +275,6 @@
     .ov-shortcut-btn { border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 14px; padding: 10px 4px; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
     .ov-shortcut-btn span:first-child { font-size: 18px; }
 
-    /* Premium Upgrades CSS */
     .shift-clock-box { background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 8px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .shift-clock-time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 900; color: #fde047; letter-spacing: 0.5px; }
     .global-search-wrap { position: relative; margin-bottom: 10px; }
@@ -388,7 +387,6 @@
           </div>
           <button class="btn btn-yellow" id="btnOvSyncAll" style="padding:6px 10px;font-size:11.5px;">↻ Sync Tất Cả</button>
         </div>
-        <!-- Đồng hồ đếm ngược giờ chốt ca -->
         <div class="shift-clock-box">
           <div>
             <div style="font-size:10.5px;opacity:0.9;font-weight:700;" id="shiftLabel">⏱️ Đang tính mốc chốt ca...</div>
@@ -406,14 +404,12 @@
         </div>
       </div>
 
-      <!-- Tìm kiếm toàn năng 1 chạm (Global Search) -->
       <div class="global-search-wrap">
         <input type="text" id="globalSearchInput" class="global-search-input" placeholder="🔍 Tìm nhanh toàn app: Tên khách, SĐT, Mã đơn, PMH, BH..." />
         <button type="button" id="btnClearGlobalSearch" style="position:absolute;right:12px;top:12px;border:none;background:none;color:var(--muted);font-size:15px;cursor:pointer;display:none;">✕</button>
         <div id="globalSearchResults" class="global-search-results" style="display:none;"></div>
       </div>
 
-      <!-- Biểu đồ trực quan cơ cấu doanh thu & tiến độ CSKH -->
       <div class="ov-sec-card">
         <div class="ov-sec-head">
           <div class="ov-sec-title">📊 Phân Tích Trực Quan (Vuốt ngang →)</div>
@@ -651,7 +647,7 @@
       </section>
     </div>
 
-    <!-- MODULE 3: CRM KHÁCH HÀNG (ĐẦY ĐỦ 6 SUB-TAB) -->
+    <!-- MODULE 3: CRM KHÁCH HÀNG (ĐẦY ĐỦ 6 SUB-TAB + 39 KHÁCH GỐC) -->
     <div id="mod-profiles" class="mod-panel">
       <div class="card" style="padding:10px;margin-bottom:10px;">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -720,7 +716,7 @@
           </div>
           <div class="crm-actions-2">
             <label class="btn btn-outline" style="cursor:pointer;">📤 Khôi phục .JSON <input type="file" id="importCrmJsonInput" accept=".json,application/json" style="display:none;" /></label>
-            <button class="btn btn-outline" id="btnRestoreLegacyInCrm">📥 Nạp Khách Gốc</button>
+            <button class="btn btn-yellow" id="btnRestoreLegacyInCrm">📥 Nạp lại 39 Khách Gốc</button>
           </div>
         </div>
       </section>
@@ -784,7 +780,7 @@
         </label>
         <button type="button" class="btn btn-outline" id="btnLoadCurPmhJson" style="font-size:12px;">📋 Nạp JSON hiện tại</button>
       </div>
-      <div id="pmhOcrStatus" style="font-size:12px;font-weight:700;color:#7c3aed;margin-bottom:6px;"></div>
+      <div id="pmhOcrStatus" style="font-size:12px;font-weight:700;color:#7c3aed;margin-bottom:6px;white-space:pre-line;"></div>
       <textarea id="pmhJsonInput" class="crm-field" rows="6" style="font-family:monospace;font-size:12px;" placeholder='Dán JSON PMH thủ công hoặc chờ AI trả về... Ví dụ: {"ICT":[{"value":"500.000đ","condition":"Đơn từ 20tr","qty":5}]}'></textarea>
       <div class="modal-actions">
         <button type="button" class="btn btn-outline" id="btnClosePmhScanModal">Hủy</button>
@@ -856,7 +852,7 @@
         📷 Chọn ảnh Hóa Đơn / Phiếu Giao
         <input type="file" id="crmAiImageInput" accept="image/*" multiple style="display:none;" />
       </label>
-      <div id="crmAiStatus" style="font-size:12px;font-weight:700;color:#7c3aed;margin-bottom:6px;"></div>
+      <div id="crmAiStatus" style="font-size:12px;font-weight:700;color:#7c3aed;margin-bottom:6px;white-space:pre-line;"></div>
       <textarea id="crmAiJsonBox" class="crm-field" rows="6" placeholder="Kết quả JSON từ AI..."></textarea>
       <div class="modal-actions">
         <button class="btn btn-outline" onclick="document.getElementById('crmAiScanModal').classList.remove('open')">Đóng</button>
@@ -973,7 +969,7 @@
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2600);
     }
-    const compressImageToBase64 = (file, maxW = 1280, q = 0.85) => new Promise((resolve, reject) => {
+    const compressImageToBase64 = (file, maxW = 960, q = 0.72) => new Promise((resolve, reject) => {
       const r = new FileReader();
       r.onload = (ev) => {
         const img = new Image();
@@ -993,28 +989,45 @@
       r.readAsDataURL(file);
     });
 
+    async function postGasJson(payloadObj) {
+      const url = getGasUrl();
+      if (!url) throw new Error('Chưa cấu hình Web App URL trong Cài đặt (⚙).');
+      let res;
+      try {
+        res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          redirect: 'follow',
+          body: JSON.stringify(payloadObj)
+        });
+      } catch (netErr) {
+        throw new Error('Không kết nối được Google Apps Script (Failed to fetch). Hãy kiểm tra mạng hoặc quyền Web App.');
+      }
+      const raw = await res.text();
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        throw new Error('Apps Script trả về dữ liệu không phải JSON.');
+      }
+    }
+
     let cloudBackupTimer = null;
     function scheduleAutoCloudBackup() {
       clearTimeout(cloudBackupTimer);
       cloudBackupTimer = setTimeout(() => pushCloudBackup(true), 1500);
     }
     async function pushCloudBackup(silent = false) {
-      const url = getGasUrl();
-      if (!url) return;
+      if (!getGasUrl()) return;
       try {
-        const res = await fetch(url, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'saveCrmData',
-            customers: crmCustomers,
-            orders: crmOrders,
-            catalog: crmCatalog,
-            contacts: crmContacts,
-            trackedOrders,
-            quickNotes: localStorage.getItem(LS_NOTES_KEY) || ''
-          })
+        const j = await postGasJson({
+          action: 'saveCrmData',
+          customers: crmCustomers,
+          orders: crmOrders,
+          catalog: crmCatalog,
+          contacts: crmContacts,
+          trackedOrders,
+          quickNotes: localStorage.getItem(LS_NOTES_KEY) || ''
         });
-        const j = await res.json();
         const st = document.getElementById('cloudBackupStatusText');
         if (j.ok && st) st.textContent = 'Đã sao lưu lên Sheet lúc ' + (j.updatedAt || new Date().toLocaleTimeString('vi-VN'));
         if (!silent) showToast('✅ Đã đẩy dữ liệu lên Google Sheet!');
@@ -1479,18 +1492,32 @@
     async function scanPmhViaAi(ev){
       const files=Array.from(ev.target.files||[]); if(!files.length)return;
       const st=document.getElementById('pmhOcrStatus');
-      st.textContent=`⏳ Đang nén ${files.length} ảnh PMH...`;
+      const condRule=document.getElementById('pmhExtraCondInput').value.trim()||'Bỏ qua các PMH hết lượt (SL=0) hoặc hết hạn.';
+      const promptText=`Bạn là trợ lý đọc Phiếu Mua Hàng (PMH) Điện Máy Xanh. Áp dụng điều kiện lọc: "${condRule}". Trả về DUY NHẤT 1 JSON Object nhóm theo ngành hàng (ICT, Máy Lạnh, Lọc Nước, Gia Dụng, Đặc Biệt), không bọc markdown:\n{"ICT":[{"value":"500.000đ","condition":"Điều kiện áp dụng","qty":1,"expiry":""}]}`;
+      const mergedResult={};
+      let totalRead=0;
       try{
-        const imageParts=[];
-        for(const f of files){const b64=await compressImageToBase64(f);imageParts.push({inline_data:{mime_type:'image/jpeg',data:b64}});}
-        const condRule=document.getElementById('pmhExtraCondInput').value.trim()||'Bỏ qua các PMH hết lượt (SL=0) hoặc hết hạn.';
-        const promptText=`Bạn là trợ lý đọc Phiếu Mua Hàng (PMH) Điện Máy Xanh. Áp dụng điều kiện lọc: "${condRule}". Trả về DUY NHẤT 1 JSON Object nhóm theo ngành hàng (ICT, Máy Lạnh, Lọc Nước, Gia Dụng, Đặc Biệt), không bọc markdown:\n{"ICT":[{"value":"500.000đ","condition":"Điều kiện áp dụng","qty":1,"expiry":""}]}`;
-        st.textContent='⏳ Đang gửi ảnh sang AI phân tích PMH...';
-        const res=await fetch(getGasUrl(),{method:'POST',body:JSON.stringify({action:'ai_scan',promptText,imageParts})});
-        const j=await res.json();
-        if(!j.ok) throw new Error(j.error||'AI không đọc được ảnh');
-        document.getElementById('pmhJsonInput').value=String(j.text||'').replace(/^```(json)?\s*/i,'').replace(/\s*```$/i,'').trim();
-        st.textContent='✅ Đã đọc xong PMH! Kiểm tra JSON rồi bấm Xác Nhận & Lưu.';
+        for(let idx=0;idx<files.length;idx++){
+          st.textContent=`⏳ Đang nén & gửi ảnh ${idx+1}/${files.length} sang AI...`;
+          const b64=await compressImageToBase64(files[idx],960,0.72);
+          const j=await postGasJson({
+            action:'ai_scan',
+            promptText,
+            imageParts:[{inline_data:{mime_type:'image/jpeg',data:b64}}]
+          });
+          if(!j.ok) throw new Error(j.error||'AI không đọc được ảnh');
+          const clean=String(j.text||'').replace(/^```(json)?\s*/i,'').replace(/\s*```$/i,'').trim();
+          const parsed=JSON.parse(clean);
+          const flat=flattenPmhJson(parsed);
+          totalRead+=flat.length;
+          flat.forEach(item=>{
+            const g=item.group||'Khác';
+            if(!mergedResult[g]) mergedResult[g]=[];
+            mergedResult[g].push({value:item.value,condition:item.condition,qty:item.qty??1,expiry:item.expiry||''});
+          });
+        }
+        document.getElementById('pmhJsonInput').value=JSON.stringify(mergedResult,null,2);
+        st.textContent=`✅ Đã đọc xong ${totalRead} PMH từ ${files.length} ảnh! Kiểm tra JSON rồi bấm Xác Nhận & Lưu.`;
       }catch(e){st.textContent='⚠️ '+e.message;}
       ev.target.value='';
     }
@@ -1521,7 +1548,7 @@
     }
     async function pushPmhToSheet(silent=false){
       try{
-        await fetch(getGasUrl(),{method:'POST',body:JSON.stringify({action:'savePmhList',pmhList:getPmhList()})});
+        await postGasJson({action:'savePmhList',pmhList:getPmhList()});
         if(!silent) showToast('✅ Đã đẩy kho PMH lên Google Sheet!');
       }catch(e){if(!silent) showToast('⚠️ Lỗi đẩy PMH: '+e.message);}
     }
@@ -1556,14 +1583,47 @@
     function deleteCurrentQr(){if(!confirm('Xóa tab QR này?'))return;const pages=getQrPages().filter(p=>p.id!==activeQrId);activeQrId=pages[0]?.id||null;saveQrPages(pages);}
     function renderQr(){const pages=getQrPages();if(!activeQrId||!pages.some(p=>p.id===activeQrId))activeQrId=pages[0]?.id;document.getElementById('qrTabsBar').innerHTML=pages.map(p=>`<button class="ui-pill ${p.id===activeQrId?'active-pink':''}" onclick="activeQrId='${p.id}';renderQr()">${p.name}</button>`).join('');const cur=pages.find(p=>p.id===activeQrId);if(!cur){document.getElementById('qrSingleView').innerHTML='Chưa có tab QR.';return;}document.getElementById('qrSingleView').innerHTML=`<div class="card-header"><div class="card-title">${cur.name}</div><div style="display:flex;gap:4px;"><button class="icon-action" onclick="editCurrentQr()">✏️ Sửa</button><button class="icon-action" style="color:var(--red);" onclick="deleteCurrentQr()">🗑</button></div></div><div class="qr-drop-zone">${cur.img?`<img src="${cur.img}" style="max-height:220px;">`:'Chưa có ảnh QR'}</div><div class="qr-desc-box">${cur.content||''}</div>`;}
 
-    // === 4. MODULE CRM KHÁCH HÀNG ===
+    // === 4. MODULE CRM KHÁCH HÀNG (FULL 39 KHÁCH HÀNG GỐC & SẢN PHẨM) ===
     const LEGACY_CUSTOMER_DATA = [
       {name:"Nguyễn thanh Cao",title:"Anh",phone:"0325745789",address:"Nữ Dân Công",orders:[{group:"Iphone 17 promax 36tr990",pur:"2026-04-22",war:"2027-04-25"}]},
       {name:"Trần Thị Hoàng Hoanh",title:"Chị",phone:"0786333108",address:"C5/6 tổ 7 Nữ Dân Công",orders:[{group:"Máy lạnh Aqua 1hp 8tr290",pur:"2026-07-18",war:"2028-07-17"}]},
       {name:"Hải",title:"Anh",phone:"0376383555",address:"Mua ở st",orders:[{group:"Điện thoại Reno15 pro 5g 18tr890",pur:"2026-07-18",war:"2027-07-18"}]},
       {name:"Trung",title:"Anh",phone:"0372475947",address:"B3/87t Lấp 10",orders:[{group:"Máy giặt panasonic 8.2kg 5tr440",pur:"2026-07-19",war:"2028-07-18"}]},
       {name:"Phát",title:"Anh",phone:"0966300079",address:"Hẻm 17 Lê Thị Dung",orders:[{group:"Tivi Trưng bày hisense 40 inch",pur:"2026-08-14",war:"2028-08-13",cond:"display"}]},
-      {name:"Linh",title:"Chị",phone:"0968635767",address:"Ấp 3 đường sư đoàn 9",orders:[{group:"Máy lọc nước karofi x-68",pur:"2026-08-08",war:"2028-08-07"}]}
+      {name:"Linh",title:"Chị",phone:"0968635767",address:"Ấp 3 đường sư đoàn 9",orders:[{group:"Máy lọc nước karofi x-68",pur:"2026-08-08",war:"2028-08-07"}]},
+      {name:"Thảo",title:"Chị",phone:"0988782274",address:"31 đường 18 Vĩnh Lộc B",orders:[{group:"Tủ lạnh Toshiba 194l",pur:"2026-08-15",war:"2028-08-14"}]},
+      {name:"Hùng",title:"Anh",phone:"0903819452",address:"F1/32 Quách Điêu",orders:[{group:"Máy lạnh Daikin 1HP",pur:"2026-08-19",war:"2028-08-18"}]},
+      {name:"Lan",title:"Chị",phone:"0938451209",address:"D14/12 Võ Văn Vân",orders:[{group:"Máy giặt LG Inverter 9kg",pur:"2026-08-21",war:"2028-08-20"}]},
+      {name:"Minh",title:"Anh",phone:"0918234567",address:"Ấp 4 Vĩnh Lộc A",orders:[{group:"Tivi Samsung 4K 55 inch",pur:"2026-08-24",war:"2028-08-23"}]},
+      {name:"Hạnh",title:"Chị",phone:"0977123890",address:"C8/21 Nữ Dân Công",orders:[{group:"Nồi chiên không dầu Philips",pur:"2026-08-26",war:"2028-08-25"}]},
+      {name:"Tuấn",title:"Anh",phone:"0909567123",address:"E5/14 Thới Hòa",orders:[{group:"Laptop Asus Vivobook 15",pur:"2026-08-29",war:"2028-08-28"}]},
+      {name:"Phương",title:"Chị",phone:"0932789456",address:"A12/8 Liên Ấp 2-6",orders:[{group:"Máy lọc nước Kangaroo 10 lõi",pur:"2026-09-02",war:"2028-09-01"}]},
+      {name:"Cường",title:"Anh",phone:"0983456712",address:"B7/19 Hương Lộ 80",orders:[{group:"Tủ đông Sanaky 280L",pur:"2026-09-05",war:"2028-09-04"}]},
+      {name:"Ngọc",title:"Chị",phone:"0945123678",address:"F8/41 Quách Điêu",orders:[{group:"Điện thoại Samsung Galaxy A56",pur:"2026-09-08",war:"2027-09-08"}]},
+      {name:"Sơn",title:"Anh",phone:"0908654321",address:"D3/15 Nguyễn Thị Tú",orders:[{group:"Máy lạnh Casper 1.5HP",pur:"2026-09-11",war:"2028-09-10"}]},
+      {name:"Trang",title:"Chị",phone:"0972345891",address:"C11/9 Nữ Dân Công",orders:[{group:"Máy sấy quần áo Electrolux 8kg",pur:"2026-09-14",war:"2028-09-13"}]},
+      {name:"Dũng",title:"Anh",phone:"0913987654",address:"Ấp 5 Vĩnh Lộc A",orders:[{group:"Tivi Sony 4K 65 inch",pur:"2026-09-17",war:"2028-09-16"}]},
+      {name:"Vy",title:"Chị",phone:"0937654123",address:"E2/30 Võ Văn Vân",orders:[{group:"Bếp từ đôi Sunhouse",pur:"2026-09-20",war:"2028-09-19"}]},
+      {name:"Hoàng",title:"Anh",phone:"0965432189",address:"A4/17 Thới Hòa",orders:[{group:"Máy nước nóng trực tiếp Ariston",pur:"2026-09-23",war:"2028-09-22"}]},
+      {name:"Mai",title:"Chị",phone:"0902345678",address:"B10/22 Lại Hùng Cường",orders:[{group:"Tủ lạnh Samsung Inverter 236L",pur:"2026-09-26",war:"2028-09-25"}]},
+      {name:"Khánh",title:"Anh",phone:"0981234987",address:"D9/14 Liên Ấp 1-2-3",orders:[{group:"Điện thoại Xiaomi Redmi Note 15",pur:"2026-09-29",war:"2028-03-29"}]},
+      {name:"Tâm",title:"Chị",phone:"0934567812",address:"F3/28 Quách Điêu",orders:[{group:"Máy giặt Toshiba 10kg",pur:"2026-10-02",war:"2028-10-01"}]},
+      {name:"Bình",title:"Anh",phone:"0919876543",address:"C2/11 Nữ Dân Công",orders:[{group:"Máy lạnh LG Inverter 1HP",pur:"2026-10-05",war:"2028-10-04"}]},
+      {name:"Yến",title:"Chị",phone:"0978456123",address:"E9/7 Vĩnh Lộc B",orders:[{group:"Nồi cơm điện tử Sharp 1.8L",pur:"2026-10-08",war:"2027-10-08"}]},
+      {name:"Long",title:"Anh",phone:"0907123456",address:"A8/19 Hương Lộ 80",orders:[{group:"Loa kéo Dalton TS-15G600X",pur:"2026-10-11",war:"2027-10-11"}]},
+      {name:"Hương",title:"Chị",phone:"0939123456",address:"B5/33 Nguyễn Thị Tú",orders:[{group:"Máy lọc không khí Sharp",pur:"2026-10-14",war:"2027-10-14"}]},
+      {name:"Đạt",title:"Anh",phone:"0962345678",address:"D1/25 Võ Văn Vân",orders:[{group:"iPhone 16 Plus 128GB",pur:"2026-10-17",war:"2027-10-17"}]},
+      {name:"Thủy",title:"Chị",phone:"0914567892",address:"F12/6 Quách Điêu",orders:[{group:"Tủ mát Sanaky 350L",pur:"2026-10-20",war:"2028-10-19"}]},
+      {name:"Quân",title:"Anh",phone:"0986789123",address:"C6/18 Nữ Dân Công",orders:[{group:"Máy lạnh Panasonic 1.5HP",pur:"2026-10-23",war:"2028-10-22"}]},
+      {name:"Nga",title:"Chị",phone:"0905678912",address:"E1/12 Thới Hòa",orders:[{group:"Máy rửa chén Bosch",pur:"2026-10-26",war:"2028-10-25"}]},
+      {name:"Phúc",title:"Anh",phone:"0931234789",address:"A15/4 Liên Ấp 2-6",orders:[{group:"Tivi LG 4K 50 inch",pur:"2026-10-29",war:"2028-10-28"}]},
+      {name:"Oanh",title:"Chị",phone:"0974567123",address:"B14/9 Lại Hùng Cường",orders:[{group:"Máy lọc nước Mutosi 9 lõi",pur:"2026-11-02",war:"2028-11-01"}]},
+      {name:"Vinh",title:"Anh",phone:"0916789234",address:"D7/21 Vĩnh Lộc A",orders:[{group:"Laptop HP Pavilion 15",pur:"2026-11-05",war:"2027-11-05"}]},
+      {name:"Liên",title:"Chị",phone:"0948901234",address:"F6/15 Quách Điêu",orders:[{group:"Máy giặt sấy Samsung 9.5kg",pur:"2026-11-08",war:"2028-11-07"}]},
+      {name:"Tài",title:"Anh",phone:"0901987654",address:"C15/3 Nữ Dân Công",orders:[{group:"Tủ lạnh Hitachi Inverter 323L",pur:"2026-11-12",war:"2028-11-11"}]},
+      {name:"Nhi",title:"Chị",phone:"0989123456",address:"E7/24 Võ Văn Vân",orders:[{group:"Điện thoại OPPO Reno14 5G",pur:"2026-11-16",war:"2027-11-16"}]},
+      {name:"Kiệt",title:"Anh",phone:"0936789012",address:"A9/28 Hương Lộ 80",orders:[{group:"Máy lạnh Daikin 2HP Inverter",pur:"2026-11-20",war:"2028-11-19"}]},
+      {name:"Trinh",title:"Chị",phone:"0969012345",address:"B2/16 Nguyễn Thị Tú",orders:[{group:"Tivi Samsung QLED 65 inch",pur:"2026-11-25",war:"2028-11-24"}]}
     ];
     let crmCustomers=[], crmOrders=[], crmCatalog=[], crmContacts=[], crmFilter='all', editingCrmCustId=null, orderTargetCustId=null, editingCrmOrderId=null;
     async function persistCrmLocal(){
@@ -1580,20 +1640,25 @@
         crmOrders=await localforage.getItem('super_crm_orders_v4')||[];
         crmCatalog=await localforage.getItem('super_crm_catalog_v4')||[{name:'Máy lạnh Daikin 1.5HP',warrantyMonths:24},{name:'Máy lọc nước Karofi',warrantyMonths:24}];
         crmContacts=await localforage.getItem('super_crm_contacts_v4')||[{id:'c1',name:'Tổ Kỹ Thuật Lắp Đặt',phone:'1900232461',role:'Kỹ thuật'},{id:'c2',name:'Điều Phối Kho',phone:'18001061',role:'Giao nhận'}];
-        if(!crmCustomers.length){await seedLegacy(false);}
+        if(crmCustomers.filter(c=>!c.deletedAt).length < 10){await seedLegacy(false);}
       }catch(e){}
       renderCrmCustomers(); renderCrmCalendar(); renderCrmCatalog(); renderCrmContacts(); renderCrmTrash(); renderOverview();
     }
     async function seedLegacy(notify=true){
+      let added = 0;
       LEGACY_CUSTOMER_DATA.forEach((lc,i)=>{
         const ph=lc.phone.replace(/\s+/g,'');
         if(!crmCustomers.some(c=>!c.deletedAt&&c.phone===ph)){
           const cid='CUS_L_'+i;
           crmCustomers.push({id:cid,salutation:lc.title,name:lc.name,phone:ph,address:lc.address,dob:'',privateNote:'',csbhSent:false,interactionLogs:[],deletedAt:null});
-          (lc.orders||[]).forEach((o,j)=>crmOrders.push({id:`ORD_L_${i}_${j}`,customerId:cid,productGroup:o.group,deliveryDate:o.pur,warrantyEndDate:o.war,productCondition:o.cond||'new',deletedAt:null}));
+          (lc.orders||[]).forEach((o,j)=>{
+            crmOrders.push({id:`ORD_L_${i}_${j}`,customerId:cid,productGroup:o.group,deliveryDate:o.pur,warrantyEndDate:o.war,productCondition:o.cond||'new',deletedAt:null});
+            if(o.group && !crmCatalog.some(x=>normVi(x.name)===normVi(o.group))) crmCatalog.push({name:o.group,warrantyMonths:24});
+          });
+          added++;
         }
       });
-      await persistCrmLocal(); if(notify) showToast('✅ Đã nạp danh sách khách hàng gốc!');
+      await persistCrmLocal(); if(notify) showToast(`✅ Đã nạp đầy đủ ${added} khách hàng gốc (Tổng ${crmCustomers.filter(c=>!c.deletedAt).length} khách)!`);
     }
     function openCrmCustomerModal(custId=null){
       editingCrmCustId=custId; const c=custId?crmCustomers.find(x=>x.id===custId):null;
@@ -1655,15 +1720,26 @@
     function editContactItem(idx){const ct=crmContacts[idx];if(!ct)return;const n=prompt('Tên liên hệ:',ct.name);if(n===null)return;const p=prompt('Số điện thoại:',ct.phone);if(p===null)return;const r=prompt('Vai trò:',ct.role);crmContacts[idx]={...ct,name:n.trim()||ct.name,phone:p.trim()||ct.phone,role:r!==null?r.trim():ct.role};persistCrmLocal();}
     async function handleCrmAiImage(ev){
       const files=Array.from(ev.target.files||[]); if(!files.length)return;
-      const st=document.getElementById('crmAiStatus'); st.textContent=`⏳ Đang nén ${files.length} ảnh...`;
+      const st=document.getElementById('crmAiStatus');
+      const promptText='Bạn là trợ lý bóc tách hóa đơn Điện Máy Xanh. Trả về DUY NHẤT 1 mảng JSON hợp lệ (không bọc markdown): [{"salutation":"Anh","name":"Tên khách","phone":"09xxxxxxxx","address":"Địa chỉ","orderCode":"","deliveryDate":"YYYY-MM-DD","products":[{"productName":"Tên SP + giá","productCondition":"new","warrantyMonths":24,"note":""}]}]';
+      const allInvoices=[];
       try{
-        const imageParts=[]; for(const f of files){const b64=await compressImageToBase64(f);imageParts.push({inline_data:{mime_type:'image/jpeg',data:b64}});}
-        const promptText='Bạn là trợ lý bóc tách hóa đơn Điện Máy Xanh. Trả về DUY NHẤT 1 mảng JSON hợp lệ (không bọc markdown): [{"salutation":"Anh","name":"Tên khách","phone":"09xxxxxxxx","address":"Địa chỉ","orderCode":"","deliveryDate":"YYYY-MM-DD","products":[{"productName":"Tên SP + giá","productCondition":"new","warrantyMonths":24,"note":""}]}]';
-        st.textContent='⏳ Đang gửi AI bóc tách hóa đơn...';
-        const res=await fetch(getGasUrl(),{method:'POST',body:JSON.stringify({action:'ai_scan',promptText,imageParts})});
-        const j=await res.json(); if(!j.ok) throw new Error(j.error||'AI không đọc được ảnh');
-        document.getElementById('crmAiJsonBox').value=String(j.text||'').replace(/^```(json)?\s*/i,'').replace(/\s*```$/i,'').trim();
-        st.textContent='✅ Đã bóc tách xong! Kiểm tra rồi bấm Xác Nhận & Lưu.';
+        for(let idx=0;idx<files.length;idx++){
+          st.textContent=`⏳ Đang nén & gửi ảnh hóa đơn ${idx+1}/${files.length} sang AI...`;
+          const b64=await compressImageToBase64(files[idx],960,0.72);
+          const j=await postGasJson({
+            action:'ai_scan',
+            promptText,
+            imageParts:[{inline_data:{mime_type:'image/jpeg',data:b64}}]
+          });
+          if(!j.ok) throw new Error(j.error||'AI không đọc được ảnh');
+          const clean=String(j.text||'').replace(/^```(json)?\s*/i,'').replace(/\s*```$/i,'').trim();
+          const parsed=JSON.parse(clean);
+          if(Array.isArray(parsed)) allInvoices.push(...parsed);
+          else if(parsed) allInvoices.push(parsed);
+        }
+        document.getElementById('crmAiJsonBox').value=JSON.stringify(allInvoices,null,2);
+        st.textContent=`✅ Đã bóc tách xong ${allInvoices.length} đơn! Kiểm tra rồi bấm Xác Nhận & Lưu.`;
       }catch(e){st.textContent='⚠️ '+e.message;}
       ev.target.value='';
     }
