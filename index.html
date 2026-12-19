@@ -117,6 +117,37 @@
     .sync-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--green); }
     .sync-dot.demo { background: var(--amber); }
 
+    .month-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .month-bar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .month-select { font-weight: 800; color: var(--dmx-blue); border: 1.5px solid rgba(0,102,204,0.35); border-radius: 11px; padding: 7px 11px; }
+    .archive-notice {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #78350f;
+      border: 1px solid #f59e0b;
+      border-radius: 14px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    body.dark-mode .archive-notice { background: rgba(217,119,6,0.2); color: #fcd34d; }
+
     .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab-btn { white-space: nowrap; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-weight: 700; font-size: 12.5px; cursor: pointer; }
@@ -482,15 +513,28 @@
       <div id="trackListWrap"></div>
     </div>
 
-    <!-- MODULE 1: ĐỔ SỐ & THI ĐUA -->
+    <!-- MODULE 1: ĐỔ SỐ & THI ĐUA (XEM THEO THÁNG & SO SÁNH THÁNG) -->
     <div id="mod-sales" class="mod-panel">
+      <div class="month-bar">
+        <div class="month-bar-left">
+          <span style="font-size:12.5px;font-weight:800;">📅 Kỳ thi đua:</span>
+          <select id="salesMonthSelect" class="month-select" aria-label="Chọn tháng đổ số"></select>
+          <span class="badge b-green" id="salesMonthBadge">Đang chạy</span>
+        </div>
+        <button class="btn btn-outline" style="padding:5px 10px;font-size:11.5px;" id="btnJumpMonthCompare">📊 So sánh các tháng</button>
+      </div>
+      <div id="archivedMonthNotice" class="archive-notice" style="display:none;">
+        <span id="archivedMonthNoticeText">📦 Bạn đang xem ảnh tổng kết tháng cũ đã chốt số.</span>
+        <button class="btn btn-primary" style="padding:4px 10px;font-size:11px;white-space:nowrap;" onclick="selectSalesMonth('CURRENT')">Về tháng hiện tại</button>
+      </div>
+
       <div class="tabs">
         <button class="tab-btn active" data-tab="personal">👤 Cá nhân</button>
         <button class="tab-btn" data-tab="store">🏪 Siêu thị</button>
         <button class="tab-btn" data-tab="team">🏆 Đồng đội</button>
         <button class="tab-btn" data-tab="pushsale">📣 Push Sale</button>
         <button class="tab-btn" data-tab="notebook">📝 Sổ tay</button>
-        <button class="tab-btn" data-tab="history">📈 Lịch sử</button>
+        <button class="tab-btn" data-tab="history">📈 Lịch sử &amp; Tháng</button>
       </div>
       <section id="tab-personal" class="tab-panel active">
         <div class="kpi-grid" id="personalKpis"></div>
@@ -554,11 +598,35 @@
       <section id="tab-notebook" class="tab-panel"><div class="card"><div class="card-title">📝 Ghi chú ca làm (tự động sao lưu Sheet)</div><textarea id="quickNotes" style="width:100%;min-height:150px;margin-top:8px;" placeholder="Ghi chú CTKM, dặn dò của quản lý..."></textarea></div></section>
       <section id="tab-history" class="tab-panel">
         <div class="card">
-          <div class="card-header"><div class="card-title">📈 Biểu đồ xu hướng 45 ngày</div></div>
+          <div class="card-header">
+            <div class="card-title">🗂️ Tổng Kết &amp; So Sánh Các Tháng (Ảnh Chốt Cuối Tháng)</div>
+            <span class="badge b-blue">Tự động chốt khi qua tháng mới</span>
+          </div>
+          <div class="table-wrap">
+            <table id="monthlyCompareTable">
+              <thead>
+                <tr>
+                  <th>Tháng</th>
+                  <th>DT QĐ Chạy</th>
+                  <th>Target Tháng</th>
+                  <th>Đạt %</th>
+                  <th>Ngành ≥100%</th>
+                  <th>Hạng NH</th>
+                  <th>% Trả chậm</th>
+                  <th>Hạng TC</th>
+                  <th>Xem</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">📈 Biểu đồ chi tiết trong tháng hiện tại</div></div>
           <div class="chart-box"><canvas id="historyChart"></canvas></div>
         </div>
         <div class="card">
-          <div class="card-header"><div class="card-title">🗓️ Nhật ký đồng bộ theo ngày</div></div>
+          <div class="card-header"><div class="card-title">🗓️ Nhật ký đồng bộ từng ngày (Chỉ lưu trong tháng)</div></div>
           <div class="table-wrap">
             <table id="historyTable">
               <thead>
@@ -915,6 +983,7 @@
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwck0CTfY8_oZGhY02Q42f9KmmnK0bKBTGN05J99Rrr-kbDEBuMInGWHBMIbp4lN390/exec';
     const LS_URL_KEY = 'dmx_gas_webapp_url_v1';
     const LS_DATA_KEY = 'dmx_cached_payload_v1';
+    const LS_MONTH_ARCHIVES_KEY = 'dmx_monthly_archives_v1';
     const LS_EMP_KEY = 'dmx_selected_emp_id_v1';
     const LS_THEME_KEY = 'dmx_theme_dark_v1';
     const LS_NOTES_KEY = 'dmx_notebook_notes_v1';
@@ -954,6 +1023,11 @@
       return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
     };
     const fmtDateVi = (iso) => (iso && iso.includes('-')) ? iso.split('-').reverse().join('/') : (iso || '');
+    const fmtMonthVi = (mk) => {
+      if (!mk || !mk.includes('-')) return mk || '';
+      const [y, m] = mk.split('-');
+      return `Tháng ${Number(m)}/${y}`;
+    };
     const diffDaysFromToday = (iso) => {
       if (!iso) return 999;
       const [y, m, d] = iso.split('-').map(Number);
@@ -1288,19 +1362,116 @@
     }
     function deleteTrackOrder(id){if(!confirm('Xóa đơn này?'))return;trackedOrders=trackedOrders.filter(x=>x.id!==id);saveTrackedOrders(true);}
 
-    // === 2. MODULE ĐỔ SỐ & THI ĐUA ===
-    const SEED_DATA={"ok":true,"syncedAt":"Mẫu","todayStr":"2026-12-17","meta":{"title":"THI ĐUA THÁNG 12 - 2026","totalDays":31,"elapsedDays":16,"remainingDays":15},"store":{"summary":{"target":16632,"actual":5902.88,"projected":13070.67,"rate":0.7859,"installmentRevenue":3077.92,"installmentRate":0.5205},"categories":[{"name":"T12 - Điện thoại Android","store":{"actual":608.69,"target":1989,"today":81.19,"projected":1347.81,"rate":0.6776}}]},"employees":[{"id":"168806","name":"Đoàn Phạm Quang Thuận","categories":{"T12 - Điện thoại Android":{"actual":44.22,"target":221,"today":10.4,"projected":97.92,"rate":0.4431}},"targetTotal":{"target":1848,"actual":515.71,"projected":1141.94,"rate":0.6179},"installment":{"revenue":254.34,"rate":0.4932,"rank":6,"over100Count":4,"over100Rate":0.2,"catRank":9},"lkNv":{"qty":158,"dtQd":515.71,"dtCash":262.75,"dtInstallment":254.34,"dtReturn":1.38}}],"history":{}};
-    let appData=SEED_DATA, selectedEmpId=localStorage.getItem(LS_EMP_KEY)||'168806', activeFilter='all', sortCol='rate', sortDesc=true, psSelectedCats=[], psSelectedEmps=[], currentModule='care', historyChartInstance=null;
-    const getSelectedEmp=()=>appData.employees.find(e=>e.id===selectedEmpId)||appData.employees[0];
+    // === 2. MODULE ĐỔ SỐ & THI ĐUA (XEM THEO THÁNG & CHỐT THÁNG TỰ ĐỘNG) ===
+    const SEED_DATA={"ok":true,"syncedAt":"Mẫu","todayStr":"2026-12-19","monthKey":"2026-12","meta":{"title":"THI ĐUA THÁNG 12 - 2026","totalDays":31,"elapsedDays":18,"remainingDays":13,"monthKey":"2026-12"},"store":{"summary":{"target":16632,"actual":5902.88,"projected":13070.67,"rate":0.7859,"installmentRevenue":3077.92,"installmentRate":0.5205},"categories":[{"name":"T12 - Điện thoại Android","store":{"actual":608.69,"target":1989,"today":81.19,"projected":1347.81,"rate":0.6776}}]},"employees":[{"id":"168806","name":"Đoàn Phạm Quang Thuận","categories":{"T12 - Điện thoại Android":{"actual":44.22,"target":221,"today":10.4,"projected":97.92,"rate":0.4431}},"targetTotal":{"target":1848,"actual":515.71,"projected":1141.94,"rate":0.6179},"installment":{"revenue":254.34,"rate":0.4932,"rank":6,"over100Count":4,"over100Rate":0.2,"catRank":9},"lkNv":{"qty":158,"dtQd":515.71,"dtCash":262.75,"dtInstallment":254.34,"dtReturn":1.38}}],"history":{},"monthlyArchives":{}};
+    let liveAppData=SEED_DATA, monthlyArchives={}, selectedMonthKey='CURRENT', selectedEmpId=localStorage.getItem(LS_EMP_KEY)||'168806', activeFilter='all', sortCol='rate', sortDesc=true, psSelectedCats=[], psSelectedEmps=[], currentModule='care', historyChartInstance=null;
+
+    function detectMonthKeyFromPayload(p) {
+      if (p && p.monthKey) return p.monthKey;
+      const t = String(p?.meta?.title || '').toUpperCase();
+      const m = t.match(/TH[ÁA]NG\s*(\d{1,2})\s*[-/]\s*(20\d{2})/) || t.match(/T(\d{1,2})\s*[-/]\s*(20\d{2})/);
+      if (m) return `${m[2]}-${String(Number(m[1])).padStart(2, '0')}`;
+      return String(p?.todayStr || todayIso()).slice(0, 7);
+    }
+
+    function saveLocalMonthSnapshot(payload) {
+      if (!payload || !payload.employees || !payload.employees.length) return;
+      const mk = detectMonthKeyFromPayload(payload);
+      if (!mk) return;
+      monthlyArchives[mk] = {
+        ...payload,
+        monthKey: mk,
+        isArchived: mk !== detectMonthKeyFromPayload(liveAppData)
+      };
+      try { localStorage.setItem(LS_MONTH_ARCHIVES_KEY, JSON.stringify(monthlyArchives)); } catch (e) {}
+    }
+
+    function getActiveSalesData() {
+      const liveMk = detectMonthKeyFromPayload(liveAppData);
+      if (!selectedMonthKey || selectedMonthKey === 'CURRENT' || selectedMonthKey === liveMk) {
+        return { ...liveAppData, monthKey: liveMk, isArchived: false };
+      }
+      const arc = monthlyArchives[selectedMonthKey];
+      if (arc && arc.employees && arc.employees.length) {
+        return { ...arc, monthKey: selectedMonthKey, isArchived: true };
+      }
+      return { ...liveAppData, monthKey: liveMk, isArchived: false };
+    }
+
+    function selectSalesMonth(mk) {
+      selectedMonthKey = mk;
+      renderSalesMonthSelector();
+      renderSales();
+      renderHistory();
+    }
+
+    function renderSalesMonthSelector() {
+      const sel = document.getElementById('salesMonthSelect');
+      const badge = document.getElementById('salesMonthBadge');
+      const notice = document.getElementById('archivedMonthNotice');
+      const noticeTxt = document.getElementById('archivedMonthNoticeText');
+      if (!sel) return;
+
+      const liveMk = detectMonthKeyFromPayload(liveAppData);
+      const allKeys = Array.from(new Set([liveMk, ...Object.keys(monthlyArchives || {})])).filter(Boolean).sort((a, b) => b.localeCompare(a));
+
+      sel.innerHTML = allKeys.map(mk => {
+        const isLive = mk === liveMk;
+        return `<option value="${isLive ? 'CURRENT' : mk}">${fmtMonthVi(mk)}${isLive ? ' (Tháng hiện tại)' : ' (Đã chốt tháng)'}</option>`;
+      }).join('');
+
+      const activeMk = (selectedMonthKey === 'CURRENT' || selectedMonthKey === liveMk) ? 'CURRENT' : selectedMonthKey;
+      sel.value = activeMk;
+
+      const curData = getActiveSalesData();
+      if (curData.isArchived) {
+        if (badge) { badge.className = 'badge b-amber'; badge.textContent = 'Ảnh chốt tháng'; }
+        if (notice) notice.style.display = 'flex';
+        if (noticeTxt) noticeTxt.textContent = `📦 Đang xem ảnh tổng kết ${fmtMonthVi(curData.monthKey)} (${curData.syncedAt || 'Đã chốt số'}).`;
+      } else {
+        if (badge) { badge.className = 'badge b-green'; badge.textContent = 'Đang chạy'; }
+        if (notice) notice.style.display = 'none';
+      }
+    }
+
+    const getSelectedEmp = () => {
+      const d = getActiveSalesData();
+      return d.employees.find(e => e.id === selectedEmpId) || d.employees[0];
+    };
     function switchModule(mod){currentModule=mod;document.body.classList.toggle('mode-lookup',mod==='lookup');document.body.classList.toggle('mode-crm',mod==='care'||mod==='profiles');document.body.classList.toggle('mode-tracking',mod==='tracking');document.querySelectorAll('.mod-btn,.global-bottom-nav .bnav-btn').forEach(b=>b.classList.toggle('active',b.dataset.mod===mod));['care','tracking','sales','lookup','profiles'].forEach(m=>document.getElementById('mod-'+m)?.classList.toggle('active',m===mod));window.scrollTo({top:0,behavior:'smooth'});if(mod==='tracking')renderTrackingModule();if(mod==='profiles'){renderCrmCustomers();renderCrmCalendar();renderCrmCatalog();renderCrmContacts();renderCrmTrash();}}
     function switchLookupTab(ltab){document.querySelectorAll('#lookupTabsBar .tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.ltab===ltab));document.querySelectorAll('#mod-lookup .tab-panel').forEach(p=>p.classList.remove('active'));document.getElementById('ltab-'+ltab)?.classList.add('active');}
-    async function fetchFromGas(force){const url=getGasUrl();if(!url)return;try{showToast('Đang đồng bộ...');const res=await fetch(`${url}${url.includes('?')?'&':'?'}action=${force?'syncNow':'getData'}&empId=${encodeURIComponent(selectedEmpId)}`);const j=await res.json();if(j.ok){appData=j;localStorage.setItem(LS_DATA_KEY,JSON.stringify(j));renderAll();}await pullCloudBackup(true);showToast('✅ Đã đồng bộ tất cả!');}catch(e){showToast('⚠️ Lỗi: '+e.message);}}
+    async function fetchFromGas(force){
+      const url=getGasUrl();if(!url)return;
+      try{
+        showToast('Đang đồng bộ...');
+        const prevLiveMk = detectMonthKeyFromPayload(liveAppData);
+        const res=await fetch(`${url}${url.includes('?')?'&':'?'}action=${force?'syncNow':'getData'}&empId=${encodeURIComponent(selectedEmpId)}`);
+        const j=await res.json();
+        if(j.ok){
+          const newMk = detectMonthKeyFromPayload(j);
+          // Nếu bước sang tháng mới (ví dụ từ 11 sang 12), lưu lại 1 ảnh tổng kết tháng cũ trước khi ghi đè
+          if(prevLiveMk && newMk && prevLiveMk !== newMk && liveAppData.employees?.length){
+            saveLocalMonthSnapshot({ ...liveAppData, monthKey: prevLiveMk, isArchived: true, syncedAt: `Chốt tổng kết ${fmtMonthVi(prevLiveMk)}` });
+          }
+          if(j.monthlyArchives && typeof j.monthlyArchives === 'object'){
+            monthlyArchives = { ...monthlyArchives, ...j.monthlyArchives };
+          }
+          liveAppData = j;
+          saveLocalMonthSnapshot(liveAppData);
+          localStorage.setItem(LS_DATA_KEY, JSON.stringify(j));
+          renderAll();
+        }
+        await pullCloudBackup(true);
+        showToast('✅ Đã đồng bộ tất cả!');
+      }catch(e){showToast('⚠️ Lỗi: '+e.message);}
+    }
     function renderRankGaps(){
-      const emp=getSelectedEmp(), wrap=document.getElementById('rankGapGrid'); if(!emp||!wrap)return;
+      const appData=getActiveSalesData(), emp=getSelectedEmp(), wrap=document.getElementById('rankGapGrid'); if(!emp||!wrap)return;
       const byRev=[...appData.employees].sort((a,b)=>b.targetTotal.actual-a.targetTotal.actual);
       const revIdx=byRev.findIndex(e=>e.id===emp.id), aboveRev=revIdx>0?byRev[revIdx-1]:null;
       const byCat=[...appData.employees].sort((a,b)=>b.installment.over100Count-a.installment.over100Count);
       const catIdx=byCat.findIndex(e=>e.id===emp.id), aboveCat=catIdx>0?byCat[catIdx-1]:null;
+      const totalCatLen=appData.store.categories.length||21;
       wrap.innerHTML=`
         <div class="rank-gap-card">
           <div><b>🏆 Hạng Doanh thu QĐ: #${revIdx+1}/${byRev.length}</b></div>
@@ -1309,14 +1480,18 @@
           </div>
         </div>
         <div class="rank-gap-card warn">
-          <div><b>🎯 Ngành hàng đạt ≥100%: ${emp.installment.over100Count}/${appData.store.categories.length} ngành (Hạng #${emp.installment.catRank})</b></div>
+          <div><b>🎯 Ngành hàng đạt ≥100%: ${emp.installment.over100Count}/${totalCatLen} ngành (Hạng #${emp.installment.catRank})</b></div>
           <div style="color:var(--muted);margin-top:3px;">
             ${aboveCat&&aboveCat.installment.over100Count>emp.installment.over100Count?`Cần thêm <b>+${aboveCat.installment.over100Count-emp.installment.over100Count} ngành</b> để bắt kịp <b>${aboveCat.name}</b> (${aboveCat.installment.over100Count} ngành)`:'🔥 Bạn đang dẫn đầu số ngành hàng đạt 100%!'}
           </div>
         </div>`;
     }
     function renderCoach(){
-      const emp=getSelectedEmp(), wrap=document.getElementById('coachGrid'); if(!emp||!wrap)return;
+      const appData=getActiveSalesData(), emp=getSelectedEmp(), wrap=document.getElementById('coachGrid'); if(!emp||!wrap)return;
+      if(appData.isArchived && (!appData.store.categories || !appData.store.categories.length)){
+        wrap.innerHTML=`<div class="coach-item" style="grid-column:1/-1;">📦 Đây là <b>ảnh tổng kết cuối tháng ${fmtMonthVi(appData.monthKey)}</b>: Thực đạt <b>${fmt(emp.targetTotal.actual)} / ${fmt(emp.targetTotal.target,0)} Tr</b> (<b>${pct(emp.targetTotal.rate)}%</b>), Ngành ≥100%: <b>${emp.installment.over100Count}</b> (Hạng #${emp.installment.catRank}), Trả chậm: <b>${pct(emp.installment.rate)}%</b> (Hạng #${emp.installment.rank}).</div>`;
+        return;
+      }
       const remDays=Math.max(1,appData.meta.remainingDays);
       const list=appData.store.categories.map(sc=>{
         const c=emp.categories[sc.name]||{actual:0,target:0,today:0,projected:0,rate:0};
@@ -1378,26 +1553,26 @@
       `).join('');
     }
     function renderSales(){
-      const emp=getSelectedEmp();if(!emp)return;const t=emp.targetTotal,inst=emp.installment,lk=emp.lkNv,rem=Math.max(1,appData.meta.remainingDays);
+      const appData=getActiveSalesData(), emp=getSelectedEmp();if(!emp)return;const t=emp.targetTotal,inst=emp.installment,lk=emp.lkNv,rem=Math.max(1,appData.meta.remainingDays),totalCatLen=appData.store.categories.length||21;
       document.getElementById('appTitle').textContent=appData.meta.title;
       document.getElementById('syncStatusText').textContent='Cập nhật: '+appData.syncedAt;
-      document.getElementById('timeProgressText').textContent=`Tiến độ: ${appData.meta.elapsedDays}/${appData.meta.totalDays} ngày`;
-      document.getElementById('remainingDaysBadge').textContent=`Còn ${rem} ngày`;
-      document.getElementById('personalKpis').innerHTML=`<div class="kpi-card"><div class="kpi-label">DT QĐ LK / Mục tiêu</div><div class="kpi-value">${fmt(t.actual)} <small>/${fmt(t.target,0)}</small></div><div class="kpi-sub"><span>DK: ${fmt(t.projected)}</span><span class="badge ${rateBadgeClass(t.rate)}">${pct(t.rate)}%</span></div></div><div class="kpi-card"><div class="kpi-label">Ngành ≥100%</div><div class="kpi-value">${inst.over100Count}/${appData.store.categories.length}</div><div class="kpi-sub"><span>Hạng NH</span><span class="badge b-blue">#${inst.catRank}</span></div></div><div class="kpi-card"><div class="kpi-label">Trả chậm</div><div class="kpi-value">${pct(inst.rate)}%</div><div class="kpi-sub"><span>DT: ${fmt(inst.revenue)}</span><span class="badge b-blue">#${inst.rank}</span></div></div><div class="kpi-card"><div class="kpi-label">Cơ cấu LK</div><div class="kpi-value">${fmt(lk.qty,0)} SP</div><div class="kpi-sub"><span>Góp: ${fmt(lk.dtInstallment,1)}</span><span>Trả: ${fmt(lk.dtReturn,1)}</span></div></div>`;
+      document.getElementById('timeProgressText').textContent=appData.isArchived?`Đã chốt ${fmtMonthVi(appData.monthKey)}`:`Tiến độ: ${appData.meta.elapsedDays}/${appData.meta.totalDays} ngày`;
+      document.getElementById('remainingDaysBadge').textContent=appData.isArchived?'Đã chốt tháng':`Còn ${rem} ngày`;
+      document.getElementById('personalKpis').innerHTML=`<div class="kpi-card"><div class="kpi-label">${appData.isArchived?'DT QĐ Đạt / Target':'DT QĐ LK / Mục tiêu'}</div><div class="kpi-value">${fmt(t.actual)} <small>/${fmt(t.target,0)}</small></div><div class="kpi-sub"><span>${appData.isArchived?'Chốt tháng:':'DK:'} ${fmt(t.projected)}</span><span class="badge ${rateBadgeClass(t.rate)}">${pct(t.rate)}%</span></div></div><div class="kpi-card"><div class="kpi-label">Ngành ≥100%</div><div class="kpi-value">${inst.over100Count}/${totalCatLen}</div><div class="kpi-sub"><span>Hạng NH</span><span class="badge b-blue">#${inst.catRank}</span></div></div><div class="kpi-card"><div class="kpi-label">Trả chậm</div><div class="kpi-value">${pct(inst.rate)}%</div><div class="kpi-sub"><span>DT: ${fmt(inst.revenue)}</span><span class="badge b-blue">#${inst.rank}</span></div></div><div class="kpi-card"><div class="kpi-label">Cơ cấu LK</div><div class="kpi-value">${fmt(lk.qty,0)} SP</div><div class="kpi-sub"><span>Góp: ${fmt(lk.dtInstallment,1)}</span><span>Trả: ${fmt(lk.dtReturn,1)}</span></div></div>`;
       renderRankGaps();
       renderCoach();
       renderTcPartners();
       const q=(document.getElementById('catSearch')?.value||'').toLowerCase();
-      document.getElementById('personalCatGrid').innerHTML=appData.store.categories.map(sc=>({name:sc.name,...(emp.categories[sc.name]||{actual:0,target:0,today:0,projected:0,rate:0}),storeRate:sc.store.rate})).filter(x=>(!q||x.name.toLowerCase().includes(q))&&(activeFilter==='all'||(activeFilter==='pinned'&&pinnedCats.includes(x.name))||(activeFilter==='urgent'&&x.rate>=0.4&&x.rate<1)||(activeFilter==='danger'&&x.rate<0.4)||(activeFilter==='done'&&x.rate>=1))).sort((a,b)=>(pinnedCats.includes(b.name)?1:0)-(pinnedCats.includes(a.name)?1:0)).map(x=>{const isPin=pinnedCats.includes(x.name);return`<div class="cat-card ${isPin?'pinned':''}"><div class="cat-name"><span>${x.name}</span><div style="display:flex;align-items:center;gap:4px;"><button class="pin-cat-btn" onclick="togglePinCategory('${x.name.replace(/'/g,"\\'")}')">${isPin?'⭐':'☆'}</button><span class="badge ${rateBadgeClass(x.rate)}">${pct(x.rate)}%</span></div></div><div class="progress-wrap"><div class="progress-fill" style="width:${Math.min(100,x.rate*100)}%;background:${rateBarColor(x.rate)}"></div></div><div class="cat-metrics"><div>LK: <b>${fmt(x.actual)}</b></div><div>MT: <b>${fmt(x.target,0)}</b></div><div>DK: <b>${fmt(x.projected)}</b></div><div>ST: <b>${pct(x.storeRate)}%</b></div></div></div>`;}).join('');
+      document.getElementById('personalCatGrid').innerHTML=appData.store.categories.length?appData.store.categories.map(sc=>({name:sc.name,...(emp.categories[sc.name]||{actual:0,target:0,today:0,projected:0,rate:0}),storeRate:sc.store.rate})).filter(x=>(!q||x.name.toLowerCase().includes(q))&&(activeFilter==='all'||(activeFilter==='pinned'&&pinnedCats.includes(x.name))||(activeFilter==='urgent'&&x.rate>=0.4&&x.rate<1)||(activeFilter==='danger'&&x.rate<0.4)||(activeFilter==='done'&&x.rate>=1))).sort((a,b)=>(pinnedCats.includes(b.name)?1:0)-(pinnedCats.includes(a.name)?1:0)).map(x=>{const isPin=pinnedCats.includes(x.name);return`<div class="cat-card ${isPin?'pinned':''}"><div class="cat-name"><span>${x.name}</span><div style="display:flex;align-items:center;gap:4px;"><button class="pin-cat-btn" onclick="togglePinCategory('${x.name.replace(/'/g,"\\'")}')">${isPin?'⭐':'☆'}</button><span class="badge ${rateBadgeClass(x.rate)}">${pct(x.rate)}%</span></div></div><div class="progress-wrap"><div class="progress-fill" style="width:${Math.min(100,x.rate*100)}%;background:${rateBarColor(x.rate)}"></div></div><div class="cat-metrics"><div>LK: <b>${fmt(x.actual)}</b></div><div>MT: <b>${fmt(x.target,0)}</b></div><div>DK: <b>${fmt(x.projected)}</b></div><div>ST: <b>${pct(x.storeRate)}%</b></div></div></div>`;}).join(''):'<div style="grid-column:1/-1;font-size:12px;color:var(--muted);">Ảnh chốt tổng kết tháng cũ lưu chỉ số tổng hợp của toàn siêu thị &amp; từng nhân viên.</div>';
 
       const s=appData.store.summary;
-      document.getElementById('storeKpis').innerHTML=`<div class="kpi-card"><div class="kpi-label">DT QĐ Toàn ST</div><div class="kpi-value">${fmt(s.actual)}</div><div class="kpi-sub"><span>DK: ${fmt(s.projected)}</span><span class="badge ${rateBadgeClass(s.rate)}">${pct(s.rate)}%</span></div></div><div class="kpi-card"><div class="kpi-label">Trả chậm ST</div><div class="kpi-value">${pct(s.installmentRate)}%</div></div>`;
+      document.getElementById('storeKpis').innerHTML=`<div class="kpi-card"><div class="kpi-label">DT QĐ Toàn ST (${fmtMonthVi(appData.monthKey)})</div><div class="kpi-value">${fmt(s.actual)} <small>/${fmt(s.target,0)}</small></div><div class="kpi-sub"><span>${appData.isArchived?'Chốt:':'DK:'} ${fmt(s.projected)}</span><span class="badge ${rateBadgeClass(s.rate)}">${pct(s.rate)}%</span></div></div><div class="kpi-card"><div class="kpi-label">Trả chậm ST</div><div class="kpi-value">${pct(s.installmentRate)}%</div></div>`;
       const storeCatWrap=document.getElementById('storeCatGrid');
       if(storeCatWrap){
-        storeCatWrap.innerHTML=[...appData.store.categories].sort((a,b)=>a.store.rate-b.store.rate).map(sc=>{
+        storeCatWrap.innerHTML=appData.store.categories.length?[...appData.store.categories].sort((a,b)=>a.store.rate-b.store.rate).map(sc=>{
           const x=sc.store;
           return`<div class="cat-card"><div class="cat-name"><span>${sc.name}</span><span class="badge ${rateBadgeClass(x.rate)}">${pct(x.rate)}%</span></div><div class="progress-wrap"><div class="progress-fill" style="width:${Math.min(100,x.rate*100)}%;background:${rateBarColor(x.rate)}"></div></div><div class="cat-metrics"><div>LK ST: <b>${fmt(x.actual)}</b></div><div>MT ST: <b>${fmt(x.target,0)}</b></div><div>DK ST: <b>${fmt(x.projected)}</b></div></div></div>`;
-        }).join('');
+        }).join(''):'<div style="grid-column:1/-1;font-size:12px;color:var(--muted);">Đã lưu ảnh tổng doanh thu siêu thị của tháng này ở thẻ phía trên.</div>';
       }
 
       const lbBody=document.querySelector('#leaderboardTable tbody');
@@ -1409,9 +1584,39 @@
       renderPushSale();
     }
     function renderHistory(){
-      const emp=getSelectedEmp(); if(!emp)return;
-      const hist=(appData.history&&appData.history[emp.id]&&appData.history[emp.id].length)?appData.history[emp.id]:[{
-        date:appData.todayStr||todayIso(),actualQd:emp.targetTotal.actual,targetQd:emp.targetTotal.target,
+      const liveData=liveAppData, emp=liveData.employees.find(e=>e.id===selectedEmpId)||liveData.employees[0];
+      if(!emp)return;
+
+      // 1. Bảng so sánh tổng kết giữa các tháng (Ảnh tổng sau khi chạy hết tháng)
+      const mBody=document.querySelector('#monthlyCompareTable tbody');
+      if(mBody){
+        const liveMk=detectMonthKeyFromPayload(liveData);
+        const allMks=Array.from(new Set([liveMk,...Object.keys(monthlyArchives||{})])).filter(Boolean).sort((a,b)=>b.localeCompare(a));
+        mBody.innerHTML=allMks.map(mk=>{
+          const isLive=mk===liveMk;
+          const snap=isLive?liveData:(monthlyArchives[mk]||liveData);
+          const eSnap=(snap.employees||[]).find(x=>x.id===selectedEmpId)||emp;
+          const t=eSnap.targetTotal||{actual:0,target:0,rate:0};
+          const inst=eSnap.installment||{over100Count:0,catRank:0,rate:0,rank:0};
+          return `<tr class="${mk===getActiveSalesData().monthKey?'me-row':''}">
+            <td><b>${fmtMonthVi(mk)}</b> ${isLive?'<span class="badge b-green">Hiện tại</span>':'<span class="badge b-amber">Chốt tháng</span>'}</td>
+            <td><b>${fmt(t.actual)}</b></td>
+            <td>${fmt(t.target,0)}</td>
+            <td><span class="badge ${rateBadgeClass(t.rate)}">${pct(t.rate)}%</span></td>
+            <td>${inst.over100Count}</td>
+            <td>#${inst.catRank}</td>
+            <td>${pct(inst.rate)}%</td>
+            <td>#${inst.rank}</td>
+            <td><button class="btn btn-outline" style="padding:3px 8px;font-size:11px;" onclick="selectSalesMonth('${isLive?'CURRENT':mk}')">Xem</button></td>
+          </tr>`;
+        }).join('');
+      }
+
+      // 2. Nhật ký chi tiết trong tháng hiện tại
+      const curMk=detectMonthKeyFromPayload(liveData);
+      const rawHist=(liveData.history&&liveData.history[emp.id])?liveData.history[emp.id].filter(h=>String(h.date||'').startsWith(curMk)):[];
+      const hist=rawHist.length?rawHist:[{
+        date:liveData.todayStr||todayIso(),actualQd:emp.targetTotal.actual,targetQd:emp.targetTotal.target,
         projectedRate:emp.targetTotal.rate,over100Count:emp.installment.over100Count,catRank:emp.installment.catRank,
         installmentRate:emp.installment.rate,installmentRank:emp.installment.rank
       }];
@@ -1434,11 +1639,11 @@
         options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{y:{beginAtZero:true}}}
       });
     }
-    function renderPushSale(){const allC=appData.store.categories.map(c=>c.name),allE=appData.employees.map(e=>e.id);if(!psSelectedCats.length)psSelectedCats=allC.slice(0,2);if(!psSelectedEmps.length)psSelectedEmps=allE;document.getElementById('psCatChecklist').innerHTML=allC.map(c=>`<label class="ps-check-item"><input type="checkbox" ${psSelectedCats.includes(c)?'checked':''} onchange="togglePsCat('${c.replace(/'/g,"\\'")}',this.checked)"><span>${c}</span></label>`).join('');document.getElementById('psEmpChecklist').innerHTML=appData.employees.map(e=>`<label class="ps-check-item"><input type="checkbox" ${psSelectedEmps.includes(e.id)?'checked':''} onchange="togglePsEmp('${e.id}',this.checked)"><span>${e.name}</span></label>`).join('');renderPushSalePoster();}
+    function renderPushSale(){const appData=getActiveSalesData(),allC=appData.store.categories.map(c=>c.name),allE=appData.employees.map(e=>e.id);if(!psSelectedCats.length)psSelectedCats=allC.slice(0,2);if(!psSelectedEmps.length)psSelectedEmps=allE;document.getElementById('psCatChecklist').innerHTML=allC.map(c=>`<label class="ps-check-item"><input type="checkbox" ${psSelectedCats.includes(c)?'checked':''} onchange="togglePsCat('${c.replace(/'/g,"\\'")}',this.checked)"><span>${c}</span></label>`).join('');document.getElementById('psEmpChecklist').innerHTML=appData.employees.map(e=>`<label class="ps-check-item"><input type="checkbox" ${psSelectedEmps.includes(e.id)?'checked':''} onchange="togglePsEmp('${e.id}',this.checked)"><span>${e.name}</span></label>`).join('');renderPushSalePoster();}
     function togglePsCat(c,chk){psSelectedCats=chk?[...new Set([...psSelectedCats,c])]:psSelectedCats.filter(x=>x!==c);renderPushSalePoster();}
     function togglePsEmp(id,chk){psSelectedEmps=chk?[...new Set([...psSelectedEmps,id])]:psSelectedEmps.filter(x=>x!==id);renderPushSalePoster();}
     function getSortedPsRows(catName,emps){const mode=document.getElementById('psSortSelect')?.value||'rateDesc';return emps.map(e=>{const d=e.categories[catName]||{actual:0,target:0,today:0,projected:0,rate:0};return{id:e.id,name:e.name,...d,gap:Math.max(0,d.target-d.actual)};}).sort((a,b)=>mode==='rateAsc'?a.rate-b.rate:mode==='actualDesc'?b.actual-a.actual:mode==='gapDesc'?b.gap-a.gap:b.rate-a.rate);}
-    function renderPushSalePoster(){const cats=appData.store.categories.filter(c=>psSelectedCats.includes(c.name)),emps=appData.employees.filter(e=>psSelectedEmps.includes(e.id)),poster=document.getElementById('psPoster');if(!cats.length||!emps.length){poster.innerHTML='<div style="padding:20px;text-align:center;">Chọn ít nhất 1 ngành &amp; 1 NV</div>';return;}const title=document.getElementById('psCustomTitle').value.trim()||'BÁO CÁO PUSH SALE';poster.innerHTML=`<div class="ps-poster-header"><div><h2>${title}</h2><p>${appData.meta.title}</p></div><div class="ps-poster-badge">PUSH SALE</div></div><div class="ps-poster-body">${cats.map(sc=>`<div style="margin-bottom:12px;"><div class="ps-cat-title"><span>${sc.name}</span><span>ST: ${pct(sc.store.rate)}%</span></div><table><thead><tr><th>#</th><th>NV</th><th>LK</th><th>MT</th><th>DK</th><th>%</th></tr></thead><tbody>${getSortedPsRows(sc.name,emps).map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${fmt(r.actual)}</td><td>${fmt(r.target,0)}</td><td>${fmt(r.projected)}</td><td><span class="badge ${rateBadgeClass(r.rate)}">${pct(r.rate)}%</span></td></tr>`).join('')}</tbody></table></div>`).join('')}</div><div class="ps-poster-footer"><span>${appData.syncedAt}</span><span>Triệu đồng</span></div>`;}
+    function renderPushSalePoster(){const appData=getActiveSalesData(),cats=appData.store.categories.filter(c=>psSelectedCats.includes(c.name)),emps=appData.employees.filter(e=>psSelectedEmps.includes(e.id)),poster=document.getElementById('psPoster');if(!cats.length||!emps.length){poster.innerHTML='<div style="padding:20px;text-align:center;">Chọn ít nhất 1 ngành &amp; 1 NV</div>';return;}const title=document.getElementById('psCustomTitle').value.trim()||'BÁO CÁO PUSH SALE';poster.innerHTML=`<div class="ps-poster-header"><div><h2>${title}</h2><p>${appData.meta.title}</p></div><div class="ps-poster-badge">PUSH SALE</div></div><div class="ps-poster-body">${cats.map(sc=>`<div style="margin-bottom:12px;"><div class="ps-cat-title"><span>${sc.name}</span><span>ST: ${pct(sc.store.rate)}%</span></div><table><thead><tr><th>#</th><th>NV</th><th>LK</th><th>MT</th><th>DK</th><th>%</th></tr></thead><tbody>${getSortedPsRows(sc.name,emps).map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${fmt(r.actual)}</td><td>${fmt(r.target,0)}</td><td>${fmt(r.projected)}</td><td><span class="badge ${rateBadgeClass(r.rate)}">${pct(r.rate)}%</span></td></tr>`).join('')}</tbody></table></div>`).join('')}</div><div class="ps-poster-footer"><span>${appData.syncedAt}</span><span>Triệu đồng</span></div>`;}
     async function exportPushSalePng(share=false){
       const poster=document.getElementById('psPoster'); if(!poster||typeof html2canvas==='undefined'){showToast('Đang tải thư viện ảnh...');return;}
       try{
@@ -1452,7 +1657,7 @@
       }catch(e){showToast('Lỗi xuất ảnh: '+e.message);}
     }
     function copyPushSaleText(){
-      const cats=appData.store.categories.filter(c=>psSelectedCats.includes(c.name)),emps=appData.employees.filter(e=>psSelectedEmps.includes(e.id));
+      const appData=getActiveSalesData(),cats=appData.store.categories.filter(c=>psSelectedCats.includes(c.name)),emps=appData.employees.filter(e=>psSelectedEmps.includes(e.id));
       let lines=[`📣 ${document.getElementById('psCustomTitle').value.trim()||'BÁO CÁO PUSH SALE'}`,''];
       cats.forEach(sc=>{lines.push(`🔹 ${sc.name} (ST: ${pct(sc.store.rate)}%)`);getSortedPsRows(sc.name,emps).forEach((r,i)=>lines.push(`${i+1}. ${r.name}: ${fmt(r.actual)}/${fmt(r.target,0)} (${pct(r.rate)}%)`));lines.push('');});
       navigator.clipboard?.writeText(lines.join('\n')).then(()=>showToast('✅ Đã copy text Push Sale!'));
@@ -1462,12 +1667,12 @@
     function renderPvi(){const v=parseFloat(document.getElementById('pviPriceInput').value||'0'),price=v<1000?v*1e6:v;const box=document.getElementById('pviQuickResult');if(!price){box.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:10px;font-size:12px;">Nhập giá SP Gia dụng</div>';return;}const r=LOOKUP_DATA.pvi.find(x=>price>=x.min&&price<=x.max)||LOOKUP_DATA.pvi[3];box.innerHTML=`<div class="lk-result-card"><div class="lbl">Khung giá</div><div class="val">${r.label}</div></div><div class="lk-result-card"><div class="lbl">Giá sau KM</div><div class="val" style="color:var(--green)">${r.final}</div></div>`;}
     function renderThayLoi(){document.getElementById('tlBrandPills').innerHTML=LOOKUP_DATA.thayloi.map(b=>`<button class="ui-pill ${b.brand===activeTlBrand?'active-teal':''}" onclick="activeTlBrand='${b.brand}';renderThayLoi()">${b.brand}</button>`).join('');const item=LOOKUP_DATA.thayloi.find(b=>b.brand===activeTlBrand)||LOOKUP_DATA.thayloi[0];document.getElementById('tlQuickCards').innerHTML=item.p.map((pr,i)=>`<div class="tl-pkg-card"><div style="font-size:11px;font-weight:700;color:var(--muted);">GÓI ${i+1} NĂM</div><div class="tl-price">${pr}</div></div>`).join('');}
     function getPmhList(){
-      if(Array.isArray(appData.pmhList)&&appData.pmhList.length&&!localStorage.getItem(LS_PMH_KEY)){
-        localStorage.setItem(LS_PMH_KEY,JSON.stringify(appData.pmhList));
+      if(Array.isArray(liveAppData.pmhList)&&liveAppData.pmhList.length&&!localStorage.getItem(LS_PMH_KEY)){
+        localStorage.setItem(LS_PMH_KEY,JSON.stringify(liveAppData.pmhList));
       }
       try{return JSON.parse(localStorage.getItem(LS_PMH_KEY)||'[]');}catch(e){return[];}
     }
-    function savePmhList(list){appData.pmhList=list;localStorage.setItem(LS_PMH_KEY,JSON.stringify(list));renderPmh();}
+    function savePmhList(list){liveAppData.pmhList=list;localStorage.setItem(LS_PMH_KEY,JSON.stringify(list));renderPmh();}
     function flattenPmhJson(parsed){
       const out=[];
       if(Array.isArray(parsed)){
@@ -1907,6 +2112,7 @@
     }
     function renderOverviewCharts(emp, activeC){
       if(typeof Chart==='undefined')return;
+      const appData=getActiveSalesData();
       const revCv=document.getElementById('ovRevChart'), crmCv=document.getElementById('ovCrmChart'), topCatCv=document.getElementById('ovTopCatChart'), cmpCv=document.getElementById('ovCompareChart');
       if(revCv&&emp){
         if(ovRevChartInst) ovRevChartInst.destroy();
@@ -1970,14 +2176,40 @@
       document.getElementById('ovCrmKpiRow').innerHTML=`<div class="ov-mini-box"><div class="lbl">Tổng khách</div><div class="val">${activeC.length}</div></div><div class="ov-mini-box"><div class="lbl">Đơn hàng</div><div class="val">${activeO.length}</div></div><div class="ov-mini-box"><div class="lbl">Chưa CSBH</div><div class="val" style="color:var(--red)">${activeC.filter(c=>!c.csbhSent).length}</div></div>`;
       renderOverviewCharts(emp,activeC);
     }
-    function renderAll(){const es=document.getElementById('empSelect');if(es){es.innerHTML='';appData.employees.forEach(e=>es.add(new Option(e.name,e.id)));es.value=selectedEmpId;}renderSales();renderOverview();updateTrackAlertBanner();}
+    function renderAll(){
+      const appData=getActiveSalesData();
+      const es=document.getElementById('empSelect');
+      if(es){es.innerHTML='';appData.employees.forEach(e=>es.add(new Option(e.name,e.id)));es.value=selectedEmpId;}
+      renderSalesMonthSelector();
+      renderSales();
+      renderHistory();
+      renderOverview();
+      updateTrackAlertBanner();
+    }
 
     function initApp(){
-      try{const c=JSON.parse(localStorage.getItem(LS_DATA_KEY)||'null');if(c&&c.employees?.length)appData=c;}catch(e){}
+      try{
+        const arc=JSON.parse(localStorage.getItem(LS_MONTH_ARCHIVES_KEY)||'{}');
+        if(arc&&typeof arc==='object') monthlyArchives=arc;
+      }catch(e){}
+      try{
+        const c=JSON.parse(localStorage.getItem(LS_DATA_KEY)||'null');
+        if(c&&c.employees?.length){
+          liveAppData=c;
+          saveLocalMonthSnapshot(liveAppData);
+        }
+      }catch(e){}
       if(localStorage.getItem(LS_THEME_KEY)==='1'){document.body.classList.add('dark-mode');document.getElementById('btnTheme').textContent='☀️';}
       const qn=document.getElementById('quickNotes');if(qn){qn.value=localStorage.getItem(LS_NOTES_KEY)||'';qn.addEventListener('input',()=>{localStorage.setItem(LS_NOTES_KEY,qn.value);scheduleAutoCloudBackup();});}
       document.querySelectorAll('.mod-btn,.global-bottom-nav .bnav-btn').forEach(b=>b.addEventListener('click',()=>switchModule(b.dataset.mod)));
       document.querySelectorAll('#mod-sales .tab-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#mod-sales .tab-btn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#mod-sales .tab-panel').forEach(p=>p.classList.remove('active'));document.getElementById('tab-'+b.dataset.tab)?.classList.add('active');if(b.dataset.tab==='history')renderHistory();}));
+      document.getElementById('salesMonthSelect')?.addEventListener('change',e=>selectSalesMonth(e.target.value));
+      document.getElementById('btnJumpMonthCompare')?.addEventListener('click',()=>{
+        document.querySelectorAll('#mod-sales .tab-btn').forEach(x=>x.classList.toggle('active',x.dataset.tab==='history'));
+        document.querySelectorAll('#mod-sales .tab-panel').forEach(p=>p.classList.remove('active'));
+        document.getElementById('tab-history')?.classList.add('active');
+        renderHistory();
+      });
       document.querySelectorAll('#lookupTabsBar .tab-btn').forEach(b=>b.addEventListener('click',()=>switchLookupTab(b.dataset.ltab)));
       document.querySelectorAll('#crmSubTabsBar .tab-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#crmSubTabsBar .tab-btn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#mod-profiles .tab-panel').forEach(p=>p.classList.remove('active'));document.getElementById('crmsub-'+b.dataset.crmsub)?.classList.add('active');}));
       document.getElementById('empSelect').addEventListener('change',e=>{selectedEmpId=e.target.value;localStorage.setItem(LS_EMP_KEY,selectedEmpId);renderAll();});
@@ -1991,9 +2223,9 @@
       document.getElementById('catSearch')?.addEventListener('input',renderSales);
       document.getElementById('psSortSelect')?.addEventListener('change',renderPushSalePoster);
       document.getElementById('psCustomTitle')?.addEventListener('input',renderPushSalePoster);
-      document.getElementById('psCatAll')?.addEventListener('click',()=>{psSelectedCats=appData.store.categories.map(c=>c.name);renderPushSale();});
+      document.getElementById('psCatAll')?.addEventListener('click',()=>{psSelectedCats=getActiveSalesData().store.categories.map(c=>c.name);renderPushSale();});
       document.getElementById('psCatNone')?.addEventListener('click',()=>{psSelectedCats=[];renderPushSale();});
-      document.getElementById('psEmpAll')?.addEventListener('click',()=>{psSelectedEmps=appData.employees.map(e=>e.id);renderPushSale();});
+      document.getElementById('psEmpAll')?.addEventListener('click',()=>{psSelectedEmps=getActiveSalesData().employees.map(e=>e.id);renderPushSale();});
       document.getElementById('psEmpNone')?.addEventListener('click',()=>{psSelectedEmps=[];renderPushSale();});
       document.getElementById('btnPsShareImg')?.addEventListener('click',()=>exportPushSalePng(true));
       document.getElementById('btnPsDownloadImg')?.addEventListener('click',()=>exportPushSalePng(false));
