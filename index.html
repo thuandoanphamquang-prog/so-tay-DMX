@@ -290,11 +290,13 @@
     .tc-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; font-size: 12px; }
     .crm-log-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--border); }
     .crm-log-pill { border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .crm-log-pill:active { transform: scale(0.95); }
-    .crm-log-history { margin-top: 6px; background: var(--bg); border-radius: 10px; padding: 6px 9px; font-size: 11px; color: var(--muted); }
-    .ov-charts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .ov-chart-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 10px; text-align: center; }
-    .ov-chart-canvas-wrap { position: relative; height: 135px; width: 100%; }
+    .crm-log-history { margin-top: 6px; font-size: 11px; color: var(--muted); background: var(--bg); padding: 6px 9px; border-radius: 9px; }
+    .ov-charts-grid { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 6px; scrollbar-width: none; }
+    .ov-charts-grid::-webkit-scrollbar { display: none; }
+    .ov-chart-box { flex: 0 0 85%; min-width: 250px; scroll-snap-align: start; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
+    @media (min-width: 769px) { .ov-chart-box { flex: 0 0 48%; } }
+    .ov-chart-canvas-wrap { position: relative; height: 175px; width: 100%; }
+    .shift-edit-btn { border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.16); color: #fff; border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
     .crm-nav-badge { background: #ef4444; color: #fff; font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 999px; }
     .crm-cust-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 13px; margin-bottom: 10px; box-shadow: var(--shadow-sm); }
@@ -389,8 +391,11 @@
         <!-- Đồng hồ đếm ngược giờ chốt ca -->
         <div class="shift-clock-box">
           <div>
-            <div style="font-size:10.5px;opacity:0.88;font-weight:700;" id="shiftLabel">⏱️ Đang tính mốc chốt ca...</div>
-            <div style="font-size:11px;opacity:0.8;" id="shiftSubLabel">Mốc trưa 12:00 • Mốc tối 21:30</div>
+            <div style="font-size:10.5px;opacity:0.9;font-weight:700;" id="shiftLabel">⏱️ Đang tính mốc chốt ca...</div>
+            <div style="font-size:11px;opacity:0.85;margin-top:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span id="shiftSubLabel">Mốc trưa 12:00 • Chốt ca 21:30</span>
+              <button type="button" class="shift-edit-btn" id="btnEditShiftTime">✏️ Đổi giờ</button>
+            </div>
           </div>
           <div class="shift-clock-time" id="shiftCountdown">--:--:--</div>
         </div>
@@ -410,15 +415,26 @@
 
       <!-- Biểu đồ trực quan cơ cấu doanh thu & tiến độ CSKH -->
       <div class="ov-sec-card">
-        <div class="ov-sec-head"><div class="ov-sec-title">🍩 Biểu Đồ Cơ Cấu Doanh Thu &amp; CSKH</div></div>
+        <div class="ov-sec-head">
+          <div class="ov-sec-title">📊 Phân Tích Trực Quan (Vuốt ngang →)</div>
+          <span class="badge b-blue">4 biểu đồ</span>
+        </div>
         <div class="ov-charts-grid">
           <div class="ov-chart-box">
-            <div style="font-size:11.5px;font-weight:800;margin-bottom:4px;">Trả Thẳng vs Trả Góp</div>
+            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">1. Cơ Cấu Doanh Thu (Trả Thẳng / Góp)</div>
             <div class="ov-chart-canvas-wrap"><canvas id="ovRevChart"></canvas></div>
           </div>
           <div class="ov-chart-box">
-            <div style="font-size:11.5px;font-weight:800;margin-bottom:4px;">Tiến Độ Gửi CSBH</div>
+            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">2. Tiến Độ Gửi CSBH Khách Hàng</div>
             <div class="ov-chart-canvas-wrap"><canvas id="ovCrmChart"></canvas></div>
+          </div>
+          <div class="ov-chart-box">
+            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">3. Top 6 Ngành Hàng % Cao Nhất</div>
+            <div class="ov-chart-canvas-wrap"><canvas id="ovTopCatChart"></canvas></div>
+          </div>
+          <div class="ov-chart-box">
+            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">4. Đối Chiếu Cá Nhân vs Siêu Thị (%)</div>
+            <div class="ov-chart-canvas-wrap"><canvas id="ovCompareChart"></canvas></div>
           </div>
         </div>
       </div>
@@ -910,6 +926,7 @@
     const LS_PMH_KEY = 'dmx_pmh_list_v1';
     const LS_QR_KEY = 'dmx_qr_pages_v1';
     const LS_PINNED_CATS_KEY = 'dmx_pinned_cats_v1';
+    const LS_SHIFT_END_KEY = 'dmx_custom_shift_end_v1';
 
     const getGasUrl = () => localStorage.getItem(LS_URL_KEY) || DEFAULT_GAS_URL;
     const fmt = (n, d = 2) => Number(n || 0).toLocaleString('vi-VN', { minimumFractionDigits: 0, maximumFractionDigits: d });
@@ -917,8 +934,7 @@
 
     let pinnedCats = [];
     try { pinnedCats = JSON.parse(localStorage.getItem(LS_PINNED_CATS_KEY) || '[]'); } catch (e) { pinnedCats = []; }
-    let ovRevChartInst = null, ovCrmChartInst = null;
-
+    let ovRevChartInst = null, ovCrmChartInst = null, ovTopCatChartInst = null, ovCompareChartInst = null;
     const rateBadgeClass = (r) => r >= 1 ? 'b-green' : (r >= 0.7 ? 'b-amber' : 'b-red');
     const rateBarColor = (r) => r >= 1 ? '#16a34a' : (r >= 0.7 ? '#d97706' : '#dc2626');
     const cleanPhone = (p) => String(p || '').replace(/[^\d+]/g, '');
@@ -1725,11 +1741,11 @@
     }
     function renderCrmTrash(){
       const wrap=document.getElementById('crmTrashListWrap'); if(!wrap)return;
-      const delC=crmCustomers.filter(c=>c.deletedAt), delO=crmOrders.filter(o=>o.deletedAt);
+      const delC=crmCustomers.filter(c=>!!c.deletedAt), delO=crmOrders.filter(o=>!!o.deletedAt);
       if(!delC.length&&!delO.length){wrap.innerHTML='<div style="font-size:12px;color:var(--muted);text-align:center;padding:12px;">Thùng rác đang trống.</div>';return;}
       wrap.innerHTML=[
         ...delC.map(c=>`<div class="crm-ord-item"><div><b>👤 ${c.salutation} ${c.name}</b> (${c.phone})</div><button class="btn btn-green" style="padding:4px 9px;font-size:11px;" onclick="restoreCrmCustomer('${c.id}')">Khôi phục</button></div>`),
-        ...delO.map(o=>`<div class="crm-ord-item"><div><b>📦 ${o.productGroup}</b></div><button class="btn btn-green" style="padding:4px 9px;font-size:11px;" onclick="restoreCrmOrder('${o.id}')">Khôi phục</button></div>`)
+        ...delO.map(o=>`<div class="crm-ord-item"><div><b>🛒 ${o.productGroup}</b> (${fmtDateVi(o.deliveryDate)})</div><button class="btn btn-green" style="padding:4px 9px;font-size:11px;" onclick="restoreCrmOrder('${o.id}')">Khôi phục</button></div>`)
       ].join('');
     }
     function exportCrmCsv(){
@@ -1739,23 +1755,45 @@
         if(!ords.length) rows.push([c.salutation,c.name,`'${c.phone}`,c.address,c.csbhSent?'Đã gửi':'Chưa gửi','','','']);
         else ords.forEach(o=>rows.push([c.salutation,c.name,`'${c.phone}`,c.address,c.csbhSent?'Đã gửi':'Chưa gửi',o.productGroup,o.deliveryDate,o.warrantyEndDate]));
       });
-      const csv='\uFEFF'+rows.map(r=>r.map(x=>`"${String(x||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+      const csv='\uFEFF'+rows.map(r=>r.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download=`CRM_DMX_${todayIso()}.csv`;a.click();showToast('✅ Đã xuất file Excel CSV!');
     }
     function exportCrmJson(){
       const data={exportedAt:new Date().toISOString(),customers:crmCustomers,orders:crmOrders,catalog:crmCatalog,contacts:crmContacts,trackedOrders};
       const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=`CRM_DMX_Backup_${todayIso()}.json`;a.click();showToast('✅ Đã tải sao lưu .JSON!');
     }
-
+    function getCustomShiftEnd() {
+      const saved = (localStorage.getItem(LS_SHIFT_END_KEY) || '21:30').trim();
+      const m = saved.match(/^(\d{1,2})(?:[:hH](\d{1,2}))?$/);
+      if (!m) return { h: 21, m: 30, label: '21:30' };
+      const h = Math.min(23, Math.max(0, Number(m[1])));
+      const min = Math.min(59, Math.max(0, Number(m[2] || 0)));
+      return { h, m: min, label: `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}` };
+    }
+    function editCustomShiftEnd() {
+      const cur = getCustomShiftEnd();
+      const raw = prompt('Nhập giờ chốt ca hôm nay của bạn (vd: 21h, 22h, 21:30, 15:00):', cur.label);
+      if (raw === null) return;
+      const cleaned = raw.trim().replace(/h/gi, ':');
+      const m = cleaned.match(/^(\d{1,2})(?::(\d{1,2}))?$/);
+      if (!m) { showToast('⚠️ Định dạng giờ chưa đúng (vd: 21h hoặc 22:00)'); return; }
+      const h = Math.min(23, Math.max(0, Number(m[1])));
+      const min = Math.min(59, Math.max(0, Number(m[2] || 0)));
+      const formatted = `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+      localStorage.setItem(LS_SHIFT_END_KEY, formatted);
+      updateShiftCountdown();
+      showToast(`✅ Đã đặt giờ chốt ca hôm nay: ${formatted}`);
+    }
     function updateShiftCountdown(){
-      const lbl=document.getElementById('shiftLabel'), cd=document.getElementById('shiftCountdown');
+      const lbl=document.getElementById('shiftLabel'), sub=document.getElementById('shiftSubLabel'), cd=document.getElementById('shiftCountdown');
       if(!lbl||!cd)return;
-      const now=new Date();
+      const now=new Date(), custom=getCustomShiftEnd();
+      if(sub) sub.textContent=`Mốc trưa 12:00 • Chốt ca hôm nay: ${custom.label}`;
       const mid=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12,0,0);
-      const eve=new Date(now.getFullYear(),now.getMonth(),now.getDate(),21,30,0);
-      let target=mid, title='⏱️ Đếm ngược chốt ca TRƯA (12:00)';
-      if(now>=mid&&now<eve){target=eve;title='⏱️ Đếm ngược chốt ca TỐI (21:30)';}
-      else if(now>=eve){target=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,12,0,0);title='🌙 Đã qua chốt ca tối • Ca trưa mai (12:00)';}
+      const eve=new Date(now.getFullYear(),now.getMonth(),now.getDate(),custom.h,custom.m,0);
+      let target=eve, title=`⏱️ Đếm ngược chốt ca (${custom.label})`;
+      if(now<mid && custom.h>12){target=mid;title='⏱️ Đếm ngược chốt ca TRƯA (12:00)';}
+      else if(now>=eve){target=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,custom.h,custom.m,0);title=`🌙 Đã qua chốt ca ${custom.label} • Ca mai`;}
       const diff=Math.max(0,Math.floor((target-now)/1000));
       const hh=String(Math.floor(diff/3600)).padStart(2,'0'), mm=String(Math.floor((diff%3600)/60)).padStart(2,'0'), ss=String(diff%60).padStart(2,'0');
       lbl.textContent=title; cd.textContent=`${hh}:${mm}:${ss}`;
@@ -1793,14 +1831,14 @@
     }
     function renderOverviewCharts(emp, activeC){
       if(typeof Chart==='undefined')return;
-      const revCv=document.getElementById('ovRevChart'), crmCv=document.getElementById('ovCrmChart');
+      const revCv=document.getElementById('ovRevChart'), crmCv=document.getElementById('ovCrmChart'), topCatCv=document.getElementById('ovTopCatChart'), cmpCv=document.getElementById('ovCompareChart');
       if(revCv&&emp){
         if(ovRevChartInst) ovRevChartInst.destroy();
         const cash=Math.max(0,emp.lkNv.dtCash||0), inst=Math.max(0,emp.lkNv.dtInstallment||0);
         ovRevChartInst=new Chart(revCv.getContext('2d'),{
           type:'doughnut',
-          data:{labels:['Trả thẳng','Trả góp'],datasets:[{data:[cash||1,inst],backgroundColor:['#0066cc','#f59e0b'],borderWidth:0}]},
-          options:{responsive:true,maintainAspectRatio:false,cutout:'64%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}}}
+          data:{labels:[`Trả thẳng (${fmt(cash,1)})`,`Trả góp (${fmt(inst,1)})`],datasets:[{data:[cash||1,inst],backgroundColor:['#0066cc','#f59e0b'],borderWidth:0}]},
+          options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10.5}}}}}
         });
       }
       if(crmCv){
@@ -1808,8 +1846,41 @@
         const sent=activeC.filter(c=>c.csbhSent).length, unsent=Math.max(0,activeC.length-sent);
         ovCrmChartInst=new Chart(crmCv.getContext('2d'),{
           type:'doughnut',
-          data:{labels:['Đã CSBH','Chưa gửi'],datasets:[{data:[sent,unsent||1],backgroundColor:['#16a34a','#ef4444'],borderWidth:0}]},
-          options:{responsive:true,maintainAspectRatio:false,cutout:'64%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}}}
+          data:{labels:[`Đã CSBH (${sent})`,`Chưa gửi (${unsent})`],datasets:[{data:[sent,unsent||1],backgroundColor:['#16a34a','#ef4444'],borderWidth:0}]},
+          options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10.5}}}}}
+        });
+      }
+      if(topCatCv&&emp){
+        if(ovTopCatChartInst) ovTopCatChartInst.destroy();
+        const top6=appData.store.categories.map(sc=>{
+          const c=emp.categories[sc.name]||{rate:0};
+          return{name:sc.name.replace(/^T\d+\s*-\s*/i,'').slice(0,18),ratePct:pct(c.rate)};
+        }).sort((a,b)=>b.ratePct-a.ratePct).slice(0,6);
+        ovTopCatChartInst=new Chart(topCatCv.getContext('2d'),{
+          type:'bar',
+          data:{
+            labels:top6.map(x=>x.name),
+            datasets:[{label:'Tỷ lệ %',data:top6.map(x=>x.ratePct),backgroundColor:top6.map(x=>x.ratePct>=100?'#16a34a':(x.ratePct>=70?'#f59e0b':'#0066cc')),borderRadius:6}]
+          },
+          options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,ticks:{font:{size:9.5}}},y:{ticks:{font:{size:9.5}}}}}
+        });
+      }
+      if(cmpCv&&emp){
+        if(ovCompareChartInst) ovCompareChartInst.destroy();
+        const st=appData.store.summary;
+        const empOverPct=appData.store.categories.length?Math.round((emp.installment.over100Count/appData.store.categories.length)*100):0;
+        const stOverCount=appData.store.categories.filter(c=>c.store.rate>=1).length;
+        const stOverPct=appData.store.categories.length?Math.round((stOverCount/appData.store.categories.length)*100):0;
+        ovCompareChartInst=new Chart(cmpCv.getContext('2d'),{
+          type:'bar',
+          data:{
+            labels:['Dự kiến QĐ %','Tỷ trọng TC %','Ngành ≥100%'],
+            datasets:[
+              {label:emp.name,data:[pct(emp.targetTotal.rate),pct(emp.installment.rate),empOverPct],backgroundColor:'#0066cc',borderRadius:5},
+              {label:'Siêu thị',data:[pct(st.rate),pct(st.installmentRate),stOverPct],backgroundColor:'#94a3b8',borderRadius:5}
+            ]
+          },
+          options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}}},scales:{y:{beginAtZero:true,ticks:{font:{size:9.5}}},x:{ticks:{font:{size:9.5}}}}}
         });
       }
     }
@@ -1896,6 +1967,7 @@
       document.getElementById('btnSaveCrmAiJson').addEventListener('click',saveCrmAiJson);
       document.getElementById('globalSearchInput')?.addEventListener('input',runGlobalSearch);
       document.getElementById('btnClearGlobalSearch')?.addEventListener('click',()=>{document.getElementById('globalSearchInput').value='';runGlobalSearch();});
+      document.getElementById('btnEditShiftTime')?.addEventListener('click',editCustomShiftEnd);
 
       loadTrackedOrders(); renderAll(); renderBh(); renderPvi(); renderThayLoi(); renderPmh(); renderQr(); loadCrm();
       updateShiftCountdown(); setInterval(updateShiftCountdown, 1000);
