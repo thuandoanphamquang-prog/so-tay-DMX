@@ -517,6 +517,18 @@
         <div id="globalSearchResults" style="margin-top:8px;"></div>
       </div>
 
+      <div class="ov-sec-card" id="ovSecSchedule" data-ovkey="schedule">
+        <div class="ov-sec-head">
+          <div class="ov-sec-title">📅 Lịch Làm Việc Tuần (Lưu 3 tuần gần nhất)</div>
+          <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+            📤 Up Lịch Mới
+            <input type="file" id="workScheduleImgInput" accept="image/*" style="display:none;" />
+          </label>
+        </div>
+        <div class="price-chips-row" id="workScheduleTabsBar"></div>
+        <div id="workScheduleViewWrap"></div>
+      </div>
+
       <div class="ov-sec-card" id="ovSecCharts" data-ovkey="charts">
         <div class="ov-sec-head">
           <div class="ov-sec-title">📊 Phân Tích Trực Quan (Vuốt ngang →)</div>
@@ -1170,6 +1182,7 @@ Thuận ca 456
         </label>
         <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">🎛️ Bật/tắt thẻ trên màn hình Tổng quan:</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;margin-bottom:10px;">
+          <label><input type="checkbox" class="ov-vis-chk" data-ovkey="schedule" checked /> Lịch làm việc tuần</label>
           <label><input type="checkbox" class="ov-vis-chk" data-ovkey="charts" checked /> Biểu đồ phân tích</label>
           <label><input type="checkbox" class="ov-vis-chk" data-ovkey="sales" checked /> Thi đua cá nhân</label>
           <label><input type="checkbox" class="ov-vis-chk" data-ovkey="shortcuts" checked /> Phím tắt tra cứu</label>
@@ -1390,6 +1403,21 @@ Thuận ca 456
     <div style="font-size:16px;font-weight:900;color:#0f172a;margin-bottom:12px;" id="qrFsTitle">Mã QR Khách Quét</div>
     <img id="qrFsImg" src="" alt="QR Fullscreen" style="max-width:88vw;max-height:62vh;object-fit:contain;border:8px solid #fff;box-shadow:0 8px 30px rgba(0,0,0,0.12);border-radius:16px;" />
     <div style="font-size:13px;color:#475569;margin-top:14px;font-weight:700;">Chạm bất kỳ đâu để đóng</div>
+  </div>
+
+  <div id="scheduleFsOverlay" style="display:none;position:fixed;inset:0;z-index:260;background:#020617;flex-direction:column;">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:#0f172a;color:#fff;border-bottom:1px solid #1e293b;gap:8px;">
+      <div style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="schedFsTitle">Lịch Làm Việc</div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button type="button" class="btn btn-outline btn-sm" style="background:#1e293b;color:#fff;border-color:#334155;" onclick="setScheduleFsZoom(1)">1x</button>
+        <button type="button" class="btn btn-outline btn-sm" style="background:#1e293b;color:#fff;border-color:#334155;" onclick="setScheduleFsZoom(1.5)">1.5x</button>
+        <button type="button" class="btn btn-outline btn-sm" style="background:#1e293b;color:#fff;border-color:#334155;" onclick="setScheduleFsZoom(2.2)">2.2x</button>
+        <button type="button" class="btn btn-yellow btn-sm" onclick="document.getElementById('scheduleFsOverlay').style.display='none'">✕ Đóng</button>
+      </div>
+    </div>
+    <div style="flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:flex-start;justify-content:flex-start;padding:8px;">
+      <img id="schedFsImg" src="" alt="Lịch làm việc HD" style="width:100%;height:auto;max-width:none;transform-origin:top left;transition:width 0.15s ease;border-radius:6px;" />
+    </div>
   </div>
 
   <div class="toast" id="toast"><span id="toastText"></span><button type="button" class="toast-undo-btn" id="toastUndoBtn" style="display:none;">Hoàn tác</button></div>
@@ -1803,6 +1831,9 @@ Thuận ca 456
     let activeTlBrand = 'Kangaroo', activeTlPkg = '';
     let instDownMode = 'preset';
     let instDownPct = 0;
+
+    let workSchedules = [];
+    let activeScheduleIdx = 0;
 
     let dailyTargetState = { headerLines: [], items: [] };
     let trackedOrders = [];
@@ -3363,6 +3394,156 @@ Thuận ca 456
       box.innerHTML = `<div class="lk-result-card"><div class="lbl">Diện tích phòng</div><div class="val">${fmt(area, 1)} m²</div></div><div class="lk-result-card"><div class="lbl">Công suất chuẩn</div><div class="val" style="color:var(--green)">${hp}</div></div><div class="lk-result-card" style="grid-column:1/-1"><div class="lbl">Tư vấn thêm</div><div style="font-size:12px;font-weight:700;margin-top:2px;">${note} • Nếu phòng hướng Tây/nhiều kính nên tăng +0.5 HP.</div></div>`;
     }
 
+    function processAndSharpenScheduleImage(file, maxW = 2400, quality = 0.88) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, w);
+            canvas.height = Math.max(1, h);
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, w, h);
+
+            try {
+              const imgData = ctx.getImageData(0, 0, w, h);
+              const src = imgData.data;
+              const out = new Uint8ClampedArray(src.length);
+              const amt = 0.35;
+              const cVal = 1 + 4 * amt;
+              const nVal = -amt;
+              for (let y = 1; y < h - 1; y++) {
+                const rowOff = y * w * 4;
+                const upOff = (y - 1) * w * 4;
+                const dnOff = (y + 1) * w * 4;
+                for (let x = 1; x < w - 1; x++) {
+                  const i = rowOff + x * 4;
+                  for (let ch = 0; ch < 3; ch++) {
+                    out[i + ch] = src[i + ch] * cVal
+                      + (src[upOff + x * 4 + ch] + src[dnOff + x * 4 + ch] + src[i - 4 + ch] + src[i + 4 + ch]) * nVal;
+                  }
+                  out[i + 3] = src[i + 3];
+                }
+              }
+              for (let x = 0; x < w; x++) {
+                const top = x * 4, bot = ((h - 1) * w + x) * 4;
+                for (let ch = 0; ch < 4; ch++) { out[top + ch] = src[top + ch]; out[bot + ch] = src[bot + ch]; }
+              }
+              for (let y = 0; y < h; y++) {
+                const lft = y * w * 4, rgt = (y * w + w - 1) * 4;
+                for (let ch = 0; ch < 4; ch++) { out[lft + ch] = src[lft + ch]; out[rgt + ch] = src[rgt + ch]; }
+              }
+              imgData.data.set(out);
+              ctx.putImageData(imgData, 0, 0);
+            } catch (e) {}
+
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function loadWorkSchedules() {
+      try {
+        const saved = await localforage.getItem('dmx_work_schedules_v1');
+        if (Array.isArray(saved)) workSchedules = saved.slice(0, 3);
+      } catch (e) { workSchedules = []; }
+      renderWorkSchedules();
+    }
+
+    async function saveWorkSchedules() {
+      workSchedules = workSchedules.slice(0, 3);
+      try { await localforage.setItem('dmx_work_schedules_v1', workSchedules); } catch (e) {}
+      renderWorkSchedules();
+    }
+
+    async function handleUploadWorkSchedule(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      try {
+        showToast('⏳ Đang nén & làm nét ảnh lịch làm việc HD...');
+        const dataUrl = await processAndSharpenScheduleImage(file, 2400, 0.88);
+        const now = new Date();
+        const defaultTitle = `Tuần ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const customTitle = prompt('Đặt tên lịch làm việc (vd: Tuần 21/12 - 27/12):', defaultTitle);
+        const title = (customTitle && customTitle.trim()) ? customTitle.trim() : defaultTitle;
+        const createdAt = now.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+
+        workSchedules.unshift({ id: 'SCH_' + Date.now(), title, createdAt, img: dataUrl });
+        workSchedules = workSchedules.slice(0, 3);
+        activeScheduleIdx = 0;
+        await saveWorkSchedules();
+        showToast('✅ Đã lưu lịch làm việc sắc nét lên Tổng quan (giữ tối đa 3 tuần gần nhất)!');
+      } catch (e) {
+        showToast('⚠️ Lỗi xử lý ảnh: ' + e.message);
+      }
+      ev.target.value = '';
+    }
+
+    function openScheduleFullscreen(idx) {
+      const item = workSchedules[idx];
+      if (!item || !item.img) return;
+      document.getElementById('schedFsTitle').textContent = `${item.title} (${item.createdAt})`;
+      const imgEl = document.getElementById('schedFsImg');
+      imgEl.src = item.img;
+      imgEl.style.width = '100%';
+      document.getElementById('scheduleFsOverlay').style.display = 'flex';
+    }
+
+    function setScheduleFsZoom(scale) {
+      const imgEl = document.getElementById('schedFsImg');
+      if (imgEl) imgEl.style.width = Math.round(scale * 100) + '%';
+    }
+
+    async function deleteWorkSchedule(idx) {
+      workSchedules.splice(idx, 1);
+      if (activeScheduleIdx >= workSchedules.length) activeScheduleIdx = Math.max(0, workSchedules.length - 1);
+      await saveWorkSchedules();
+      showToast('🗑️ Đã xóa ảnh lịch này');
+    }
+
+    function renderWorkSchedules() {
+      const tabsBar = document.getElementById('workScheduleTabsBar');
+      const viewWrap = document.getElementById('workScheduleViewWrap');
+      if (!tabsBar || !viewWrap) return;
+
+      if (!workSchedules.length) {
+        tabsBar.innerHTML = '';
+        viewWrap.innerHTML = '<div style="text-align:center;color:var(--muted);padding:14px;font-size:12px;background:var(--bg);border-radius:12px;">Chưa có ảnh lịch làm việc nào. Bấm <b>📤 Up Lịch Mới</b> ở góc trên để lưu ảnh phân ca hàng tuần (tự làm nét HD &amp; lưu 3 tuần gần nhất).</div>';
+        return;
+      }
+
+      if (activeScheduleIdx >= workSchedules.length) activeScheduleIdx = 0;
+      tabsBar.innerHTML = workSchedules.map((s, i) => `
+        <button type="button" class="ui-pill ${i === activeScheduleIdx ? 'active-dark' : ''}" onclick="activeScheduleIdx=${i};renderWorkSchedules()">
+          ${i === 0 ? '🆕 ' : '🗂️ '}${s.title}
+        </button>
+      `).join('');
+
+      const cur = workSchedules[activeScheduleIdx];
+      viewWrap.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11.5px;color:var(--muted);">
+          <span>Lưu lúc: <b>${cur.createdAt}</b> • Chạm ảnh để phóng to HD</span>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="openScheduleFullscreen(${activeScheduleIdx})">🔍 Phóng to</button>
+            <button type="button" class="btn btn-outline btn-sm" style="color:var(--red);" onclick="deleteWorkSchedule(${activeScheduleIdx})">🗑</button>
+          </div>
+        </div>
+        <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;" onclick="openScheduleFullscreen(${activeScheduleIdx})">
+          <img src="${cur.img}" alt="${cur.title}" style="width:100%;height:auto;display:block;" />
+        </div>
+      `;
+    }
+
     async function initCrmStorage() {
       const [c, o, cat, cnt] = await Promise.all([
         localforage.getItem('crm_customers'),
@@ -3940,8 +4121,8 @@ Thuận ca 456
       document.getElementById('acRoomLen').addEventListener('input', () => renderAcCalc(null));
       document.getElementById('acRoomWid').addEventListener('input', () => renderAcCalc(null));
       document.querySelectorAll('#acAreaChips .price-chip').forEach(c => c.addEventListener('click', () => renderAcCalc(Number(c.dataset.area))));
+      document.getElementById('workScheduleImgInput').addEventListener('change', handleUploadWorkSchedule);
 
-      // 1. AI Quét Ảnh PMH
       document.getElementById('pmhImageInput').addEventListener('change', async (ev) => {
         const files = Array.from(ev.target.files || []); if (!files.length) return;
         const st = document.getElementById('pmhOcrStatus');
@@ -3986,7 +4167,6 @@ Thuận ca 456
         } catch (e) { showToast('⚠️ JSON chưa đúng định dạng: ' + e.message); }
       });
 
-      // 2. AI Quét Ảnh Hóa Đơn ĐMX (CRM)
       document.getElementById('crmAiImageInput').addEventListener('change', async (ev) => {
         const files = Array.from(ev.target.files || []); if (!files.length) return;
         const st = document.getElementById('crmAiStatus');
@@ -4008,7 +4188,6 @@ Thuận ca 456
       });
       document.getElementById('btnSaveCrmAiJson').addEventListener('click', saveCrmAiJson);
 
-      // 3. AI Quét Ảnh Đơn Theo Dõi
       document.getElementById('trackAiImageInput').addEventListener('change', async (ev) => {
         const files = Array.from(ev.target.files || []); if (!files.length) return;
         const st = document.getElementById('trackAiStatus');
@@ -4125,6 +4304,7 @@ Thuận ca 456
       updateBottomChrome();
       renderTrackingModule();
       checkTrackAlerts();
+      loadWorkSchedules();
       initCrmStorage();
 
       if (getGasUrl() && (!liveAppData.todayStr || liveAppData.todayStr !== todayIso() || liveAppData.syncedAt === 'Mẫu')) {
