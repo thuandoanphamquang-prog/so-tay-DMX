@@ -34,7 +34,9 @@
     }
     html { font-size: 16px; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
     html.font-small { font-size: 14px; }
-    html.font-large { font-size: 17.5px; }
+    html.font-small body { zoom: 0.91; }
+    html.font-large { font-size: 18px; }
+    html.font-large body { zoom: 1.12; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -98,30 +100,39 @@
       box-shadow: 0 2px 12px rgba(0, 40, 100, 0.22);
     }
     .topbar-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
-    .topbar-row1 { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .topbar-row1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; }
     .brand-badge { background: var(--dmx-yellow); color: #003366; font-weight: 900; padding: 4px 8px; border-radius: 8px; font-size: 12px; flex-shrink: 0; }
+    .brand-title { min-width: 0; }
     .brand-title h1 { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-title p { font-size: 10px; opacity: 0.85; }
-    .topbar-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .brand-title p { font-size: 10px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .emp-picker-btn {
-      background: rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.2);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.35);
-      font-weight: 700;
-      font-size: 11.5px;
-      padding: 6px 9px;
+      border: 1px solid rgba(255,255,255,0.4);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 6px 11px;
       border-radius: 10px;
-      max-width: 128px;
+      max-width: 165px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       cursor: pointer;
-      min-height: 36px;
+      min-height: 38px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .brand-title p { display: none; }
+      .topbar-row1 { gap: 6px; }
+      .topbar-actions { width: 100%; justify-content: space-between; }
+      .emp-picker-btn { flex: 1 1 auto; max-width: none; min-width: 0; font-size: 13px; padding: 6px 12px; }
     }
 
     .btn { cursor: pointer; border: none; border-radius: 11px; padding: 8px 12px; min-height: 40px; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: transform 0.1s, opacity 0.15s; }
@@ -195,7 +206,7 @@
 
     .ov-shift-box { background: linear-gradient(135deg, #003d82, #0066cc); color: #fff; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .ov-shift-time { font-size: 20px; font-weight: 900; color: var(--dmx-yellow); letter-spacing: 0.5px; }
-    .shift-edit-btn { border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.16); color: #fff; border-radius: 9px; padding: 6px 10px; min-height: 36px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .shift-edit-btn { border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.16); color: #fff; border-radius: 9px; padding: 7px 11px; min-height: 38px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
     .ov-sec-card { background: var(--card); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
     .ov-sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .ov-sec-title { font-size: 13.5px; font-weight: 800; }
@@ -491,7 +502,7 @@
           <div style="font-size:11.5px;font-weight:700;opacity:0.9;" id="ovShiftLabel">⏳ Đếm ngược giờ chốt ca</div>
           <div class="ov-shift-time" id="ovShiftCountdown">--:--:--</div>
         </div>
-        <button type="button" class="shift-edit-btn" id="btnEditShiftTime">✏️ Đổi giờ</button>
+        <button type="button" class="shift-edit-btn" id="btnEditShiftTime" onclick="openShiftTimeModal()">✏️ Đổi giờ</button>
       </div>
 
       <div class="card">
@@ -557,7 +568,16 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title">📦 Theo Dõi Đơn Hàng Đợi Giao / Xử Lý</div>
-          <button class="btn btn-primary btn-sm" onclick="openTrackModal(null)">+ Thêm Đơn</button>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-purple-grad btn-sm" onclick="openTrackAiModal()">🪄 Quét AI</button>
+            <button class="btn btn-primary btn-sm" onclick="openTrackModal(null)">+ Thêm Đơn</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:9px;">
+          <button type="button" class="btn btn-outline btn-sm" style="padding:5px 4px;font-size:11px;" onclick="pushCrmToSheet(false)">⬆️ Đẩy Sheet</button>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:5px 4px;font-size:11px;" onclick="pullCrmFromSheet(false)">⬇️ Tải Sheet</button>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:5px 4px;font-size:11px;" onclick="exportTrackedOrdersJson()">📥 Tải .JSON</button>
+          <label class="btn btn-outline btn-sm" style="padding:5px 4px;font-size:11px;cursor:pointer;">📤 Khôi phục<input type="file" accept=".json,application/json" onchange="importTrackedOrdersJson(event)" style="display:none;" /></label>
         </div>
         <div class="ov-kpi-row" style="margin-bottom:10px;">
           <div class="ov-mini-stat"><div class="v" id="trStatPending">0</div><div class="l">Đang theo dõi</div></div>
@@ -723,6 +743,19 @@ Thuận ca 456
             </table>
           </div>
         </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🔍 So Sánh Từng Ngành Hàng Trong Đội</div>
+            <select id="teamCatCompareSelect" onchange="renderTeamCatCompare()" style="padding:6px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:12px;max-width:210px;"></select>
+          </div>
+          <div class="table-wrap">
+            <table id="teamCatCompareTable">
+              <thead><tr><th>#</th><th>Nhân viên</th><th>Lũy kế</th><th>Mục tiêu</th><th>Hôm nay</th><th>Tỷ lệ %</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <section id="tab-pushsale" class="tab-panel">
@@ -864,6 +897,11 @@ Thuận ca 456
           <button class="btn btn-outline" onclick="addPmhManual()">+ Thêm Lẻ</button>
         </div>
         <div class="price-chips-row" id="pmhGroupPills"></div>
+        <div style="position:relative;display:flex;align-items:center;margin-bottom:8px;">
+          <input type="text" id="pmhProductPriceInput" class="price-input-box" style="margin-bottom:0;width:100%;padding-right:34px;" placeholder="💰 Giá máy khách mua (vd: 12.5tr) để lọc & trừ PMH..." inputmode="decimal" />
+          <button type="button" id="btnClearPmhPrice" style="position:absolute;right:8px;background:none;border:none;color:var(--muted);font-size:15px;cursor:pointer;display:none;padding:4px 6px;" title="Xóa giá máy">✕</button>
+        </div>
+        <div id="pmhPriceFilterBanner" style="display:none;font-size:12px;font-weight:700;color:#7c3aed;margin-bottom:8px;padding:7px 11px;border-radius:10px;background:rgba(124,58,237,0.09);"></div>
         <div id="pmhCardsContainer"></div>
       </section>
 
@@ -977,7 +1015,10 @@ Thuận ca 456
 
       <section id="crmsub-calendar" class="tab-panel">
         <div class="card">
-          <div class="card-header"><div class="card-title">📅 Lịch Chăm Sóc Tự Động (+1 / +7 / +180 ngày)</div></div>
+          <div class="card-header">
+            <div class="card-title">📅 Lịch Chăm Sóc Tự Động (+1 / +7 / +180 ngày)</div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openCrmTplModal()">✏️ Mẫu CSBH</button>
+          </div>
           <div style="display:flex;gap:8px;margin-bottom:8px;">
             <input type="date" id="crmCalDateInput" class="crm-field" style="margin-bottom:0;flex:1;" />
             <button class="btn btn-outline btn-sm" onclick="setCrmCalOffset(0)">Hôm nay</button>
@@ -1050,6 +1091,51 @@ Thuận ca 456
     <button class="bnav-btn" data-mod="profiles"><span class="bnav-ico">👥</span><span>Khách hàng</span></button>
   </nav>
 
+  <!-- Modal Đổi Giờ Chốt Ca -->
+  <div class="modal-backdrop" id="shiftTimeModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;font-size:16px;">⏳ Cài Đặt Giờ Chốt Ca Hôm Nay</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('shiftTimeModal').classList.remove('open')">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Chọn nhanh mốc giờ chốt ca hoặc nhập giờ cụ thể bên dưới:</p>
+      <div class="pill-wrap" style="margin-bottom:10px;">
+        <button type="button" class="ui-pill" onclick="applyQuickShiftTime('12:00')">12:00 (Ca sáng)</button>
+        <button type="button" class="ui-pill" onclick="applyQuickShiftTime('15:00')">15:00 (Ca chiều)</button>
+        <button type="button" class="ui-pill" onclick="applyQuickShiftTime('21:00')">21:00 (21h)</button>
+        <button type="button" class="ui-pill" onclick="applyQuickShiftTime('21:30')">21:30 (21h30)</button>
+        <button type="button" class="ui-pill" onclick="applyQuickShiftTime('22:00')">22:00 (22h)</button>
+      </div>
+      <label style="font-size:11.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px;">Hoặc chọn giờ tùy chỉnh:</label>
+      <input type="time" id="shiftTimeInput" class="crm-field" style="font-size:16px;font-weight:800;text-align:center;" />
+      <div class="modal-actions" style="justify-content:space-between;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="resetShiftTimeDefault()">↺ Mặc định (12h/21h30)</button>
+        <button type="button" class="btn btn-primary" onclick="saveShiftTimeFromModal()">💾 Lưu Giờ Chốt Ca</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Sửa Mẫu Tin Nhắn CSBH -->
+  <div class="modal-backdrop" id="crmTplModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;font-size:16px;">✏️ Mẫu Tin Nhắn CSKH Tự Động</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('crmTplModal').classList.remove('open')">✕</button>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">Biến hỗ trợ: <code>{sal}</code> (Anh/Chị), <code>{name}</code> (Tên), <code>{prod}</code> (Tên SP), <code>{exp}</code> (Ngày hết BH)</p>
+      <label style="font-size:11.5px;font-weight:800;">1. Mẫu +1 ngày (Gửi Chính sách bảo hành):</label>
+      <textarea id="tplDay1Input" class="crm-field" rows="3"></textarea>
+      <label style="font-size:11.5px;font-weight:800;">2. Mẫu +7 ngày (Hỏi thăm sau 1 tuần):</label>
+      <textarea id="tplDay7Input" class="crm-field" rows="2"></textarea>
+      <label style="font-size:11.5px;font-weight:800;">3. Mẫu +180 ngày (Bảo dưỡng / Thay lõi định kỳ):</label>
+      <textarea id="tplDay180Input" class="crm-field" rows="2"></textarea>
+      <div class="modal-actions" style="justify-content:space-between;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="resetCrmTemplates()">↺ Mặc định</button>
+        <button type="button" class="btn btn-primary" onclick="saveCrmTemplates()">💾 Lưu Mẫu</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="empPickerModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1067,15 +1153,17 @@ Thuận ca 456
         <h2 style="margin:0;font-size:16px;">⚙ Cài đặt &amp; Tùy chỉnh Giao diện</h2>
         <button class="btn btn-outline btn-sm" id="btnCloseModal">✕</button>
       </div>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:6px;">Web App URL Google Apps Script (<code>/exec</code>):</p>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:4px;">Web App URL Google Apps Script (<code>/exec</code>):</p>
       <input type="url" id="gasUrlInput" class="crm-field" placeholder="https://script.google.com/macros/s/.../exec" />
+      <p style="font-size:12px;color:var(--muted);margin-bottom:4px;">🔑 Gemini API Key dự phòng (để trống nếu dùng key mặc định trên Sheet):</p>
+      <input type="password" id="geminiApiKeyInput" class="crm-field" placeholder="AIzaSy..." autocomplete="off" />
 
       <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:6px;">
         <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">🔤 Cỡ chữ hiển thị trên điện thoại:</div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;">
-          <button type="button" class="btn btn-outline font-opt-btn" data-fsize="small">Nhỏ</button>
-          <button type="button" class="btn btn-outline font-opt-btn" data-fsize="normal">Chuẩn</button>
-          <button type="button" class="btn btn-outline font-opt-btn" data-fsize="large">Lớn</button>
+          <button type="button" class="btn btn-outline font-opt-btn" data-fsize="small" onclick="applyAppFontSize('small')">Nhỏ</button>
+          <button type="button" class="btn btn-outline font-opt-btn" data-fsize="normal" onclick="applyAppFontSize('normal')">Chuẩn</button>
+          <button type="button" class="btn btn-outline font-opt-btn" data-fsize="large" onclick="applyAppFontSize('large')">Lớn</button>
         </div>
         <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;margin-bottom:10px;min-height:36px;">
           <input type="checkbox" id="chkAutoDarkEvening" style="width:18px;height:18px;" /> 🌓 Tự động bật Dark Mode sau 18:00 tối
@@ -1103,7 +1191,10 @@ Thuận ca 456
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h2 style="margin:0;font-size:16px;" id="trackModalTitle">+ Thêm Đơn Theo Dõi</h2>
-        <button class="btn btn-outline btn-sm" onclick="document.getElementById('trackModal').classList.remove('open')">✕</button>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" class="btn btn-purple-grad btn-sm" onclick="openTrackAiModal(true)">🪄 Quét AI điền nhanh</button>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('trackModal').classList.remove('open')">✕</button>
+        </div>
       </div>
       <div class="crm-row-2">
         <input type="text" id="trOrderCode" class="crm-field" placeholder="Mã đơn hàng (03797SO...)" />
@@ -1179,7 +1270,7 @@ Thuận ca 456
         📷 Chọn Ảnh Danh Sách PMH Gửi AI
         <input type="file" id="pmhImageInput" accept="image/*" multiple style="display:none;" />
       </label>
-      <div id="pmhOcrStatus" style="font-size:12px;font-weight:700;color:#7c3aed;margin-bottom:6px;"></div>
+      <div id="pmhOcrStatus" style="font-size:12px;font-weight:700;color:#7c3aed;margin-bottom:6px;white-space:pre-line;"></div>
       <textarea id="pmhJsonInput" class="crm-field" rows="6" placeholder='Dán JSON PMH tại đây hoặc chọn ảnh ở trên...'></textarea>
       <div class="modal-actions">
         <button class="btn btn-outline" onclick="document.getElementById('pmhScanModal').classList.remove('open')">Đóng</button>
@@ -1275,6 +1366,26 @@ Thuận ca 456
     </div>
   </div>
 
+  <div class="modal-backdrop" id="trackAiScanModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;font-size:16px;color:#7c3aed;">🪄 AI Quét Ảnh Đơn Theo Dõi</h2>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('trackAiScanModal').classList.remove('open')">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Chụp hoặc chọn ảnh phiếu giao hàng, màn hình đơn ERP hoặc tin nhắn khách hẹn giao để AI tự bóc tách.</p>
+      <label class="btn btn-purple-grad" style="width:100%;padding:12px;cursor:pointer;margin-bottom:8px;">
+        📷 Chọn 1 hoặc nhiều ảnh Đơn Hàng
+        <input type="file" id="trackAiImageInput" accept="image/*" multiple style="display:none;" />
+      </label>
+      <div id="trackAiStatus" style="font-size:12px;font-weight:700;color:#7c3aed;margin-bottom:6px;white-space:pre-line;"></div>
+      <textarea id="trackAiJsonBox" class="crm-field" rows="6" placeholder='[{"orderCode":"03797SO...","phone":"090...","customerName":"Nguyễn Văn A","productName":"Máy lạnh...","dueDate":"2026-12-21","timeSlot":"afternoon","note":""}]'></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="document.getElementById('trackAiScanModal').classList.remove('open')">Đóng</button>
+        <button class="btn btn-purple-grad" id="btnSaveTrackAiJson">✅ Lưu Vào Theo Dõi Đơn</button>
+      </div>
+    </div>
+  </div>
+
   <div id="qrFullscreenOverlay" class="qr-fullscreen-overlay" onclick="this.classList.remove('open')">
     <div style="font-size:16px;font-weight:900;color:#0f172a;margin-bottom:12px;" id="qrFsTitle">Mã QR Khách Quét</div>
     <img id="qrFsImg" src="" alt="QR Fullscreen" style="max-width:88vw;max-height:62vh;object-fit:contain;border:8px solid #fff;box-shadow:0 8px 30px rgba(0,0,0,0.12);border-radius:16px;" />
@@ -1300,6 +1411,23 @@ Thuận ca 456
       { id: 'def_pmh_11', group: 'Đặc Biệt', value: '300.000đ', condition: 'PMH OPPO áp dụng sản phẩm từ 10 đến dưới 20 triệu', qty: 678, expiry: '' },
       { id: 'def_pmh_12', group: 'Đặc Biệt', value: '1.000.000đ', condition: 'Áp dụng mua Điện thoại Samsung S26 256GB', qty: 666, expiry: '' }
     ];
+
+    const DEFAULT_QR_PAGES = [
+      { id: 'qr_def_sim400', name: 'Sim Data 400K', content: '🎉 SIM SIÊU ƯU ĐÃI\nTặng ngay PMH 400K khi mua gói Sim dài kỳ 12 tháng.\n📍 Quét QRCode trên App Quà Tặng VIP.', img: '' },
+      { id: 'qr_def_nlmt', name: 'Đèn NLMT', content: '🎉 QUÉT MÃ QR TẶNG NGAY ĐẾN 200.000Đ\nÁp dụng cho Camera & Đèn Năng Lượng Mặt Trời.\n📍 Quét mã tại App Quà Tặng VIP trước khi thanh toán.', img: '' },
+      { id: 'qr_def_locnuoc', name: 'Thu Cũ Lọc Nước', content: '🎉 BỎ CŨ LẤY MỚI MÁY LỌC NƯỚC\nGiảm thêm từ 1 - 3 Triệu.\n📍 Bắt wifi ST ĐMX → Mở App Quà Tặng VIP quét mã.', img: '' },
+      { id: 'qr_def_noicom', name: 'Thu Cũ Nồi Cơm', content: '🎉 ĐỔI NỒI CŨ RƯỚC NỒI XỊN\nGiảm thêm 300K (Áp dụng model chỉ định).\n📍 Bắt wifi ĐMX → Quét mã QR trên App Quà Tặng VIP.', img: '' },
+      { id: 'qr_def_maylanh', name: 'Thu Cũ Máy Lạnh', content: '🎉 THU CŨ ĐỔI MỚI MÁY LẠNH\nTài trợ thêm đến 1 - 2 Triệu + Miễn phí công lắp đặt.\n📍 Quét mã tại App Quà Tặng VIP trước khi lên đơn.', img: '' },
+      { id: 'qr_def_tulanh_mg', name: 'Thu Cũ Tủ Lạnh / MG', content: '🎉 ĐỔI CŨ LẤY MỚI TỦ LẠNH & MÁY GIẶT\nTrợ giá thêm 500K - 1.5 Triệu khi đổi máy cũ.\n📍 Mở App Quà Tặng VIP quét QR tại quầy.', img: '' },
+      { id: 'qr_def_giadung', name: 'QR Gia Dụng / Bếp', content: '🎉 ƯU ĐÃI GIA DỤNG & BẾP ĐIỆN\nQuét mã nhận PMH giảm thêm 100K - 300K.\n📍 Bắt wifi ĐMX → Quét trên App Quà Tặng VIP.', img: '' },
+      { id: 'qr_def_tracham0', name: 'QR Trả Chậm 0%', content: '🎉 ƯU ĐÃI TRẢ CHẬM 0% LÃI SUẤT\nQuét mã kiểm tra hạn mức Home Credit / Ví trả sau / Thẻ tín dụng.\n📍 Quét QR trực tiếp trên điện thoại khách.', img: '' }
+    ];
+
+    const DEFAULT_CRM_TEMPLATES = {
+      day1: 'Dạ em chào {sal} {name}, em bên Điện Máy Xanh gửi thông tin bảo hành sản phẩm {prod} (30 ngày đầu 1 đổi 1 lỗi NSX; bảo hành chính hãng đến hết {exp}) để mình yên tâm sử dụng ạ!',
+      day7: 'Dạ em chào {sal} {name}, sản phẩm {prod} nhà mình dùng 1 tuần qua thấy máy chạy êm và ổn định chưa ạ? Cần hướng dẫn thêm gì {sal} cứ nhắn em nhé!',
+      day180: 'Dạ em chào {sal} {name}, sản phẩm {prod} nhà mình đã dùng được 6 tháng, đến kỳ vệ sinh / thay lõi định kỳ để máy bền và tiết kiệm điện hơn rồi ạ!'
+    };
 
     const LOOKUP_DATA = {
       pvi: [
@@ -1528,6 +1656,7 @@ Thuận ca 456
 
     const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwck0CTfY8_oZGhY02Q42f9KmmnK0bKBTGN05J99Rrr-kbDEBuMInGWHBMIbp4lN390/exec';
     const LS_URL_KEY = 'dmx_gas_webapp_url_v1';
+    const LS_GEMINI_KEY = 'dmx_gemini_api_key_v1';
     const LS_DATA_KEY = 'dmx_cached_payload_v1';
     const LS_MONTH_ARCHIVES_KEY = 'dmx_monthly_archives_v1';
     const LS_EMP_KEY = 'dmx_selected_emp_id_v1';
@@ -1545,8 +1674,10 @@ Thuận ca 456
     const LS_PS_EMPS_KEY = 'dmx_ps_emps_v1';
     const LS_PS_TITLE_KEY = 'dmx_ps_title_v1';
     const LS_DAILY_TARGET_KEY = 'dmx_daily_target_board_v1';
+    const LS_CRM_TPL_KEY = 'dmx_crm_templates_v1';
 
     const getGasUrl = () => localStorage.getItem(LS_URL_KEY) || DEFAULT_GAS_URL;
+    const getGeminiApiKey = () => localStorage.getItem(LS_GEMINI_KEY) || '';
     const fmt = (n, d = 2) => Number(n || 0).toLocaleString('vi-VN', { minimumFractionDigits: 0, maximumFractionDigits: d });
     const pct = (r) => Math.round((Number(r || 0)) * 1000) / 10;
     const rateBadgeClass = (r) => r >= 1 ? 'b-green' : (r >= 0.7 ? 'b-amber' : 'b-red');
@@ -1558,6 +1689,25 @@ Thuận ca 456
     const addMonthsIso = (iso, months) => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); const dt = new Date(y, m - 1 + Number(months || 0), d); dt.setDate(dt.getDate() - 1); return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`; };
     const fmtDateVi = (iso) => (!iso || !iso.includes('-')) ? (iso || '') : iso.split('-').reverse().join('/');
     const diffDaysFromToday = (iso) => { if (!iso) return 999; const [y, m, d] = iso.split('-').map(Number); const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(y, m - 1, d) - t) / 86400000); };
+
+    function extractJsonFromAiText(rawText) {
+      const cleaned = String(rawText || '').replace(/```json/gi, '').replace(/```/g, '').trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch (e) {
+        const firstArr = cleaned.indexOf('[');
+        const lastArr = cleaned.lastIndexOf(']');
+        const firstObj = cleaned.indexOf('{');
+        const lastObj = cleaned.lastIndexOf('}');
+        if (firstArr !== -1 && lastArr > firstArr && (firstObj === -1 || firstArr < firstObj)) {
+          return JSON.parse(cleaned.slice(firstArr, lastArr + 1));
+        }
+        if (firstObj !== -1 && lastObj > firstObj) {
+          return JSON.parse(cleaned.slice(firstObj, lastObj + 1));
+        }
+        throw new Error('Dữ liệu AI trả về chưa đúng cấu trúc JSON.');
+      }
+    }
 
     function debounce(fn, delay = 120) {
       let timer = null;
@@ -1668,7 +1818,7 @@ Thuận ca 456
 
     localforage.config({ name: 'DMX_SOTAY_PRO_DB', storeName: 'crm_store' });
 
-    function compressImageToBase64(file, maxW = 960, quality = 0.72) {
+    function compressImageToBase64(file, maxW = 1100, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
@@ -1688,6 +1838,26 @@ Thuận ca 456
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
+    }
+
+    async function callGasAiScan(promptText, base64Img) {
+      const url = getGasUrl();
+      if (!url) throw new Error('Chưa cấu hình Web App URL trong Cài đặt!');
+      const res = await fetch(url, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'ai_scan',
+          apiKey: getGeminiApiKey(),
+          promptText,
+          imageParts: [{ inline_data: { mime_type: 'image/jpeg', data: base64Img } }]
+        })
+      });
+      if (!res.ok) throw new Error('Lỗi kết nối máy chủ HTTP ' + res.status);
+      const j = await res.json();
+      if (!j.ok) throw new Error(j.error || 'AI không xử lý được ảnh');
+      return j;
     }
 
     function toggleAccordion(cardId) {
@@ -1831,8 +2001,16 @@ Thuận ca 456
           if (Array.isArray(j.orders)) crmOrders = j.orders;
           if (Array.isArray(j.catalog) && j.catalog.length) crmCatalog = j.catalog;
           if (Array.isArray(j.contacts) && j.contacts.length) crmContacts = j.contacts;
-          if (Array.isArray(j.trackedOrders)) { trackedOrders = j.trackedOrders; localStorage.setItem(LS_TRACK_KEY, JSON.stringify(trackedOrders)); }
-          if (typeof j.quickNotes === 'string' && j.quickNotes) { localStorage.setItem(LS_NOTES_KEY, j.quickNotes); const qn = document.getElementById('quickNotes'); if (qn) qn.value = j.quickNotes; }
+          if (Array.isArray(j.trackedOrders)) {
+            trackedOrders = j.trackedOrders;
+            localStorage.setItem(LS_TRACK_KEY, JSON.stringify(trackedOrders));
+            try { await localforage.setItem('dmx_tracked_orders_db', trackedOrders); } catch (e) {}
+          }
+          if (typeof j.quickNotes === 'string' && j.quickNotes) {
+            localStorage.setItem(LS_NOTES_KEY, j.quickNotes);
+            const qn = document.getElementById('quickNotes');
+            if (qn) qn.value = j.quickNotes;
+          }
           await persistCrmLocal(true);
           renderTrackingModule(); checkTrackAlerts(); renderOverview();
           if (!silent) showToast('✅ Đã đồng bộ từ Google Sheet!');
@@ -1880,6 +2058,48 @@ Thuận ca 456
       return null;
     }
 
+    function openShiftTimeModal() {
+      const cur = getCustomShiftEnd()?.label || '21:30';
+      const inp = document.getElementById('shiftTimeInput');
+      if (inp) inp.value = cur;
+      document.getElementById('shiftTimeModal').classList.add('open');
+    }
+
+    function applyQuickShiftTime(timeStr) {
+      localStorage.setItem(LS_SHIFT_END_KEY, timeStr);
+      updateShiftCountdown();
+      document.getElementById('shiftTimeModal').classList.remove('open');
+      showToast(`✅ Đã đặt giờ chốt ca: ${timeStr}`);
+    }
+
+    function saveShiftTimeFromModal() {
+      const val = (document.getElementById('shiftTimeInput')?.value || '').trim();
+      if (!val || !/^\d{1,2}:\d{2}$/.test(val)) {
+        showToast('⚠️ Vui lòng chọn giờ chốt ca hợp lệ!');
+        return;
+      }
+      applyQuickShiftTime(val);
+    }
+
+    function resetShiftTimeDefault() {
+      localStorage.removeItem(LS_SHIFT_END_KEY);
+      updateShiftCountdown();
+      document.getElementById('shiftTimeModal').classList.remove('open');
+      showToast('↺ Đã khôi phục giờ chốt mặc định (12h/21h30)');
+    }
+
+    function applyAppFontSize(sz) {
+      localStorage.setItem(LS_FONT_SIZE_KEY, sz);
+      document.documentElement.classList.remove('font-small', 'font-large');
+      if (sz === 'small') document.documentElement.classList.add('font-small');
+      if (sz === 'large') document.documentElement.classList.add('font-large');
+      document.querySelectorAll('.font-opt-btn').forEach(b => {
+        b.classList.toggle('btn-primary', b.dataset.fsize === sz);
+      });
+      const labelMap = { small: 'Nhỏ', normal: 'Chuẩn', large: 'Lớn' };
+      showToast(`🔤 Đã chuyển cỡ chữ: ${labelMap[sz] || 'Chuẩn'}`);
+    }
+
     function updateShiftCountdown() {
       const now = new Date();
       const custom = getCustomShiftEnd();
@@ -1917,73 +2137,147 @@ Thuận ca 456
       if (!box) return;
       if (!q || q.length < 2) { box.innerHTML = ''; return; }
       const hits = [];
+
       crmCustomers.filter(c => !c.deletedAt).forEach(c => {
         const ords = crmOrders.filter(o => !o.deletedAt && o.customerId === c.id);
-        if (normVi(c.name + ' ' + c.phone + ' ' + c.address + ' ' + ords.map(o => o.productGroup).join(' ')).includes(q)) {
-          hits.push(`<div class="crm-ord-item" onclick="switchModule('profiles');crmSearchQuery='${c.phone}';updateBottomChrome();renderCrmCustomers();"><span>👤 <b>${highlightText(c.salutation + ' ' + c.name, rawQ)}</b> (${highlightText(c.phone, rawQ)})</span><span class="badge b-blue">CRM →</span></div>`);
+        const hay = normVi(`${c.name} ${c.phone} ${c.address} ${ords.map(o => o.productGroup + ' ' + (o.orderCode || '')).join(' ')}`);
+        if (hay.includes(q)) {
+          hits.push({
+            type: '👥 Khách CRM',
+            title: `${c.salutation} ${c.name} (${c.phone})`,
+            sub: ords.map(o => o.productGroup).join(', ') || c.address || 'Khách hàng',
+            action: `switchModule('profiles');crmSearchQuery='${rawQ.replace(/'/g, "\\'")}';renderCrmCustomers();`
+          });
         }
       });
-      trackedOrders.forEach(tr => {
-        if (normVi(tr.orderCode + ' ' + tr.phone + ' ' + tr.customerName + ' ' + tr.productName).includes(q)) {
-          hits.push(`<div class="crm-ord-item" onclick="switchModule('tracking')"><span>📦 <b>${highlightText(tr.orderCode, rawQ)}</b> • ${highlightText(tr.phone, rawQ)}</span><span class="badge b-amber">Theo dõi →</span></div>`);
+
+      trackedOrders.forEach(t => {
+        const hay = normVi(`${t.orderCode} ${t.phone} ${t.customerName} ${t.productName} ${t.note}`);
+        if (hay.includes(q)) {
+          hits.push({
+            type: '📦 Theo dõi',
+            title: `${t.orderCode} • ${t.customerName || t.phone}`,
+            sub: `${t.productName || 'Đơn đợi giao'} • Hẹn ${fmtDateVi(t.dueDate)}`,
+            action: `switchModule('tracking');`
+          });
         }
       });
+
       getPmhList().forEach(p => {
-        if (normVi((p.group || '') + ' ' + p.value + ' ' + p.condition).includes(q)) {
-          hits.push(`<div class="crm-ord-item" onclick="switchModule('lookup');switchLookupTab('pmh');pmhSearchQuery='${q}';updateBottomChrome();renderPmh();"><span>🎟️ <b>${highlightText(p.value, rawQ)}</b> • ${highlightText(p.condition.slice(0, 40), rawQ)}...</span><span class="badge b-green">PMH →</span></div>`);
+        const hay = normVi(`${p.group} ${p.value} ${p.condition}`);
+        if (hay.includes(q)) {
+          hits.push({
+            type: '🎟️ PMH',
+            title: `${p.value} (${p.group})`,
+            sub: p.condition,
+            action: `switchModule('lookup');switchLookupTab('pmh');pmhSearchQuery='${rawQ.replace(/'/g, "\\'")}';renderPmh();`
+          });
         }
       });
-      box.innerHTML = hits.slice(0, 6).join('') || '<div style="font-size:12px;color:var(--muted);">Không tìm thấy kết quả phù hợp.</div>';
+
+      box.innerHTML = hits.length
+        ? hits.slice(0, 8).map(h => `
+          <div class="crm-ord-item" style="cursor:pointer;" onclick="${h.action}">
+            <div>
+              <span class="badge b-blue">${h.type}</span> <b>${highlightText(h.title, rawQ)}</b>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px;">${highlightText(h.sub, rawQ)}</div>
+            </div>
+            <span style="font-weight:800;color:var(--dmx-blue);">→</span>
+          </div>`).join('')
+        : '<div style="font-size:12px;color:var(--muted);text-align:center;padding:8px;">Không tìm thấy kết quả khớp trong Khách hàng, Đơn theo dõi hoặc PMH.</div>';
     }
 
     function renderOverview() {
+      const d = getActiveSalesData();
       const emp = getSelectedEmp();
-      const t = emp.targetTotal, inst = emp.installment;
-      document.getElementById('ovSalesKpiRow').innerHTML = `
-        <div class="ov-mini-stat"><div class="v" id="ovAnimatedDt">${fmt(t.actual)} Tr</div><div class="l">DT QĐ (${pct(t.rate)}%)</div></div>
-        <div class="ov-mini-stat"><div class="v">${inst.over100Count}/21</div><div class="l">Ngành ≥100%</div></div>
-        <div class="ov-mini-stat"><div class="v">${pct(inst.rate)}%</div><div class="l">Trả chậm (#${inst.rank})</div></div>
-      `;
-      animateValue(document.getElementById('ovAnimatedDt'), t.actual, ' Tr', 1);
+      const pmhCount = getPmhList().length;
+      const pmhBadge = document.getElementById('ovPmhBadge');
+      if (pmhBadge) pmhBadge.textContent = `${pmhCount} PMH`;
+
+      const salesRow = document.getElementById('ovSalesKpiRow');
+      if (salesRow && emp) {
+        const t = emp.targetTotal, inst = emp.installment;
+        salesRow.innerHTML = `
+          <div class="ov-mini-stat"><div class="v">${fmt(t.actual)} Tr</div><div class="l">DT QĐ (${pct(t.rate)}%)</div></div>
+          <div class="ov-mini-stat"><div class="v" style="color:var(--green);">${inst.over100Count}/${d.store.categories.length || 21}</div><div class="l">Ngành ≥100%</div></div>
+          <div class="ov-mini-stat"><div class="v" style="color:var(--amber);">${pct(inst.rate)}%</div><div class="l">Trả chậm (#${inst.rank})</div></div>
+        `;
+      }
 
       const activeCusts = crmCustomers.filter(c => !c.deletedAt);
-      const sentCnt = activeCusts.filter(c => c.csbhSent).length;
-      document.getElementById('ovCrmKpiRow').innerHTML = `
-        <div class="ov-mini-stat"><div class="v">${activeCusts.length}</div><div class="l">Tổng khách</div></div>
-        <div class="ov-mini-stat"><div class="v" style="color:var(--green);">${sentCnt}</div><div class="l">Đã gửi CSBH</div></div>
-        <div class="ov-mini-stat"><div class="v" style="color:var(--red);">${activeCusts.length - sentCnt}</div><div class="l">Chưa gửi</div></div>
-      `;
-      document.getElementById('ovPmhBadge').textContent = `${getPmhList().length} PMH`;
-
-      if (typeof Chart !== 'undefined') {
-        const makeChart = (id, cfg) => {
-          const el = document.getElementById(id); if (!el) return;
-          if (ovCharts[id]) ovCharts[id].destroy();
-          ovCharts[id] = new Chart(el.getContext('2d'), cfg);
-        };
-        makeChart('ovRevChart', {
-          type: 'doughnut',
-          data: { labels: ['Trả thẳng', 'Trả góp'], datasets: [{ data: [emp.lkNv.dtCash || 0, emp.lkNv.dtInstallment || 0], backgroundColor: ['#0066cc', '#ffd400'] }] },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } } }
-        });
-        makeChart('ovCrmChart', {
-          type: 'doughnut',
-          data: { labels: ['Đã CSBH', 'Chưa CSBH'], datasets: [{ data: [sentCnt, Math.max(0, activeCusts.length - sentCnt)], backgroundColor: ['#16a34a', '#ef4444'] }] },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } } }
-        });
-        const top6 = getActiveSalesData().store.categories.map(sc => ({ n: getShortCatLabel(sc.name), r: pct((emp.categories[sc.name] || {}).rate || 0) })).sort((a, b) => b.r - a.r).slice(0, 6);
-        makeChart('ovTopCatChart', {
-          type: 'bar',
-          data: { labels: top6.map(x => x.n), datasets: [{ label: '% Đạt', data: top6.map(x => x.r), backgroundColor: '#16a34a', borderRadius: 6 }] },
-          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
-        });
-        const stSum = getActiveSalesData().store.summary;
-        makeChart('ovCompareChart', {
-          type: 'bar',
-          data: { labels: ['Dự kiến Target %', 'Trả chậm %'], datasets: [{ label: 'Cá nhân', data: [pct(t.rate), pct(inst.rate)], backgroundColor: '#0066cc' }, { label: 'Siêu thị', data: [pct(stSum.rate), pct(stSum.installmentRate)], backgroundColor: '#94a3b8' }] },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { y: { beginAtZero: true } } }
-        });
+      const activeOrds = crmOrders.filter(o => !o.deletedAt);
+      const sentCsbh = activeCusts.filter(c => c.csbhSent).length;
+      const crmRow = document.getElementById('ovCrmKpiRow');
+      if (crmRow) {
+        crmRow.innerHTML = `
+          <div class="ov-mini-stat"><div class="v">${activeCusts.length}</div><div class="l">Khách hàng</div></div>
+          <div class="ov-mini-stat"><div class="v" style="color:var(--green);">${sentCsbh}/${activeCusts.length}</div><div class="l">Đã gửi CSBH</div></div>
+          <div class="ov-mini-stat"><div class="v" style="color:var(--dmx-blue);">${activeOrds.length}</div><div class="l">Đơn đã giao</div></div>
+        `;
       }
+
+      if (typeof Chart === 'undefined' || !emp) return;
+      try {
+        const revCtx = document.getElementById('ovRevChart')?.getContext('2d');
+        if (revCtx) {
+          if (ovCharts.rev) ovCharts.rev.destroy();
+          ovCharts.rev = new Chart(revCtx, {
+            type: 'doughnut',
+            data: {
+              labels: ['Trả thẳng', 'Trả góp'],
+              datasets: [{ data: [emp.lkNv.dtCash || 0, emp.lkNv.dtInstallment || 0], backgroundColor: ['#0066cc', '#f59e0b'], borderWidth: 0 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } }
+          });
+        }
+
+        const crmCtx = document.getElementById('ovCrmChart')?.getContext('2d');
+        if (crmCtx) {
+          if (ovCharts.crm) ovCharts.crm.destroy();
+          const unSent = Math.max(0, activeCusts.length - sentCsbh);
+          ovCharts.crm = new Chart(crmCtx, {
+            type: 'doughnut',
+            data: {
+              labels: ['Đã gửi CSBH', 'Chưa gửi'],
+              datasets: [{ data: [sentCsbh, unSent], backgroundColor: ['#16a34a', '#ef4444'], borderWidth: 0 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } }
+          });
+        }
+
+        const topCtx = document.getElementById('ovTopCatChart')?.getContext('2d');
+        if (topCtx && d.store.categories.length) {
+          if (ovCharts.topCat) ovCharts.topCat.destroy();
+          const top6 = d.store.categories
+            .map(sc => ({ lbl: getShortCatLabel(sc.name), r: pct((emp.categories[sc.name] || {}).rate || 0) }))
+            .sort((a, b) => b.r - a.r)
+            .slice(0, 6);
+          ovCharts.topCat = new Chart(topCtx, {
+            type: 'bar',
+            data: {
+              labels: top6.map(x => x.lbl),
+              datasets: [{ label: '% Đạt', data: top6.map(x => x.r), backgroundColor: '#16a34a', borderRadius: 6 }]
+            },
+            options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
+          });
+        }
+
+        const cmpCtx = document.getElementById('ovCompareChart')?.getContext('2d');
+        if (cmpCtx) {
+          if (ovCharts.cmp) ovCharts.cmp.destroy();
+          ovCharts.cmp = new Chart(cmpCtx, {
+            type: 'bar',
+            data: {
+              labels: ['DT QĐ %', 'Trả chậm %'],
+              datasets: [
+                { label: 'Cá nhân', data: [pct(emp.targetTotal.rate), pct(emp.installment.rate)], backgroundColor: '#0066cc', borderRadius: 6 },
+                { label: 'Siêu thị', data: [pct(d.store.summary.rate), pct(d.store.summary.installmentRate)], backgroundColor: '#94a3b8', borderRadius: 6 }
+              ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } }, scales: { y: { beginAtZero: true } } }
+          });
+        }
+      } catch (e) {}
     }
 
     const TIME_SLOT_META = {
@@ -1997,33 +2291,146 @@ Thuận ca 456
       const d = diffDaysFromToday(it.dueDate);
       if (d < 0) return 'overdue';
       if (d === 0 && it.timeSlot && TIME_SLOT_META[it.timeSlot]) {
-        const nowH = new Date().getHours() + new Date().getMinutes() / 60;
-        if (nowH > TIME_SLOT_META[it.timeSlot].endHour) return 'overdue';
+        const now = new Date();
+        const curH = now.getHours() + now.getMinutes() / 60;
+        if (curH > TIME_SLOT_META[it.timeSlot].endHour) return 'overdue';
       }
-      if (d <= Number(it.remindDays ?? 1)) return 'soon';
+      const rem = Number(it.remindDays ?? 1);
+      if (d <= rem) return 'soon';
       return 'normal';
     }
 
     function checkTrackAlerts() {
-      const urgent = trackedOrders.filter(x => !x.done && ['overdue', 'soon'].includes(getTrackUrgency(x)));
-      const ban = document.getElementById('trackAlertBanner');
+      const pending = trackedOrders.filter(x => !x.done);
+      const urgent = pending.filter(x => ['overdue', 'soon'].includes(getTrackUrgency(x)));
       const badge = document.getElementById('bnavTrackBadge');
-      if (urgent.length > 0) {
-        ban.classList.add('show');
-        document.getElementById('trackAlertTitle').textContent = `🚨 CÓ ${urgent.length} ĐƠN HÀNG CẦN XỬ LÝ GẤP!`;
-        document.getElementById('trackAlertDesc').textContent = urgent.slice(0, 2).map(u => `${u.orderCode} (${u.phone}) - Hẹn ${fmtDateVi(u.dueDate)}`).join(' • ');
-        if (badge) { badge.style.display = 'inline-block'; badge.textContent = urgent.length; }
-      } else {
-        ban.classList.remove('show');
-        if (badge) badge.style.display = 'none';
+      if (badge) {
+        badge.textContent = pending.length;
+        badge.style.display = pending.length > 0 ? 'inline-block' : 'none';
       }
+      const ban = document.getElementById('trackAlertBanner');
+      if (!ban) return;
+      if (!urgent.length) {
+        ban.classList.remove('show');
+        return;
+      }
+      ban.classList.add('show');
+      const overdueCount = urgent.filter(x => getTrackUrgency(x) === 'overdue').length;
+      document.getElementById('trackAlertTitle').textContent = overdueCount > 0
+        ? `🚨 CÓ ${overdueCount} ĐƠN QUÁ HẠN / TRỄ KHUNG GIỜ (${urgent.length} đơn cần xử lý)!`
+        : `⏰ CÓ ${urgent.length} ĐƠN HÀNG SẮP TỚI HẠN GIAO!`;
+      document.getElementById('trackAlertDesc').textContent = urgent
+        .slice(0, 2)
+        .map(x => `${x.orderCode} (${x.customerName || x.phone} - ${fmtDateVi(x.dueDate)})`)
+        .join(' • ');
     }
 
-    function saveTrackedOrders(syncCloud = true) {
+    async function saveTrackedOrders(syncCloud = true) {
       localStorage.setItem(LS_TRACK_KEY, JSON.stringify(trackedOrders));
+      try { await localforage.setItem('dmx_tracked_orders_db', trackedOrders); } catch (e) {}
       renderTrackingModule();
       checkTrackAlerts();
       if (syncCloud) scheduleAutoCloudBackup();
+    }
+
+    function exportTrackedOrdersJson() {
+      const payload = { exportedAt: new Date().toISOString(), trackedOrders };
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+      a.download = `TheoDoiDon_DMX_${todayIso()}.json`;
+      a.click();
+      showToast(`📥 Đã xuất ${trackedOrders.length} đơn theo dõi ra file .JSON!`);
+    }
+
+    function importTrackedOrdersJson(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.trackedOrders) ? parsed.trackedOrders : null);
+          if (!list) throw new Error('File không chứa danh sách đơn theo dõi');
+          const existIds = new Set(trackedOrders.map(x => x.id));
+          let added = 0;
+          list.forEach(item => {
+            if (!item || !item.phone) return;
+            if (!existIds.has(item.id)) {
+              trackedOrders.unshift({ ...item, id: item.id || ('TRK_' + Date.now() + Math.random()) });
+              added++;
+            }
+          });
+          await saveTrackedOrders(true);
+          showToast(`✅ Đã khôi phục ${added} đơn theo dõi mới (Tổng ${trackedOrders.length} đơn)!`);
+        } catch (err) {
+          showToast('⚠️ Lỗi đọc file JSON: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = '';
+    }
+
+    let trackAiFillFormMode = false;
+    function openTrackAiModal(fillFormOnly = false) {
+      trackAiFillFormMode = !!fillFormOnly;
+      document.getElementById('trackAiStatus').textContent = '';
+      document.getElementById('trackAiJsonBox').value = '';
+      document.getElementById('trackAiScanModal').classList.add('open');
+    }
+
+    async function saveTrackAiJson() {
+      const raw = document.getElementById('trackAiJsonBox').value.trim();
+      if (!raw) { showToast('Chưa có dữ liệu JSON từ AI!'); return; }
+      try {
+        const parsed = extractJsonFromAiText(raw);
+        const list = Array.isArray(parsed) ? parsed : [parsed];
+        if (!list.length) throw new Error('Danh sách trống');
+
+        if (trackAiFillFormMode) {
+          const first = list[0];
+          document.getElementById('trackAiScanModal').classList.remove('open');
+          if (!document.getElementById('trackModal').classList.contains('open')) openTrackModal(null);
+          if (first.orderCode) document.getElementById('trOrderCode').value = first.orderCode;
+          if (first.phone) document.getElementById('trPhone').value = cleanPhone(first.phone);
+          if (first.salutation) document.getElementById('trSalutation').value = first.salutation;
+          if (first.customerName) document.getElementById('trCustomerName').value = first.customerName;
+          if (first.productName) document.getElementById('trProductName').value = first.productName;
+          if (first.address) document.getElementById('trAddress').value = first.address;
+          if (first.dueDate && /^\d{4}-\d{2}-\d{2}$/.test(first.dueDate)) document.getElementById('trDueDate').value = first.dueDate;
+          if (first.timeSlot) document.getElementById('trTimeSlot').value = first.timeSlot;
+          if (first.note) document.getElementById('trNote').value = first.note;
+          showToast('✅ Đã điền thông tin AI vào form! Kiểm tra và bấm Lưu.');
+          return;
+        }
+
+        let added = 0;
+        list.forEach((it, idx) => {
+          const ph = cleanPhone(it.phone || '');
+          if (!ph && !it.orderCode && !it.customerName) return;
+          trackedOrders.unshift({
+            id: `TRK_AI_${Date.now()}_${idx}`,
+            orderCode: String(it.orderCode || `ĐƠN_${Date.now().toString().slice(-4)}`).trim(),
+            phone: ph || 'Chưa có SĐT',
+            salutation: it.salutation || 'Anh',
+            customerName: String(it.customerName || '').trim(),
+            productName: String(it.productName || '').trim(),
+            address: String(it.address || '').trim(),
+            dueDate: (it.dueDate && /^\d{4}-\d{2}-\d{2}$/.test(it.dueDate)) ? it.dueDate : todayIso(),
+            timeSlot: ['morning', 'afternoon', 'evening'].includes(it.timeSlot) ? it.timeSlot : '',
+            remindDays: 1,
+            warrantyMonths: Number(it.warrantyMonths || 24),
+            note: String(it.note || '').trim(),
+            done: false,
+            pushedToCrm: false
+          });
+          added++;
+        });
+        await saveTrackedOrders(true);
+        document.getElementById('trackAiScanModal').classList.remove('open');
+        showToast(`✅ Đã thêm ${added} đơn vào Theo dõi đơn!`);
+      } catch (e) {
+        showToast('⚠️ JSON chưa đúng định dạng: ' + e.message);
+      }
     }
 
     function renderTrackingModule() {
@@ -2498,8 +2905,33 @@ Thuận ca 456
         <tr class="${e.id === selectedEmpId ? 'me-row' : ''}"><td>${i + 1}</td><td>${e.name}</td><td>${fmt(e.targetTotal.actual)}</td><td>${fmt(e.targetTotal.target, 0)}</td><td><span class="badge ${rateBadgeClass(e.targetTotal.rate)}">${pct(e.targetTotal.rate)}%</span></td><td><b>${e.installment.over100Count}</b></td><td>${pct(e.installment.rate)}%</td></tr>
       `).join('');
 
+      const cmpSel = document.getElementById('teamCatCompareSelect');
+      if (cmpSel && appData.store.categories.length) {
+        const prev = cmpSel.value;
+        cmpSel.innerHTML = appData.store.categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+        if (prev && appData.store.categories.some(c => c.name === prev)) cmpSel.value = prev;
+        renderTeamCatCompare();
+      }
+
       renderPushSaleChecklists();
       renderHistory();
+    }
+
+    function renderTeamCatCompare() {
+      const appData = getActiveSalesData();
+      const catName = document.getElementById('teamCatCompareSelect')?.value;
+      const tbody = document.querySelector('#teamCatCompareTable tbody');
+      if (!catName || !tbody) return;
+      const rows = appData.employees.map(e => {
+        const c = e.categories[catName] || { actual: 0, target: 0, today: 0, rate: 0 };
+        return { id: e.id, name: e.name, ...c };
+      }).sort((a, b) => b.rate - a.rate);
+      tbody.innerHTML = rows.map((r, i) => `
+        <tr class="${r.id === selectedEmpId ? 'me-row' : ''}">
+          <td>${i + 1}</td><td>${r.name}</td><td>${fmt(r.actual)}</td><td>${fmt(r.target, 0)}</td><td>${fmt(r.today)}</td>
+          <td><span class="badge ${rateBadgeClass(r.rate)}">${pct(r.rate)}%</span></td>
+        </tr>
+      `).join('');
     }
 
     function renderPushSaleChecklists() {
@@ -2722,32 +3154,144 @@ Thuận ca 456
         showToast('↩️ Đã khôi phục PMH!');
       });
     }
+
+    function parseProductPriceVnd(raw) {
+      const s = normVi(raw).replace(/\s+/g, '');
+      if (!s) return 0;
+      const trMatch = s.match(/^(\d+(?:[.,]\d+)?)(?:tr|trieu)/);
+      if (trMatch) return Math.round(parseFloat(trMatch[1].replace(',', '.')) * 1000000);
+      const kMatch = s.match(/^(\d+(?:[.,]\d+)?)(?:k|nghin)/);
+      if (kMatch) return Math.round(parseFloat(kMatch[1].replace(',', '.')) * 1000);
+      if (/^\d{1,3}(?:\.\d{3})+$/.test(s)) return parseInt(s.replace(/\./g, ''), 10);
+      const num = parseFloat(s.replace(/,/g, '.'));
+      if (isNaN(num) || num <= 0) return 0;
+      return num < 1000 ? Math.round(num * 1000000) : Math.round(num);
+    }
+
+    function parsePmhValueVnd(valStr) {
+      const s = normVi(valStr).replace(/\s+/g, '');
+      if (!s) return 0;
+      const trMatch = s.match(/(\d+(?:[.,]\d+)?)(?:tr|trieu)/);
+      if (trMatch) return Math.round(parseFloat(trMatch[1].replace(',', '.')) * 1000000);
+      const kMatch = s.match(/(\d+(?:[.,]\d+)?)k/);
+      if (kMatch) return Math.round(parseFloat(kMatch[1].replace(',', '.')) * 1000);
+      const digits = s.replace(/[^\d]/g, '');
+      return digits ? parseInt(digits, 10) : 0;
+    }
+
+    function doesPmhMatchPrice(item, priceVnd) {
+      if (!priceVnd || priceVnd <= 0) return { matched: true, hasPriceRule: false };
+      const txt = normVi([item.condition, item.name].join(' '));
+      const toVnd = (numStr, unit) => {
+        const n = parseFloat(String(numStr).replace(',', '.'));
+        if (isNaN(n)) return 0;
+        if (unit && /tr/.test(unit)) return Math.round(n * 1e6);
+        return n < 1000 ? Math.round(n * 1e6) : Math.round(n);
+      };
+      const rm = txt.match(/(?:tu|gia ban tu|gia tu)?\s*(\d+(?:[.,]\d+)?)\s*(tr|trieu|d|dong)?\s*(?:den|toi|-|~)\s*(duoi\s*)?(\d+(?:[.,]\d+)?)\s*(tr|trieu|d|dong)?/);
+      if (rm && (rm[2] || rm[5] || /trieu|tr\b/.test(rm[0]))) {
+        const minV = toVnd(rm[1], rm[2] || rm[5]);
+        const maxV = toVnd(rm[4], rm[5] || rm[2]);
+        const ok = rm[3] ? (priceVnd >= minV && priceVnd < maxV) : (priceVnd >= minV && priceVnd <= maxV);
+        return { matched: ok, hasPriceRule: true };
+      }
+      const um = txt.match(/duoi\s*(\d+(?:[.,]\d+)?)\s*(tr|trieu|d|dong)?/);
+      if (um && (um[2] || /trieu|tr\b/.test(um[0]))) {
+        return { matched: priceVnd < toVnd(um[1], um[2]), hasPriceRule: true };
+      }
+      const om = txt.match(/(?:tu|tren|don tren|don hang tu|gia tri tu)\s*(\d+(?:[.,]\d+)?)\s*(tr|trieu|d|dong)?(?:\s*tro len)?/);
+      if (om && (om[2] || /trieu|tr\b/.test(om[0]))) {
+        return { matched: priceVnd >= toVnd(om[1], om[2]), hasPriceRule: true };
+      }
+      return { matched: true, hasPriceRule: false };
+    }
+
     function renderPmh() {
       const all = getPmhList();
       const groups = ['ALL', ...new Set(all.map(x => x.group || 'Khác'))];
       document.getElementById('pmhGroupPills').innerHTML = groups.map(g => `<button class="ui-pill ${activePmhGroup === g ? 'active-dark' : ''}" onclick="activePmhGroup='${g}';renderPmh()">${g === 'ALL' ? `Tất cả (${all.length})` : g}</button>`).join('');
+
+      const priceRaw = (document.getElementById('pmhProductPriceInput')?.value || '').trim();
+      const productPriceVnd = parseProductPriceVnd(priceRaw);
+      const bannerEl = document.getElementById('pmhPriceFilterBanner');
       const q = normVi(pmhSearchQuery);
-      document.getElementById('pmhCardsContainer').innerHTML = all.map((it, i) => ({ it, i })).filter(({ it }) => (activePmhGroup === 'ALL' || (it.group || 'Khác') === activePmhGroup) && (!q || normVi((it.group || '') + ' ' + it.value + ' ' + it.condition).includes(q))).slice(0, 60).map(({ it, i }) => {
+
+      const filtered = all.map((it, i) => ({ it, i, priceCheck: doesPmhMatchPrice(it, productPriceVnd) }))
+        .filter(({ it, priceCheck }) => (activePmhGroup === 'ALL' || (it.group || 'Khác') === activePmhGroup) && (!productPriceVnd || priceCheck.matched) && (!q || normVi((it.group || '') + ' ' + it.value + ' ' + it.condition).includes(q)));
+
+      if (bannerEl) {
+        if (productPriceVnd > 0) {
+          bannerEl.style.display = 'block';
+          bannerEl.innerHTML = `🏷️ Giá máy <b>${productPriceVnd.toLocaleString('vi-VN')}đ</b> • Tìm thấy <b>${filtered.length}</b> PMH phù hợp`;
+        } else {
+          bannerEl.style.display = 'none';
+        }
+      }
+
+      document.getElementById('pmhCardsContainer').innerHTML = filtered.slice(0, 60).map(({ it, i, priceCheck }) => {
         let expBadge = '';
         if (it.expiry && /^\d{4}-\d{2}-\d{2}$/.test(it.expiry)) {
           const dLeft = diffDaysFromToday(it.expiry);
           if (dLeft < 0) expBadge = '<span class="badge b-red" style="margin-left:4px;">Hết hạn</span>';
           else if (dLeft <= 3) expBadge = `<span class="badge b-amber" style="margin-left:4px;">⏰ Còn ${dLeft} ngày</span>`;
         }
-        return `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><span class="badge b-blue" style="margin-bottom:4px;">${it.group || 'Khác'}</span>${expBadge}<div class="pmh-val-red">${highlightText(it.value, pmhSearchQuery)}</div><div style="font-size:12px;color:var(--muted);">${highlightText(it.condition, pmhSearchQuery)} (SL: ${it.qty ?? 1})</div></div><div style="display:flex;gap:5px;"><button class="icon-action" onclick="editPmhItem(${i})">✏️</button><button class="icon-action" style="color:var(--red);" onclick="deletePmhItem(${i})">✕</button></div></div>`;
+        let netHtml = '';
+        if (productPriceVnd > 0) {
+          const pmhVal = parsePmhValueVnd(it.value);
+          if (pmhVal > 0) {
+            const after = Math.max(0, productPriceVnd - pmhVal);
+            netHtml = `<div style="margin-top:4px;font-size:12px;font-weight:800;color:#16a34a;">→ Còn lại: ${after.toLocaleString('vi-VN')}đ${!priceCheck.hasPriceRule ? ' <span style="font-weight:600;color:var(--muted);">(Không GH giá)</span>' : ''}</div>`;
+          }
+        }
+        return `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><span class="badge b-blue" style="margin-bottom:4px;">${it.group || 'Khác'}</span>${expBadge}<div class="pmh-val-red">${highlightText(it.value, pmhSearchQuery)}</div><div style="font-size:12px;color:var(--muted);">${highlightText(it.condition, pmhSearchQuery)} (SL: ${it.qty ?? 1})</div>${netHtml}</div><div style="display:flex;gap:5px;"><button class="icon-action" onclick="editPmhItem(${i})">✏️</button><button class="icon-action" style="color:var(--red);" onclick="deletePmhItem(${i})">✕</button></div></div>`;
       }).join('') || '<div class="card" style="text-align:center;color:var(--muted);">Chưa có PMH phù hợp.</div>';
     }
 
-    function getQrPages() { let p = []; try { p = JSON.parse(localStorage.getItem(LS_QR_KEY) || '[]'); } catch (e) {} if (!p.length) p = [{ id: 'q1', name: 'Sim 400K', content: 'Tặng PMH 400K khi mua Sim gói 12T', img: '' }, { id: 'q2', name: 'Đèn NLMT', content: 'Quét QR tặng PMH đến 200K', img: '' }]; return p; }
+    function getQrPages() {
+      let pages = [];
+      try { pages = JSON.parse(localStorage.getItem(LS_QR_KEY) || '[]'); } catch (e) { pages = []; }
+      if (!Array.isArray(pages)) pages = [];
+      if (!localStorage.getItem('dmx_qr_defaults_8tabs_v1')) {
+        const existingNames = new Set(pages.map(p => (p.name || '').trim().toLowerCase()));
+        DEFAULT_QR_PAGES.forEach(def => {
+          if (!existingNames.has(def.name.trim().toLowerCase())) {
+            pages.push({ ...def });
+          }
+        });
+        localStorage.setItem(LS_QR_KEY, JSON.stringify(pages));
+        localStorage.setItem('dmx_qr_defaults_8tabs_v1', '1');
+      }
+      return pages;
+    }
     function saveQrPages(p) { localStorage.setItem(LS_QR_KEY, JSON.stringify(p)); renderQr(); }
     function openQrFullscreen(title, imgSrc) { if (!imgSrc) return; document.getElementById('qrFsTitle').textContent = title; document.getElementById('qrFsImg').src = imgSrc; document.getElementById('qrFullscreenOverlay').classList.add('open'); }
     function editCurrentQr() { const pages = getQrPages(), cur = pages.find(p => p.id === activeQrId); if (!cur) return; const n = prompt('Tên tab QR:', cur.name); if (n === null) return; const c = prompt('Nội dung hướng dẫn:', cur.content); if (c === null) return; cur.name = n.trim() || cur.name; cur.content = c; saveQrPages(pages); }
     function deleteCurrentQr() { if (!confirm('Xóa tab QR này?')) return; const pages = getQrPages().filter(p => p.id !== activeQrId); activeQrId = pages[0]?.id || null; saveQrPages(pages); }
+    async function replaceSingleQrImage(ev) {
+      const file = ev.target.files && ev.target.files[0]; if (!file) return;
+      const b64 = 'data:image/jpeg;base64,' + await compressImageToBase64(file, 750, 0.85);
+      const pages = getQrPages();
+      const cur = pages.find(p => p.id === activeQrId);
+      if (cur) { cur.img = b64; saveQrPages(pages); showToast('✅ Đã cập nhật ảnh QR!'); }
+      ev.target.value = '';
+    }
     function renderQr() {
       const pages = getQrPages(); if (!activeQrId || !pages.some(p => p.id === activeQrId)) activeQrId = pages[0]?.id;
       document.getElementById('qrTabsBar').innerHTML = pages.map(p => `<button class="ui-pill ${p.id === activeQrId ? 'active-pink' : ''}" onclick="activeQrId='${p.id}';renderQr()">${p.name}</button>`).join('');
       const cur = pages.find(p => p.id === activeQrId); if (!cur) return;
-      document.getElementById('qrSingleView').innerHTML = `<div class="card-header"><div class="card-title">${cur.name}</div><div class="hide-in-cust-mode" style="display:flex;gap:5px;"><button class="icon-action" onclick="editCurrentQr()">✏️ Sửa</button><button class="icon-action" style="color:var(--red);" onclick="deleteCurrentQr()">🗑</button></div></div><div class="qr-drop-zone" ${cur.img ? `onclick="openQrFullscreen('${cur.name.replace(/'/g, "\\'")}','${cur.img}')" style="cursor:zoom-in;"` : ''}>${cur.img ? `<img loading="lazy" src="${cur.img}" style="max-height:220px;"><div style="font-size:11px;color:#64748b;margin-top:6px;">🔍 Chạm ảnh để phóng to nền trắng</div>` : 'Chưa có ảnh QR — Bấm "Up Nhiều Ảnh QR" ở trên'}</div><div class="qr-desc-box">${cur.content || ''}</div>`;
+      document.getElementById('qrSingleView').innerHTML = `
+        <div class="card-header">
+          <div class="card-title">${cur.name}</div>
+          <div class="hide-in-cust-mode" style="display:flex;gap:5px;">
+            <label class="icon-action" style="cursor:pointer;" title="Đổi ảnh QR">📷<input type="file" accept="image/*" style="display:none;" onchange="replaceSingleQrImage(event)" /></label>
+            <button class="icon-action" onclick="editCurrentQr()">✏️ Sửa</button>
+            <button class="icon-action" style="color:var(--red);" onclick="deleteCurrentQr()">🗑</button>
+          </div>
+        </div>
+        <div class="qr-drop-zone" ${cur.img ? `onclick="openQrFullscreen('${cur.name.replace(/'/g, "\\'")}','${cur.img}')" style="cursor:zoom-in;"` : ''}>
+          ${cur.img ? `<img loading="lazy" src="${cur.img}" style="max-height:220px;"><div style="font-size:11px;color:#64748b;margin-top:6px;">🔍 Chạm ảnh để phóng to nền trắng</div>` : `<div style="color:var(--muted);font-size:12.5px;">Chưa có ảnh QR cho tab này — Bấm biểu tượng <b>📷</b> ở góc trên để tải ảnh lên</div>`}
+        </div>
+        <div class="qr-desc-box">${cur.content || ''}</div>`;
     }
 
     function renderThayLoi() {
@@ -3050,6 +3594,40 @@ Thuận ca 456
       });
     }
 
+    function getCrmTemplates() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LS_CRM_TPL_KEY) || 'null');
+        if (saved && saved.day1) return { ...DEFAULT_CRM_TEMPLATES, ...saved };
+      } catch (e) {}
+      return { ...DEFAULT_CRM_TEMPLATES };
+    }
+    function openCrmTplModal() {
+      const tpl = getCrmTemplates();
+      document.getElementById('tplDay1Input').value = tpl.day1;
+      document.getElementById('tplDay7Input').value = tpl.day7;
+      document.getElementById('tplDay180Input').value = tpl.day180;
+      document.getElementById('crmTplModal').classList.add('open');
+    }
+    function saveCrmTemplates() {
+      const next = {
+        day1: document.getElementById('tplDay1Input').value.trim() || DEFAULT_CRM_TEMPLATES.day1,
+        day7: document.getElementById('tplDay7Input').value.trim() || DEFAULT_CRM_TEMPLATES.day7,
+        day180: document.getElementById('tplDay180Input').value.trim() || DEFAULT_CRM_TEMPLATES.day180
+      };
+      localStorage.setItem(LS_CRM_TPL_KEY, JSON.stringify(next));
+      document.getElementById('crmTplModal').classList.remove('open');
+      renderCrmCalendar();
+      showToast('✅ Đã lưu mẫu tin nhắn CSKH!');
+    }
+    function resetCrmTemplates() {
+      localStorage.removeItem(LS_CRM_TPL_KEY);
+      document.getElementById('tplDay1Input').value = DEFAULT_CRM_TEMPLATES.day1;
+      document.getElementById('tplDay7Input').value = DEFAULT_CRM_TEMPLATES.day7;
+      document.getElementById('tplDay180Input').value = DEFAULT_CRM_TEMPLATES.day180;
+      renderCrmCalendar();
+      showToast('↺ Đã khôi phục mẫu mặc định!');
+    }
+
     window._crmCalTasks = [];
     function sendCalTaskZalo(idx) {
       const t = window._crmCalTasks[idx];
@@ -3063,13 +3641,15 @@ Thuận ca 456
       const inp = document.getElementById('crmCalDateInput'); if (inp && !inp.value) inp.value = todayIso();
       const target = inp?.value || todayIso();
       const wrap = document.getElementById('crmCalendarTasksWrap'); if (!wrap) return;
+      const tpl = getCrmTemplates();
+      const fill = (raw, c, o) => raw.replace(/\{sal\}/g, c.salutation).replace(/\{name\}/g, c.name).replace(/\{prod\}/g, o.productGroup).replace(/\{exp\}/g, fmtDateVi(o.warrantyEndDate));
       const tasks = [];
       crmOrders.filter(o => !o.deletedAt).forEach(o => {
         const c = crmCustomers.find(x => !x.deletedAt && x.id === o.customerId); if (!c) return;
         const d1 = addDaysIso(o.deliveryDate, 1), d7 = addDaysIso(o.deliveryDate, 7), d180 = addDaysIso(o.deliveryDate, 180);
-        if (d1 === target) tasks.push({ c, o, type: '🛡️ Gửi CSBH (+1 ngày)', msg: `Dạ em chào ${c.salutation} ${c.name}, em gửi thông tin bảo hành sản phẩm ${o.productGroup} (hết hạn BH: ${fmtDateVi(o.warrantyEndDate)}) để mình yên tâm sử dụng ạ!` });
-        if (d7 === target) tasks.push({ c, o, type: '💬 Hỏi thăm sau 1 tuần', msg: `Dạ em chào ${c.salutation} ${c.name}, sản phẩm ${o.productGroup} nhà mình dùng 1 tuần qua ổn định chưa ạ?` });
-        if (d180 === target) tasks.push({ c, o, type: '🔧 Bảo dưỡng / Thay lõi (6 tháng)', msg: `Dạ em chào ${c.salutation} ${c.name}, ${o.productGroup} nhà mình đã dùng được 6 tháng, đến kỳ vệ sinh/thay lõi định kỳ rồi ạ!` });
+        if (d1 === target) tasks.push({ c, o, type: '🛡️ Gửi CSBH (+1 ngày)', msg: fill(tpl.day1, c, o) });
+        if (d7 === target) tasks.push({ c, o, type: '💬 Hỏi thăm sau 1 tuần', msg: fill(tpl.day7, c, o) });
+        if (d180 === target) tasks.push({ c, o, type: '🔧 Bảo dưỡng / Thay lõi (6 tháng)', msg: fill(tpl.day180, c, o) });
       });
       window._crmCalTasks = tasks;
       wrap.innerHTML = tasks.length ? tasks.map((t, idx) => `<div class="crm-ord-item" style="flex-direction:column;align-items:stretch;"><div><b>${t.c.salutation} ${t.c.name}</b> (${t.c.phone}) • <span class="badge b-blue">${t.type}</span></div><div style="font-size:11.5px;color:var(--muted);margin:4px 0;">${t.msg}</div><button class="btn btn-zalo-brand btn-sm" onclick="sendCalTaskZalo(${idx})">💬 Copy &amp; Mở Zalo</button></div>`).join('') : `<div style="text-align:center;color:var(--muted);font-size:12px;padding:12px;">Không có lịch CSKH tự động vào ngày ${fmtDateVi(target)}.</div>`;
@@ -3131,34 +3711,39 @@ Thuận ca 456
       const raw = document.getElementById('crmAiJsonBox').value.trim(); if (!raw) { showToast('Chưa có JSON hóa đơn!'); return; }
       const routeToTrack = !!document.getElementById('chkAiRouteToTracking')?.checked;
       try {
-        const arr = JSON.parse(raw), list = Array.isArray(arr) ? arr : [arr];
+        const arr = extractJsonFromAiText(raw), list = Array.isArray(arr) ? arr : [arr];
+        if (!list.length) throw new Error('Danh sách trống');
         if (routeToTrack) {
           list.forEach((inv, i) => {
             const prodNames = (inv.products || []).map(p => p.productName || 'SP ĐMX').join(', ');
-            trackedOrders.unshift({ id: `TRK_AI_${Date.now()}_${i}`, salutation: inv.salutation || 'Anh', customerName: inv.name || 'Khách ĐMX', phone: cleanPhone(inv.phone || ''), orderCode: inv.orderCode || `HD_${Date.now().toString().slice(-5)}`, productName: prodNames, address: inv.address || '', dueDate: inv.deliveryDate || todayIso(), timeSlot: '', warrantyMonths: Number(inv.products?.[0]?.warrantyMonths || 12), remindDays: 1, note: 'Từ AI Quét Hóa Đơn', done: false, pushedToCrm: false });
+            const dDate = (inv.deliveryDate && /^\d{4}-\d{2}-\d{2}$/.test(inv.deliveryDate)) ? inv.deliveryDate : todayIso();
+            trackedOrders.unshift({ id: `TRK_AI_${Date.now()}_${i}`, salutation: inv.salutation || 'Anh', customerName: inv.name || 'Khách ĐMX', phone: cleanPhone(inv.phone || ''), orderCode: inv.orderCode || `HD_${Date.now().toString().slice(-5)}`, productName: prodNames, address: inv.address || '', dueDate: dDate, timeSlot: '', warrantyMonths: Number(inv.products?.[0]?.warrantyMonths || 12), remindDays: 1, note: 'Từ AI Quét Hóa Đơn', done: false, pushedToCrm: false });
           });
-          saveTrackedOrders(true);
+          await saveTrackedOrders(true);
           document.getElementById('crmAiScanModal').classList.remove('open');
           document.getElementById('crmAiJsonBox').value = '';
           switchModule('tracking');
           showToast(`📦 Đã đưa ${list.length} đơn vào Theo dõi đơn!`);
           return;
         }
+        let addedOrd = 0;
         list.forEach((inv, i) => {
           const ph = cleanPhone(inv.phone || ''); let cust = crmCustomers.find(c => !c.deletedAt && cleanPhone(c.phone) === ph && ph.length >= 8);
-          if (!cust) { cust = { id: `CUS_AI_${Date.now()}_${i}`, salutation: inv.salutation || 'Anh', name: inv.name || 'Khách ĐMX', phone: ph, address: inv.address || '', csbhSent: false, tags: [], interactionLogs: [], deletedAt: null }; crmCustomers.unshift(cust); }
-          const dDate = inv.deliveryDate || todayIso();
-          (inv.products || []).forEach((p, j) => {
+          if (!cust) { cust = { id: `CUS_AI_${Date.now()}_${i}`, salutation: inv.salutation || 'Anh', name: inv.name || 'Khách ĐMX', phone: ph || 'Chưa có SĐT', address: inv.address || '', csbhSent: false, tags: [], interactionLogs: [], deletedAt: null }; crmCustomers.unshift(cust); }
+          const dDate = (inv.deliveryDate && /^\d{4}-\d{2}-\d{2}$/.test(inv.deliveryDate)) ? inv.deliveryDate : todayIso();
+          const prods = Array.isArray(inv.products) && inv.products.length ? inv.products : [{ productName: inv.productName || 'Sản phẩm ĐMX', warrantyMonths: 24, productCondition: 'new', note: '' }];
+          prods.forEach((p, j) => {
             const pn = p.productName || 'SP ĐMX', wm = Number(p.warrantyMonths || 12);
             crmOrders.unshift({ id: `ORD_AI_${Date.now()}_${i}_${j}`, customerId: cust.id, orderCode: inv.orderCode || '', deliveryDate: dDate, productGroup: pn, productCondition: p.productCondition === 'display' ? 'display' : 'new', warrantyEndDate: addMonthsIso(dDate, wm), note: p.note || '', deletedAt: null });
+            addedOrd++;
             if (!crmCatalog.some(x => normVi(x.name) === normVi(pn))) crmCatalog.unshift({ name: pn, warrantyMonths: wm });
           });
         });
         await persistCrmLocal();
         document.getElementById('crmAiScanModal').classList.remove('open');
         document.getElementById('crmAiJsonBox').value = '';
-        showToast('✅ Đã lưu hóa đơn vào CRM!');
-      } catch (e) { showToast('⚠️ JSON chưa đúng định dạng!'); }
+        showToast(`✅ Đã lưu ${addedOrd} sản phẩm vào CRM!`);
+      } catch (e) { showToast('⚠️ JSON chưa đúng định dạng: ' + e.message); }
     }
 
     function switchModule(mod) {
@@ -3202,19 +3787,32 @@ Thuận ca 456
 
     function updateOnlineStatusPill() {
       const bar = document.getElementById('syncStatusBar');
-      if (!bar) return;
+      const dot = document.getElementById('syncDot');
+      const txt = document.getElementById('syncStatusText');
+      if (!bar || !dot || !txt) return;
       if (!navigator.onLine) {
         bar.classList.add('offline-warn');
-        document.getElementById('syncStatusText').textContent = '📡 Đang Offline — Dùng dữ liệu lưu trên máy';
+        dot.classList.add('demo');
+        txt.textContent = 'Mất mạng (Offline) • Dữ liệu vẫn lưu an toàn trên máy';
       } else {
         bar.classList.remove('offline-warn');
+        dot.classList.remove('demo');
       }
     }
 
-    function initApp() {
+    async function initApp() {
       try { const arc = JSON.parse(localStorage.getItem(LS_MONTH_ARCHIVES_KEY) || '{}'); if (arc) monthlyArchives = arc; } catch (e) {}
       try { const c = JSON.parse(localStorage.getItem(LS_DATA_KEY) || 'null'); if (c && c.employees?.length) { liveAppData = c; saveLocalMonthSnapshot(liveAppData); } } catch (e) {}
       try { trackedOrders = JSON.parse(localStorage.getItem(LS_TRACK_KEY) || '[]'); } catch (e) { trackedOrders = []; }
+      try {
+        const idbTracks = await localforage.getItem('dmx_tracked_orders_db');
+        if (Array.isArray(idbTracks) && idbTracks.length > trackedOrders.length) {
+          trackedOrders = idbTracks;
+          localStorage.setItem(LS_TRACK_KEY, JSON.stringify(trackedOrders));
+        } else if (trackedOrders.length > 0) {
+          await localforage.setItem('dmx_tracked_orders_db', trackedOrders);
+        }
+      } catch (e) {}
 
       loadDailyTargetState();
 
@@ -3280,20 +3878,6 @@ Thuận ca 456
         document.getElementById('btnTheme').textContent = d ? '☀️' : '🌙';
         syncThemeColorMeta();
       });
-      document.getElementById('btnEditShiftTime').addEventListener('click', () => {
-        const cur = getCustomShiftEnd()?.label || '21:30';
-        const val = prompt('Nhập giờ chốt ca hôm nay (vd: 21h, 22h, 21:30) hoặc để trống dùng mặc định:', cur);
-        if (val === null) return;
-        const clean = val.trim().toLowerCase().replace('h', ':');
-        if (!clean) { localStorage.removeItem(LS_SHIFT_END_KEY); updateShiftCountdown(); showToast('Đã khôi phục giờ chốt mặc định (12:00 / 21:30)'); return; }
-        const parts = clean.split(':');
-        const hh = Number(parts[0]), mm = Number(parts[1] || 0);
-        if (!isNaN(hh) && hh >= 0 && hh <= 23 && !isNaN(mm) && mm >= 0 && mm <= 59) {
-          localStorage.setItem(LS_SHIFT_END_KEY, `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`);
-          updateShiftCountdown();
-          showToast(`✅ Đã đặt giờ chốt ca: ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`);
-        } else showToast('⚠️ Định dạng giờ chưa đúng (vd: 21h hoặc 21:30)');
-      });
       setInterval(updateShiftCountdown, 1000); updateShiftCountdown();
 
       document.getElementById('globalSearchInput').addEventListener('input', debounce(runGlobalSearch, 120));
@@ -3327,6 +3911,23 @@ Thuận ca 456
       document.querySelectorAll('#bhPriceChips .price-chip').forEach(c => c.addEventListener('click', () => { document.getElementById('bhPriceInput').value = c.dataset.price; renderBhResult(); }));
       document.getElementById('pviPriceInput').addEventListener('input', renderPvi);
       document.querySelectorAll('#pviPriceChips .price-chip').forEach(c => c.addEventListener('click', () => { document.getElementById('pviPriceInput').value = c.dataset.pviprice; renderPvi(); }));
+
+      const pmhPriceInp = document.getElementById('pmhProductPriceInput');
+      const btnClearPmhP = document.getElementById('btnClearPmhPrice');
+      if (pmhPriceInp) {
+        pmhPriceInp.addEventListener('input', debounce(() => {
+          if (btnClearPmhP) btnClearPmhP.style.display = pmhPriceInp.value.trim() ? 'block' : 'none';
+          renderPmh();
+        }, 120));
+      }
+      if (btnClearPmhP) {
+        btnClearPmhP.addEventListener('click', () => {
+          pmhPriceInp.value = '';
+          btnClearPmhP.style.display = 'none';
+          renderPmh();
+        });
+      }
+
       document.getElementById('instCalcPrice').addEventListener('input', renderInstCalc);
       document.querySelectorAll('#instDownPills .ui-pill').forEach(b => b.addEventListener('click', () => {
         document.querySelectorAll('#instDownPills .ui-pill').forEach(x => x.classList.remove('active-dark'));
@@ -3340,29 +3941,38 @@ Thuận ca 456
       document.getElementById('acRoomWid').addEventListener('input', () => renderAcCalc(null));
       document.querySelectorAll('#acAreaChips .price-chip').forEach(c => c.addEventListener('click', () => renderAcCalc(Number(c.dataset.area))));
 
+      // 1. AI Quét Ảnh PMH
       document.getElementById('pmhImageInput').addEventListener('change', async (ev) => {
         const files = Array.from(ev.target.files || []); if (!files.length) return;
         const st = document.getElementById('pmhOcrStatus');
         try {
           let merged = {};
+          let usedModel = '';
           for (let i = 0; i < files.length; i++) {
-            st.textContent = `⏳ Đang nén & quét ảnh ${i + 1}/${files.length}...`;
-            const b64 = await compressImageToBase64(files[i], 960, 0.72);
-            const res = await fetch(getGasUrl(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'ai_scan', promptText: 'Trích xuất danh sách PMH thành JSON Object nhóm theo ngành hàng (ICT, Máy Lạnh, Lọc Nước, Gia Dụng, Đặc Biệt) gồm value, condition, qty, expiry. Chỉ trả JSON.', imageParts: [{ inline_data: { mime_type: 'image/jpeg', data: b64 } }] }) });
-            const j = await res.json();
-            if (!j.ok) throw new Error(j.error || 'Lỗi AI');
-            const parsed = JSON.parse(String(j.text || '{}').replace(/```json|```/gi, '').trim());
-            Object.keys(parsed).forEach(g => { if (!merged[g]) merged[g] = []; if (Array.isArray(parsed[g])) merged[g].push(...parsed[g]); });
+            st.textContent = `⏳ Đang nén & quét ảnh PMH ${i + 1}/${files.length}...`;
+            const b64 = await compressImageToBase64(files[i], 1100, 0.78);
+            const j = await callGasAiScan('Trích xuất danh sách PMH thành JSON Object nhóm theo ngành hàng (ICT, Máy Lạnh, Lọc Nước, Gia Dụng, Đặc Biệt) gồm value, condition, qty, expiry (YYYY-MM-DD nếu có). Chỉ trả JSON.', b64);
+            usedModel = j.model || '';
+            const parsed = extractJsonFromAiText(j.text || '{}');
+            if (Array.isArray(parsed)) {
+              parsed.forEach(item => {
+                const g = item.group || 'Khác';
+                if (!merged[g]) merged[g] = [];
+                merged[g].push(item);
+              });
+            } else {
+              Object.keys(parsed).forEach(g => { if (!merged[g]) merged[g] = []; if (Array.isArray(parsed[g])) merged[g].push(...parsed[g]); });
+            }
           }
           document.getElementById('pmhJsonInput').value = JSON.stringify(merged, null, 2);
-          st.textContent = '✅ Đã đọc xong! Bấm "Xác Nhận & Lưu PMH".';
+          st.textContent = `✅ Đã đọc xong (${usedModel})! Bấm "Xác Nhận & Lưu PMH".`;
         } catch (e) { st.textContent = '⚠️ ' + e.message; }
         ev.target.value = '';
       });
 
       document.getElementById('btnConfirmSavePmhScan').addEventListener('click', () => {
         try {
-          const parsed = JSON.parse(document.getElementById('pmhJsonInput').value.replace(/```json|```/gi, '').trim());
+          const parsed = extractJsonFromAiText(document.getElementById('pmhJsonInput').value);
           const rawItems = [];
           if (Array.isArray(parsed)) parsed.forEach(x => rawItems.push({ id: 'pmh_' + Date.now() + Math.random(), group: x.group || 'Khác', value: x.value || '', condition: x.condition || '', qty: Number(x.qty ?? 1), expiry: x.expiry || '' }));
           else Object.keys(parsed).forEach(g => { if (Array.isArray(parsed[g])) parsed[g].forEach(x => rawItems.push({ id: 'pmh_' + Date.now() + Math.random(), group: g, value: x.value || '', condition: x.condition || '', qty: Number(x.qty ?? 1), expiry: x.expiry || '' })); });
@@ -3373,29 +3983,56 @@ Thuận ca 456
           document.getElementById('pmhScanModal').classList.remove('open');
           fetch(getGasUrl(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'savePmhList', pmhList: final }) }).catch(() => {});
           showToast(`✅ Đã lưu ${filteredItems.length} PMH${skipped > 0 ? ` (lọc bỏ ${skipped} mã)` : ''}!`);
-        } catch (e) { showToast('⚠️ JSON chưa đúng định dạng!'); }
+        } catch (e) { showToast('⚠️ JSON chưa đúng định dạng: ' + e.message); }
       });
 
+      // 2. AI Quét Ảnh Hóa Đơn ĐMX (CRM)
       document.getElementById('crmAiImageInput').addEventListener('change', async (ev) => {
         const files = Array.from(ev.target.files || []); if (!files.length) return;
         const st = document.getElementById('crmAiStatus');
         try {
           const allInvs = [];
+          let usedModel = '';
           for (let i = 0; i < files.length; i++) {
             st.textContent = `⏳ Đang quét hóa đơn ${i + 1}/${files.length}...`;
-            const b64 = await compressImageToBase64(files[i], 960, 0.72);
-            const res = await fetch(getGasUrl(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'ai_scan', promptText: 'Đọc hóa đơn ĐMX trả về JSON array: [{"salutation":"Anh","name":"","phone":"","address":"","orderCode":"","deliveryDate":"YYYY-MM-DD","products":[{"productName":"","warrantyMonths":24,"productCondition":"new","note":""}]}]. Chỉ trả JSON.', imageParts: [{ inline_data: { mime_type: 'image/jpeg', data: b64 } }] }) });
-            const j = await res.json();
-            if (!j.ok) throw new Error(j.error || 'Lỗi AI');
-            const parsed = JSON.parse(String(j.text || '[]').replace(/```json|```/gi, '').trim());
+            const b64 = await compressImageToBase64(files[i], 1100, 0.78);
+            const j = await callGasAiScan(`Đọc hóa đơn ĐMX trả về JSON array: [{"salutation":"Anh","name":"","phone":"","address":"","orderCode":"","deliveryDate":"${todayIso()}","products":[{"productName":"","warrantyMonths":24,"productCondition":"new","note":""}]}]. Chỉ trả JSON.`, b64);
+            usedModel = j.model || '';
+            const parsed = extractJsonFromAiText(j.text || '[]');
             allInvs.push(...(Array.isArray(parsed) ? parsed : [parsed]));
           }
           document.getElementById('crmAiJsonBox').value = JSON.stringify(allInvs, null, 2);
-          st.textContent = '✅ Đã bóc tách xong! Bấm "Xác Nhận & Lưu".';
+          st.textContent = `✅ Đã bóc tách ${allInvs.length} hóa đơn (${usedModel})! Bấm "Xác Nhận & Lưu".`;
         } catch (e) { st.textContent = '⚠️ ' + e.message; }
         ev.target.value = '';
       });
       document.getElementById('btnSaveCrmAiJson').addEventListener('click', saveCrmAiJson);
+
+      // 3. AI Quét Ảnh Đơn Theo Dõi
+      document.getElementById('trackAiImageInput').addEventListener('change', async (ev) => {
+        const files = Array.from(ev.target.files || []); if (!files.length) return;
+        const st = document.getElementById('trackAiStatus');
+        try {
+          const allOrders = [];
+          let usedModel = '';
+          for (let i = 0; i < files.length; i++) {
+            st.textContent = `⏳ Đang nén & quét ảnh đơn ${i + 1}/${files.length}...`;
+            const b64 = await compressImageToBase64(files[i], 1100, 0.78);
+            const promptText = `Đọc thông tin đơn hàng/phiếu giao/tin nhắn hẹn giao ĐMX từ ảnh và trả về DUY NHẤT 1 mảng JSON hợp lệ (không giải thích thêm):
+[{"orderCode":"Mã đơn 03797SO... nếu có","phone":"09xxxxxxxx","salutation":"Anh","customerName":"Tên khách","productName":"Tên sản phẩm","address":"Địa chỉ giao","dueDate":"${todayIso()} hoặc ngày hẹn YYYY-MM-DD","timeSlot":"morning hoặc afternoon hoặc evening hoặc chuỗi rỗng","warrantyMonths":24,"note":"Ghi chú hẹn giao / lưu ý"}]`;
+            const j = await callGasAiScan(promptText, b64);
+            usedModel = j.model || '';
+            const parsed = extractJsonFromAiText(j.text || '[]');
+            allOrders.push(...(Array.isArray(parsed) ? parsed : [parsed]));
+          }
+          document.getElementById('trackAiJsonBox').value = JSON.stringify(allOrders, null, 2);
+          st.textContent = `✅ Đã đọc xong ${allOrders.length} đơn (${usedModel})! Kiểm tra rồi bấm Lưu.`;
+        } catch (e) {
+          st.textContent = '⚠️ ' + e.message;
+        }
+        ev.target.value = '';
+      });
+      document.getElementById('btnSaveTrackAiJson').addEventListener('click', saveTrackAiJson);
 
       document.getElementById('qrMultiInput').addEventListener('change', async (ev) => {
         const files = Array.from(ev.target.files || []); if (!files.length) return;
@@ -3419,6 +4056,7 @@ Thuận ca 456
 
       document.getElementById('btnSettings').addEventListener('click', () => {
         document.getElementById('gasUrlInput').value = getGasUrl();
+        document.getElementById('geminiApiKeyInput').value = getGeminiApiKey();
         const curF = localStorage.getItem(LS_FONT_SIZE_KEY) || 'normal';
         document.querySelectorAll('.font-opt-btn').forEach(b => b.classList.toggle('btn-primary', b.dataset.fsize === curF));
         document.getElementById('chkAutoDarkEvening').checked = localStorage.getItem(LS_AUTO_DARK_KEY) === '1';
@@ -3426,13 +4064,6 @@ Thuận ca 456
         document.getElementById('storageUsageText').textContent = `~${Math.round(JSON.stringify(localStorage).length / 1024)} KB • ${navigator.onLine ? 'Online' : 'Offline'}`;
         document.getElementById('settingsModal').classList.add('open');
       });
-      document.querySelectorAll('.font-opt-btn').forEach(b => b.addEventListener('click', () => {
-        const sz = b.dataset.fsize; localStorage.setItem(LS_FONT_SIZE_KEY, sz);
-        document.documentElement.classList.remove('font-small', 'font-large');
-        if (sz === 'small') document.documentElement.classList.add('font-small');
-        if (sz === 'large') document.documentElement.classList.add('font-large');
-        document.querySelectorAll('.font-opt-btn').forEach(x => x.classList.toggle('btn-primary', x === b));
-      }));
       document.getElementById('btnForceClearCache').addEventListener('click', async () => {
         if ('caches' in window) { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
         showToast('✅ Đã làm mới Cache! Đang tải lại...'); setTimeout(() => location.reload(), 700);
@@ -3440,6 +4071,9 @@ Thuận ca 456
       document.getElementById('btnCloseModal').addEventListener('click', () => document.getElementById('settingsModal').classList.remove('open'));
       document.getElementById('btnSaveSettings').addEventListener('click', () => {
         localStorage.setItem(LS_URL_KEY, document.getElementById('gasUrlInput').value.trim());
+        const gKey = document.getElementById('geminiApiKeyInput').value.trim();
+        if (gKey) localStorage.setItem(LS_GEMINI_KEY, gKey);
+        else localStorage.removeItem(LS_GEMINI_KEY);
         localStorage.setItem(LS_AUTO_DARK_KEY, document.getElementById('chkAutoDarkEvening').checked ? '1' : '0');
         const ovVis = {}; document.querySelectorAll('.ov-vis-chk').forEach(c => { ovVis[c.dataset.ovkey] = c.checked; });
         localStorage.setItem(LS_OV_LAYOUT_KEY, JSON.stringify(ovVis));
@@ -3450,19 +4084,27 @@ Thuận ca 456
 
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
       let deferredInstallPrompt = null;
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       const installBtn = document.getElementById('btnInstallApp');
+      if (installBtn && !isStandalone) installBtn.style.display = 'inline-flex';
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
-        if (installBtn) installBtn.style.display = 'inline-flex';
+        if (installBtn) {
+          installBtn.style.display = 'inline-flex';
+          installBtn.textContent = '📲 Cài App ngay';
+        }
       });
       if (installBtn) {
         installBtn.addEventListener('click', async () => {
-          if (!deferredInstallPrompt) return;
-          deferredInstallPrompt.prompt();
-          const res = await deferredInstallPrompt.userChoice;
-          if (res?.outcome === 'accepted') installBtn.style.display = 'none';
-          deferredInstallPrompt = null;
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            const res = await deferredInstallPrompt.userChoice;
+            if (res?.outcome === 'accepted') installBtn.style.display = 'none';
+            deferredInstallPrompt = null;
+          } else {
+            alert('Để cài thành App độc lập trên S24 Ultra:\n1. Mở link bằng trình duyệt Chrome.\n2. Bấm dấu 3 chấm (⋮) góc trên phải -> chọn "Thêm vào màn hình chính" -> "Cài đặt".');
+          }
         });
       }
 
