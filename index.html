@@ -1099,12 +1099,12 @@
 
         <div class="card">
           <div class="card-hd">
-            <div class="card-title">☁️ Đồng Bộ Google Sheet & Dữ Liệu Gốc</div>
+            <div class="card-title">☁️ Đồng Bộ Google Sheet & Khôi Phục Dữ Liệu Thật</div>
           </div>
           <div class="grid-2">
             <button class="btn-sm btn-primary" onclick="pushCrmToSheet()">⬆️ Đẩy CRM lên Sheet</button>
             <button class="btn-sm" onclick="pullCrmFromSheet()">⬇️ Tải CRM từ Sheet</button>
-            <button class="btn-sm" onclick="restore39Customers()">📥 Nạp lại 39 Khách Gốc</button>
+            <button class="btn-sm" onclick="restore39Customers()">🔄 Khôi phục từ DMX_CRM_DB</button>
             <button class="btn-sm btn-accent" onclick="exportAllInOneBackup()">📦 Sao lưu Toàn App</button>
           </div>
         </div>
@@ -1167,7 +1167,7 @@
     const LS_EMP_KEY = "dmx_selected_emp_v1";
     const LS_SALES_CACHE = "dmx_sales_cache_v49";
     const LS_TRACKED_KEY = "dmx_tracked_orders_v1";
-    const LS_CRM_KEY = "dmx_crm_customers_v1";
+    const LS_CRM_KEY = "dmx_crm_customers_v51";
     const LS_PMH_KEY = "dmx_pmh_list_v1";
     const LS_QR_KEY = "dmx_qr_pages_v1";
     const LS_DAILY_TARGET = "dmx_daily_target_v1";
@@ -1178,6 +1178,7 @@
     const LS_PARSED_SHIFT = "dmx_parsed_shift_v1";
 
     const dbStore = window.localforage ? localforage.createInstance({ name: "DMX_QuachDieu_DB_v49" }) : null;
+    const legacyCrmDb = window.localforage ? localforage.createInstance({ name: "DMX_CRM_DB", storeName: "crm_store" }) : null;
 
     /* ==================== SEED DATA: 21 CATEGORIES & EMPLOYEES ==================== */
     const CAT_SHORT_NAMES = {
@@ -1361,48 +1362,33 @@
       };
     }
 
-    /* ==================== 39 KHÁCH HÀNG GỐC ĐẦY ĐỦ ==================== */
-    const LEGACY_39_CUSTOMERS = [
-      { id: "c01", name: "Anh Minh Quân", phone: "0903124578", address: "F1/24 Vĩnh Lộc A, Bình Chánh", tags: ["#Dễ_Tính"], orders: [{ id: "o01", product: "Máy lạnh Daikin Inverter 1.5 HP", date: "2026-11-15", warrantyMonths: 24, price: 11490000, csbhSent: true }] },
-      { id: "c02", name: "Chị Nguyễn Thị Lan", phone: "0938451290", address: "C4/12 Quách Điêu, Vĩnh Lộc A", tags: ["#Ưu_Tiên_Chiều"], orders: [{ id: "o02", product: "Máy lọc nước Karofi 10 lõi", date: "2026-06-10", warrantyMonths: 24, price: 6290000, csbhSent: true }] },
-      { id: "c03", name: "Chú Trần Văn Bảy", phone: "0918762341", address: "D7/8 Nữ Dân Công, Vĩnh Lộc A", tags: [], orders: [{ id: "o03", product: "Smart Tivi Samsung 4K 55 inch", date: "2026-12-02", warrantyMonths: 24, price: 12900000, csbhSent: false }] },
-      { id: "c04", name: "Chị Lê Thị Hồng Hạnh", phone: "0977234891", address: "A12/5 Ấp 1, Vĩnh Lộc A", tags: ["#Sắp_Xây_Nhà"], orders: [{ id: "o04", product: "Tủ lạnh Panasonic Inverter 326L", date: "2026-10-20", warrantyMonths: 24, price: 10890000, csbhSent: true }] },
-      { id: "c05", name: "Anh Phạm Hoàng Nam", phone: "0909887123", address: "B8/19 Liên Ấp 2-6, Vĩnh Lộc A", tags: [], orders: [{ id: "o05", product: "iPhone 16 Pro Max 256GB", date: "2026-12-10", warrantyMonths: 12, price: 33990000, csbhSent: true }] },
-      { id: "c06", name: "Cô Võ Thị Kim Liên", phone: "0913456982", address: "E3/11 Đường Số 1, Vĩnh Lộc A", tags: ["#Dễ_Tính"], orders: [{ id: "o06", product: "Máy giặt LG Inverter 10 kg", date: "2026-09-14", warrantyMonths: 24, price: 8990000, csbhSent: true }] },
-      { id: "c07", name: "Anh Đặng Quốc Bảo", phone: "0983112456", address: "F5/30 Quách Điêu, Bình Chánh", tags: ["#Quan_Tâm_ML"], orders: [{ id: "o07", product: "Máy lạnh Panasonic 1 HP Inverter", date: "2026-08-22", warrantyMonths: 12, price: 9790000, csbhSent: true }] },
-      { id: "c08", name: "Chị Huỳnh Ngọc Mai", phone: "0937654321", address: "C9/4 Ấp 3, Vĩnh Lộc A", tags: [], orders: [{ id: "o08", product: "Nồi cơm điện tử Toshiba 1.8L", date: "2026-11-28", warrantyMonths: 12, price: 1890000, csbhSent: true }] },
-      { id: "c09", name: "Anh Bùi Thanh Tùng", phone: "0908234765", address: "D2/17 Hương Lộ 80, Vĩnh Lộc A", tags: [], orders: [{ id: "o09", product: "Laptop Asus Vivobook 15 i5", date: "2026-12-05", warrantyMonths: 24, price: 14490000, csbhSent: false }] },
-      { id: "c10", name: "Chị Trương Mỹ Duyên", phone: "0945678123", address: "A6/22 Vĩnh Lộc B, Bình Chánh", tags: ["#Ưu_Tiên_Chiều"], orders: [{ id: "o10", product: "Máy lọc nước Kangaroo Hydrogen", date: "2026-05-18", warrantyMonths: 24, price: 7490000, csbhSent: true }] },
-      { id: "c11", name: "Anh Nguyễn Văn Hùng", phone: "0919283746", address: "F9/14 Tổ 12, Vĩnh Lộc A", tags: [], orders: [{ id: "o11", product: "Tivi Sony 4K 65 inch KD-65X75K", date: "2026-11-02", warrantyMonths: 24, price: 15900000, csbhSent: true }] },
-      { id: "c12", name: "Chị Phan Thị Thu Thảo", phone: "0972345612", address: "B3/9 Đường Nữ Dân Công", tags: ["#Dễ_Tính"], orders: [{ id: "o12", product: "OPPO Reno12 5G 256GB", date: "2026-12-12", warrantyMonths: 12, price: 11990000, csbhSent: true }] },
-      { id: "c13", name: "Chú Lý Minh Khôi", phone: "0902987654", address: "C11/6 Quách Điêu, Vĩnh Lộc A", tags: [], orders: [{ id: "o13", product: "Tủ đông Sanaky Inverter 280L", date: "2026-10-08", warrantyMonths: 24, price: 7690000, csbhSent: true }] },
-      { id: "c14", name: "Chị Đỗ Thị Kim Ngân", phone: "0932145698", address: "E8/2 Ấp 4, Vĩnh Lộc A", tags: ["#Sắp_Xây_Nhà"], orders: [{ id: "o14", product: "Bếp từ đôi Sunhouse SHB9101", date: "2026-11-19", warrantyMonths: 24, price: 4290000, csbhSent: true }] },
-      { id: "c15", name: "Anh Võ Hoàng Phúc", phone: "0988776655", address: "D10/3 Liên Ấp 1-2-3, Vĩnh Lộc B", tags: [], orders: [{ id: "o15", product: "Samsung Galaxy S24 Ultra 256GB", date: "2026-12-01", warrantyMonths: 12, price: 27990000, csbhSent: true }] },
-      { id: "c16", name: "Cô Nguyễn Thị Bích Thủy", phone: "0914567890", address: "A4/15 Đường Thới Hòa, Vĩnh Lộc A", tags: [], orders: [{ id: "o16", product: "Máy sấy thông hơi Electrolux 8.5kg", date: "2026-11-25", warrantyMonths: 24, price: 8490000, csbhSent: true }] },
-      { id: "c17", name: "Anh Trần Quốc Tuấn", phone: "0907654123", address: "F2/18 Quách Điêu, Bình Chánh", tags: ["#Quan_Tâm_ML"], orders: [{ id: "o17", product: "Máy lạnh Toshiba Inverter 1.5 HP", date: "2026-07-30", warrantyMonths: 24, price: 10990000, csbhSent: true }] },
-      { id: "c18", name: "Chị Lâm Ngọc Ánh", phone: "0939112233", address: "C2/9 Ấp 2, Vĩnh Lộc A", tags: [], orders: [{ id: "o18", product: "Máy lọc nước Sunhouse 10 lõi", date: "2026-06-05", warrantyMonths: 24, price: 5490000, csbhSent: true }] },
-      { id: "c19", name: "Anh Dương Văn Tài", phone: "0975123987", address: "B12/7 Đường Kênh Trung Ương", tags: [], orders: [{ id: "o19", product: "Loa kéo Dalton TS-15G600X", date: "2026-12-14", warrantyMonths: 12, price: 6990000, csbhSent: false }] },
-      { id: "c20", name: "Chị Mai Phương Thúy", phone: "0906543219", address: "E5/21 Vĩnh Lộc A, Bình Chánh", tags: ["#Dễ_Tính"], orders: [{ id: "o20", product: "iPad Gen 10 WiFi 64GB", date: "2026-11-11", warrantyMonths: 12, price: 9690000, csbhSent: true }] },
-      { id: "c21", name: "Anh Hồ Minh Trí", phone: "0917234890", address: "D4/16 Nữ Dân Công, Vĩnh Lộc A", tags: [], orders: [{ id: "o21", product: "Tủ lạnh Samsung Inverter 382L", date: "2026-10-29", warrantyMonths: 24, price: 11790000, csbhSent: true }] },
-      { id: "c22", name: "Chị Ngô Thị Thanh Trúc", phone: "0934987123", address: "A9/11 Quách Điêu, Vĩnh Lộc A", tags: ["#Ưu_Tiên_Chiều"], orders: [{ id: "o22", product: "Máy giặt Toshiba Inverter 9.5 kg", date: "2026-12-08", warrantyMonths: 24, price: 6790000, csbhSent: true }] },
-      { id: "c23", name: "Chú Đinh Văn Thành", phone: "0904123654", address: "F8/5 Ấp 5, Vĩnh Lộc A", tags: [], orders: [{ id: "o23", product: "Smart Tivi TCL QLED 55 inch", date: "2026-11-30", warrantyMonths: 24, price: 9490000, csbhSent: true }] },
-      { id: "c24", name: "Chị Vũ Thị Kim Oanh", phone: "0981234567", address: "C7/13 Hương Lộ 80, Bình Chánh", tags: [], orders: [{ id: "o24", product: "Nồi chiên không dầu Philips 6.2L", date: "2026-12-16", warrantyMonths: 24, price: 2990000, csbhSent: false }] },
-      { id: "c25", name: "Anh Trịnh Công Sơn", phone: "0912876543", address: "B5/28 Liên Ấp 2-6, Vĩnh Lộc A", tags: [], orders: [{ id: "o25", product: "Laptop HP 15s Core i5", date: "2026-09-20", warrantyMonths: 12, price: 13990000, csbhSent: true }] },
-      { id: "c26", name: "Chị Lương Thị Mỹ Lệ", phone: "0936789123", address: "E1/19 Tổ 6, Vĩnh Lộc A", tags: ["#Dễ_Tính"], orders: [{ id: "o26", product: "Máy lọc nước Mutosi 9 lõi", date: "2026-06-15", warrantyMonths: 24, price: 5890000, csbhSent: true }] },
-      { id: "c27", name: "Anh Phan Văn Kiệt", phone: "0905678912", address: "D9/10 Quách Điêu, Vĩnh Lộc A", tags: ["#Sắp_Xây_Nhà"], orders: [{ id: "o27", product: "Máy lạnh LG Inverter 2 HP", date: "2026-11-05", warrantyMonths: 24, price: 14290000, csbhSent: true }] },
-      { id: "c28", name: "Cô Tạ Thị Xuân Hoa", phone: "0978456123", address: "A3/24 Vĩnh Lộc B, Bình Chánh", tags: [], orders: [{ id: "o28", product: "Máy nước nóng trực tiếp Ariston", date: "2026-12-03", warrantyMonths: 24, price: 3290000, csbhSent: true }] },
-      { id: "c29", name: "Anh Cao Minh Đạt", phone: "0916543987", address: "F11/8 Đường Số 3, Vĩnh Lộc A", tags: [], orders: [{ id: "o29", product: "Samsung Galaxy A55 5G 128GB", date: "2026-12-11", warrantyMonths: 12, price: 9490000, csbhSent: true }] },
-      { id: "c30", name: "Chị Hà Thị Thu Hương", phone: "0931234987", address: "C6/17 Ấp 3, Vĩnh Lộc A", tags: [], orders: [{ id: "o30", product: "Lò vi sóng Sharp có nướng 23L", date: "2026-11-14", warrantyMonths: 12, price: 2390000, csbhSent: true }] },
-      { id: "c31", name: "Anh Nguyễn Hữu Nghĩa", phone: "0901876543", address: "B10/4 Nữ Dân Công, Vĩnh Lộc A", tags: ["#Quan_Tâm_ML"], orders: [{ id: "o31", product: "Máy lạnh Casper Inverter 1 HP", date: "2026-08-10", warrantyMonths: 36, price: 6990000, csbhSent: true }] },
-      { id: "c32", name: "Chị Đặng Thị Kiều Trang", phone: "0985678234", address: "E7/12 Quách Điêu, Bình Chánh", tags: [], orders: [{ id: "o32", product: "Apple Watch SE 2 40mm", date: "2026-12-15", warrantyMonths: 12, price: 5990000, csbhSent: false }] },
-      { id: "c33", name: "Chú Châu Văn Lợi", phone: "0915432876", address: "D1/25 Hương Lộ 80, Vĩnh Lộc A", tags: [], orders: [{ id: "o33", product: "Tủ mát Sanaky 340 Lít", date: "2026-10-12", warrantyMonths: 24, price: 9890000, csbhSent: true }] },
-      { id: "c34", name: "Chị Tô Ngọc Bích", phone: "0933876543", address: "A11/6 Vĩnh Lộc A, Bình Chánh", tags: ["#Dễ_Tính"], orders: [{ id: "o34", product: "Máy lọc nước Hòa Phát 10 lõi", date: "2026-06-19", warrantyMonths: 24, price: 4990000, csbhSent: true }] },
-      { id: "c35", name: "Anh La Thành Công", phone: "0909112244", address: "F4/19 Liên Ấp 1-2-3, Vĩnh Lộc B", tags: [], orders: [{ id: "o35", product: "Xiaomi Redmi Note 13 Pro 256GB", date: "2026-12-09", warrantyMonths: 18, price: 7290000, csbhSent: true }] },
-      { id: "c36", name: "Chị Quách Thị Kim Phượng", phone: "0974321890", address: "C10/2 Quách Điêu, Vĩnh Lộc A", tags: ["#Ưu_Tiên_Chiều"], orders: [{ id: "o36", product: "Máy giặt Samsung Inverter 11 kg", date: "2026-11-22", warrantyMonths: 24, price: 9290000, csbhSent: true }] },
-      { id: "c37", name: "Anh Từ Minh Hiếu", phone: "0918112299", address: "B2/15 Tổ 9, Vĩnh Lộc A", tags: [], orders: [{ id: "o37", product: "Smart Tivi LG 4K 55 inch", date: "2026-12-06", warrantyMonths: 24, price: 11290000, csbhSent: true }] },
-      { id: "c38", name: "Cô Diệp Thị Ngọc Lan", phone: "0935998877", address: "E9/7 Ấp 4, Vĩnh Lộc A", tags: [], orders: [{ id: "o38", product: "Quạt điều hòa Sunhouse SHD7727", date: "2026-09-05", warrantyMonths: 12, price: 3690000, csbhSent: true }] },
-      { id: "c39", name: "Anh Mai Văn Sỹ", phone: "0908991122", address: "D6/14 Quách Điêu, Bình Chánh", tags: ["#Dễ_Tính"], orders: [{ id: "o39", product: "Máy lọc nước Korihome WPK-915", date: "2026-06-01", warrantyMonths: 24, price: 8590000, csbhSent: true }] }
-    ];
+    /* Không chèn khách mẫu giả lập — luôn đọc từ dữ liệu thật của bạn (IndexedDB DMX_CRM_DB / Google Sheet) */
+    const LEGACY_39_CUSTOMERS = [];
+
+    function mergeLegacyCrmTables(rawCusts, rawOrders) {
+      const custs = Array.isArray(rawCusts) ? rawCusts.filter(c => c && !c.deletedAt) : [];
+      const ords = Array.isArray(rawOrders) ? rawOrders.filter(o => o && !o.deletedAt) : [];
+      return custs.map(c => {
+        const sal = c.salutation === 'Khác' && c.customSalutation ? c.customSalutation : (c.salutation || '');
+        const fullName = sal && !String(c.name || '').startsWith(sal) ? `${sal} ${c.name}` : (c.name || 'Khách hàng');
+        const existingOrders = Array.isArray(c.orders) && c.orders.length ? c.orders : [];
+        const matchedOrders = ords
+          .filter(o => String(o.customerId) === String(c.id))
+          .map(o => ({
+            id: o.id || ('o_' + Math.random().toString(36).slice(2, 8)),
+            product: o.product || o.productGroup || 'Sản phẩm ĐMX',
+            date: o.date || o.deliveryDate || o.purchaseDate || '',
+            warrantyMonths: o.warrantyMonths || 24,
+            price: o.price || 0,
+            csbhSent: Boolean(o.csbhSent || c.csbhSent)
+          }));
+        return {
+          ...c,
+          name: fullName.trim(),
+          orders: existingOrders.length ? existingOrders : matchedOrders
+        };
+      });
+    }
 
     /* ==================== DEFAULT PMH & QR ==================== */
     const DEFAULT_PMH_LIST = [
@@ -2849,19 +2835,23 @@ Trả về DUY NHẤT JSON chuẩn:
       box.innerHTML = `📐 Diện tích phòng: <b>${area} m²</b> → Gợi ý chuẩn: <b style="color:var(--primary);">${hp}</b>`;
     }
 
-    /* ==================== 5. CRM KHÁCH HÀNG (39 KHÁCH GỐC + THÊM ĐƠN + SỬA/XÓA) ==================== */
+    /* ==================== 5. CRM KHÁCH HÀNG (ĐỌC DỮ LIỆU THẬT TỪ DMX_CRM_DB & GOOGLE SHEET) ==================== */
     function getCrmCustomers() {
       const raw = localStorage.getItem(LS_CRM_KEY);
-      if (!raw) {
-        localStorage.setItem(LS_CRM_KEY, JSON.stringify(LEGACY_39_CUSTOMERS));
-        return LEGACY_39_CUSTOMERS;
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
       }
-      const parsed = JSON.parse(raw);
-      return parsed.length ? parsed : LEGACY_39_CUSTOMERS;
     }
     async function saveCrmCustomers(list) {
       localStorage.setItem(LS_CRM_KEY, JSON.stringify(list));
       if (dbStore) await dbStore.setItem("crm_customers", list);
+      if (legacyCrmDb) {
+        await legacyCrmDb.setItem("crm_customers", list);
+      }
       const cntEl = document.getElementById("crmCustCount");
       if (cntEl) cntEl.textContent = list.length;
     }
@@ -2896,7 +2886,23 @@ Trả về DUY NHẤT JSON chuẩn:
         return matchQ && matchTag;
       });
 
-      document.getElementById("crmCustomersContainer").innerHTML = filtered.map(c => {
+      const container = document.getElementById("crmCustomersContainer");
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center;padding:24px 14px;">
+            <div style="font-size:28px;margin-bottom:6px;">👥</div>
+            <div style="font-weight:800;font-size:13.5px;margin-bottom:4px;">${list.length ? "Không tìm thấy khách hàng phù hợp" : "Chưa có danh sách khách hàng trên máy này"}</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Bấm nút bên dưới để tải danh sách 39 khách hàng thật của bạn từ Google Sheet hoặc bộ nhớ máy cũ:</div>
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+              <button class="btn-sm btn-primary" onclick="pullCrmFromSheet()">⬇️ Tải từ Google Sheet</button>
+              <button class="btn-sm" onclick="restore39Customers()">🔄 Khôi phục từ DMX_CRM_DB</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => {
         const orders = c.orders || [];
         if (crmCompactView) {
           return `
@@ -3151,9 +3157,20 @@ Trả về DUY NHẤT JSON chuẩn:
     }
 
     async function restore39Customers() {
-      await saveCrmCustomers(LEGACY_39_CUSTOMERS);
-      renderCrmCustomers();
-      showToast("✅ Đã khôi phục đầy đủ 39 khách hàng gốc!");
+      if (legacyCrmDb) {
+        const [cList, oList] = await Promise.all([
+          legacyCrmDb.getItem("crm_customers"),
+          legacyCrmDb.getItem("crm_orders")
+        ]);
+        if (Array.isArray(cList) && cList.length) {
+          const merged = mergeLegacyCrmTables(cList, oList);
+          await saveCrmCustomers(merged);
+          renderCrmCustomers();
+          showToast(`✅ Đã khôi phục ${merged.length} khách hàng thật từ bộ nhớ máy!`);
+          return;
+        }
+      }
+      await pullTrackedFromSheet();
     }
 
     function openCrmCustModal() {
@@ -3330,7 +3347,7 @@ Trả về DUY NHẤT JSON chuẩn:
 
     async function exportAllInOneBackup() {
       const bundle = {
-        version: "v50",
+        version: "v51",
         exportedAt: new Date().toISOString(),
         crm: getCrmCustomers(),
         tracked: getTrackedOrders(),
@@ -3453,16 +3470,11 @@ Trả về DUY NHẤT JSON chuẩn:
           renderTrackedOrders();
         }
         if (Array.isArray(json.customers) && json.customers.length) {
-          const sheetOrders = Array.isArray(json.orders) ? json.orders : [];
-          const mergedCusts = json.customers.map(c => {
-            if (Array.isArray(c.orders) && c.orders.length) return c;
-            const matched = sheetOrders.filter(o => String(o.customerId) === String(c.id));
-            return { ...c, orders: matched };
-          });
+          const mergedCusts = mergeLegacyCrmTables(json.customers, json.orders);
           await saveCrmCustomers(mergedCusts);
           renderCrmCustomers();
         }
-        showToast("⬇️ Đã tải dữ liệu từ Google Sheet!");
+        showToast("⬇️ Đã tải dữ liệu thật từ Google Sheet!");
       } catch (e) { showToast("❌ Lỗi tải dữ liệu từ Sheet"); }
     }
     const pushCrmToSheet = pushTrackedToSheet;
@@ -3551,16 +3563,39 @@ Trả về DUY NHẤT JSON chuẩn:
         }).observe(topbar);
       }
 
-      // Khôi phục dữ liệu từ IndexedDB nếu localStorage trống
-      if (dbStore) {
-        if (!localStorage.getItem(LS_CRM_KEY)) {
+      // Khôi phục dữ liệu thật của bạn từ kho DMX_CRM_DB hoặc DMX_QuachDieu_DB_v49
+      let loadedRealCrm = false;
+      if (legacyCrmDb) {
+        try {
+          const [cList, oList] = await Promise.all([
+            legacyCrmDb.getItem("crm_customers"),
+            legacyCrmDb.getItem("crm_orders")
+          ]);
+          if (Array.isArray(cList) && cList.length) {
+            const merged = mergeLegacyCrmTables(cList, oList);
+            localStorage.setItem(LS_CRM_KEY, JSON.stringify(merged));
+            loadedRealCrm = true;
+          }
+        } catch (e) {}
+      }
+
+      if (!loadedRealCrm && dbStore && !localStorage.getItem(LS_CRM_KEY)) {
+        try {
           const idbCrm = await dbStore.getItem("crm_customers");
-          if (Array.isArray(idbCrm) && idbCrm.length) localStorage.setItem(LS_CRM_KEY, JSON.stringify(idbCrm));
-        }
-        if (!localStorage.getItem(LS_TRACKED_KEY)) {
-          const idbTrack = await dbStore.getItem("tracked_orders");
-          if (Array.isArray(idbTrack) && idbTrack.length) localStorage.setItem(LS_TRACKED_KEY, JSON.stringify(idbTrack));
-        }
+          if (Array.isArray(idbCrm) && idbCrm.length) {
+            localStorage.setItem(LS_CRM_KEY, JSON.stringify(idbCrm));
+            loadedRealCrm = true;
+          }
+        } catch (e) {}
+      }
+
+      if (!loadedRealCrm && !getCrmCustomers().length) {
+        await pullTrackedFromSheet();
+      }
+
+      if (dbStore && !localStorage.getItem(LS_TRACKED_KEY)) {
+        const idbTrack = await dbStore.getItem("tracked_orders");
+        if (Array.isArray(idbTrack) && idbTrack.length) localStorage.setItem(LS_TRACKED_KEY, JSON.stringify(idbTrack));
       }
 
       document.getElementById("topDateSub").textContent = new Date().toLocaleDateString("vi-VN", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" });
