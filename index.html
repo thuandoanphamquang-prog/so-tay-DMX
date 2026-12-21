@@ -256,7 +256,7 @@
 
     body.customer-view .hide-in-customer { display: none !important; }
     body.customer-view .bottom-nav, body.customer-view .fab-stack, body.customer-view .thumb-search-bar { display: none !important; }
-    .list-item-opt { content-visibility: auto; contain-intrinsic-size: 110px; }
+    .list-item-opt { contain: layout style; }
 
     .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 10px; }
     .calc-key { height: 46px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-sub); color: var(--text); font-size: 17px; font-weight: 800; cursor: pointer; }
@@ -2062,15 +2062,22 @@
       if (!list.length) { openManualShiftParseModal(); return; }
       const cur = list[activeScheduleIdx];
       const emp = getSelectedEmployee();
-      showToast("🪄 AI đang đọc ca làm của " + emp.name + "...");
+      showToast("🪄 AI đang đọc ca làm (Ca 1 → Ca 6) của " + emp.name + "...");
 
       const prompt = `Đây là ảnh Bảng Lịch Làm Việc tuần của siêu thị Điện Máy Xanh.
+Quy ước 6 ca trong 1 ngày:
+- Ca 1: 8h - 9h
+- Ca 2: 9h - 12h
+- Ca 3: 12h - 15h
+- Ca 4: 15h - 18h
+- Ca 5: 18h - 21h
+- Ca 6: 21h - 22h
 Hãy tìm dòng của nhân viên "${emp.name}" (hoặc mã "${emp.id}") và trích xuất:
-1. Lịch làm việc từng ngày từ Thứ 2 đến Chủ Nhật (ví dụ: "Ca sáng 8h-15h", "Ca tối 14h-22h", "Ca gãy", "OFF / Nghỉ").
+1. Lịch làm việc từng ngày từ Thứ 2 đến Chủ Nhật ghi rõ các ca trong ngày theo chuẩn 6 ca trên (ví dụ: "Ca 1, 2, 3 (8h-15h)", "Ca 4, 5, 6 (15h-22h)", "Ca 2, 3, 5, 6", hoặc "OFF / Nghỉ") kèm giờ kết thúc ca cuối trong ngày ("endHour": "15:00" hoặc "21:00" hoặc "22:00").
 2. Các ghi chú họp / kiểm kê / roadshow ở phần NOTE phía dưới bảng.
 3. Danh sách tên 3-5 đồng nghiệp làm cùng ca với "${emp.name}" hôm nay.
 Trả về DUY NHẤT JSON chuẩn:
-{"days":[{"day":"Thứ 2","shift":"...","endHour":"22:00"}],"notes":["..."],"coworkers":["..."]}`;
+{"days":[{"day":"Thứ 2","shift":"Ca 1, 2, 3 (8h-15h)","endHour":"15:00"}],"notes":["..."],"coworkers":["..."]}`;
 
       try {
         const resText = await callAiVisionProxy([cur.img], prompt);
@@ -2079,7 +2086,7 @@ Trả về DUY NHẤT JSON chuẩn:
           parsed.empName = emp.name;
           localStorage.setItem(LS_PARSED_SHIFT, JSON.stringify(parsed));
           renderParsedShiftBox();
-          showToast("✅ Đã tách ca làm & tự đồng bộ giờ chốt ca!");
+          showToast("✅ Đã tách ca làm (Ca 1–6) & tự đồng bộ giờ chốt ca!");
         } else {
           throw new Error("Không bóc tách được JSON");
         }
@@ -2128,13 +2135,19 @@ Trả về DUY NHẤT JSON chuẩn:
 
     function openManualShiftParseModal() {
       openModal(`
-        <div class="card-hd"><div class="card-title">📅 Cập Nhật Nhanh Ca Hôm Nay</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
-        <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Chọn nhanh ca làm hôm nay để tự động đặt đồng hồ đếm ngược chốt ca:</p>
-        <div class="grid-2">
-          <button class="btn-sm btn-primary" onclick="saveQuickTodayShift('Ca Sáng (8h-15h)','15:00')">☀️ Ca Sáng (15:00)</button>
-          <button class="btn-sm btn-primary" onclick="saveQuickTodayShift('Ca Tối (14h-22h)','22:00')">🌙 Ca Tối (22:00)</button>
-          <button class="btn-sm" onclick="saveQuickTodayShift('Ca Gãy (21:30)','21:30')">⚡ Ca Gãy (21:30)</button>
+        <div class="card-hd"><div class="card-title">📅 Cập Nhật Nhanh Ca Hôm Nay (6 Ca)</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
+        <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px;">Quy ước: <b>Ca 1</b> (8-9h) • <b>Ca 2</b> (9-12h) • <b>Ca 3</b> (12-15h) • <b>Ca 4</b> (15-18h) • <b>Ca 5</b> (18-21h) • <b>Ca 6</b> (21-22h)</p>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button class="btn-sm btn-primary" onclick="saveQuickTodayShift('Ca 1, 2, 3 (8h-15h)','15:00')">☀️ Ca 1-2-3 (8h-15h)</button>
+          <button class="btn-sm btn-primary" onclick="saveQuickTodayShift('Ca 4, 5, 6 (15h-22h)','22:00')">🌙 Ca 4-5-6 (15h-22h)</button>
+          <button class="btn-sm" onclick="saveQuickTodayShift('Ca 2, 3, 4 (9h-18h)','18:00')">🌤️ Ca 2-3-4 (9h-18h)</button>
+          <button class="btn-sm" onclick="saveQuickTodayShift('Ca 1, 2, 5, 6 (Gãy)','22:00')">⚡ Ca Gãy 1-2 & 5-6</button>
+          <button class="btn-sm" onclick="saveQuickTodayShift('Ca 3, 4, 5 (12h-21h)','21:00')">🌆 Ca 3-4-5 (12h-21h)</button>
           <button class="btn-sm" style="color:var(--danger);" onclick="saveQuickTodayShift('OFF / Nghỉ','22:00')">🏖️ Hôm nay OFF</button>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <input id="customShiftTxtInp" class="inp" style="flex:1;" placeholder="Hoặc nhập ca tùy chỉnh (vd: Ca 1, 2, 4, 5)..." />
+          <button class="btn-sm btn-accent" onclick="const v=document.getElementById('customShiftTxtInp').value.trim();if(v)saveQuickTodayShift(v,v.includes('6')?'22:00':v.includes('5')?'21:00':'15:00')">Lưu</button>
         </div>
       `);
     }
@@ -2286,11 +2299,83 @@ Trả về DUY NHẤT JSON chuẩn:
               <button class="btn-xs" onclick="rescheduleTrackedOrder('${o.id}', 1)">+1 ngày</button>
               <button class="btn-xs" onclick="rescheduleTrackedOrder('${o.id}', 3)">+3 ngày</button>
             ` : ""}
+            <button class="btn-xs btn-primary" onclick="openEditTrackedOrderModal('${o.id}')">✏️ Sửa</button>
             ${o.phone ? `<a class="btn-xs btn-call" href="tel:${o.phone}">📞 Gọi</a>` : ""}
             <button class="btn-xs" style="color:var(--danger);" onclick="deleteTrackedOrder('${o.id}')">✕</button>
           </div>
         </div>
       `).join("");
+    }
+
+    function openEditTrackedOrderModal(id) {
+      const item = getTrackedOrders().find(x => x.id === id);
+      if (!item) return;
+      const slots = ["Sáng (8h-12h)", "Chiều (13h-17h)", "Tối (17h-21h)", "Trong ngày"];
+      openModal(`
+        <div class="card-hd"><div class="card-title">✏️ Sửa Thông Tin Đơn Theo Dõi</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div>
+            <label style="font-size:11px;color:var(--text-muted);font-weight:700;">Tên khách hàng</label>
+            <input id="edTrName" class="inp" value="${(item.customerName || "").replace(/"/g, "&quot;")}" placeholder="Tên khách hàng *" />
+          </div>
+          <div>
+            <label style="font-size:11px;color:var(--text-muted);font-weight:700;">Số điện thoại</label>
+            <input id="edTrPhone" class="inp" inputmode="tel" value="${(item.phone || "").replace(/"/g, "&quot;")}" placeholder="Số điện thoại *" />
+          </div>
+          <div>
+            <label style="font-size:11px;color:var(--text-muted);font-weight:700;">Tên sản phẩm</label>
+            <input id="edTrProd" class="inp" value="${(item.product || "").replace(/"/g, "&quot;")}" placeholder="Tên sản phẩm *" />
+          </div>
+          <div class="grid-2">
+            <div>
+              <label style="font-size:11px;color:var(--text-muted);font-weight:700;">Ngày hẹn giao</label>
+              <input id="edTrDate" type="date" class="inp" value="${item.dueDate || ""}" />
+            </div>
+            <div>
+              <label style="font-size:11px;color:var(--text-muted);font-weight:700;">Khung giờ giao</label>
+              <select id="edTrSlot" class="sel">
+                ${slots.map(s => `<option value="${s}" ${item.timeSlot === s ? "selected" : ""}>${s}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label style="font-size:11px;color:var(--text-muted);font-weight:700;">Mã đơn SO</label>
+              <input id="edTrCode" class="inp" value="${(item.orderCode || "").replace(/"/g, "&quot;")}" placeholder="Mã đơn SO" />
+            </div>
+            <div>
+              <label style="font-size:11px;color:var(--text-muted);font-weight:700;">Trạng thái</label>
+              <select id="edTrStatus" class="sel">
+                <option value="pending" ${item.status !== "done" ? "selected" : ""}>⏳ Đợi giao</option>
+                <option value="done" ${item.status === "done" ? "selected" : ""}>✅ Đã giao</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label style="font-size:11px;color:var(--text-muted);font-weight:700;">Địa chỉ giao hàng</label>
+            <input id="edTrAddr" class="inp" value="${(item.address || "").replace(/"/g, "&quot;")}" placeholder="Địa chỉ giao hàng" />
+          </div>
+          <button class="btn btn-primary" onclick="saveEditedTrackedOrder('${id}')">💾 Lưu Thay Đổi</button>
+        </div>
+      `);
+    }
+
+    async function saveEditedTrackedOrder(id) {
+      const list = getTrackedOrders();
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+      item.customerName = document.getElementById("edTrName").value.trim() || "Khách hàng";
+      item.phone = document.getElementById("edTrPhone").value.trim();
+      item.product = document.getElementById("edTrProd").value.trim() || "Sản phẩm ĐMX";
+      item.dueDate = document.getElementById("edTrDate").value;
+      item.timeSlot = document.getElementById("edTrSlot").value;
+      item.orderCode = document.getElementById("edTrCode").value.trim();
+      item.status = document.getElementById("edTrStatus").value;
+      item.address = document.getElementById("edTrAddr").value.trim();
+      await saveTrackedOrders(list);
+      closeModal();
+      renderTrackedOrders();
+      showToast("✅ Đã cập nhật thông tin đơn hàng!");
     }
 
     function openTrackModal(prefill = {}) {
@@ -3216,7 +3301,7 @@ Trả về DUY NHẤT JSON chuẩn:
       };
 
       let curY = hdrH + 18;
-      const colsX = [44, 310, 445, 575, 705, 825];
+      const colsX = [44, 345, 470, 585, 705, 825];
 
       blocks.forEach(({ sc, rows }) => {
         const boxH = 46 + 38 + rows.length * rowH + 8;
@@ -3261,8 +3346,9 @@ Trả về DUY NHẤT JSON chuẩn:
           }
 
           ctx.fillStyle = isHl ? hlPal.text : "#0f172a";
-          ctx.font = isHl ? "bold 18px sans-serif" : "17px sans-serif";
-          ctx.fillText(`${i + 1}. ${r.name}`, colsX[0], rY + 28);
+          ctx.font = isHl ? "bold 17px sans-serif" : "17px sans-serif";
+          const singleLineName = `${i + 1}. ${String(r.name || "").replace(/\s+/g, " ").trim()}`;
+          ctx.fillText(singleLineName, colsX[0], rY + 28, 285);
           ctx.fillText(`${r.act}`, colsX[1], rY + 28);
           ctx.fillText(`${r.tgt}`, colsX[2], rY + 28);
 
@@ -4624,8 +4710,8 @@ Trả về DUY NHẤT JSON chuẩn:
 
       ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 860, 480);
       ctx.fillStyle = "#0046be"; ctx.fillRect(0, 0, 860, 95);
-      ctx.fillStyle = "#ffd400"; ctx.font = "bold 26px sans-serif";
-      ctx.fillText("THẺ XÁC NHẬN BẢO HÀNH ĐIỆN TỬ • ĐMX", 36, 58);
+      ctx.fillStyle = "#ffd400"; ctx.font = "bold 25px sans-serif";
+      ctx.fillText("THẺ THÔNG TIN BẢO HÀNH SẢN PHẨM • ĐMX", 36, 58);
 
       ctx.fillStyle = "#0f172a"; ctx.font = "bold 28px sans-serif";
       ctx.fillText(`Khách hàng: ${custName} (${phone})`, 36, 155);
@@ -4642,637 +4728,42 @@ Trả về DUY NHẤT JSON chuẩn:
       ctx.font = "19px sans-serif"; ctx.fillStyle = "#0046be";
       ctx.fillText("Cần hỗ trợ kỹ thuật / bảo hành tại nhà, anh/chị nhắn Zalo em ngay nhé!", 56, 420);
 
-      openFullscreenImage(canvas.toDataURL("image/png"), "Thẻ Bảo Hành Điện Tử");
-    }
-
-    function setCalViewMode(mode) {
-      calViewMode = mode;
-      document.getElementById("calModePending").classList.toggle("btn-primary", mode === "pending");
-      document.getElementById("calModeByDate").classList.toggle("btn-primary", mode === "bydate");
-      const row = document.getElementById("calDatePickerRow");
-      row.style.display = mode === "bydate" ? "flex" : "none";
-      if (mode === "bydate" && !document.getElementById("crmCalDateInp").value) {
-        document.getElementById("crmCalDateInp").value = new Date().toISOString().slice(0, 10);
-      }
-      renderCrmCalendar();
-    }
-
-    function buildSmartCsbhMessage(c, ordersList) {
-      const tpl = getCrmTemplates();
-      const sal = c.salutation || "Anh/Chị";
-      const name = c.name || "";
-      const prods = ordersList.map(o => o.product).join(", ");
-      const warDates = ordersList.map(o => `${o.product}: ${fmtDateVi(o.warrantyEnd || addMonthsIso(o.date, o.warrantyMonths || 12))}`).join("; ");
-
-      const hasDisplay = ordersList.some(o => o.cond === "display");
-      const isSpecial = ordersList.every(o => {
-        const n = normVi(o.product);
-        return n.includes("den nang luong") || n.includes("phu kien") || n.includes("loa") || n.includes("sac du phong") || n.includes("the nho");
-      });
-
-      let raw = hasDisplay ? tpl.usedDisplay : (isSpecial ? tpl.special1to1 : tpl.newStd);
-      return raw
-        .replace(/\{salutation\}/g, sal)
-        .replace(/\{name\}/g, name)
-        .replace(/\{products\}/g, prods)
-        .replace(/\{warrantyDates\}/g, warDates);
-    }
-
-    function renderCrmCalendar() {
-      const custs = getCrmCustomers();
-      const tpl = getCrmTemplates();
-      const tasks = [];
-
-      if (calViewMode === "pending") {
-        custs.forEach(c => {
-          const unsent = (c.orders || []).filter(o => !o.csbhSent);
-          if (unsent.length) {
-            tasks.push({
-              custId: c.id,
-              orderIds: unsent.map(o => o.id),
-              name: getCustFullName(c),
-              phone: c.phone,
-              badge: unsent.length > 1 ? `🛡️ Gửi CSBH (Gộp ${unsent.length} SP)` : "🛡️ Gửi Chính Sách Bảo Hành",
-              product: unsent.map(o => o.product).join(" + "),
-              date: unsent[0].date,
-              msg: buildSmartCsbhMessage(c, unsent)
-            });
-          }
-        });
-      } else {
-        const targetDate = document.getElementById("crmCalDateInp")?.value || new Date().toISOString().slice(0, 10);
-        custs.forEach(c => {
-          const sal = c.salutation || "Anh/Chị";
-          (c.orders || []).forEach(o => {
-            if (addDaysIso(o.date, 1) === targetDate) {
-              tasks.push({ custId: c.id, orderIds: [o.id], name: getCustFullName(c), phone: c.phone, badge: "🛡️ +1 Ngày CSBH", product: o.product, date: o.date, msg: buildSmartCsbhMessage(c, [o]) });
-            }
-            if (addDaysIso(o.date, 7) === targetDate) {
-              tasks.push({ custId: c.id, orderIds: [o.id], name: getCustFullName(c), phone: c.phone, badge: "💬 +7 Ngày Hỏi Thăm", product: o.product, date: o.date, msg: tpl.day7.replace(/\{salutation\}/g, sal).replace(/\{name\}/g, c.name).replace(/\{products\}/g, o.product) });
-            }
-            [180, 360, 540, 720].forEach(days => {
-              if (addDaysIso(o.date, days) === targetDate) {
-                const n = normVi(o.product);
-                const cycle = `${days / 30} tháng`;
-                const rawTpl = n.includes("may lanh") ? tpl.cleanAc : tpl.filterWater;
-                tasks.push({ custId: c.id, orderIds: [o.id], name: getCustFullName(c), phone: c.phone, badge: `🔄 Bảo dưỡng (${cycle})`, product: o.product, date: o.date, msg: rawTpl.replace(/\{salutation\}/g, sal).replace(/\{name\}/g, c.name).replace(/\{products\}/g, o.product).replace(/\{cycle\}/g, cycle) });
-              }
-            });
-            if (o.warrantyEnd && addDaysIso(o.warrantyEnd, -30) === targetDate) {
-              tasks.push({ custId: c.id, orderIds: [o.id], name: getCustFullName(c), phone: c.phone, badge: "⚠️ Sắp hết BH (-30 ngày)", product: o.product, date: o.date, msg: tpl.expSoon.replace(/\{salutation\}/g, sal).replace(/\{name\}/g, c.name).replace(/\{products\}/g, o.product).replace(/\{warrantyEnd\}/g, fmtDateVi(o.warrantyEnd)) });
-            }
-          });
-        });
-      }
-
-      window._crmCalTasks = tasks;
-      const box = document.getElementById("crmCalendarContainer");
-      if (!tasks.length) {
-        box.innerHTML = `<div style="text-align:center;padding:20px;color:var(--success);font-weight:700;">🎉 Không có lịch CSKH tồn đọng nào ở chế độ này!</div>`;
-        return;
-      }
-      box.innerHTML = tasks.map((t, idx) => `
-        <div class="kpi-box" style="margin-bottom:8px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <span style="font-weight:800;">${t.name} • ${t.phone}</span>
-            <span class="badge badge-primary">${t.badge}</span>
-          </div>
-          <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">📦 ${t.product} (${fmtDateVi(t.date)})</div>
-          <div style="margin-top:6px;padding:7px;border-radius:8px;background:var(--card);border:1px solid var(--border);font-size:11.5px;white-space:pre-line;">${t.msg}</div>
-          <div style="display:flex;gap:6px;margin-top:7px;">
-            <button class="btn-xs" onclick="copyTextQuick(window._crmCalTasks[${idx}].msg)">📋 Copy tin</button>
-            <button class="btn-xs btn-zalo" onclick="sendCsbhZalo(${idx})">💬 Copy & Mở Zalo</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    async function sendCsbhZalo(idx) {
-      const t = window._crmCalTasks?.[idx];
-      if (!t) return;
-      copyTextQuick(t.msg);
-      const custs = getCrmCustomers();
-      const c = custs.find(x => x.id === t.custId);
-      if (c && Array.isArray(t.orderIds)) {
-        (c.orders || []).forEach(o => { if (t.orderIds.includes(o.id)) o.csbhSent = true; });
-        await saveCrmCustomers(custs);
-      }
-      renderCrmCalendar();
-      window.open(`https://zalo.me/${t.phone}`, "_blank");
-    }
-
-    function openTemplateEditorModal() {
-      const tpl = getCrmTemplates();
+      const dataUrl = canvas.toDataURL("image/png");
+      window._lastWarrantyCardDataUrl = dataUrl;
       openModal(`
-        <div class="card-hd"><div class="card-title">✏️ Chỉnh Sửa Mẫu Tin Nhắn CSKH</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
-        <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
-          <div><b>1. CSBH Hàng Mới 100%:</b><textarea id="tplNewStd" class="txt" rows="3">${tpl.newStd}</textarea></div>
-          <div><b>2. CSBH Đặc quyền 1 Đổi 1:</b><textarea id="tplSpec" class="txt" rows="2">${tpl.special1to1}</textarea></div>
-          <div><b>3. CSBH Hàng Trưng Bày:</b><textarea id="tplUsed" class="txt" rows="3">${tpl.usedDisplay}</textarea></div>
-          <div><b>4. Mời vệ sinh Máy Lạnh (6T):</b><textarea id="tplAc" class="txt" rows="2">${tpl.cleanAc}</textarea></div>
-          <div><b>5. Nhắc thay lõi Lọc Nước (6T):</b><textarea id="tplWater" class="txt" rows="2">${tpl.filterWater}</textarea></div>
-          <div class="grid-2">
-            <button class="btn-sm" onclick="localStorage.removeItem('${LS_CRM_TEMPLATES_KEY}');openTemplateEditorModal()">↺ Mặc định</button>
-            <button class="btn-sm btn-primary" onclick="saveCrmTemplatesFromModal()">💾 Lưu Mẫu</button>
-          </div>
+        <div class="card-hd">
+          <div class="card-title">🪪 Thẻ Thông Tin Bảo Hành Sản Phẩm</div>
+          <button class="btn-xs" onclick="closeModal()">✕ Đóng</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <button class="btn-sm btn-primary" style="flex:1;" onclick="copyWarrantyCardToClipboard()">📋 Copy Ảnh Gửi Zalo</button>
+          <a class="btn-sm btn-accent" href="${dataUrl}" download="TheBaoHanh_${custName.replace(/\s+/g, "_")}.png">📥 Tải Ảnh PNG</a>
+        </div>
+        <div style="max-height:68vh;overflow:auto;border-radius:12px;border:1px solid var(--border);background:#fff;">
+          <img src="${dataUrl}" style="width:100%;display:block;" />
         </div>
       `);
     }
-    function saveCrmTemplatesFromModal() {
-      const cur = getCrmTemplates();
-      cur.newStd = document.getElementById("tplNewStd").value;
-      cur.special1to1 = document.getElementById("tplSpec").value;
-      cur.usedDisplay = document.getElementById("tplUsed").value;
-      cur.cleanAc = document.getElementById("tplAc").value;
-      cur.filterWater = document.getElementById("tplWater").value;
-      localStorage.setItem(LS_CRM_TEMPLATES_KEY, JSON.stringify(cur));
-      closeModal();
-      showToast("✅ Đã lưu mẫu tin nhắn CSKH!");
-    }
 
-    function renderCrmCatalog() {
-      const list = getCrmCatalog();
-      document.getElementById("crmCatCount").textContent = list.length;
-      document.getElementById("crmCatalogContainer").innerHTML = list.map((it, idx) => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12.5px;">
-          <div><b>${it.name}</b> • <span style="color:var(--text-muted);">BH ${it.warrantyMonths} tháng</span></div>
-          <button class="btn-xs" style="color:var(--danger);" onclick="deleteCrmCatalog(${idx})">✕</button>
-        </div>
-      `).join("");
-    }
-    function addCrmCatalogItem() {
-      const name = prompt("Tên sản phẩm:");
-      if (!name) return;
-      const m = parseInt(prompt("Số tháng bảo hành (6, 12, 24, 36):", "24")) || 24;
-      const list = getCrmCatalog();
-      list.unshift({ name: name.trim(), warrantyMonths: m });
-      localStorage.setItem(LS_CRM_CATALOG_KEY, JSON.stringify(list));
-      renderCrmCatalog();
-    }
-    function deleteCrmCatalog(idx) {
-      const list = getCrmCatalog();
-      list.splice(idx, 1);
-      localStorage.setItem(LS_CRM_CATALOG_KEY, JSON.stringify(list));
-      renderCrmCatalog();
-    }
-
-    function renderCrmContacts() {
-      const list = getCrmContacts();
-      document.getElementById("crmContactsContainer").innerHTML = list.map((ct, idx) => `
-        <div class="kpi-box" style="margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <div style="font-weight:800;">${ct.name}</div>
-            <div style="font-size:11.5px;color:var(--text-muted);">${ct.role} • <b style="color:var(--primary);">${ct.phone}</b></div>
-          </div>
-          <div style="display:flex;gap:5px;">
-            <a class="btn-xs btn-call" href="tel:${ct.phone}">📞 Gọi</a>
-            <button class="btn-xs" style="color:var(--danger);" onclick="deleteCrmContact(${idx})">✕</button>
-          </div>
-        </div>
-      `).join("");
-    }
-    function addCrmContactItem() {
-      const name = prompt("Tên liên hệ (vd: Anh Tuấn Kỹ Thuật):");
-      if (!name) return;
-      const phone = prompt("Số điện thoại:");
-      if (!phone) return;
-      const role = prompt("Vai trò:", "Kỹ thuật lắp đặt") || "";
-      const list = getCrmContacts();
-      list.unshift({ id: "cnt_" + Date.now(), name: name.trim(), phone: phone.trim(), role });
-      localStorage.setItem(LS_CRM_CONTACTS_KEY, JSON.stringify(list));
-      renderCrmContacts();
-    }
-    function deleteCrmContact(idx) {
-      const list = getCrmContacts();
-      list.splice(idx, 1);
-      localStorage.setItem(LS_CRM_CONTACTS_KEY, JSON.stringify(list));
-      renderCrmContacts();
-    }
-
-    function renderCrmTrash() {
-      const trash = getCrmTrash();
-      const box = document.getElementById("crmTrashContainer");
-      if (!trash.length) {
-        box.innerHTML = `<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px;">Thùng rác đang trống.</div>`;
-        return;
-      }
-      box.innerHTML = trash.map((t, idx) => `
-        <div class="kpi-box" style="margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;font-size:12px;">
-          <div>
-            <b>${t.type === "customer" ? getCustFullName(t.item) : t.item.product}</b>
-            <div style="color:var(--text-muted);">${t.type === "customer" ? t.item.phone : "Khách: " + t.custName} • Xóa: ${t.deletedAt}</div>
-          </div>
-          <button class="btn-xs btn-success" onclick="restoreCrmTrashItem(${idx})">Khôi phục</button>
-        </div>
-      `).join("");
-    }
-    async function restoreCrmTrashItem(idx) {
-      const trash = getCrmTrash();
-      const entry = trash[idx];
-      if (!entry) return;
-      const custs = getCrmCustomers();
-      if (entry.type === "customer") {
-        custs.unshift(entry.item);
-      } else {
-        const c = custs.find(x => x.id === entry.custId);
-        if (c) { c.orders = c.orders || []; c.orders.unshift(entry.item); }
-      }
-      await saveCrmCustomers(custs);
-      trash.splice(idx, 1);
-      localStorage.setItem(LS_CRM_TRASH_KEY, JSON.stringify(trash));
-      renderCrmTrash();
-      showToast("✅ Đã khôi phục dữ liệu!");
-    }
-    function emptyCrmTrash() {
-      localStorage.removeItem(LS_CRM_TRASH_KEY);
-      renderCrmTrash();
-      showToast("🗑️ Đã dọn sạch thùng rác");
-    }
-
-    function exportCrmExcelCsv() {
-      const custs = getCrmCustomers();
-      const rows = [["Danh xưng", "Họ tên", "SĐT", "Địa chỉ", "Ngày sinh", "Sản phẩm", "Ngày mua", "Hết hạn BH", "Trạng thái CSBH", "Ghi chú"]];
-      custs.forEach(c => {
-        const ords = c.orders || [];
-        if (!ords.length) {
-          rows.push([c.salutation || "", c.name, `'${c.phone}`, c.address || "", c.dob || "", "", "", "", "", c.privateNote || ""]);
-        } else {
-          ords.forEach(o => {
-            rows.push([c.salutation || "", c.name, `'${c.phone}`, c.address || "", c.dob || "", o.product, o.date, o.warrantyEnd || "", o.csbhSent ? "Đã gửi" : "Chưa gửi", o.note || ""]);
-          });
-        }
-      });
-      const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `CRM_DMX_QuachDieu_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      showToast("📊 Đã xuất file Excel CSV!");
-    }
-
-    function scanDuplicateCustomers() {
-      const list = getCrmCustomers();
-      const map = {};
-      list.forEach(c => {
-        const p = (c.phone || "").replace(/\D/g, "");
-        if (!p) return;
-        map[p] = map[p] || [];
-        map[p].push(c);
-      });
-      const dups = Object.entries(map).filter(([, arr]) => arr.length > 1);
-      const box = document.getElementById("dupCustomersBox");
-      if (!dups.length) {
-        box.innerHTML = `<span style="color:var(--success);font-weight:700;">✅ Không có hồ sơ khách hàng nào bị trùng số điện thoại!</span>`;
-        return;
-      }
-      box.innerHTML = dups.map(([phone, arr]) => `
-        <div class="kpi-box" style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
-          <div><b>SĐT ${phone}</b>: trùng ${arr.length} hồ sơ (${arr.map(x => getCustFullName(x)).join(", ")})</div>
-          <button class="btn-xs btn-primary" onclick="mergeDuplicatePhone('${phone}')">Gộp chung</button>
-        </div>
-      `).join("");
-    }
-    async function mergeDuplicatePhone(phone) {
-      const list = getCrmCustomers();
-      const matched = list.filter(c => (c.phone || "").replace(/\D/g, "") === phone);
-      if (matched.length < 2) return;
-      const primary = matched[0];
-      matched.slice(1).forEach(dup => { primary.orders = [...(primary.orders || []), ...(dup.orders || [])]; });
-      const next = [primary, ...list.filter(c => (c.phone || "").replace(/\D/g, "") !== phone)];
-      await saveCrmCustomers(next);
-      scanDuplicateCustomers();
-      renderCrmCustomers();
-      showToast("✅ Đã gộp chung đơn hàng vào 1 hồ sơ!");
-    }
-
-    async function restore39Customers() {
-      await saveCrmCustomers(LEGACY_39_CUSTOMERS);
-      renderCrmCustomers();
-      showToast("✅ Đã nạp lại đầy đủ 39 khách hàng gốc của bạn!");
-    }
-
-    function openCrmCustModal() {
-      openModal(`
-        <div class="card-hd"><div class="card-title">👤 Thêm Khách Hàng CRM</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <div class="grid-3">
-            <select id="crmNewSal" class="sel">
-              <option value="Anh">Anh</option>
-              <option value="Chị">Chị</option>
-              <option value="Cô">Cô</option>
-              <option value="Chú">Chú</option>
-            </select>
-            <input id="crmNewName" class="inp" style="grid-column:span 2;" placeholder="Tên khách hàng *" />
-          </div>
-          <div class="grid-2">
-            <input id="crmNewPhone" class="inp" inputmode="tel" placeholder="Số điện thoại *" />
-            <input id="crmNewDob" type="date" class="inp" />
-          </div>
-          <input id="crmNewAddr" class="inp" placeholder="Địa chỉ" />
-          <input id="crmNewProd" class="inp" placeholder="Sản phẩm đã mua" />
-          <input id="crmNewNote" class="inp" placeholder="Ghi chú / Voucher" />
-          <button class="btn btn-primary" onclick="saveNewCrmCustomer()">💾 Lưu Khách Hàng</button>
-        </div>
-      `);
-    }
-    async function saveNewCrmCustomer() {
-      const name = document.getElementById("crmNewName").value.trim();
-      const phone = document.getElementById("crmNewPhone").value.trim();
-      if (!name || !phone) { showToast("⚠️ Nhập đủ tên và SĐT"); return; }
-      const buyDate = new Date().toISOString().slice(0, 10);
-      const list = getCrmCustomers();
-      list.unshift({
-        id: "c_" + Date.now(),
-        salutation: document.getElementById("crmNewSal").value,
-        name, phone,
-        dob: document.getElementById("crmNewDob").value,
-        address: document.getElementById("crmNewAddr").value.trim(),
-        voucherNote: document.getElementById("crmNewNote").value.trim(),
-        privateNote: "",
-        tags: [],
-        orders: [{ id: "o_" + Date.now(), product: document.getElementById("crmNewProd").value.trim() || "Sản phẩm ĐMX", date: buyDate, warrantyEnd: addMonthsIso(buyDate, 24), warrantyMonths: 24, cond: "new", csbhSent: false }]
-      });
-      await saveCrmCustomers(list);
-      closeModal();
-      renderCrmCustomers();
-      showToast("✅ Đã thêm khách hàng vào CRM!");
-    }
-
-    function openCrmAiModal() {
-      openModal(`
-        <div class="card-hd"><div class="card-title">🪄 AI Quét Hóa Đơn ĐMX</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
-        <input type="file" id="crmAiFileInp" accept="image/*" class="inp" />
-        <label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:700;">
-          <input type="checkbox" id="crmAiToTrackChk" /> Đưa vào Theo dõi đơn (nếu chưa giao)
-        </label>
-        <button class="btn btn-primary" style="width:100%;margin-top:10px;" onclick="runCrmAiScan()">⚡ Quét Hóa Đơn</button>
-      `);
-    }
-    async function runCrmAiScan() {
-      const file = document.getElementById("crmAiFileInp")?.files?.[0];
-      if (!file) return;
-      const toTrack = document.getElementById("crmAiToTrackChk")?.checked;
-      showToast("🪄 AI đang đọc hóa đơn...");
+    async function copyWarrantyCardToClipboard() {
+      const dataUrl = window._lastWarrantyCardDataUrl;
+      if (!dataUrl) return;
       try {
-        const imgB64 = await compressAndSharpenImage(file, 1100, 0.78, false);
-        const raw = await callAiVisionProxy([imgB64], `Trích xuất hóa đơn bán hàng sang DUY NHẤT 1 object JSON: {"salutation":"Anh","customerName":"","phone":"","product":"","address":"","orderCode":"","date":"YYYY-MM-DD"}`);
-        const parsed = extractJsonFromAiText(raw);
-        const obj = Array.isArray(parsed) ? parsed[0] : parsed;
-        if (obj) {
-          if (toTrack) openTrackModal({ ...obj, dueDate: obj.date });
-          else {
-            const buyDate = obj.date || new Date().toISOString().slice(0, 10);
-            const list = getCrmCustomers();
-            list.unshift({ id: "c_ai_" + Date.now(), salutation: obj.salutation || "Anh", name: obj.customerName || "Khách hóa đơn", phone: obj.phone || "", address: obj.address || "", dob: "", voucherNote: "", privateNote: "", tags: [], orders: [{ id: "o_ai_" + Date.now(), orderCode: obj.orderCode || "", product: obj.product || "Sản phẩm ĐMX", date: buyDate, warrantyEnd: addMonthsIso(buyDate, 24), warrantyMonths: 24, cond: "new", csbhSent: false }] });
-            await saveCrmCustomers(list);
-            closeModal();
-            renderCrmCustomers();
-            showToast("✅ Đã lưu hóa đơn vào CRM!");
-          }
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          showToast("📋 Đã copy ảnh Thẻ Bảo Hành! Dán trực tiếp vào Zalo gửi khách nhé.");
+          return;
         }
-      } catch (e) { showToast("❌ Lỗi AI: " + e.message); }
-    }
-
-    /* ==================== FLOATING CALCULATOR ==================== */
-    function openCalcModal() {
-      openModal(`
-        <div class="card-hd"><div class="card-title">🧮 Máy Tính Nhanh Tại Quầy</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
-        <div id="calcScreen" class="tabular-nums" style="background:var(--card-sub);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:right;font-size:24px;font-weight:900;min-height:54px;word-break:break-all;">${calcExpr || "0"}</div>
-        <div class="calc-grid">
-          ${["C", "⌫", "%", "/","7", "8", "9", "*","4", "5", "6", "-","1", "2", "3", "+","0", "000", ".", "="].map(k => `
-            <button class="calc-key ${k === "=" ? "eq" : ["C","⌫","%","/","*","-","+"].includes(k) ? "op" : ""}" onclick="pressCalcKey('${k}')">${k}</button>
-          `).join("")}
-        </div>
-      `);
-    }
-    function pressCalcKey(k) {
-      if (k === "C") calcExpr = "";
-      else if (k === "⌫") calcExpr = calcExpr.slice(0, -1);
-      else if (k === "=") {
-        try {
-          const safe = calcExpr.replace(/[^0-9+\-*/.%()]/g, "");
-          calcExpr = String(Function('"use strict";return (' + safe + ')')());
-        } catch (e) { calcExpr = "Lỗi"; }
-      } else {
-        if (calcExpr === "Lỗi") calcExpr = "";
-        calcExpr += k;
-      }
-      const scr = document.getElementById("calcScreen");
-      if (scr) scr.textContent = calcExpr || "0";
-    }
-
-    /* ==================== SETTINGS, THEME, PALETTE & ALL-IN-ONE BACKUP ==================== */
-    function openSettingsModal() {
-      const gasUrl = getGasUrl();
-      const gemKey = localStorage.getItem(LS_GEMINI_KEY) || "";
-      const curTheme = document.documentElement.getAttribute("data-theme") || "light";
-      const curPalette = document.documentElement.getAttribute("data-palette") || "dmx";
-      const curZoom = localStorage.getItem(LS_ZOOM_KEY) || "1";
-      const showSched = localStorage.getItem(LS_SHOW_SCHED) !== "0";
-
-      openModal(`
-        <div class="card-hd"><div class="card-title">⚙ Cài Đặt & Tiện Ích S24 Ultra</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
-        <div style="display:flex;flex-direction:column;gap:11px;font-size:12.5px;">
-          <div>
-            <div style="font-weight:800;margin-bottom:5px;">🌓 Giao diện Sáng / Tối</div>
-            <div class="grid-2">
-              <button class="btn-sm ${curTheme === "light" ? "btn-primary" : ""}" onclick="applyTheme('light')">☀️ Sáng</button>
-              <button class="btn-sm ${curTheme === "dark" ? "btn-primary" : ""}" onclick="applyTheme('dark')">🌙 Tối</button>
-            </div>
-          </div>
-          <div>
-            <div style="font-weight:800;margin-bottom:5px;">🎨 Bộ Màu Chủ Đạo</div>
-            <div class="grid-2">
-              <button class="btn-sm ${curPalette === "dmx" ? "btn-primary" : ""}" onclick="applyPalette('dmx')">🔵 Xanh ĐMX</button>
-              <button class="btn-sm ${curPalette === "titan" ? "btn-primary" : ""}" onclick="applyPalette('titan')">⚫ Đen Titan S24</button>
-              <button class="btn-sm ${curPalette === "emerald" ? "btn-primary" : ""}" onclick="applyPalette('emerald')">🟢 Xanh Ngọc</button>
-              <button class="btn-sm ${curPalette === "gold" ? "btn-primary" : ""}" onclick="applyPalette('gold')">🟡 Vàng Gold</button>
-            </div>
-          </div>
-          <div>
-            <div style="font-weight:800;margin-bottom:5px;">🔤 Cỡ Chữ Hiển Thị</div>
-            <div class="grid-3">
-              <button class="btn-sm ${curZoom === "0.92" ? "btn-primary" : ""}" onclick="applyZoom('0.92')">Nhỏ</button>
-              <button class="btn-sm ${curZoom === "1" ? "btn-primary" : ""}" onclick="applyZoom('1')">Chuẩn</button>
-              <button class="btn-sm ${curZoom === "1.08" ? "btn-primary" : ""}" onclick="applyZoom('1.08')">Lớn</button>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:10px;background:var(--card-sub);border:1px solid var(--border);">
-            <span style="font-weight:800;">📅 Hiện Lịch Làm Việc Tuần ở Tổng quan</span>
-            <input type="checkbox" ${showSched ? "checked" : ""} style="width:19px;height:19px;accent-color:var(--primary);" onchange="toggleShowSchedule(this.checked)" />
-          </div>
-          <div>
-            <div style="font-weight:800;margin-bottom:4px;">🔗 Google Apps Script Web App URL</div>
-            <input id="setGasUrlInp" class="inp" value="${gasUrl}" placeholder="https://script.google.com/macros/s/.../exec" />
-          </div>
-          <div>
-            <div style="font-weight:800;margin-bottom:4px;">🔑 Gemini API Key Dự Phòng (Tùy chọn)</div>
-            <input id="setGemKeyInp" type="password" class="inp" value="${gemKey}" placeholder="Để trống nếu dùng mặc định trên Apps Script" />
-          </div>
-          <button class="btn btn-primary" onclick="saveSettingsValues()">💾 Lưu Cấu Hình & Đồng Bộ</button>
-          <div class="grid-2">
-            <button class="btn-sm btn-accent" onclick="exportAllInOneBackup()">📦 Sao Lưu Toàn App</button>
-            <label class="btn-sm" style="cursor:pointer;">📤 Khôi Phục App<input type="file" accept=".json" style="display:none;" onchange="importAllInOneBackup(event)" /></label>
-          </div>
-        </div>
-      `);
-    }
-
-    function applyTheme(t) {
-      document.documentElement.setAttribute("data-theme", t);
-      localStorage.setItem(LS_THEME_KEY, t);
-      openSettingsModal();
-    }
-    function applyPalette(p) {
-      document.documentElement.setAttribute("data-palette", p);
-      localStorage.setItem(LS_PALETTE_KEY, p);
-      openSettingsModal();
-    }
-    function applyZoom(z) {
-      document.documentElement.style.setProperty("--app-zoom", z);
-      localStorage.setItem(LS_ZOOM_KEY, z);
-      openSettingsModal();
-    }
-    function toggleShowSchedule(checked) {
-      localStorage.setItem(LS_SHOW_SCHED, checked ? "1" : "0");
-      renderOverview();
-    }
-    function saveSettingsValues() {
-      const u = document.getElementById("setGasUrlInp")?.value.trim();
-      const k = document.getElementById("setGemKeyInp")?.value.trim();
-      if (u) localStorage.setItem(LS_GAS_URL, u);
-      else localStorage.removeItem(LS_GAS_URL);
-      if (k) localStorage.setItem(LS_GEMINI_KEY, k);
-      else localStorage.removeItem(LS_GEMINI_KEY);
-      closeModal();
-      syncAllNow(true);
-    }
-
-    async function exportAllInOneBackup() {
-      const schedules = await getSavedSchedules();
-      const payload = {
-        app: "SoTayDMX_QuachDieu",
-        exportedAt: new Date().toISOString(),
-        customers: getCrmCustomers(),
-        trackedOrders: getTrackedOrders(),
-        pmhList: getPmhList(),
-        qrPages: getQrPages(),
-        catalog: getCrmCatalog(),
-        contacts: getCrmContacts(),
-        templates: getCrmTemplates(),
-        schedules
-      };
-      downloadJsonFile(payload, `SoTayDMX_FullBackup_${new Date().toISOString().slice(0, 10)}.json`);
-    }
-
-    function importAllInOneBackup(ev) {
-      const file = ev.target.files?.[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = async e => {
-        try {
-          const data = JSON.parse(e.target.result);
-          if (Array.isArray(data.customers)) await saveCrmCustomers(data.customers);
-          if (Array.isArray(data.trackedOrders)) await saveTrackedOrders(data.trackedOrders);
-          if (Array.isArray(data.pmhList)) localStorage.setItem(LS_PMH_KEY, JSON.stringify(data.pmhList));
-          if (Array.isArray(data.qrPages)) await saveQrPages(data.qrPages);
-          if (Array.isArray(data.catalog)) localStorage.setItem(LS_CRM_CATALOG_KEY, JSON.stringify(data.catalog));
-          if (Array.isArray(data.contacts)) localStorage.setItem(LS_CRM_CONTACTS_KEY, JSON.stringify(data.contacts));
-          if (data.templates) localStorage.setItem(LS_CRM_TEMPLATES_KEY, JSON.stringify(data.templates));
-          if (Array.isArray(data.schedules)) await saveSchedulesList(data.schedules);
-          closeModal();
-          renderOverview();
-          renderCrmModule();
-          renderLookupModule();
-          renderTrackedOrders();
-          showToast("✅ Đã khôi phục toàn bộ dữ liệu ứng dụng!");
-        } catch (err) {
-          showToast("❌ File sao lưu không hợp lệ");
+        const file = new File([blob], "TheBaoHanh_DMX.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: "Thẻ thông tin bảo hành sản phẩm ĐMX" });
+          return;
         }
-      };
-      r.readAsText(file);
-    }
-
-    /* ==================== GOOGLE SHEET SYNC & AI PROXY ==================== */
-    function getGasUrl() {
-      return localStorage.getItem(LS_GAS_URL) || DEFAULT_GAS_URL;
-    }
-
-    function extractJsonFromAiText(rawText) {
-      const cleaned = String(rawText || "").replace(/```json/gi, "").replace(/```/g, "").trim();
-      try { return JSON.parse(cleaned); } catch (e) {}
-      const arrMatch = cleaned.match(/\[[\s\S]*\]/);
-      if (arrMatch) {
-        try { return JSON.parse(arrMatch[0]); } catch (e) {}
-      }
-      const objMatch = cleaned.match(/\{[\s\S]*\}/);
-      if (objMatch) {
-        try { return JSON.parse(objMatch[0]); } catch (e) {}
-      }
-      return null;
-    }
-
-    async function callAiVisionProxy(imagesDataUrls, promptText) {
-      const apiKey = (localStorage.getItem(LS_GEMINI_KEY) || "").trim();
-      const imageParts = (imagesDataUrls || []).map(url => {
-        const b64 = url.includes(",") ? url.split(",")[1] : url;
-        return { inline_data: { mime_type: "image/jpeg", data: b64 } };
-      });
-      const res = await fetch(getGasUrl(), {
-        method: "POST",
-        redirect: "follow",
-        body: JSON.stringify({
-          action: "ai_scan",
-          apiKey,
-          promptText,
-          imageParts
-        })
-      });
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.error || "AI không phản hồi");
-      return json.text || "";
-    }
-
-    async function syncAllNow(manual = false) {
-      const statusTxt = document.getElementById("syncStatusTxt");
-      const dot = document.getElementById("netDot");
-      if (statusTxt) statusTxt.textContent = "⏳ Đang đồng bộ Google Sheet...";
-      try {
-        const action = manual ? "syncNow" : "getData";
-        const res = await fetch(`${getGasUrl()}?action=${action}&empId=${encodeURIComponent(selectedEmpId)}`, { redirect: "follow" });
-        const raw = await res.json();
-        if (!raw.ok) throw new Error(raw.error || "Lỗi đồng bộ");
-
-        const norm = normalizeSalesPayload(raw);
-        if (norm && norm.store && Array.isArray(norm.employees) && norm.employees.length) {
-          salesData = norm;
-          activeMonthKey = norm.monthKey;
-          localStorage.setItem(LS_SALES_CACHE, JSON.stringify(norm));
-        }
-        if (Array.isArray(raw.pmhList) && raw.pmhList.length) {
-          const mappedPmh = raw.pmhList.map((it, idx) => ({
-            id: it.id || `pmh_sh_${idx}`,
-            group: it.group || "Khác",
-            valueStr: it.value || "",
-            value: parseInt(String(it.value || "0").replace(/\D/g, ""), 10) || 0,
-            condition: it.condition || it.name || "",
-            qty: Number(it.qty || 1),
-            expiry: it.expiry || ""
-          }));
-          localStorage.setItem(LS_PMH_KEY, JSON.stringify(mappedPmh));
-        }
-
-        if (dot) dot.className = "dot-live";
-        if (statusTxt) statusTxt.textContent = `Đã đồng bộ • ${raw.syncedAt || new Date().toLocaleTimeString("vi-VN")}`;
-        renderOverview();
-        if (activeModule === "sales") renderSalesModule();
-        if (activeModule === "lookup" && activeLookupSub === "pmh") renderPmhList();
-        if (manual) showToast("✅ Đồng bộ số liệu thành công!");
-      } catch (err) {
-        if (dot) dot.className = "dot-live dot-offline";
-        if (statusTxt) statusTxt.textContent = "Offline • Đang dùng dữ liệu lưu máy";
-        if (manual) showToast("⚠️ Lỗi đồng bộ: " + err.message);
+        showToast("Hãy bấm nút '📥 Tải Ảnh PNG' bên cạnh để gửi ảnh qua Zalo nhé!");
+      } catch (e) {
+        showToast("Hãy bấm nút '📥 Tải Ảnh PNG' bên cạnh để gửi ảnh qua Zalo nhé!");
       }
     }
 
@@ -5351,6 +4842,651 @@ Trả về DUY NHẤT JSON chuẩn:
           showToast(`✅ Đã tải ${json.trackedOrders.length} đơn theo dõi!`);
         }
       } catch (e) { showToast("❌ Lỗi tải Sheet: " + e.message); }
+    }
+
+    /* ==================== CRM MODALS, CALENDAR, CATALOG, CONTACTS, TRASH & DUPLICATES ==================== */
+    function openCrmCustModal() {
+      openModal(`
+        <div class="card-hd"><div class="card-title">👤 Thêm Khách Hàng Mới</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="grid-3">
+            <select id="newCustSal" class="sel">
+              <option value="Anh">Anh</option>
+              <option value="Chị">Chị</option>
+              <option value="Cô">Cô</option>
+              <option value="Chú">Chú</option>
+            </select>
+            <input id="newCustName" class="inp" style="grid-column:span 2;" placeholder="Họ tên khách hàng *" />
+          </div>
+          <div class="grid-2">
+            <input id="newCustPhone" class="inp" inputmode="tel" placeholder="Số điện thoại *" />
+            <input id="newCustDob" type="date" class="inp" />
+          </div>
+          <input id="newCustAddr" class="inp" placeholder="Địa chỉ giao hàng" />
+          <input id="newCustVoucher" class="inp" placeholder="Ghi chú Voucher / PMH (nếu có)" />
+          <input id="newCustNote" class="inp" placeholder="Ghi chú riêng (sở thích, giờ giao...)" />
+          <button class="btn btn-primary" onclick="saveNewCrmCust()">💾 Lưu Khách Hàng</button>
+        </div>
+      `);
+    }
+
+    async function saveNewCrmCust() {
+      const name = document.getElementById("newCustName").value.trim();
+      const phone = document.getElementById("newCustPhone").value.trim();
+      if (!name || !phone) { showToast("⚠️ Nhập đủ tên và SĐT khách"); return; }
+      const list = getCrmCustomers();
+      list.unshift({
+        id: "c_" + Date.now(),
+        salutation: document.getElementById("newCustSal").value,
+        name,
+        phone,
+        dob: document.getElementById("newCustDob").value,
+        address: document.getElementById("newCustAddr").value.trim(),
+        voucherNote: document.getElementById("newCustVoucher").value.trim(),
+        privateNote: document.getElementById("newCustNote").value.trim(),
+        tags: [],
+        orders: []
+      });
+      await saveCrmCustomers(list);
+      closeModal();
+      renderCrmCustomers();
+      showToast("✅ Đã thêm khách hàng mới!");
+    }
+
+    function openCrmAiModal() {
+      openModal(`
+        <div class="card-hd"><div class="card-title">🪄 AI Quét Ảnh Hóa Đơn ĐMX</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Chọn 1 hoặc nhiều ảnh hóa đơn / phiếu giao hàng ĐMX để AI tự động tách khách hàng, SĐT, sản phẩm & hạn bảo hành:</p>
+        <input type="file" id="crmAiFileInp" accept="image/*" multiple class="inp" />
+        <button class="btn btn-primary" style="width:100%;margin-top:10px;" onclick="runCrmAiScan()">⚡ Quét Hóa Đơn & Lưu CRM</button>
+      `);
+    }
+
+    async function runCrmAiScan() {
+      const files = Array.from(document.getElementById("crmAiFileInp")?.files || []);
+      if (!files.length) { showToast("⚠️ Chọn ít nhất 1 ảnh hóa đơn"); return; }
+      showToast("🪄 AI đang bóc tách thông tin hóa đơn...");
+      try {
+        const imgs = [];
+        for (const f of files) imgs.push(await compressAndSharpenImage(f, 1200, 0.82, false));
+        const prompt = `Đọc thông tin hóa đơn Điện Máy Xanh trên ảnh và trả về DUY NHẤT mảng JSON: [{"salutation":"Anh|Chị","name":"Họ tên khách","phone":"09xxxxxxxx","address":"Địa chỉ","orderCode":"Mã đơn","date":"YYYY-MM-DD","products":[{"product":"Tên máy + giá","warrantyMonths":24,"cond":"new|display","note":""}]}]`;
+        const raw = await callAiVisionProxy(imgs, prompt);
+        const parsed = extractJsonFromAiText(raw);
+        if (Array.isArray(parsed) && parsed.length) {
+          const custs = getCrmCustomers();
+          let addedOrders = 0;
+          parsed.forEach((inv, idx) => {
+            const ph = String(inv.phone || "").replace(/[^\d]/g, "");
+            const buyDate = inv.date || new Date().toISOString().slice(0, 10);
+            const newOrds = (inv.products || []).map((p, pi) => {
+              const wm = Number(p.warrantyMonths || 12);
+              addedOrders++;
+              return {
+                id: `o_ai_${Date.now()}_${idx}_${pi}`,
+                orderCode: inv.orderCode || "",
+                product: p.product || "Sản phẩm ĐMX",
+                date: buyDate,
+                warrantyEnd: addMonthsIso(buyDate, wm),
+                warrantyMonths: wm,
+                cond: p.cond === "display" ? "display" : "new",
+                note: p.note || "",
+                csbhSent: false
+              };
+            });
+            const existing = ph.length >= 8 ? custs.find(c => String(c.phone || "").replace(/[^\d]/g, "") === ph) : null;
+            if (existing) {
+              existing.orders = [...newOrds, ...(existing.orders || [])];
+            } else {
+              custs.unshift({
+                id: `c_ai_${Date.now()}_${idx}`,
+                salutation: inv.salutation || "Anh",
+                name: inv.name || "Khách hàng ĐMX",
+                phone: ph,
+                address: inv.address || "",
+                dob: "",
+                voucherNote: "",
+                privateNote: "",
+                tags: [],
+                orders: newOrds
+              });
+            }
+          });
+          await saveCrmCustomers(custs);
+          closeModal();
+          renderCrmModule();
+          showToast(`✅ Đã lưu ${addedOrders} sản phẩm vào CRM!`);
+        } else {
+          showToast("❌ Không đọc được hóa đơn từ ảnh");
+        }
+      } catch (e) { showToast("❌ Lỗi AI: " + e.message); }
+    }
+
+    function setCalViewMode(mode) {
+      calViewMode = mode;
+      document.getElementById("calModePending").classList.toggle("active", mode === "pending");
+      document.getElementById("calModeByDate").classList.toggle("active", mode === "bydate");
+      const row = document.getElementById("calDatePickerRow");
+      if (row) {
+        row.style.display = mode === "bydate" ? "flex" : "none";
+        const inp = document.getElementById("crmCalDateInp");
+        if (inp && !inp.value) inp.value = new Date().toISOString().slice(0, 10);
+      }
+      renderCrmCalendar();
+    }
+
+    function renderCrmCalendar() {
+      const container = document.getElementById("crmCalendarContainer");
+      if (!container) return;
+      const custs = getCrmCustomers();
+      const tpls = getCrmTemplates();
+      const targetDate = calViewMode === "bydate"
+        ? (document.getElementById("crmCalDateInp")?.value || new Date().toISOString().slice(0, 10))
+        : new Date().toISOString().slice(0, 10);
+
+      const tasks = [];
+      custs.forEach(c => {
+        const sal = c.salutation || "Anh/Chị";
+        const fullName = getCustFullName(c);
+        const unSentOrds = (c.orders || []).filter(o => !o.csbhSent);
+
+        if (calViewMode === "pending" && unSentOrds.length) {
+          const prodList = unSentOrds.map(o => o.product).join(", ");
+          const warList = unSentOrds.map(o => `${o.product}: ${fmtDateVi(o.warrantyEnd) || "theo HĐ"}`).join("; ");
+          const hasDisplay = unSentOrds.some(o => o.cond === "display");
+          const msg = (hasDisplay ? tpls.usedDisplay : tpls.newStd)
+            .replace(/\{salutation\}/g, sal)
+            .replace(/\{name\}/g, c.name)
+            .replace(/\{products\}/g, prodList)
+            .replace(/\{warrantyDates\}/g, warList);
+          tasks.push({ custId: c.id, title: `🛡️ Chưa gửi CSBH (${unSentOrds.length} SP)`, custName: fullName, phone: c.phone, msg, markCsbh: true });
+        }
+
+        (c.orders || []).forEach(o => {
+          if (calViewMode === "bydate" && addDaysIso(o.date, 1) === targetDate) {
+            const msg = (o.cond === "display" ? tpls.usedDisplay : tpls.newStd)
+              .replace(/\{salutation\}/g, sal).replace(/\{name\}/g, c.name).replace(/\{products\}/g, o.product).replace(/\{warrantyDates\}/g, fmtDateVi(o.warrantyEnd));
+            tasks.push({ custId: c.id, title: "🛡️ Gửi CSBH (+1 ngày)", custName: fullName, phone: c.phone, msg, markCsbh: true });
+          }
+          if (addDaysIso(o.date, 7) === targetDate) {
+            const msg = tpls.day7.replace(/\{salutation\}/g, sal).replace(/\{name\}/g, c.name).replace(/\{products\}/g, o.product);
+            tasks.push({ custId: c.id, title: "💬 Hỏi thăm sau 1 tuần (+7 ngày)", custName: fullName, phone: c.phone, msg, markCsbh: false });
+          }
+          [180, 360, 540, 720].forEach(days => {
+            if (addDaysIso(o.date, days) === targetDate) {
+              const nm = normVi(o.product);
+              const isAc = nm.includes("may lanh");
+              const isWater = nm.includes("loc nuoc") || nm.includes("karofi") || nm.includes("kangaroo");
+              const tpl = isAc ? tpls.cleanAc : isWater ? tpls.filterWater : tpls.day7;
+              const msg = tpl.replace(/\{salutation\}/g, sal).replace(/\{name\}/g, c.name).replace(/\{products\}/g, o.product).replace(/\{cycle\}/g, `${Math.round(days / 30)} tháng`);
+              tasks.push({ custId: c.id, title: isAc ? "❄️ Mời vệ sinh máy lạnh" : isWater ? "💧 Nhắc thay lõi lọc nước" : "🔔 Chăm sóc định kỳ", custName: fullName, phone: c.phone, msg, markCsbh: false });
+            }
+          });
+          if (o.warrantyEnd && addDaysIso(o.warrantyEnd, -30) === targetDate) {
+            const msg = tpls.expSoon.replace(/\{salutation\}/g, sal).replace(/\{name\}/g, c.name).replace(/\{products\}/g, o.product).replace(/\{warrantyEnd\}/g, fmtDateVi(o.warrantyEnd));
+            tasks.push({ custId: c.id, title: "⚠️ Sắp hết BH hãng (-30 ngày)", custName: fullName, phone: c.phone, msg, markCsbh: false });
+          }
+        });
+      });
+
+      if (!tasks.length) {
+        container.innerHTML = `<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:12.5px;">Không có lịch CSKH nào cần xử lý cho mốc này.</div>`;
+        return;
+      }
+
+      container.innerHTML = tasks.map((t, idx) => `
+        <div class="kpi-box" style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <b>${t.custName} (${t.phone})</b>
+            <span class="badge badge-primary">${t.title}</span>
+          </div>
+          <div style="font-size:11.5px;white-space:pre-line;background:var(--card);padding:8px;border-radius:8px;border:1px solid var(--border);margin-bottom:7px;">${t.msg}</div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-xs" style="flex:1;" onclick="copyTextQuick(document.getElementById('calMsg_${idx}').value)">📋 Copy</button>
+            <a class="btn-xs btn-zalo" style="flex:1;" href="https://zalo.me/${t.phone}" target="_blank" onclick="copyTextQuick(document.getElementById('calMsg_${idx}').value);${t.markCsbh ? `toggleCustomerAllCsbh('${t.custId}')` : ""}">💬 Gửi Zalo</a>
+          </div>
+          <textarea id="calMsg_${idx}" style="display:none;">${t.msg}</textarea>
+        </div>
+      `).join("");
+    }
+
+    function openTemplateEditorModal() {
+      const tpls = getCrmTemplates();
+      openModal(`
+        <div class="card-hd"><div class="card-title">✏️ Chỉnh Sửa Mẫu Tin Nhắn CSBH</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+          <div><b>1. Hàng mới 100% (+1 ngày):</b><textarea id="tplNewStd" class="txt" rows="3">${tpls.newStd}</textarea></div>
+          <div><b>2. Hàng trưng bày / Đã sử dụng:</b><textarea id="tplUsedDisp" class="txt" rows="3">${tpls.usedDisplay}</textarea></div>
+          <div><b>3. Mời vệ sinh máy lạnh (6 tháng):</b><textarea id="tplCleanAc" class="txt" rows="3">${tpls.cleanAc}</textarea></div>
+          <div><b>4. Nhắc thay lõi lọc nước (6 tháng):</b><textarea id="tplFilterW" class="txt" rows="3">${tpls.filterWater}</textarea></div>
+          <button class="btn btn-primary" onclick="saveEditedTemplates()">💾 Lưu Mẫu Tin Nhắn</button>
+        </div>
+      `);
+    }
+    function saveEditedTemplates() {
+      const cur = getCrmTemplates();
+      cur.newStd = document.getElementById("tplNewStd").value;
+      cur.usedDisplay = document.getElementById("tplUsedDisp").value;
+      cur.cleanAc = document.getElementById("tplCleanAc").value;
+      cur.filterWater = document.getElementById("tplFilterW").value;
+      localStorage.setItem(LS_CRM_TEMPLATES_KEY, JSON.stringify(cur));
+      closeModal();
+      showToast("✅ Đã lưu mẫu tin nhắn CSKH!");
+    }
+
+    function renderCrmCatalog() {
+      const list = getCrmCatalog();
+      document.getElementById("crmCatCount").textContent = list.length;
+      document.getElementById("crmCatalogContainer").innerHTML = list.map((it, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12.5px;">
+          <div><b>${it.name}</b> <span style="color:var(--text-muted);">• BH ${it.warrantyMonths} tháng</span></div>
+          <button class="btn-xs" style="color:var(--danger);" onclick="deleteCrmCatalogItem(${idx})">✕</button>
+        </div>
+      `).join("");
+    }
+    function addCrmCatalogItem() {
+      const name = prompt("Tên sản phẩm mới:");
+      if (!name) return;
+      const m = parseInt(prompt("Số tháng bảo hành (12, 24, 36):", "24") || "24", 10);
+      const list = getCrmCatalog();
+      list.unshift({ name: name.trim(), warrantyMonths: m });
+      localStorage.setItem(LS_CRM_CATALOG_KEY, JSON.stringify(list));
+      renderCrmCatalog();
+    }
+    function deleteCrmCatalogItem(idx) {
+      const list = getCrmCatalog();
+      list.splice(idx, 1);
+      localStorage.setItem(LS_CRM_CATALOG_KEY, JSON.stringify(list));
+      renderCrmCatalog();
+    }
+
+    function renderCrmContacts() {
+      const list = getCrmContacts();
+      document.getElementById("crmContactsContainer").innerHTML = list.map((ct, idx) => `
+        <div class="kpi-box" style="margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:800;">${ct.name}</div>
+            <div style="font-size:11.5px;color:var(--text-muted);">${ct.role} • <b style="color:var(--primary);">${ct.phone}</b></div>
+          </div>
+          <div style="display:flex;gap:5px;">
+            <a class="btn-xs btn-call" href="tel:${ct.phone}">📞 Gọi</a>
+            <button class="btn-xs" style="color:var(--danger);" onclick="deleteCrmContactItem(${idx})">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    function addCrmContactItem() {
+      const name = prompt("Tên liên hệ:");
+      if (!name) return;
+      const phone = prompt("Số điện thoại:");
+      if (!phone) return;
+      const role = prompt("Vai trò / Bộ phận:", "Kỹ thuật ĐMX") || "";
+      const list = getCrmContacts();
+      list.unshift({ id: "cnt_" + Date.now(), name: name.trim(), phone: phone.trim(), role });
+      localStorage.setItem(LS_CRM_CONTACTS_KEY, JSON.stringify(list));
+      renderCrmContacts();
+    }
+    function deleteCrmContactItem(idx) {
+      const list = getCrmContacts();
+      list.splice(idx, 1);
+      localStorage.setItem(LS_CRM_CONTACTS_KEY, JSON.stringify(list));
+      renderCrmContacts();
+    }
+
+    function scanDuplicateCustomers() {
+      const list = getCrmCustomers();
+      const map = {};
+      list.forEach(c => {
+        const ph = String(c.phone || "").replace(/[^\d]/g, "");
+        if (!ph) return;
+        map[ph] = map[ph] || [];
+        map[ph].push(c);
+      });
+      const dups = Object.entries(map).filter(([, arr]) => arr.length > 1);
+      const box = document.getElementById("dupCustomersBox");
+      if (!dups.length) {
+        box.innerHTML = `<div style="color:var(--success);font-weight:700;">✅ Tuyệt vời! Không có hồ sơ khách hàng nào bị trùng số điện thoại.</div>`;
+        return;
+      }
+      box.innerHTML = dups.map(([ph, arr]) => `
+        <div class="kpi-box" style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+          <div><b>SĐT ${ph}:</b> ${arr.map(x => getCustFullName(x)).join(" + ")}</div>
+          <button class="btn-xs btn-primary" onclick="mergeDuplicatePhone('${ph}')">Gộp chung</button>
+        </div>
+      `).join("");
+    }
+
+    async function mergeDuplicatePhone(ph) {
+      const list = getCrmCustomers();
+      const matches = list.filter(c => String(c.phone || "").replace(/[^\d]/g, "") === ph);
+      if (matches.length < 2) return;
+      const primary = matches[0];
+      matches.slice(1).forEach(other => {
+        primary.orders = [...(primary.orders || []), ...(other.orders || [])];
+        if (!primary.address && other.address) primary.address = other.address;
+      });
+      const keepIds = new Set(matches.slice(1).map(x => x.id));
+      await saveCrmCustomers(list.filter(c => !keepIds.has(c.id)));
+      scanDuplicateCustomers();
+      renderCrmCustomers();
+      showToast("✅ Đã gộp chung đơn hàng cho SĐT " + ph);
+    }
+
+    function exportCrmExcelCsv() {
+      const custs = getCrmCustomers();
+      const rows = [["Danh xưng", "Họ tên", "SĐT", "Địa chỉ", "Sản phẩm", "Ngày mua", "Hết hạn BH", "Trạng thái CSBH"]];
+      custs.forEach(c => {
+        (c.orders || []).forEach(o => {
+          rows.push([c.salutation || "", c.name, `'${c.phone}`, c.address || "", o.product, o.date, o.warrantyEnd || "", o.csbhSent ? "Đã gửi" : "Chưa gửi"]);
+        });
+      });
+      const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `KhachHang_DMX_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      showToast("📊 Đã xuất file Excel .CSV!");
+    }
+
+    async function restore39Customers() {
+      await saveCrmCustomers(LEGACY_39_CUSTOMERS);
+      renderCrmModule();
+      showToast("✅ Đã khôi phục đầy đủ 39 khách hàng gốc!");
+    }
+
+    function renderCrmTrash() {
+      const trash = getCrmTrash();
+      const box = document.getElementById("crmTrashContainer");
+      if (!trash.length) {
+        box.innerHTML = `<div style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px;">Thùng rác đang trống.</div>`;
+        return;
+      }
+      box.innerHTML = trash.map((t, i) => `
+        <div class="kpi-box" style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <b>${t.type === "customer" ? getCustFullName(t.item) : t.item.product}</b>
+            <div style="font-size:11px;color:var(--text-muted);">Xóa ngày: ${t.deletedAt}</div>
+          </div>
+          <button class="btn-xs btn-success" onclick="restoreFromCrmTrash(${i})">Khôi phục</button>
+        </div>
+      `).join("");
+    }
+    async function restoreFromCrmTrash(idx) {
+      const trash = getCrmTrash();
+      const entry = trash[idx];
+      if (!entry) return;
+      const custs = getCrmCustomers();
+      if (entry.type === "customer") {
+        custs.unshift(entry.item);
+      } else {
+        const c = custs.find(x => x.id === entry.custId);
+        if (c) { c.orders = c.orders || []; c.orders.unshift(entry.item); }
+      }
+      await saveCrmCustomers(custs);
+      trash.splice(idx, 1);
+      localStorage.setItem(LS_CRM_TRASH_KEY, JSON.stringify(trash));
+      renderCrmTrash();
+      showToast("✅ Đã khôi phục dữ liệu!");
+    }
+    function emptyCrmTrash() {
+      localStorage.setItem(LS_CRM_TRASH_KEY, "[]");
+      renderCrmTrash();
+      showToast("🗑️ Đã dọn sạch thùng rác");
+    }
+
+    /* ==================== CALCULATOR & SETTINGS & GOOGLE SHEET SYNC ==================== */
+    function openCalcModal() {
+      calcExpr = "";
+      openModal(`
+        <div class="card-hd"><div class="card-title">🧮 Máy Tính Nhanh</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
+        <div id="calcDisplay" style="background:var(--card-sub);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:right;font-size:22px;font-weight:900;min-height:52px;overflow-x:auto;" class="tabular-nums">0</div>
+        <div class="calc-grid">
+          <button class="calc-key op" onclick="pressCalc('C')">C</button>
+          <button class="calc-key op" onclick="pressCalc('(')">(</button>
+          <button class="calc-key op" onclick="pressCalc(')')">)</button>
+          <button class="calc-key op" onclick="pressCalc('/')">÷</button>
+          <button class="calc-key" onclick="pressCalc('7')">7</button>
+          <button class="calc-key" onclick="pressCalc('8')">8</button>
+          <button class="calc-key" onclick="pressCalc('9')">9</button>
+          <button class="calc-key op" onclick="pressCalc('*')">×</button>
+          <button class="calc-key" onclick="pressCalc('4')">4</button>
+          <button class="calc-key" onclick="pressCalc('5')">5</button>
+          <button class="calc-key" onclick="pressCalc('6')">6</button>
+          <button class="calc-key op" onclick="pressCalc('-')">−</button>
+          <button class="calc-key" onclick="pressCalc('1')">1</button>
+          <button class="calc-key" onclick="pressCalc('2')">2</button>
+          <button class="calc-key" onclick="pressCalc('3')">3</button>
+          <button class="calc-key op" onclick="pressCalc('+')">+</button>
+          <button class="calc-key" onclick="pressCalc('0')">0</button>
+          <button class="calc-key" onclick="pressCalc('000')">000</button>
+          <button class="calc-key" onclick="pressCalc('.')">.</button>
+          <button class="calc-key eq" onclick="pressCalc('=')">=</button>
+        </div>
+      `);
+    }
+    function pressCalc(k) {
+      const disp = document.getElementById("calcDisplay");
+      if (!disp) return;
+      if (k === "C") { calcExpr = ""; disp.textContent = "0"; return; }
+      if (k === "=") {
+        try {
+          const val = Function('"use strict";return (' + calcExpr + ')')();
+          calcExpr = String(Math.round(val * 1000) / 1000);
+          disp.textContent = Number(calcExpr).toLocaleString("vi-VN");
+        } catch (e) { disp.textContent = "Lỗi"; calcExpr = ""; }
+        return;
+      }
+      calcExpr += k;
+      disp.textContent = calcExpr;
+    }
+
+    function getGasUrl() {
+      return localStorage.getItem(LS_GAS_URL) || DEFAULT_GAS_URL;
+    }
+
+    function openSettingsModal() {
+      const curUrl = getGasUrl();
+      const curGem = localStorage.getItem(LS_GEMINI_KEY) || "";
+      const curTheme = localStorage.getItem(LS_THEME_KEY) || "light";
+      const curPalette = localStorage.getItem(LS_PALETTE_KEY) || "dmx";
+      const curZoom = localStorage.getItem(LS_ZOOM_KEY) || "1";
+      const showSched = localStorage.getItem(LS_SHOW_SCHED) !== "0";
+
+      openModal(`
+        <div class="card-hd"><div class="card-title">⚙️ Cài Đặt Hệ Thống & Giao Diện</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px;">
+          <div>
+            <label style="font-weight:700;font-size:11.5px;color:var(--text-muted);">Chế độ nền & Bảng màu</label>
+            <div class="grid-2" style="margin-top:4px;">
+              <button class="btn-sm ${curTheme === "light" ? "btn-primary" : ""}" onclick="setAppTheme('light')">☀️ Sáng</button>
+              <button class="btn-sm ${curTheme === "dark" ? "btn-primary" : ""}" onclick="setAppTheme('dark')">🌙 Tối AMOLED</button>
+            </div>
+            <div class="grid-4" style="margin-top:6px;">
+              <button class="btn-xs ${curPalette === "dmx" ? "btn-primary" : ""}" onclick="setAppPalette('dmx')">🔵 ĐMX</button>
+              <button class="btn-xs ${curPalette === "titan" ? "btn-primary" : ""}" onclick="setAppPalette('titan')">⚫ Titan</button>
+              <button class="btn-xs ${curPalette === "emerald" ? "btn-primary" : ""}" onclick="setAppPalette('emerald')">🟢 Ngọc</button>
+              <button class="btn-xs ${curPalette === "gold" ? "btn-primary" : ""}" onclick="setAppPalette('gold')">🟡 Gold</button>
+            </div>
+          </div>
+
+          <div>
+            <label style="font-weight:700;font-size:11.5px;color:var(--text-muted);">Cỡ chữ hiển thị trên điện thoại</label>
+            <div class="grid-3" style="margin-top:4px;">
+              <button class="btn-xs ${curZoom === "0.94" ? "btn-primary" : ""}" onclick="setAppZoom('0.94')">Nhỏ</button>
+              <button class="btn-xs ${curZoom === "1" ? "btn-primary" : ""}" onclick="setAppZoom('1')">Chuẩn</button>
+              <button class="btn-xs ${curZoom === "1.08" ? "btn-primary" : ""}" onclick="setAppZoom('1.08')">Lớn</button>
+            </div>
+          </div>
+
+          <label style="display:flex;align-items:center;justify-content:space-between;padding:8px;background:var(--card-sub);border-radius:10px;border:1px solid var(--border);font-weight:700;">
+            <span>Hiển thị Lịch Làm Việc Tuần ở Tổng quan</span>
+            <input type="checkbox" ${showSched ? "checked" : ""} style="width:18px;height:18px;" onchange="toggleShowSchedSetting(this.checked)" />
+          </label>
+
+          <div>
+            <label style="font-weight:700;font-size:11.5px;color:var(--text-muted);">Google Apps Script Web App URL</label>
+            <input id="setGasUrlInp" class="inp" style="margin-top:3px;font-size:12px;" value="${curUrl}" />
+          </div>
+
+          <div>
+            <label style="font-weight:700;font-size:11.5px;color:var(--text-muted);">Gemini API Key dự phòng (tùy chọn)</label>
+            <input id="setGemKeyInp" type="password" class="inp" style="margin-top:3px;font-size:12px;" value="${curGem}" placeholder="Để trống nếu đã cấu hình trong Code.gs" />
+          </div>
+
+          <div class="grid-2">
+            <button class="btn-sm btn-accent" onclick="exportAllInOneBackup()">📦 Sao Lưu Toàn App</button>
+            <label class="btn-sm" style="cursor:pointer;">📤 Khôi Phục JSON<input type="file" accept=".json" style="display:none;" onchange="importAllInOneBackup(event)" /></label>
+          </div>
+
+          <button class="btn btn-primary" onclick="saveSettingsModal()">💾 Lưu Cài Đặt & Đồng Bộ</button>
+        </div>
+      `);
+    }
+
+    function setAppTheme(t) {
+      localStorage.setItem(LS_THEME_KEY, t);
+      document.documentElement.setAttribute("data-theme", t);
+      openSettingsModal();
+    }
+    function setAppPalette(p) {
+      localStorage.setItem(LS_PALETTE_KEY, p);
+      document.documentElement.setAttribute("data-palette", p);
+      openSettingsModal();
+    }
+    function setAppZoom(z) {
+      localStorage.setItem(LS_ZOOM_KEY, z);
+      document.documentElement.style.setProperty("--app-zoom", z);
+      openSettingsModal();
+    }
+    function toggleShowSchedSetting(checked) {
+      localStorage.setItem(LS_SHOW_SCHED, checked ? "1" : "0");
+      renderOverview();
+    }
+    function saveSettingsModal() {
+      const url = document.getElementById("setGasUrlInp")?.value.trim();
+      const gem = document.getElementById("setGemKeyInp")?.value.trim();
+      if (url) localStorage.setItem(LS_GAS_URL, url);
+      localStorage.setItem(LS_GEMINI_KEY, gem || "");
+      closeModal();
+      syncAllNow(true);
+    }
+
+    function exportAllInOneBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        salesData,
+        trackedOrders: getTrackedOrders(),
+        crmCustomers: getCrmCustomers(),
+        crmCatalog: getCrmCatalog(),
+        crmContacts: getCrmContacts(),
+        crmTemplates: getCrmTemplates(),
+        pmhList: getPmhList(),
+        qrPages: getQrPages()
+      };
+      downloadJsonFile(payload, `SoTay_DMX_FullBackup_${new Date().toISOString().slice(0, 10)}.json`);
+    }
+
+    function importAllInOneBackup(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = async e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.salesData) { salesData = data.salesData; localStorage.setItem(LS_SALES_CACHE, JSON.stringify(salesData)); }
+          if (Array.isArray(data.trackedOrders)) await saveTrackedOrders(data.trackedOrders);
+          if (Array.isArray(data.crmCustomers)) await saveCrmCustomers(data.crmCustomers);
+          if (Array.isArray(data.pmhList)) localStorage.setItem(LS_PMH_KEY, JSON.stringify(data.pmhList));
+          if (Array.isArray(data.qrPages)) await saveQrPages(data.qrPages);
+          closeModal();
+          renderOverview();
+          showToast("✅ Đã khôi phục toàn bộ dữ liệu ứng dụng!");
+        } catch (err) { showToast("❌ File sao lưu không hợp lệ"); }
+      };
+      r.readAsText(file);
+    }
+
+    async function syncAllNow(forceSync = false) {
+      const dot = document.getElementById("netDot");
+      const txt = document.getElementById("syncStatusTxt");
+      const btn = document.getElementById("btnSyncNow");
+      if (btn) btn.textContent = "⏳";
+      if (txt) txt.textContent = "Đang đồng bộ Google Sheet...";
+
+      try {
+        const url = `${getGasUrl()}?action=${forceSync ? "syncNow" : "getData"}&empId=${encodeURIComponent(selectedEmpId)}`;
+        const res = await fetch(url, { redirect: "follow" });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || "Lỗi đồng bộ");
+
+        const normalized = normalizeSalesPayload(json);
+        if (normalized && normalized.employees && normalized.employees.length) {
+          salesData = normalized;
+          activeMonthKey = salesData.monthKey || activeMonthKey;
+          localStorage.setItem(LS_SALES_CACHE, JSON.stringify(salesData));
+        }
+
+        if (Array.isArray(json.pmhList) && json.pmhList.length) {
+          const mappedPmh = json.pmhList.map((it, i) => ({
+            id: it.id || `pmh_sh_${i}`,
+            group: it.group || "Khác",
+            valueStr: it.value || "",
+            value: parseInt(String(it.value || "0").replace(/\D/g, ""), 10) || 0,
+            condition: it.condition || it.name || "",
+            qty: Number(it.qty || 1),
+            expiry: it.expiry || ""
+          }));
+          localStorage.setItem(LS_PMH_KEY, JSON.stringify(mappedPmh));
+        }
+
+        if (dot) dot.classList.remove("dot-offline");
+        if (txt) txt.textContent = `Đã đồng bộ • ${json.syncedAt || new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}`;
+        if (forceSync) showToast("✅ Đã cập nhật số mới nhất từ Google Sheet!");
+
+        if (activeModule === "care") renderOverview();
+        if (activeModule === "sales") renderSalesModule();
+        if (activeModule === "lookup" && activeLookupSub === "pmh") renderPmhList();
+      } catch (err) {
+        if (dot) dot.classList.add("dot-offline");
+        if (txt) txt.textContent = "Chế độ Offline • Dùng dữ liệu đã lưu";
+        if (forceSync) showToast("⚠️ Không kết nối được Sheet: " + err.message);
+      } finally {
+        if (btn) btn.textContent = "↻";
+      }
+    }
+
+    async function callAiVisionProxy(imagesBase64, promptText) {
+      const imageParts = (imagesBase64 || []).map(b64 => {
+        const clean = String(b64).includes(",") ? String(b64).split(",")[1] : String(b64);
+        return { inline_data: { mime_type: "image/jpeg", data: clean } };
+      });
+      const res = await fetch(getGasUrl(), {
+        method: "POST",
+        redirect: "follow",
+        body: JSON.stringify({
+          action: "ai_scan",
+          apiKey: localStorage.getItem(LS_GEMINI_KEY) || "",
+          promptText,
+          imageParts
+        })
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || "AI không phản hồi");
+      return json.text || "";
+    }
+
+    function extractJsonFromAiText(rawText) {
+      if (!rawText) return null;
+      const cleaned = String(rawText).replace(/^```(json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch (e) {
+        const arrMatch = cleaned.match(/\[[\s\S]*\]/);
+        if (arrMatch) { try { return JSON.parse(arrMatch[0]); } catch (e2) {} }
+        const objMatch = cleaned.match(/\{[\s\S]*\}/);
+        if (objMatch) { try { return JSON.parse(objMatch[0]); } catch (e3) {} }
+        return null;
+      }
     }
 
     /* ==================== SEARCH BAR & PWA INSTALL ==================== */
