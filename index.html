@@ -2062,27 +2062,29 @@
       if (!list.length) { openManualShiftParseModal(); return; }
       const cur = list[activeScheduleIdx];
       const emp = getSelectedEmployee();
-      showToast("🪄 AI đang đọc ca làm (Ca 1 → Ca 6) của " + emp.name + "...");
+      showToast("🪄 AI đang đọc ca & số giờ làm (Ca 1 → Ca 6) của " + emp.name + "...");
 
       const prompt = `Đây là ảnh Bảng Lịch Làm Việc tuần của siêu thị Điện Máy Xanh.
 Cấu trúc bảng: Mỗi ngày (Thứ 2, Thứ 3, Thứ 4, Thứ 5, Thứ 6, Thứ 7, CN) được chia thành ĐÚNG 6 CỘT NHỎ theo thứ tự từ trái sang phải (Cột 1 → Cột 6), tương ứng với 6 ca trong ngày:
-- Cột 1 của ngày = Ca 1 (8h – 9h)
-- Cột 2 của ngày = Ca 2 (9h – 12h)
-- Cột 3 của ngày = Ca 3 (12h – 15h)
-- Cột 4 của ngày = Ca 4 (15h – 18h)
-- Cột 5 của ngày = Ca 5 (18h – 21h)
-- Cột 6 của ngày = Ca 6 (21h – 22h)
+- Cột 1 = Ca 1 (8h – 9h, tối đa 1 tiếng)
+- Cột 2 = Ca 2 (9h – 12h, tối đa 3 tiếng)
+- Cột 3 = Ca 3 (12h – 15h, tối đa 3 tiếng)
+- Cột 4 = Ca 4 (15h – 18h, tối đa 3 tiếng)
+- Cột 5 = Ca 5 (18h – 21h, tối đa 3 tiếng)
+- Cột 6 = Ca 6 (21h – 22h, tối đa 1 tiếng)
 
-Quy tắc đọc bắt buộc:
-- Chỉ nhìn vào vị trí cột từ trái qua phải trong từng ngày (Cột 1 là Ca 1, Cột 2 là Ca 2, Cột 3 là Ca 3, Cột 4 là Ca 4, Cột 5 là Ca 5, Cột 6 là Ca 6). Cột nào có đánh dấu/số (ví dụ số 1, số 3, tô màu...) thì tính là có làm ca tại vị trí cột đó; ô trống/trắng là không làm ca đó.
-- Ví dụ: nếu Thứ 2 có đánh dấu ở Cột 3, Cột 4, Cột 5, Cột 6 (cột 1 và cột 2 trống) thì đó là "Ca 3, 4, 5, 6 (12h-22h)" với "endHour": "22:00". Nếu cả 6 cột đều trống hoặc tô màu nghỉ thì ghi "OFF / Nghỉ".
+Quy tắc đọc bắt buộc (VỊ TRÍ CỘT = SỐ CA, CON SỐ TRONG Ô = SỐ TIẾNG LÀM):
+- Cột nào có ghi số (ví dụ 1, 2, 3) thì vị trí cột đó chính là Ca làm, và con số ghi bên trong ô chính là số tiếng làm của ca đó. Cột nào trống (không có số) là không làm ca đó.
+- Ví dụ 1: Thứ 2 có cột 1 trống, cột 2 trống, cột 3 ghi "3", cột 4 ghi "3", cột 5 ghi "3", cột 6 ghi "1" (dãy 3331 ở cột 3-4-5-6) → nghĩa là làm Ca 3 (3 tiếng), Ca 4 (3 tiếng), Ca 5 (3 tiếng), Ca 6 (1 tiếng) → ghi gọn: "Ca 3(3h), 4(3h), 5(3h), 6(1h) • 10h" với "endHour": "22:00".
+- Ví dụ 2: Thứ 3 có cột 1 ghi "1", cột 2 ghi "3", cột 3 trống, cột 4 ghi "2", cột 5 ghi "3", cột 6 ghi "1" (dãy 13_231 ở cột 1-2-4-5-6) → nghĩa là làm Ca 1 (1 tiếng), Ca 2 (3 tiếng), Ca 4 (2 tiếng), Ca 5 (3 tiếng), Ca 6 (1 tiếng) → ghi gọn: "Ca 1(1h), 2(3h), 4(2h), 5(3h), 6(1h) • 10h" với "endHour": "22:00".
+- Nếu cả 6 cột đều trống hoặc tô màu nghỉ không có số thì ghi "OFF / Nghỉ".
 
-Hãy tìm dòng của nhân viên "${emp.name}" (hoặc mã "${emp.id}") và trích xuất:
-1. Lịch làm việc từng ngày từ Thứ 2 đến Chủ Nhật theo đúng 6 cột ca trên kèm giờ kết thúc ca cuối trong ngày ("endHour": "09:00", "12:00", "15:00", "18:00", "21:00" hoặc "22:00").
+Hãy tìm đúng dòng của nhân viên "${emp.name}" (hoặc mã "${emp.id}") và trích xuất:
+1. Lịch làm việc từng ngày từ Thứ 2 đến Chủ Nhật theo đúng quy tắc trên, kèm giờ kết thúc của cột ca cuối cùng có số trong ngày ("endHour": Cột 1="09:00", Cột 2="12:00", Cột 3="15:00", Cột 4="18:00", Cột 5="21:00", Cột 6="22:00").
 2. Các ghi chú họp / kiểm kê / roadshow ở phần NOTE phía dưới bảng.
 3. Danh sách tên 3-5 đồng nghiệp làm cùng ca với "${emp.name}" hôm nay.
 Trả về DUY NHẤT JSON chuẩn:
-{"days":[{"day":"Thứ 2","shift":"Ca 3, 4, 5, 6 (12h-22h)","endHour":"22:00"}],"notes":["..."],"coworkers":["..."]}`;
+{"days":[{"day":"Thứ 2","shift":"Ca 3(3h), 4(3h), 5(3h), 6(1h) • 10h","endHour":"22:00"}],"notes":["..."],"coworkers":["..."]}`;
 
       try {
         const resText = await callAiVisionProxy([cur.img], prompt);
@@ -2091,7 +2093,7 @@ Trả về DUY NHẤT JSON chuẩn:
           parsed.empName = emp.name;
           localStorage.setItem(LS_PARSED_SHIFT, JSON.stringify(parsed));
           renderParsedShiftBox();
-          showToast("✅ Đã tách ca làm (Ca 1–6) & tự đồng bộ giờ chốt ca!");
+          showToast("✅ Đã tách ca & số giờ làm (Ca 1–6)!");
         } else {
           throw new Error("Không bóc tách được JSON");
         }
@@ -2141,18 +2143,18 @@ Trả về DUY NHẤT JSON chuẩn:
     function openManualShiftParseModal() {
       openModal(`
         <div class="card-hd"><div class="card-title">📅 Cập Nhật Nhanh Ca Hôm Nay (6 Ca)</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
-        <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px;">Quy ước: <b>Ca 1</b> (8-9h) • <b>Ca 2</b> (9-12h) • <b>Ca 3</b> (12-15h) • <b>Ca 4</b> (15-18h) • <b>Ca 5</b> (18-21h) • <b>Ca 6</b> (21-22h)</p>
+        <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px;">Cột 1→6 = Ca 1(8-9h), Ca 2(9-12h), Ca 3(12-15h), Ca 4(15-18h), Ca 5(18-21h), Ca 6(21-22h). Số trong ô = số tiếng làm:</p>
         <div class="grid-2" style="margin-bottom:8px;">
-          <button class="btn-sm btn-primary" onclick="saveQuickTodayShift('Ca 1, 2, 3 (8h-15h)','15:00')">☀️ Ca 1-2-3 (8h-15h)</button>
-          <button class="btn-sm btn-primary" onclick="saveQuickTodayShift('Ca 4, 5, 6 (15h-22h)','22:00')">🌙 Ca 4-5-6 (15h-22h)</button>
-          <button class="btn-sm" onclick="saveQuickTodayShift('Ca 2, 3, 4 (9h-18h)','18:00')">🌤️ Ca 2-3-4 (9h-18h)</button>
-          <button class="btn-sm" onclick="saveQuickTodayShift('Ca 1, 2, 5, 6 (Gãy)','22:00')">⚡ Ca Gãy 1-2 & 5-6</button>
-          <button class="btn-sm" onclick="saveQuickTodayShift('Ca 3, 4, 5 (12h-21h)','21:00')">🌆 Ca 3-4-5 (12h-21h)</button>
+          <button class="btn-sm btn-primary" onclick="saveQuickTodayShift('Ca 3(3h), 4(3h), 5(3h), 6(1h) • 10h','22:00')">🌙 Cột 3456 (3331 • 10h)</button>
+          <button class="btn-sm btn-primary" onclick="saveQuickTodayShift('Ca 1(1h), 2(3h), 3(3h), 4(1h) • 8h','16:00')">☀️ Cột 1234 (1331 • 8h)</button>
+          <button class="btn-sm" onclick="saveQuickTodayShift('Ca 1(1h), 2(3h), 4(2h), 5(3h), 6(1h) • 10h','22:00')">⚡ Cột 12_456 (13231 • 10h)</button>
+          <button class="btn-sm" onclick="saveQuickTodayShift('Ca 1(1h), 2(3h), 3(3h) • 7h','15:00')">🌤️ Cột 123 (133 • 7h)</button>
+          <button class="btn-sm" onclick="saveQuickTodayShift('Ca 4(3h), 5(3h), 6(1h) • 7h','22:00')">🌆 Cột 456 (331 • 7h)</button>
           <button class="btn-sm" style="color:var(--danger);" onclick="saveQuickTodayShift('OFF / Nghỉ','22:00')">🏖️ Hôm nay OFF</button>
         </div>
         <div style="display:flex;gap:6px;">
-          <input id="customShiftTxtInp" class="inp" style="flex:1;" placeholder="Hoặc nhập ca tùy chỉnh (vd: Ca 1, 2, 4, 5)..." />
-          <button class="btn-sm btn-accent" onclick="const v=document.getElementById('customShiftTxtInp').value.trim();if(v)saveQuickTodayShift(v,v.includes('6')?'22:00':v.includes('5')?'21:00':'15:00')">Lưu</button>
+          <input id="customShiftTxtInp" class="inp" style="flex:1;" placeholder="Nhập ca (vd: Ca 1(1h), 2(3h), 5(3h), 6(1h))..." />
+          <button class="btn-sm btn-accent" onclick="const v=document.getElementById('customShiftTxtInp').value.trim();if(v)saveQuickTodayShift(v,v.includes('6')?'22:00':v.includes('5')?'21:00':v.includes('4')?'18:00':'15:00')">Lưu</button>
         </div>
       `);
     }
