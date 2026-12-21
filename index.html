@@ -256,7 +256,6 @@
 
     body.customer-view .hide-in-customer { display: none !important; }
     body.customer-view .bottom-nav, body.customer-view .fab-stack, body.customer-view .thumb-search-bar { display: none !important; }
-    .list-item-opt { contain: layout style; }
 
     .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 10px; }
     .calc-key { height: 46px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-sub); color: var(--text); font-size: 17px; font-weight: 800; cursor: pointer; }
@@ -305,13 +304,51 @@
     <section id="mod-care" class="module-sec active">
       <div class="card" id="ovShiftBriefCard" style="background:linear-gradient(135deg,var(--primary-light),var(--card));border-color:rgba(0,70,190,0.25);">
         <div class="card-hd" style="margin-bottom:6px;">
-          <div class="card-title">🌅 Tóm Tắt Ca Làm Hôm Nay</div>
-          <span class="badge badge-primary" id="ovTodayShiftBadge">Chưa tách ca AI</span>
+          <div class="card-title">🌅 Tóm Tắt Công Việc Hôm Nay</div>
+          <span class="badge badge-primary" id="ovTodayDateBadge">Hôm nay</span>
         </div>
         <div class="grid-3">
           <div class="kpi-box" style="padding:8px;cursor:pointer;" onclick="document.getElementById('ovScheduleCard').scrollIntoView({behavior:'smooth'})">
-            <div class="kpi-lbl">Ca trực</div>
-            <div class="kpi-val" style="font-size:13px;color:var(--primary);" id="ovBriefShift">Xem lịch tuần</div>
+            <div class="kpi-lbl">Lịch tuần</div>
+            <div class="kpi-val" style="font-size:13px;color:var(--primary);">Xem ảnh HD</div>
+          </div>
+          <div class="kpi-box" style="padding:8px;cursor:pointer;" onclick="switchModule('tracking')">
+            <div class="kpi-lbl">Đơn giao nay</div>
+            <div class="kpi-val tabular-nums" style="font-size:15px;color:#d97706;" id="ovBriefTrack">0 đơn</div>
+          </div>
+          <div class="kpi-box" style="padding:8px;cursor:pointer;" onclick="switchModule('profiles');switchCrmSub('calendar')">
+            <div class="kpi-lbl">CSBH cần gửi</div>
+            <div class="kpi-val tabular-nums" style="font-size:15px;color:var(--success);" id="ovBriefCsbh">0 đơn</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 📅 LỊCH LÀM VIỆC TUẦN (CHỈ TẢI ẢNH & XEM HD) -->
+      <div class="card" id="ovScheduleCard">
+        <div class="card-hd">
+          <div class="card-title">📅 Lịch Làm Việc Tuần</div>
+          <label class="btn-xs btn-primary" style="cursor:pointer;">
+            📤 Up Lịch Mới
+            <input type="file" accept="image/*" style="display:none;" onchange="handleScheduleUpload(event)" />
+          </label>
+        </div>
+        <div id="scheduleWeekTabs" style="display:flex;gap:5px;margin-bottom:8px;overflow-x:auto;"></div>
+        <div id="scheduleViewerBox" style="text-align:center;background:var(--card-sub);border-radius:11px;padding:8px;border:1px dashed var(--border);">
+          <div style="font-size:12px;color:var(--text-muted);padding:14px 0;">Chưa có ảnh lịch tuần. Bấm <b>📤 Up Lịch Mới</b> để tải bảng phân ca (tự làm nét HD & lưu 3 tuần gần nhất).</div>
+        </div>
+      </div>
+
+      <!-- Đếm ngược chốt ca + KPI nhanh -->
+      <div class="card hide-in-customer" id="ovKpiCard">
+        <div class="card-hd">
+          <div class="card-title">⏱️ Tiến Độ & Chốt Ca</div>
+          <button class="btn-xs" onclick="openShiftTimeModal()">✏️ Đổi giờ</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div class="kpi-box">
+            <div class="kpi-lbl">Còn lại tới chốt ca (<span id="shiftTargetLbl">22:00</span>)</div>
+            <div class="kpi-val tabular-nums" style="color:var(--primary);" id="shiftCountdownTxt">--:--:--</div>
+            <div class="kpi-sub">Đếm ngược giờ tan ca</div>
           </div>
           <div class="kpi-box" style="padding:8px;cursor:pointer;" onclick="switchModule('tracking')">
             <div class="kpi-lbl">Đơn giao nay</div>
@@ -1119,7 +1156,6 @@
     const LS_PALETTE_KEY = "dmx_palette_v1";
     const LS_ZOOM_KEY = "dmx_zoom_v1";
     const LS_SHIFT_END = "dmx_shift_end_v1";
-    const LS_PARSED_SHIFT = "dmx_parsed_shift_v1";
     const LS_SHOW_SCHED = "dmx_show_sched_v1";
     const LS_GEMINI_KEY = "dmx_gemini_key_v1";
 
@@ -1906,16 +1942,20 @@
       closeModal();
       renderOverview();
       renderSalesModule();
-      renderParsedShiftBox();
     }
 
-    /* ==================== 1. TỔNG QUAN & LỊCH TUẦN HD + AI TÁCH CA ==================== */
+    /* ==================== 1. TỔNG QUAN & LỊCH TUẦN HD ==================== */
     function renderOverview() {
       const emp = getSelectedEmployee();
       document.getElementById("topEmpName").textContent = emp.shortName || emp.name;
       document.getElementById("ovSalesAct").textContent = `${emp.dtQdAct} / ${emp.dtQdTgt} Tr`;
       document.getElementById("ovSalesPct").textContent = `Đạt ${Math.round(emp.dtQdPct * 100)}% • Dự kiến ${Math.round(emp.dtQdProjPct * 100)}%`;
       document.getElementById("ovMonthTag").textContent = getActiveDataset().monthLabel || "Tháng hiện tại";
+
+      const dateBadge = document.getElementById("ovTodayDateBadge");
+      if (dateBadge) {
+        dateBadge.textContent = new Date().toLocaleDateString("vi-VN", { weekday: "short", day: "2-digit", month: "2-digit" });
+      }
 
       const tracked = getTrackedOrders().filter(o => o.status !== "done");
       const todayStr = new Date().toISOString().slice(0, 10);
@@ -1933,7 +1973,6 @@
 
       updateEventCountdown();
       if (showSched) renderScheduleViewer();
-      renderParsedShiftBox();
       renderOverviewChart(emp);
     }
 
@@ -2057,117 +2096,6 @@
       showToast("Đã xóa ảnh lịch tuần");
     }
 
-    async function aiParseCurrentSchedule() {
-      const list = await getSavedSchedules();
-      if (!list.length) { openManualShiftParseModal(); return; }
-      const cur = list[activeScheduleIdx];
-      const emp = getSelectedEmployee();
-      showToast("🪄 AI đang đọc ca & số giờ làm (Ca 1 → Ca 6) của " + emp.name + "...");
-
-      const prompt = `Đây là ảnh Bảng Lịch Làm Việc tuần của siêu thị Điện Máy Xanh.
-Cấu trúc bảng: Mỗi ngày (Thứ 2, Thứ 3, Thứ 4, Thứ 5, Thứ 6, Thứ 7, CN) được chia thành ĐÚNG 6 CỘT NHỎ theo thứ tự từ trái sang phải (Cột 1 → Cột 6), tương ứng với 6 ca trong ngày:
-- Cột 1 = Ca 1 (8h – 9h, tối đa 1 tiếng)
-- Cột 2 = Ca 2 (9h – 12h, tối đa 3 tiếng)
-- Cột 3 = Ca 3 (12h – 15h, tối đa 3 tiếng)
-- Cột 4 = Ca 4 (15h – 18h, tối đa 3 tiếng)
-- Cột 5 = Ca 5 (18h – 21h, tối đa 3 tiếng)
-- Cột 6 = Ca 6 (21h – 22h, tối đa 1 tiếng)
-
-Quy tắc đọc bắt buộc (VỊ TRÍ CỘT = SỐ CA, CON SỐ TRONG Ô = SỐ TIẾNG LÀM):
-- Cột nào có ghi số (ví dụ 1, 2, 3) thì vị trí cột đó chính là Ca làm, và con số ghi bên trong ô chính là số tiếng làm của ca đó. Cột nào trống (không có số) là không làm ca đó.
-- Ví dụ 1: Thứ 2 có cột 1 trống, cột 2 trống, cột 3 ghi "3", cột 4 ghi "3", cột 5 ghi "3", cột 6 ghi "1" (dãy 3331 ở cột 3-4-5-6) → nghĩa là làm Ca 3 (3 tiếng), Ca 4 (3 tiếng), Ca 5 (3 tiếng), Ca 6 (1 tiếng) → ghi gọn: "Ca 3(3h), 4(3h), 5(3h), 6(1h) • 10h" với "endHour": "22:00".
-- Ví dụ 2: Thứ 3 có cột 1 ghi "1", cột 2 ghi "3", cột 3 trống, cột 4 ghi "2", cột 5 ghi "3", cột 6 ghi "1" (dãy 13_231 ở cột 1-2-4-5-6) → nghĩa là làm Ca 1 (1 tiếng), Ca 2 (3 tiếng), Ca 4 (2 tiếng), Ca 5 (3 tiếng), Ca 6 (1 tiếng) → ghi gọn: "Ca 1(1h), 2(3h), 4(2h), 5(3h), 6(1h) • 10h" với "endHour": "22:00".
-- Nếu cả 6 cột đều trống hoặc tô màu nghỉ không có số thì ghi "OFF / Nghỉ".
-
-Hãy tìm đúng dòng của nhân viên "${emp.name}" (hoặc mã "${emp.id}") và trích xuất:
-1. Lịch làm việc từng ngày từ Thứ 2 đến Chủ Nhật theo đúng quy tắc trên, kèm giờ kết thúc của cột ca cuối cùng có số trong ngày ("endHour": Cột 1="09:00", Cột 2="12:00", Cột 3="15:00", Cột 4="18:00", Cột 5="21:00", Cột 6="22:00").
-2. Các ghi chú họp / kiểm kê / roadshow ở phần NOTE phía dưới bảng.
-3. Danh sách tên 3-5 đồng nghiệp làm cùng ca với "${emp.name}" hôm nay.
-Trả về DUY NHẤT JSON chuẩn:
-{"days":[{"day":"Thứ 2","shift":"Ca 3(3h), 4(3h), 5(3h), 6(1h) • 10h","endHour":"22:00"}],"notes":["..."],"coworkers":["..."]}`;
-
-      try {
-        const resText = await callAiVisionProxy([cur.img], prompt);
-        const parsed = extractJsonFromAiText(resText);
-        if (parsed && Array.isArray(parsed.days)) {
-          parsed.empName = emp.name;
-          localStorage.setItem(LS_PARSED_SHIFT, JSON.stringify(parsed));
-          renderParsedShiftBox();
-          showToast("✅ Đã tách ca & số giờ làm (Ca 1–6)!");
-        } else {
-          throw new Error("Không bóc tách được JSON");
-        }
-      } catch (err) {
-        openManualShiftParseModal();
-      }
-    }
-
-    function renderParsedShiftBox() {
-      const box = document.getElementById("scheduleParsedBox");
-      const raw = localStorage.getItem(LS_PARSED_SHIFT);
-      if (!box || !raw) return;
-      const data = JSON.parse(raw);
-      const dayNames = ["Chủ Nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
-      const todayLabel = dayNames[new Date().getDay()];
-      const todayObj = (data.days || []).find(d => todayLabel.toLowerCase().includes(d.day.toLowerCase()) || d.day.toLowerCase().includes(todayLabel.toLowerCase())) || data.days?.[0];
-
-      if (todayObj) {
-        document.getElementById("ovTodayShiftBadge").textContent = `${todayObj.day}: ${todayObj.shift}`;
-        document.getElementById("ovBriefShift").textContent = todayObj.shift;
-        if (todayObj.endHour && /^\d{2}:\d{2}$/.test(todayObj.endHour) && !localStorage.getItem(LS_SHIFT_END + "_manual")) {
-          localStorage.setItem(LS_SHIFT_END, todayObj.endHour);
-        }
-      }
-
-      if (data.coworkers && data.coworkers.length) {
-        const cwEl = document.getElementById("ovCoworkersLine");
-        cwEl.style.display = "block";
-        cwEl.innerHTML = `👥 <b>Đồng nghiệp cùng ca:</b> ${data.coworkers.join(", ")}`;
-      }
-
-      box.style.display = "block";
-      box.innerHTML = `
-        <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--primary);">📋 Ca làm cá nhân (${data.empName || ""}):</div>
-        <div style="display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;">
-          ${(data.days || []).map(d => `
-            <div style="flex-shrink:0;padding:6px 9px;border-radius:9px;background:var(--card-sub);border:1px solid var(--border);font-size:11px;">
-              <div style="font-weight:800;">${d.day}</div>
-              <div style="color:${d.shift.toUpperCase().includes("OFF") ? "var(--danger)" : "var(--success)"};font-weight:700;">${d.shift}</div>
-            </div>
-          `).join("")}
-        </div>
-        ${(data.notes || []).length ? `<div style="margin-top:6px;font-size:11.5px;background:var(--warning-bg);padding:6px 9px;border-radius:8px;color:#b45309;"><b>📌 Note tuần:</b> ${data.notes.join(" • ")}</div>` : ""}
-      `;
-    }
-
-    function openManualShiftParseModal() {
-      openModal(`
-        <div class="card-hd"><div class="card-title">📅 Cập Nhật Nhanh Ca Hôm Nay (6 Ca)</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
-        <p style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px;">Cột 1→6 = Ca 1(8-9h), Ca 2(9-12h), Ca 3(12-15h), Ca 4(15-18h), Ca 5(18-21h), Ca 6(21-22h). Số trong ô = số tiếng làm:</p>
-        <div class="grid-2" style="margin-bottom:8px;">
-          <button class="btn-sm btn-primary" onclick="saveQuickTodayShift('Ca 3(3h), 4(3h), 5(3h), 6(1h) • 10h','22:00')">🌙 Cột 3456 (3331 • 10h)</button>
-          <button class="btn-sm btn-primary" onclick="saveQuickTodayShift('Ca 1(1h), 2(3h), 3(3h), 4(1h) • 8h','16:00')">☀️ Cột 1234 (1331 • 8h)</button>
-          <button class="btn-sm" onclick="saveQuickTodayShift('Ca 1(1h), 2(3h), 4(2h), 5(3h), 6(1h) • 10h','22:00')">⚡ Cột 12_456 (13231 • 10h)</button>
-          <button class="btn-sm" onclick="saveQuickTodayShift('Ca 1(1h), 2(3h), 3(3h) • 7h','15:00')">🌤️ Cột 123 (133 • 7h)</button>
-          <button class="btn-sm" onclick="saveQuickTodayShift('Ca 4(3h), 5(3h), 6(1h) • 7h','22:00')">🌆 Cột 456 (331 • 7h)</button>
-          <button class="btn-sm" style="color:var(--danger);" onclick="saveQuickTodayShift('OFF / Nghỉ','22:00')">🏖️ Hôm nay OFF</button>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <input id="customShiftTxtInp" class="inp" style="flex:1;" placeholder="Nhập ca (vd: Ca 1(1h), 2(3h), 5(3h), 6(1h))..." />
-          <button class="btn-sm btn-accent" onclick="const v=document.getElementById('customShiftTxtInp').value.trim();if(v)saveQuickTodayShift(v,v.includes('6')?'22:00':v.includes('5')?'21:00':v.includes('4')?'18:00':'15:00')">Lưu</button>
-        </div>
-      `);
-    }
-    function saveQuickTodayShift(label, endHour) {
-      const dayNames = ["Chủ Nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
-      const todayLabel = dayNames[new Date().getDay()];
-      localStorage.setItem(LS_PARSED_SHIFT, JSON.stringify({ empName: getSelectedEmployee().name, days: [{ day: todayLabel, shift: label, endHour }], notes: [], coworkers: [] }));
-      localStorage.setItem(LS_SHIFT_END, endHour);
-      closeModal();
-      renderParsedShiftBox();
-      showToast("✅ Đã cập nhật ca hôm nay: " + label);
-    }
-
     function openShiftTimeModal() {
       const cur = localStorage.getItem(LS_SHIFT_END) || "22:00";
       openModal(`
@@ -2185,7 +2113,6 @@ Trả về DUY NHẤT JSON chuẩn:
     function setShiftEndTime(hhmm) {
       if (!hhmm) return;
       localStorage.setItem(LS_SHIFT_END, hhmm);
-      localStorage.setItem(LS_SHIFT_END + "_manual", "1");
       document.getElementById("shiftTargetLbl").textContent = hhmm;
       closeModal();
       showToast("✅ Đã đặt giờ chốt ca: " + hhmm);
@@ -4415,8 +4342,13 @@ Trả về DUY NHẤT JSON chuẩn:
       renderCrmModule();
     }
     function renderCrmModule() {
-      document.getElementById("crmCustCount").textContent = getCrmCustomers().length;
-      if (activeCrmSub === "customers") renderCrmCustomers();
+      const countEl = document.getElementById("crmCustCount");
+      if (countEl) countEl.textContent = getCrmCustomers().length;
+      if (activeCrmSub === "customers") {
+        const custSubEl = document.getElementById("crmsub-customers");
+        if (custSubEl) custSubEl.style.display = "block";
+        renderCrmCustomers();
+      }
       if (activeCrmSub === "calendar") renderCrmCalendar();
       if (activeCrmSub === "catalog") renderCrmCatalog();
       if (activeCrmSub === "contacts") renderCrmContacts();
@@ -4446,8 +4378,11 @@ Trả về DUY NHẤT JSON chuẩn:
     }
 
     function renderCrmCustomers() {
+      const container = document.getElementById("crmCustomersContainer");
+      if (!container) return;
       const list = getCrmCustomers();
-      const q = normVi(document.getElementById("globalThumbSearchInp")?.value || "");
+      const searchInp = document.getElementById("globalThumbSearchInp");
+      const q = (activeModule === "profiles" && searchInp) ? normVi(searchInp.value || "") : "";
       const tagFilter = document.getElementById("crmTagFilter")?.value || "";
       const todayStr = new Date().toISOString().slice(0, 10);
       const soonLimit = addDaysIso(todayStr, 30);
@@ -4475,7 +4410,6 @@ Trả về DUY NHẤT JSON chuẩn:
         return matchQ && matchTag;
       });
 
-      const container = document.getElementById("crmCustomersContainer");
       if (!filtered.length) {
         container.innerHTML = `<div class="card" style="text-align:center;padding:20px;color:var(--text-muted);font-size:12.5px;">Không tìm thấy khách hàng phù hợp.</div>`;
         return;
@@ -4488,14 +4422,14 @@ Trả về DUY NHẤT JSON chuẩn:
 
         if (crmCompactView) {
           return `
-            <div class="card list-item-opt" style="padding:9px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+            <div class="card" style="padding:9px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
               <div><b>${fullName}</b> • <span style="color:var(--primary);">${c.phone}</span> (${orders.length} SP)</div>
               <a class="btn-xs btn-zalo" href="https://zalo.me/${c.phone}" target="_blank">Zalo</a>
             </div>
           `;
         }
         return `
-          <div class="card list-item-opt" style="margin-bottom:9px;">
+          <div class="card" style="margin-bottom:9px;">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
               <div>
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;">
