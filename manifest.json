@@ -1,22 +1,14 @@
 {
-  "name": "Sổ Tay ĐMX Pro",
+  "name": "Sổ Tay Tư Vấn ĐMX — Quách Điêu",
   "short_name": "Sổ Tay ĐMX",
-  "description": "Ứng dụng Sổ Tay ĐMX - Đổ Số Thi Đua, Tra Cứu Nhanh, Theo Dõi Đơn & CRM CSKH",
   "start_url": "./index.html",
-  "scope": "./",
   "display": "standalone",
+  "background_color": "#0046be",
+  "theme_color": "#0046be",
   "orientation": "portrait",
-  "background_color": "#003d82",
-  "theme_color": "#003d82",
   "icons": [
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icon-512.png",
+      "src": "https://cdn-icons-png.flaticon.com/512/3144/3144456.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
@@ -24,25 +16,16 @@
   ],
   "shortcuts": [
     {
-      "name": "AI Quét Hóa Đơn",
-      "short_name": "Quét HĐ",
-      "description": "Mở nhanh AI quét ảnh hóa đơn ĐMX",
-      "url": "./index.html?quick=ai_invoice",
-      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+      "name": "Quét Hóa Đơn AI",
+      "url": "./index.html?quick=ai_invoice"
     },
     {
       "name": "Thêm Đơn Theo Dõi",
-      "short_name": "Theo dõi",
-      "description": "Ghi chú nhanh đơn hàng đợi giao",
-      "url": "./index.html?quick=add_track",
-      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+      "url": "./index.html?quick=tracking"
     },
     {
       "name": "Tra Cứu PMH",
-      "short_name": "Tra PMH",
-      "description": "Tra nhanh phiếu mua hàng hiện có",
-      "url": "./index.html?quick=pmh",
-      "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }]
+      "url": "./index.html?quick=pmh"
     }
   ]
 }
