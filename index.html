@@ -474,7 +474,7 @@
           </div>
         </div>
 
-        <!-- Gợi ý chạy ngành hàng hôm nay (3 nhóm: Cận đích 40-99%, Báo động <40%, Đã về đích >=100%) -->
+        <!-- Gợi ý chạy ngành hàng hôm nay -->
         <div class="card" id="sprintNearestCard">
           <div class="card-hd" style="margin-bottom:6px;">
             <div class="card-title" id="sprintCardTitle">💡 Gợi Ý Chạy Ngành Hàng Hôm Nay</div>
@@ -607,23 +607,26 @@
         <!-- So sánh đối đầu 1-1 -->
         <div class="card">
           <div class="card-hd">
-            <div class="card-title">⚔️ Đối Đầu 1-1 (Tất cả chỉ số & 21 ngành)</div>
+            <div class="card-title">⚔️ So Sánh Đối Đầu 1-1</div>
           </div>
-          <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;margin-bottom:8px;">
-            <select id="h2hEmpASel" class="sel" style="min-height:36px;padding:4px 8px;font-size:12px;" onchange="renderHeadToHead()"></select>
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+            <select id="h2hEmpASel" class="sel" style="flex:1;min-height:36px;padding:3px 8px;font-size:12px;" onchange="renderHeadToHead()"></select>
             <b style="font-size:12px;color:var(--primary);">VS</b>
-            <select id="h2hEmpBSel" class="sel" style="min-height:36px;padding:4px 8px;font-size:12px;" onchange="renderHeadToHead()"></select>
+            <select id="h2hEmpBSel" class="sel" style="flex:1;min-height:36px;padding:3px 8px;font-size:12px;" onchange="renderHeadToHead()"></select>
           </div>
           <div id="h2hResultWrap"></div>
         </div>
       </div>
 
-      <!-- SUB-TAB 5: PUSH SALE (ĐA NGÀNH + ĐA NHÂN VIÊN + MẪU ĐÃ LƯU) -->
+      <!-- SUB-TAB 5: PUSH SALE -->
       <div id="stab-push" class="sales-sub" style="display:none;">
         <div class="card">
           <div class="card-hd">
             <div class="card-title">🚀 Cấu Hình Nhóm Push Sale</div>
-            <button class="btn-xs btn-primary" onclick="copyPushSaleText()">📋 Copy Zalo</button>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="btn-xs btn-accent" onclick="exportPushSaleImage()">🖼️ Xuất Ảnh</button>
+              <button class="btn-xs btn-primary" onclick="copyPushSaleText()">📋 Copy Zalo</button>
+            </div>
           </div>
           <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
             <input type="text" id="psTitleInp" class="inp" style="flex:1;min-height:36px;padding:4px 10px;font-size:12px;" placeholder="Tiêu đề báo cáo (vd: PUSH SALE ĐIỆN LẠNH)" oninput="renderPushSale()" />
@@ -634,13 +637,11 @@
               <option value="gap_desc">Còn thiếu nhiều → ít</option>
             </select>
           </div>
-          <!-- Mẫu đã lưu -->
           <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--border);">
             <span style="font-size:11px;font-weight:700;color:var(--text-muted);">Mẫu đã lưu:</span>
             <div id="psSavedPresetsRow" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
             <button class="btn-xs" onclick="savePushSalePreset()">+ Lưu mẫu</button>
           </div>
-          <!-- Chọn ngành & chọn nhân viên -->
           <div class="grid-2" style="margin-bottom:8px;">
             <div class="kpi-box" style="padding:8px;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
@@ -657,6 +658,16 @@
               <div id="psEmpChecklist" style="max-height:140px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;font-size:11.5px;"></div>
             </div>
           </div>
+
+          <!-- 3. Khoanh nổi bật nhân viên & chọn màu trên ảnh -->
+          <div class="kpi-box" style="padding:8px;margin-bottom:8px;background:var(--card-sub);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+              <b style="font-size:11.5px;">🖍️ Khoanh nổi bật NV trên ảnh:</b>
+              <div id="psHighlightColors" style="display:flex;gap:6px;align-items:center;"></div>
+            </div>
+            <div id="psHighlightEmpPills" style="display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;"></div>
+          </div>
+
           <div id="pushSaleContainer"></div>
         </div>
       </div>
@@ -817,7 +828,7 @@
               <button class="btn-xs" onclick="createNewQrTab()">+ Tab mới</button>
               <label class="btn-xs btn-primary" style="cursor:pointer;">
                 + Up Ảnh
-                <input type="file" accept="image/*" style="display:none;" onchange="handleQrUpload(event)" />
+                <input type="file" accept="image/*" multiple style="display:none;" onchange="handleQrUpload(event)" />
               </label>
             </div>
           </div>
@@ -949,7 +960,6 @@
               <option value="#Quan_Tâm_ML">#Quan_Tâm_ML</option>
             </select>
           </div>
-          <!-- Bộ lọc phân loại khách hàng -->
           <div class="price-chips-row" style="margin-bottom:0;" id="crmFilterChipsRow">
             <button class="btn-xs btn-primary" data-cf="all" onclick="setCrmFilterMode('all')">Tất cả</button>
             <button class="btn-xs" data-cf="no_csbh" onclick="setCrmFilterMode('no_csbh')">🔔 Chưa gửi CSBH</button>
@@ -1479,6 +1489,7 @@
           { min: 30000001, max: 40000000, label: "30,000,001 - 40,000,000", vals: ["1,470,000", "2,400,000", "1,700,000", "700,000", "630,000", "400,000", "-"] },
           { min: 40000001, max: 50000000, label: "40,000,001 - 50,000,000", vals: ["1,840,000", "3,000,000", "2,430,000", "700,000", "630,000", "400,000", "-"] },
           { min: 50000001, max: 80000000, label: "50,000,001 - 80,000,000", vals: ["2,430,000", "4,800,000", "3,890,000", "700,000", "1,890,000", "400,000", "-"] },
+          { min: 80000001, max: 110000000, label: "80,000,001 - 110,000,000", vals: ["-", "-", "-", "-", "-", "-", "-"] },
           { min: -1, max: -1, label: "IP18 Pro/ Pro Max", vals: ["-", "-", "-", "480,000", "-", "-", "-"] }
         ],
         rowsBhmr: [
@@ -1493,6 +1504,7 @@
           { min: 30000001, max: 40000000, label: "30,000,001 - 40,000,000", vals: ["2,000,000", "1,900,000", "1,620,000", "590,000", "1,260,000", "1,800,000", "-"] },
           { min: 40000001, max: 50000000, label: "40,000,001 - 50,000,000", vals: ["2,500,000", "2,400,000", "2,025,000", "590,000", "1,260,000", "2,250,000", "-"] },
           { min: 50000001, max: 80000000, label: "50,000,001 - 80,000,000", vals: ["3,565,000", "3,400,000", "4,320,000", "590,000", "1,800,000", "2,750,000", "-"] },
+          { min: 80000001, max: 110000000, label: "80,000,001 - 110,000,000", vals: ["-", "-", "-", "-", "-", "-", "-"] },
           { min: -1, max: -1, label: "IP18 Pro/ Pro Max", vals: ["-", "-", "-", "575,000", "-", "-", "-"] }
         ],
         rowsRoivo: [
@@ -1508,7 +1520,8 @@
           { min: 40000001, max: 50000000, label: "40,000,001 - 50,000,000", vals: [["2,520,000", "4,620,000"], ["2,960,000", "4,885,000"], ["2,025,000", "3,280,000"], ["2,290,000", "4,420,000"], ["2,340,000", "4,445,000"], ["2,110,000", "4,010,000"], ["-", "-"]] },
           { min: 50000001, max: 80000000, label: "50,000,001 - 80,000,000", vals: [["3,425,000", "4,965,000"], ["4,735,000", "7,895,000"], ["2,025,000", "4,740,000"], ["3,310,000", "6,315,000"], ["3,530,000", "5,970,000"], ["3,180,000", "6,050,000"], ["-", "-"]] },
           { min: 80000001, max: 110000000, label: "80,000,001 - 110,000,000", vals: [["-", "-"], ["-", "-"], ["-", "-"], ["4,555,000", "8,685,000"], ["-", "-"], ["-", "-"], ["-", "-"]] },
-          { min: -1, max: -1, label: "IP18 Pro/ Pro Max", vals: [["-", "-"], ["-", "-"], ["-", "-"], ["-", "1,775,000"], ["-", "-"], ["-", "-"], ["-", "-"]] }
+          { min: -1, max: -1, label: "IP18 Pro/ Pro Max", vals: [["-", "-"], ["-", "-"], ["-", "-"], ["-", "1,775,000"], ["-", "-"], ["-", "-"], ["-", "-"]] },
+          { min: -2, max: -2, label: "IP Duo", vals: [["-", "-"], ["-", "-"], ["-", "-"], ["-", "3,220,000"], ["-", "-"], ["-", "-"], ["-", "-"]] }
         ]
       },
       thayloi: [
@@ -1714,6 +1727,15 @@
     let simExtras = {};
     let psSelectedCats = [];
     let psSelectedEmps = [];
+    let psHighlightEmpIds = [];
+    let psHighlightColorKey = "yellow";
+    const PS_HIGHLIGHT_PALETTES = {
+      yellow: { name: "Vàng", bg: "#fef08a", stroke: "#eab308", text: "#713f12", dot: "#facc15" },
+      red: { name: "Đỏ", bg: "#fee2e2", stroke: "#ef4444", text: "#991b1b", dot: "#ef4444" },
+      blue: { name: "Xanh ĐMX", bg: "#dbeafe", stroke: "#2563eb", text: "#1e3a8a", dot: "#2563eb" },
+      green: { name: "Xanh Lá", bg: "#dcfce7", stroke: "#16a34a", text: "#14532d", dot: "#16a34a" },
+      orange: { name: "Cam", bg: "#ffedd5", stroke: "#f97316", text: "#7c2d12", dot: "#f97316" }
+    };
     let salesHistChartInstance = null;
     let activeLookupSub = "bh";
     let activeCrmSub = "customers";
@@ -2502,7 +2524,6 @@ Trả về DUY NHẤT JSON chuẩn:
         return `<div class="m21-cell ${cls}"><div>${short}</div><div>${p}%</div></div>`;
       }).join("");
 
-      // Gợi ý chạy ngành hàng hôm nay (3 nhóm: Cận đích, Báo động đỏ, Đã về đích)
       document.getElementById("sprintBadge").textContent = `Còn ${remDays} ngày`;
       const enriched = cats.map(c => {
         const gap = Math.max(0, Math.round((c.tgt - c.act) * 10) / 10);
@@ -2568,7 +2589,6 @@ Trả về DUY NHẤT JSON chuẩn:
         `;
       }).join("");
 
-      // Populate What-If Simulator select & render
       const simSel = document.getElementById("simCatSelect");
       if (simSel) {
         const prev = simSel.value;
@@ -2577,7 +2597,6 @@ Trả về DUY NHẤT JSON chuẩn:
       }
       renderWhatIfSimulator();
 
-      // Render Installment Partners (Sheet TC)
       const tc = emp.tcDetails || { rate: Math.round((emp.tcPct || 0) * 100), partners: DEFAULT_TC_PARTNERS };
       document.getElementById("tcPartnerTotalBadge").textContent = `Tỷ trọng: ${tc.rate || 0}%`;
       document.getElementById("tcPartnersContainer").innerHTML = (tc.partners || []).map(p => `
@@ -2840,7 +2859,6 @@ Trả về DUY NHẤT JSON chuẩn:
         `;
       }
 
-      // Populate single-category compare & Head-to-Head selects
       const catSel = document.getElementById("teamCatCompareSel");
       if (catSel) {
         const prev = catSel.value;
@@ -2960,6 +2978,25 @@ Trả về DUY NHẤT JSON chuẩn:
       const chosenCats = cats.filter(c => psSelectedCats.includes(c.name));
       const remDays = Math.max(1, Number(ds.meta?.remainingDays || 16));
 
+      psHighlightEmpIds = psHighlightEmpIds.filter(id => chosenEmps.some(e => String(e.id) === String(id)));
+      const hlPal = PS_HIGHLIGHT_PALETTES[psHighlightColorKey] || PS_HIGHLIGHT_PALETTES.yellow;
+      const colorRow = document.getElementById("psHighlightColors");
+      if (colorRow) {
+        colorRow.innerHTML = Object.entries(PS_HIGHLIGHT_PALETTES).map(([k, v]) => `
+          <button type="button" title="${v.name}" onclick="psHighlightColorKey='${k}';renderPushSale()" style="width:22px;height:22px;border-radius:50%;background:${v.dot};border:${psHighlightColorKey === k ? "2.5px solid var(--text)" : "1.5px solid rgba(0,0,0,0.2)"};cursor:pointer;transform:${psHighlightColorKey === k ? "scale(1.15)" : "scale(1)"};"></button>
+        `).join("");
+      }
+      const empHlRow = document.getElementById("psHighlightEmpPills");
+      if (empHlRow) {
+        empHlRow.innerHTML = chosenEmps.length
+          ? `<button class="btn-xs ${psHighlightEmpIds.length === 0 ? "btn-primary" : ""}" onclick="psHighlightEmpIds=[];renderPushSale()">Không khoanh</button>` +
+            chosenEmps.map(e => {
+              const isHl = psHighlightEmpIds.includes(String(e.id));
+              return `<button class="btn-xs" style="${isHl ? `background:${hlPal.bg};color:${hlPal.text};border:1.5px solid ${hlPal.stroke};font-weight:900;` : ""}" onclick="togglePsHighlightEmp('${e.id}')">${isHl ? "🖍️ " : ""}${e.shortName}</button>`;
+            }).join("")
+          : `<span style="font-size:11px;color:var(--text-muted);">Chọn nhân viên ở trên để khoanh nổi bật</span>`;
+      }
+
       if (!chosenCats.length || !chosenEmps.length) {
         document.getElementById("pushSaleContainer").innerHTML = `<div style="text-align:center;padding:16px;color:var(--text-muted);font-size:12px;">Chọn ít nhất 1 ngành hàng và 1 nhân viên ở trên.</div>`;
         return;
@@ -2983,9 +3020,12 @@ Trả về DUY NHẤT JSON chuẩn:
               <table class="tbl tabular-nums">
                 <thead><tr><th>Nhân viên</th><th>Lũy kế</th><th>Target</th><th>% DK</th><th>Còn thiếu</th><th>Cần/ngày</th></tr></thead>
                 <tbody>
-                  ${rows.map((r, i) => `
-                    <tr><td><b>${i + 1}. ${r.name}</b></td><td>${r.act}</td><td>${r.tgt}</td><td><b>${Math.round(r.projPct * 100)}%</b></td><td>${r.gap}</td><td style="color:${r.gap > 0 ? "var(--danger)" : "var(--success)"};">${r.gap > 0 ? r.daily : "Đạt"}</td></tr>
-                  `).join("")}
+                  ${rows.map((r, i) => {
+                    const isHl = psHighlightEmpIds.includes(String(r.id));
+                    const rowStyle = isHl ? `background:${hlPal.bg};color:${hlPal.text};outline:2px solid ${hlPal.stroke};outline-offset:-2px;` : "";
+                    const cellStyle = isHl ? `background:${hlPal.bg};color:${hlPal.text};` : "";
+                    return `<tr style="${rowStyle}"><td style="${cellStyle}"><b>${i + 1}. ${r.name}${isHl ? " 🖍️" : ""}</b></td><td>${r.act}</td><td>${r.tgt}</td><td><b>${Math.round(r.projPct * 100)}%</b></td><td>${r.gap}</td><td style="color:${isHl ? hlPal.text : (r.gap > 0 ? "var(--danger)" : "var(--success)")};">${r.gap > 0 ? r.daily : "Đạt"}</td></tr>`;
+                  }).join("")}
                 </tbody>
               </table>
             </div>
@@ -2994,9 +3034,16 @@ Trả về DUY NHẤT JSON chuẩn:
       }).join("");
     }
 
-    function togglePsCat(name) {
-      if (psSelectedCats.includes(name)) psSelectedCats = psSelectedCats.filter(x => x !== name);
-      else psSelectedCats.push(name);
+    function togglePsHighlightEmp(id) {
+      const sid = String(id);
+      if (psHighlightEmpIds.includes(sid)) psHighlightEmpIds = psHighlightEmpIds.filter(x => x !== sid);
+      else psHighlightEmpIds.push(sid);
+      renderPushSale();
+    }
+
+    function togglePsCat(catName) {
+      if (psSelectedCats.includes(catName)) psSelectedCats = psSelectedCats.filter(x => x !== catName);
+      else psSelectedCats.push(catName);
       renderPushSale();
     }
     function togglePsEmp(id) {
@@ -3006,78 +3053,283 @@ Trả về DUY NHẤT JSON chuẩn:
       renderPushSale();
     }
     function toggleAllPsCats() {
-      const all = (getActiveDataset().store?.categories || []).map(c => c.name);
-      psSelectedCats = psSelectedCats.length === all.length ? [] : all;
+      const cats = getActiveDataset().store?.categories || [];
+      psSelectedCats = psSelectedCats.length === cats.length ? [] : cats.map(c => c.name);
       renderPushSale();
     }
     function toggleAllPsEmps() {
-      const all = (getActiveDataset().employees || []).map(e => String(e.id));
-      psSelectedEmps = psSelectedEmps.length === all.length ? [] : all;
+      const emps = getActiveDataset().employees || [];
+      psSelectedEmps = psSelectedEmps.length === emps.length ? [] : emps.map(e => String(e.id));
       renderPushSale();
+    }
+
+    function getPsPresets() {
+      try { return JSON.parse(localStorage.getItem(LS_PS_PRESETS) || "[]"); } catch (e) { return []; }
     }
     function savePushSalePreset() {
       const name = prompt("Đặt tên mẫu nhóm Push Sale (vd: Nhóm Điện Lạnh):");
       if (!name || !name.trim()) return;
-      const presets = JSON.parse(localStorage.getItem(LS_PS_PRESETS) || "[]");
-      presets.push({ name: name.trim(), title: document.getElementById("psTitleInp")?.value || "", cats: [...psSelectedCats], emps: [...psSelectedEmps] });
+      const presets = getPsPresets().filter(p => p.name !== name.trim());
+      presets.push({
+        name: name.trim(),
+        title: document.getElementById("psTitleInp")?.value.trim() || "",
+        cats: [...psSelectedCats],
+        emps: [...psSelectedEmps],
+        hlIds: [...psHighlightEmpIds],
+        hlColor: psHighlightColorKey
+      });
       localStorage.setItem(LS_PS_PRESETS, JSON.stringify(presets));
       renderPsPresetsRow();
-      showToast("✅ Đã lưu mẫu nhóm Push Sale!");
+      showToast("✅ Đã lưu mẫu Push Sale!");
+    }
+    function applyPsPreset(idx) {
+      const p = getPsPresets()[idx];
+      if (!p) return;
+      psSelectedCats = p.cats || [];
+      psSelectedEmps = p.emps || [];
+      psHighlightEmpIds = p.hlIds || [];
+      if (p.hlColor) psHighlightColorKey = p.hlColor;
+      const tInp = document.getElementById("psTitleInp");
+      if (tInp) tInp.value = p.title || "";
+      renderPushSale();
+    }
+    function deletePsPreset(idx, ev) {
+      ev.stopPropagation();
+      const presets = getPsPresets();
+      presets.splice(idx, 1);
+      localStorage.setItem(LS_PS_PRESETS, JSON.stringify(presets));
+      renderPsPresetsRow();
     }
     function renderPsPresetsRow() {
       const row = document.getElementById("psSavedPresetsRow");
       if (!row) return;
-      const presets = JSON.parse(localStorage.getItem(LS_PS_PRESETS) || "[]");
-      row.innerHTML = presets.map((p, i) => `
-        <button class="btn-xs btn-primary" onclick="applyPsPreset(${i})">📌 ${p.name}</button>
-      `).join("");
-    }
-    function applyPsPreset(idx) {
-      const presets = JSON.parse(localStorage.getItem(LS_PS_PRESETS) || "[]");
-      const p = presets[idx];
-      if (!p) return;
-      psSelectedCats = p.cats || [];
-      psSelectedEmps = p.emps || [];
-      document.getElementById("psTitleInp").value = p.title || "";
-      renderPushSale();
+      const presets = getPsPresets();
+      row.innerHTML = presets.length
+        ? presets.map((p, i) => `<button class="btn-xs btn-primary" onclick="applyPsPreset(${i})">${p.name} <span onclick="deletePsPreset(${i},event)" style="opacity:0.8;margin-left:3px;">✕</span></button>`).join("")
+        : `<span style="font-size:11px;color:var(--text-muted);">Chưa có mẫu</span>`;
     }
 
     function copyPushSaleText() {
       const ds = getActiveDataset();
-      const title = document.getElementById("psTitleInp")?.value.trim() || `PUSH SALE ${ds.monthLabel.toUpperCase()}`;
-      const chosenEmps = (ds.employees || []).filter(e => psSelectedEmps.includes(String(e.id)));
-      const chosenCats = (ds.store?.categories || []).filter(c => psSelectedCats.includes(c.name));
-      const lines = [`🚀 ${title}`];
+      const emps = ds.employees || [];
+      const cats = ds.store?.categories || [];
+      const chosenEmps = emps.filter(e => psSelectedEmps.includes(String(e.id)));
+      const chosenCats = cats.filter(c => psSelectedCats.includes(c.name));
+      if (!chosenCats.length || !chosenEmps.length) { showToast("⚠️ Chọn ngành hàng và nhân viên trước"); return; }
+
+      const sortBy = document.getElementById("pushSortSel")?.value || "pct_desc";
+      const title = document.getElementById("psTitleInp")?.value.trim() || `PUSH SALE • ${ds.monthLabel.toUpperCase()}`;
+      const remDays = Math.max(1, Number(ds.meta?.remainingDays || 16));
+      const lines = [`🚀 ${title} (Còn ${remDays} ngày)`];
+
       chosenCats.forEach(sc => {
-        lines.push(`\n🔹 ${sc.name} (ST: ${sc.act}/${sc.tgt} Tr - ${Math.round(sc.projPct * 100)}%)`);
+        lines.push(`\n📌 ${sc.name} (ST: ${sc.act}/${sc.tgt} Tr - ${Math.round(sc.projPct * 100)}%)`);
         const rows = chosenEmps.map(e => {
           const c = (e.categories || []).find(x => x.name === sc.name) || { act: 0, tgt: 0, projPct: 0 };
-          return { name: e.shortName, ...c };
-        }).sort((a, b) => b.projPct - a.projPct);
-        rows.forEach((r, i) => lines.push(`${i + 1}. ${r.name}: ${r.act}/${r.tgt} (${Math.round(r.projPct * 100)}%)`));
+          const gap = Math.max(0, Math.round((c.tgt - c.act) * 10) / 10);
+          return { ...c, id: e.id, name: e.shortName, gap, daily: Math.round((gap / remDays) * 10) / 10 };
+        });
+        if (sortBy === "pct_desc") rows.sort((a, b) => b.projPct - a.projPct);
+        if (sortBy === "pct_asc") rows.sort((a, b) => a.projPct - b.projPct);
+        if (sortBy === "dt_desc") rows.sort((a, b) => b.act - a.act);
+        if (sortBy === "gap_desc") rows.sort((a, b) => b.gap - a.gap);
+
+        rows.forEach((r, i) => {
+          const hlMark = psHighlightEmpIds.includes(String(r.id)) ? "👉 " : "";
+          const icon = r.projPct >= 1 ? "✅" : r.projPct >= 0.7 ? "🔥" : "🚨";
+          lines.push(`${hlMark}${i + 1}. ${r.name}: ${r.act}/${r.tgt} (${Math.round(r.projPct * 100)}%) ${icon}${r.gap > 0 ? ` • Cần ${r.daily}/ng` : ""}`);
+        });
       });
       copyTextQuick(lines.join("\n"));
+    }
+
+    function exportPushSaleImage() {
+      const ds = getActiveDataset();
+      const emps = ds.employees || [];
+      const cats = ds.store?.categories || [];
+      const chosenEmps = emps.filter(e => psSelectedEmps.includes(String(e.id)));
+      const chosenCats = cats.filter(c => psSelectedCats.includes(c.name));
+      if (!chosenCats.length || !chosenEmps.length) {
+        showToast("⚠️ Hãy chọn ít nhất 1 ngành hàng và 1 nhân viên");
+        return;
+      }
+
+      const sortBy = document.getElementById("pushSortSel")?.value || "pct_desc";
+      const title = document.getElementById("psTitleInp")?.value.trim() || `BÁO CÁO PUSH SALE • ${ds.monthLabel.toUpperCase()}`;
+      const remDays = Math.max(1, Number(ds.meta?.remainingDays || 16));
+      const hlPal = PS_HIGHLIGHT_PALETTES[psHighlightColorKey] || PS_HIGHLIGHT_PALETTES.yellow;
+
+      const blocks = chosenCats.map(sc => {
+        const rows = chosenEmps.map(e => {
+          const c = (e.categories || []).find(x => x.name === sc.name) || { act: 0, tgt: 0, projPct: 0 };
+          const gap = Math.max(0, Math.round((c.tgt - c.act) * 10) / 10);
+          return { ...c, id: e.id, name: e.shortName, gap, daily: Math.round((gap / remDays) * 10) / 10 };
+        });
+        if (sortBy === "pct_desc") rows.sort((a, b) => b.projPct - a.projPct);
+        if (sortBy === "pct_asc") rows.sort((a, b) => a.projPct - b.projPct);
+        if (sortBy === "dt_desc") rows.sort((a, b) => b.act - a.act);
+        if (sortBy === "gap_desc") rows.sort((a, b) => b.gap - a.gap);
+        return { sc, rows };
+      });
+
+      const W = 940;
+      const rowH = 44;
+      const hdrH = 118;
+      let totalH = hdrH + 24;
+      blocks.forEach(b => { totalH += 46 + 38 + b.rows.length * rowH + 22; });
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = totalH;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fillRect(0, 0, W, totalH);
+
+      const grad = ctx.createLinearGradient(0, 0, W, hdrH);
+      grad.addColorStop(0, "#00318a");
+      grad.addColorStop(1, "#0055e6");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, hdrH);
+
+      ctx.fillStyle = "#ffd400";
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillText("ĐIỆN MÁY XANH QUÁCH ĐIÊU • PUSH SALE", 32, 42);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 28px sans-serif";
+      ctx.fillText(title, 32, 82);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "16px sans-serif";
+      const timeStr = new Date().toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
+      ctx.fillText(`Cập nhật: ${timeStr} • Còn ${remDays} ngày chạy số`, 32, 106);
+
+      const drawRoundRect = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      };
+
+      let curY = hdrH + 18;
+      const colsX = [44, 310, 445, 575, 705, 825];
+
+      blocks.forEach(({ sc, rows }) => {
+        const boxH = 46 + 38 + rows.length * rowH + 8;
+        ctx.fillStyle = "#ffffff";
+        drawRoundRect(24, curY, W - 48, boxH, 14);
+        ctx.fill();
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#0046be";
+        ctx.font = "bold 19px sans-serif";
+        ctx.fillText(`📌 ${sc.name}`, 42, curY + 30);
+
+        ctx.fillStyle = "#475569";
+        ctx.font = "bold 16px sans-serif";
+        const stInfo = `ST: ${sc.act}/${sc.tgt} Tr (${Math.round(sc.projPct * 100)}%)`;
+        ctx.fillText(stInfo, W - 44 - ctx.measureText(stInfo).width, curY + 30);
+
+        const thY = curY + 46;
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillRect(25, thY, W - 50, 36);
+        ctx.fillStyle = "#1e293b";
+        ctx.font = "bold 16px sans-serif";
+        const headers = ["Nhân viên", "Lũy kế", "Target", "% DK", "Còn thiếu", "Cần/ngày"];
+        headers.forEach((h, idx) => ctx.fillText(h, colsX[idx], thY + 24));
+
+        let rY = thY + 36;
+        rows.forEach((r, i) => {
+          const isHl = psHighlightEmpIds.includes(String(r.id));
+          if (i % 2 === 1 && !isHl) {
+            ctx.fillStyle = "#f8fafc";
+            ctx.fillRect(26, rY, W - 52, rowH);
+          }
+          if (isHl) {
+            ctx.fillStyle = hlPal.bg;
+            drawRoundRect(30, rY + 3, W - 60, rowH - 6, 9);
+            ctx.fill();
+            ctx.strokeStyle = hlPal.stroke;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = isHl ? hlPal.text : "#0f172a";
+          ctx.font = isHl ? "bold 18px sans-serif" : "17px sans-serif";
+          ctx.fillText(`${i + 1}. ${r.name}`, colsX[0], rY + 28);
+          ctx.fillText(`${r.act}`, colsX[1], rY + 28);
+          ctx.fillText(`${r.tgt}`, colsX[2], rY + 28);
+
+          const pctVal = Math.round(r.projPct * 100);
+          ctx.fillStyle = isHl ? hlPal.text : (pctVal >= 100 ? "#059669" : pctVal >= 50 ? "#d97706" : "#dc2626");
+          ctx.font = "bold 18px sans-serif";
+          ctx.fillText(`${pctVal}%`, colsX[3], rY + 28);
+
+          ctx.fillStyle = isHl ? hlPal.text : "#334155";
+          ctx.font = isHl ? "bold 17px sans-serif" : "17px sans-serif";
+          ctx.fillText(`${r.gap}`, colsX[4], rY + 28);
+
+          ctx.fillStyle = isHl ? hlPal.text : (r.gap > 0 ? "#dc2626" : "#059669");
+          ctx.font = "bold 17px sans-serif";
+          ctx.fillText(r.gap > 0 ? `${r.daily}` : "Đạt", colsX[5], rY + 28);
+
+          rY += rowH;
+        });
+
+        curY += boxH + 16;
+      });
+
+      const dataUrl = canvas.toDataURL("image/png");
+      window._lastPushSaleDataUrl = dataUrl;
+      openModal(`
+        <div class="card-hd">
+          <div class="card-title">🖼️ Ảnh Báo Cáo Push Sale</div>
+          <button class="btn-xs" onclick="closeModal()">✕ Đóng</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <button class="btn-sm btn-primary" style="flex:1;" onclick="copyPushSalePngToClipboard()">📋 Copy Ảnh Gửi Zalo</button>
+          <a class="btn-sm btn-accent" href="${dataUrl}" download="PushSale_DMX_${new Date().toISOString().slice(0, 10)}.png">📥 Tải PNG</a>
+        </div>
+        <div style="max-height:68vh;overflow:auto;border-radius:12px;border:1px solid var(--border);background:#fff;">
+          <img src="${dataUrl}" style="width:100%;display:block;" />
+        </div>
+      `);
+    }
+
+    async function copyPushSalePngToClipboard() {
+      const dataUrl = window._lastPushSaleDataUrl;
+      if (!dataUrl) return;
+      try {
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          showToast("📋 Đã copy ảnh Push Sale! Dán trực tiếp vào Zalo nhé.");
+          return;
+        }
+        const file = new File([blob], "PushSale_DMX.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: "Báo cáo Push Sale ĐMX" });
+          return;
+        }
+        showToast("Hãy bấm nút '📥 Tải PNG' bên cạnh để gửi ảnh qua Zalo nhé!");
+      } catch (e) {
+        showToast("Hãy bấm nút '📥 Tải PNG' bên cạnh để gửi ảnh qua Zalo nhé!");
+      }
     }
 
     function renderSalesHistoryAndNotes() {
       const ds = getActiveDataset();
       const emp = getSelectedEmployee();
-      const hist = (ds.history && ds.history[emp.id]) ? ds.history[emp.id] : [
-        { date: new Date().toISOString().slice(0, 10), actualQd: emp.dtQdAct, targetQd: emp.dtQdTgt, projectedRate: emp.dtQdProjPct, over100Count: (emp.categories || []).filter(c => c.projPct >= 1).length, installmentRate: emp.tcPct }
+      const hist = (ds.history && ds.history[emp.id]) || [
+        { date: new Date().toISOString().slice(0, 10), actualQd: emp.dtQdAct, targetQd: emp.dtQdTgt, projectedRate: emp.dtQdProjPct, over100Count: (emp.categories || []).filter(c => c.projPct >= 1).length, installmentRate: emp.tcPct || 0 }
       ];
-
-      document.getElementById("salesHistoryTableWrap").innerHTML = `
-        <div class="tbl-wrap">
-          <table class="tbl tabular-nums">
-            <thead><tr><th>Ngày</th><th>DT QĐ</th><th>Target</th><th>% DK</th><th>Ngành ≥100%</th><th>% Trả chậm</th></tr></thead>
-            <tbody>
-              ${[...hist].reverse().map(h => `
-                <tr><td>${h.date}</td><td><b>${h.actualQd}</b></td><td>${h.targetQd}</td><td><b>${Math.round((h.projectedRate || 0) * 100)}%</b></td><td>${h.over100Count || 0}</td><td>${Math.round((h.installmentRate || 0) * 100)}%</td></tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-      `;
 
       const ctx = document.getElementById("salesHistoryChart");
       if (ctx && window.Chart) {
@@ -3086,72 +3338,77 @@ Trả về DUY NHẤT JSON chuẩn:
           type: "line",
           data: {
             labels: hist.map(h => h.date),
-            datasets: [{
-              label: "% Dự kiến Target",
-              data: hist.map(h => Math.round((h.projectedRate || 0) * 100)),
-              borderColor: "#0046be",
-              backgroundColor: "rgba(0,70,190,0.12)",
-              fill: true,
-              tension: 0.3
-            }]
+            datasets: [
+              { label: "% Dự kiến Target", data: hist.map(h => Math.round((h.projectedRate || 0) * 100)), borderColor: "#0046be", tension: 0.3 },
+              { label: "% Trả chậm", data: hist.map(h => Math.round((h.installmentRate || 0) * 100)), borderColor: "#f59e0b", tension: 0.3 }
+            ]
           },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+          options: { responsive: true, maintainAspectRatio: false }
         });
       }
 
+      document.getElementById("salesHistoryTableWrap").innerHTML = `
+        <div class="tbl-wrap">
+          <table class="tbl tabular-nums">
+            <thead><tr><th>Ngày</th><th>DT QĐ</th><th>Target</th><th>% DK</th><th>Ngành ≥100%</th><th>% TC</th></tr></thead>
+            <tbody>
+              ${[...hist].reverse().map(h => `<tr><td>${h.date}</td><td><b>${h.actualQd}</b></td><td>${h.targetQd}</td><td>${Math.round((h.projectedRate || 0) * 100)}%</td><td>${h.over100Count || 0}</td><td>${Math.round((h.installmentRate || 0) * 100)}%</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
       renderShiftTodos();
-      calcKFactorBox();
     }
 
-    function getShiftTodos() { return JSON.parse(localStorage.getItem(LS_SHIFT_TODOS) || "[]"); }
+    function getShiftTodos() {
+      try { return JSON.parse(localStorage.getItem(LS_SHIFT_TODOS) || "[]"); } catch (e) { return []; }
+    }
     function addShiftTodo() {
       const inp = document.getElementById("shiftTodoInp");
       const txt = inp?.value.trim();
       if (!txt) return;
-      const list = getShiftTodos();
-      list.unshift({ text: txt, done: false });
-      localStorage.setItem(LS_SHIFT_TODOS, JSON.stringify(list));
+      const todos = getShiftTodos();
+      todos.unshift({ text: txt, done: false });
+      localStorage.setItem(LS_SHIFT_TODOS, JSON.stringify(todos));
       inp.value = "";
       renderShiftTodos();
     }
     function toggleShiftTodo(idx) {
-      const list = getShiftTodos();
-      if (list[idx]) list[idx].done = !list[idx].done;
-      localStorage.setItem(LS_SHIFT_TODOS, JSON.stringify(list));
+      const todos = getShiftTodos();
+      if (todos[idx]) todos[idx].done = !todos[idx].done;
+      localStorage.setItem(LS_SHIFT_TODOS, JSON.stringify(todos));
       renderShiftTodos();
     }
     function clearDoneShiftTodos() {
-      localStorage.setItem(LS_SHIFT_TODOS, JSON.stringify(getShiftTodos().filter(x => !x.done)));
+      localStorage.setItem(LS_SHIFT_TODOS, JSON.stringify(getShiftTodos().filter(t => !t.done)));
       renderShiftTodos();
     }
     function renderShiftTodos() {
-      const box = document.getElementById("shiftTodoList");
-      if (!box) return;
-      const list = getShiftTodos();
-      box.innerHTML = list.length ? list.map((t, i) => `
-        <div onclick="toggleShiftTodo(${i})" style="display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--border);border-radius:9px;margin-bottom:5px;font-size:12.5px;cursor:pointer;${t.done ? "opacity:0.55;text-decoration:line-through;" : ""}">
-          <input type="checkbox" ${t.done ? "checked" : ""} style="pointer-events:none;" />
-          <span>${t.text}</span>
-        </div>
-      `).join("") : `<div style="font-size:11.5px;color:var(--text-muted);">Chưa có ghi chú việc cần làm trong ca.</div>`;
+      const el = document.getElementById("shiftTodoList");
+      if (!el) return;
+      const todos = getShiftTodos();
+      el.innerHTML = todos.length
+        ? todos.map((t, i) => `<div onclick="toggleShiftTodo(${i})" style="display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);margin-bottom:5px;cursor:pointer;font-size:12.5px;${t.done ? "text-decoration:line-through;opacity:0.6;" : ""}"><input type="checkbox" ${t.done ? "checked" : ""} style="pointer-events:none;" /><span>${t.text}</span></div>`).join("")
+        : `<div style="font-size:11.5px;color:var(--text-muted);">Chưa có ghi chú việc trong ca.</div>`;
     }
     function calcKFactorBox() {
       const dt = parseFloat(document.getElementById("kfDtInp")?.value || "0");
       const k = parseFloat(document.getElementById("kfMultInp")?.value || "1");
       const out = document.getElementById("kfOutTxt");
-      if (out) out.textContent = `= ${(dt * k).toFixed(2)} Tr QĐ`;
+      if (out) out.textContent = `= ${(Math.round(dt * k * 100) / 100).toLocaleString("vi-VN")} Tr QĐ`;
     }
 
-    /* ==================== 4. TRA CỨU NHANH (FULL 100% DỮ LIỆU GỐC) ==================== */
+    /* ==================== 4. MODULE TRA CỨU NHANH ==================== */
     function switchLookupTab(tab) {
       activeLookupSub = tab;
       document.querySelectorAll("#lookupTabsBar .subtab-pill").forEach(b => {
-        const isAct = b.dataset.ltab === tab;
-        b.classList.toggle("active", isAct);
-        if (isAct) b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        const act = b.dataset.ltab === tab;
+        b.classList.toggle("active", act);
+        if (act) b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       });
       document.querySelectorAll(".lookup-sub").forEach(el => el.style.display = "none");
-      document.getElementById("ltab-" + tab).style.display = "block";
+      const panel = document.getElementById("ltab-" + tab);
+      if (panel) panel.style.display = "block";
       renderLookupModule();
     }
 
@@ -3161,7 +3418,7 @@ Trả về DUY NHẤT JSON chuẩn:
       if (activeLookupSub === "pmh") renderPmhList();
       if (activeLookupSub === "qr") renderQrSection();
       if (activeLookupSub === "thayloi") renderThayLoiSection();
-      if (activeLookupSub === "calc") { calcMonthlyElec(); }
+      if (activeLookupSub === "calc") { calcInstallment(); calcMonthlyElec(); }
     }
 
     function setBhViewMode(mode) {
@@ -3173,107 +3430,111 @@ Trả về DUY NHẤT JSON chuẩn:
       renderBhSection();
     }
 
-    function setBhGroup(g) {
-      activeBhGroup = g;
+    function setBhGroup(grp) {
+      activeBhGroup = grp;
       activeBhProdIdx = 0;
-      document.getElementById("bhGrpCe").classList.toggle("active", g === "CE");
-      document.getElementById("bhGrpIct").classList.toggle("active", g === "ICT");
+      document.getElementById("bhGrpCe").classList.toggle("active", grp === "CE");
+      document.getElementById("bhGrpIct").classList.toggle("active", grp === "ICT");
       renderBhSection();
     }
 
-    function setBhQuickPrice(p) {
-      document.getElementById("bhPriceInput").value = p;
+    function setBhQuickPrice(val) {
+      const inp = document.getElementById("bhPriceInput");
+      if (inp) inp.value = val;
       renderBhQuickResult();
     }
 
-    function calcBhPromoStr(valStr, discPct) {
-      const promoOn = document.getElementById("bhPromoToggle")?.checked;
-      if (!promoOn || !discPct || !valStr || valStr === "-") return { hasPromo: false, text: valStr || "-" };
-      const num = parseFloat(String(valStr).replace(/,/g, ""));
-      if (isNaN(num) || num <= 0) return { hasPromo: false, text: valStr };
-      const finalVal = Math.round((num * (100 - discPct)) / 100);
-      return { hasPromo: true, finalStr: finalVal.toLocaleString("en-US") + "đ", origStr: valStr + "đ", pct: discPct };
-    }
-
-    function mapCeBhmrIdx(prodIdx) {
-      if (prodIdx === 0) return 0;
-      if (prodIdx === 1 || prodIdx === 7) return 1;
-      if (prodIdx === 2) return 2;
-      if (prodIdx === 3) return 3;
-      return 4;
-    }
-
     function renderBhSection() {
-      const list = activeBhGroup === "CE"
-        ? FULL_LOOKUP_DATA.ce.cols1doi1
-        : [...FULL_LOOKUP_DATA.ict.cols, "iPhone 18 Pro/Pro Max"];
-      if (activeBhProdIdx >= list.length) activeBhProdIdx = 0;
-
-      document.getElementById("bhProductPills").innerHTML = list.map((p, i) => `
-        <button class="btn-xs ${i === activeBhProdIdx ? "btn-primary" : ""}" onclick="activeBhProdIdx=${i};renderBhSection()">${p}</button>
-      `).join("");
-
-      if (activeBhView === "quick") {
-        renderBhQuickResult();
-      } else {
-        renderBhFullTables();
+      const list = activeBhGroup === "CE" ? FULL_LOOKUP_DATA.ce.cols1doi1 : [...FULL_LOOKUP_DATA.ict.cols, "iPhone 18 Pro/Pro Max", "iPhone Duo"];
+      const pills = document.getElementById("bhProductPills");
+      if (pills) {
+        pills.innerHTML = list.map((p, i) => `
+          <button class="btn-xs ${i === activeBhProdIdx ? "btn-primary" : ""}" onclick="activeBhProdIdx=${i};renderBhSection()">${p}</button>
+        `).join("");
       }
+      if (activeBhView === "quick") renderBhQuickResult();
+      else renderBhFullTables();
 
-      document.getElementById("bhObjectionList").innerHTML = BH_OBJECTIONS.map(o => `
-        <div class="kpi-box" style="padding:9px;">
-          <div style="font-weight:800;color:var(--primary);margin-bottom:3px;">${o.q}</div>
-          <div>${o.a}</div>
-        </div>
-      `).join("");
+      const objEl = document.getElementById("bhObjectionList");
+      if (objEl) {
+        objEl.innerHTML = BH_OBJECTIONS.map(o => `
+          <div class="kpi-box" style="padding:9px;">
+            <div style="font-weight:800;color:var(--primary);">${o.q}</div>
+            <div style="margin-top:4px;line-height:1.45;">${o.a}</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function applyBhPromoDiscount(valStr, discPct) {
+      const promoOn = document.getElementById("bhPromoToggle")?.checked;
+      if (!promoOn || !discPct || !valStr || valStr === "-") return { final: valStr, orig: "" };
+      const num = parseInt(String(valStr).replace(/\D/g, ""), 10);
+      if (!num || isNaN(num)) return { final: valStr, orig: "" };
+      const after = Math.round((num * (100 - discPct)) / 100);
+      return { final: after.toLocaleString("en-US") + "đ", orig: valStr + "đ", pct: discPct };
     }
 
     function renderBhQuickResult() {
       const box = document.getElementById("bhQuickResult");
       if (!box) return;
       const isIp18 = activeBhGroup === "ICT" && activeBhProdIdx === FULL_LOOKUP_DATA.ict.cols.length;
-      const makeCard = (lbl, valStr, pct) => {
-        const res = calcBhPromoStr(valStr, pct);
-        if (res.hasPromo) {
-          return `<div class="kpi-box"><div class="kpi-lbl">${lbl} <span class="badge badge-danger">-${res.pct}%</span></div><div class="kpi-val" style="color:var(--danger);">${res.finalStr}</div><div class="kpi-sub"><del>${res.origStr}</del></div></div>`;
-        }
-        return `<div class="kpi-box"><div class="kpi-lbl">${lbl}</div><div class="kpi-val" style="color:var(--primary);">${valStr && valStr !== "-" && !valStr.includes(":") ? valStr + "đ" : (valStr || "-")}</div></div>`;
+      const isIpDuo = activeBhGroup === "ICT" && activeBhProdIdx === FULL_LOOKUP_DATA.ict.cols.length + 1;
+      const renderCard = (lbl, valStr, discPct) => {
+        const res = applyBhPromoDiscount(valStr, discPct);
+        return `
+          <div class="kpi-box">
+            <div class="kpi-lbl">${lbl} ${res.pct ? `<span class="badge badge-danger">-${res.pct}%</span>` : ""}</div>
+            <div class="kpi-val tabular-nums" style="color:${res.pct ? "var(--danger)" : "var(--primary)"};">${res.final}${!res.pct && /[0-9]$/.test(res.final) ? "đ" : ""}</div>
+            ${res.orig ? `<div class="kpi-sub"><del>${res.orig}</del></div>` : ""}
+          </div>
+        `;
       };
 
       if (isIp18) {
         const r1 = FULL_LOOKUP_DATA.ict.rows1doi1.find(r => r.min === -1);
         const r2 = FULL_LOOKUP_DATA.ict.rowsBhmr.find(r => r.min === -1);
         const r3 = FULL_LOOKUP_DATA.ict.rowsRoivo.find(r => r.min === -1);
-        const rv = r3 ? r3.vals[3] : ["-", "-"];
-        box.innerHTML = makeCard("BH 1 Đổi 1 (12T)", r1?.vals[3], 0) + makeCard("BHMR 12 Tháng", r2?.vals[3], 25) + makeCard("Rơi vỡ 6T", rv[0], 15) + makeCard("Rơi vỡ 12T", rv[1], 25);
+        box.innerHTML =
+          renderCard("BH 1 Đổi 1 (12T)", r1?.vals[3] || "-", 0) +
+          renderCard("BHMR 12 Tháng", r2?.vals[3] || "-", 25) +
+          renderCard("Rơi vỡ 12 Tháng", r3?.vals[3]?.[1] || "-", 25);
+        return;
+      }
+
+      if (isIpDuo) {
+        const r3 = FULL_LOOKUP_DATA.ict.rowsRoivo.find(r => r.min === -2);
+        box.innerHTML = renderCard("Rơi vỡ 12 Tháng (IP Duo)", r3?.vals[3]?.[1] || "3,220,000", 15);
         return;
       }
 
       const price = parseMoneyInput(document.getElementById("bhPriceInput")?.value || "");
       if (!price) {
-        box.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:12px;font-size:12px;">Chọn nhanh mốc giá ở trên hoặc nhập giá máy (vd: 12.5) để xem giá gói bảo hiểm.</div>`;
+        box.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:12px;font-size:12px;">Chọn nhanh mốc giá chẵn ở trên hoặc nhập giá máy để xem phí BH.</div>`;
         return;
       }
 
       if (activeBhGroup === "CE") {
         const r1 = FULL_LOOKUP_DATA.ce.rows1doi1.find(r => price >= r.min && price <= r.max);
         const r2 = FULL_LOOKUP_DATA.ce.rowsBhmr.find(r => price >= r.min && price <= r.max);
-        const bhmr = r2 ? r2.vals[mapCeBhmrIdx(activeBhProdIdx)] : ["-", "-", "-"];
-        const disc = (activeBhProdIdx === 0 || activeBhProdIdx === 3) ? 20 : (activeBhProdIdx === 7 ? 0 : 15);
+        const gIdx = activeBhProdIdx === 0 ? 0 : (activeBhProdIdx === 1 || activeBhProdIdx === 7) ? 1 : activeBhProdIdx === 2 ? 2 : activeBhProdIdx === 3 ? 3 : 4;
+        const bhmr = r2 ? r2.vals[gIdx] : ["-", "-", "-"];
+        const disc = (activeBhProdIdx === 0 || activeBhProdIdx === 3) ? 20 : activeBhProdIdx === 7 ? 0 : 15;
         box.innerHTML =
-          makeCard("BH 1 Đổi 1", r1?.vals[activeBhProdIdx], 0) +
-          makeCard("BHMR 1 Năm (12T)", bhmr[0], disc) +
-          makeCard("BHMR 2 Năm (24T)", bhmr[1], disc) +
-          makeCard("BHMR 3 Năm (36T)", bhmr[2], disc);
+          renderCard("BH 1 Đổi 1 (12T)", r1 ? r1.vals[activeBhProdIdx] : "-", 0) +
+          renderCard("BHMR 1 Năm (12T)", bhmr[0], disc) +
+          renderCard("BHMR 2 Năm (24T)", bhmr[1], disc) +
+          renderCard("BHMR 3 Năm (36T)", bhmr[2], disc);
       } else {
         const r1 = FULL_LOOKUP_DATA.ict.rows1doi1.find(r => r.min >= 0 && price >= r.min && price <= r.max);
         const r2 = FULL_LOOKUP_DATA.ict.rowsBhmr.find(r => r.min >= 0 && price >= r.min && price <= r.max);
         const r3 = FULL_LOOKUP_DATA.ict.rowsRoivo.find(r => r.min >= 0 && price >= r.min && price <= r.max);
         const rv = r3 ? r3.vals[activeBhProdIdx] : ["-", "-"];
         box.innerHTML =
-          makeCard("BH 1 Đổi 1", r1?.vals[activeBhProdIdx], 0) +
-          makeCard("BHMR 12 Tháng", r2?.vals[activeBhProdIdx], 15) +
-          makeCard("Rơi vỡ 6 Tháng", rv[0], 15) +
-          makeCard("Rơi vỡ 12 Tháng", rv[1], 15);
+          renderCard("BH 1 Đổi 1 (12T)", r1 ? r1.vals[activeBhProdIdx] : "-", 0) +
+          renderCard("BHMR 12 Tháng", r2 ? r2.vals[activeBhProdIdx] : "-", 15) +
+          renderCard("Rơi vỡ 6 Tháng", rv[0], 15) +
+          renderCard("Rơi vỡ 12 Tháng", rv[1], 15);
       }
     }
 
@@ -3330,36 +3591,34 @@ Trả về DUY NHẤT JSON chuẩn:
       const qBox = document.getElementById("pviQuickBox");
       if (qBox) {
         if (!price) {
-          qBox.innerHTML = "";
+          qBox.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:10px;font-size:12px;">Chọn nhanh khung giá ở trên hoặc nhập giá sản phẩm Gia dụng để xem phí BH PVI & PMH tặng.</div>`;
         } else {
-          const row = FULL_LOOKUP_DATA.pvi.find(r => price >= r.min && price <= r.max);
-          if (row) {
-            qBox.innerHTML = `
-              <div class="kpi-box"><div class="kpi-lbl">Giá gói BH 1 đổi 1 PVI</div><div class="kpi-val" style="color:var(--primary);">${row.price}</div><div class="kpi-sub">Khung: ${row.label}</div></div>
-              <div class="kpi-box" style="background:var(--success-bg);"><div class="kpi-lbl">Sau trừ PMH (${row.pmh})</div><div class="kpi-val" style="color:var(--success);">${row.final}</div><div class="kpi-sub">Tặng PMH ${row.pmh}</div></div>
-            `;
-          }
+          const row = FULL_LOOKUP_DATA.pvi.find(r => price >= r.min && price <= r.max) || FULL_LOOKUP_DATA.pvi[FULL_LOOKUP_DATA.pvi.length - 1];
+          qBox.innerHTML = `
+            <div class="kpi-box"><div class="kpi-lbl">Khung giá SP</div><div class="kpi-val" style="font-size:14px;">${row.label}</div></div>
+            <div class="kpi-box"><div class="kpi-lbl">Phí gói BH PVI</div><div class="kpi-val" style="color:var(--primary);">${row.price}</div></div>
+            <div class="kpi-box"><div class="kpi-lbl">Tặng PMH</div><div class="kpi-val" style="color:#d97706;">${row.pmh}</div></div>
+            <div class="kpi-box"><div class="kpi-lbl">Phí sau trừ PMH</div><div class="kpi-val" style="color:var(--success);">${row.final}</div></div>
+          `;
         }
       }
 
-      document.getElementById("pviTableContainer").innerHTML = `
-        <table class="tbl tabular-nums">
-          <thead><tr><th>Khung giá SP</th><th>Giá bán gói PVI</th><th>PMH tặng kèm</th><th>Giá sau KM</th><th>Copy</th></tr></thead>
-          <tbody>
-            ${FULL_LOOKUP_DATA.pvi.map(r => `
-              <tr>
-                <td><b>${r.label}</b></td>
-                <td style="color:var(--danger);font-weight:800;">${r.price}</td>
-                <td>${r.pmhText}</td>
-                <td style="color:var(--success);font-weight:900;">${r.final}</td>
-                <td><button class="btn-xs" onclick="copyTextQuick('BH 1 Đổi 1 PVI (${r.label}): phí ${r.price}, tặng ngay PMH ${r.pmh} (tính ra chỉ ${r.final})')">📋</button></td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
+      const tblWrap = document.getElementById("pviTableContainer");
+      if (tblWrap) {
+        tblWrap.innerHTML = `
+          <table class="tbl tabular-nums">
+            <thead><tr><th>Khung giá SP</th><th>Giá gói BH PVI</th><th>Tặng PMH</th><th>Giá sau KM</th></tr></thead>
+            <tbody>
+              ${FULL_LOOKUP_DATA.pvi.map(r => `
+                <tr><td><b>${r.label}</b></td><td>${r.price}</td><td><span class="badge badge-warning">+${r.pmh}</span></td><td style="color:var(--success);font-weight:900;">${r.final}</td></tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
     }
 
+    /* --- TRA CỨU PMH --- */
     function getPmhList() {
       const raw = localStorage.getItem(LS_PMH_KEY);
       if (!raw) {
@@ -3371,107 +3630,205 @@ Trả về DUY NHẤT JSON chuẩn:
         return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_PMH_LIST;
       } catch (e) { return DEFAULT_PMH_LIST; }
     }
+
     function quickSetPmhSearch(kw) {
-      document.getElementById("globalThumbSearchInp").value = kw;
+      const inp = document.getElementById("globalThumbSearchInp");
+      if (inp) inp.value = kw;
       renderPmhList();
     }
-    function renderPmhList() {
-      const list = getPmhList();
-      document.getElementById("pmhCountLbl").textContent = list.length;
 
-      const groups = ["ALL", ...new Set(list.map(x => x.group || "Khác"))];
-      document.getElementById("pmhGroupPills").innerHTML = groups.map(g => `
-        <button class="btn-xs ${g === activePmhGroup ? "btn-primary" : ""}" onclick="activePmhGroup='${g}';renderPmhList()">${g === "ALL" ? `Tất cả (${list.length})` : g}</button>
-      `).join("");
+    function parsePmhPriceRange(condText) {
+      const s = normVi(condText);
+      const between = s.match(/tu\s*(\d+(?:[.,]\d+)?)\s*(?:tr|trieu)?\s*(?:den|toi)\s*(?:duoi\s*)?(\d+(?:[.,]\d+)?)\s*(?:tr|trieu)/);
+      if (between) {
+        return { min: parseFloat(between[1].replace(",", ".")) * 1000000, max: parseFloat(between[2].replace(",", ".")) * 1000000 };
+      }
+      const over = s.match(/(?:tren|tu)\s*(\d+(?:[.,]\d+)?)\s*(?:tr|trieu)/);
+      if (over && !s.includes("duoi")) {
+        return { min: parseFloat(over[1].replace(",", ".")) * 1000000, max: Infinity };
+      }
+      const under = s.match(/duoi\s*(\d+(?:[.,]\d+)?)\s*(?:tr|trieu)/);
+      if (under) {
+        return { min: 0, max: parseFloat(under[1].replace(",", ".")) * 1000000 - 1 };
+      }
+      return null;
+    }
+
+    function renderPmhList() {
+      const all = getPmhList();
+      const cntEl = document.getElementById("pmhCountLbl");
+      if (cntEl) cntEl.textContent = all.length;
+
+      const groups = ["ALL", ...new Set(all.map(x => x.group || "Khác"))];
+      if (!groups.includes(activePmhGroup)) activePmhGroup = "ALL";
+      const pillsEl = document.getElementById("pmhGroupPills");
+      if (pillsEl) {
+        pillsEl.innerHTML = groups.map(g => `
+          <button class="btn-xs ${g === activePmhGroup ? "btn-primary" : ""}" onclick="activePmhGroup='${g.replace(/'/g, "\\'")}';renderPmhList()">
+            ${g === "ALL" ? `Tất cả (${all.length})` : g}
+          </button>
+        `).join("");
+      }
 
       const q = normVi(document.getElementById("globalThumbSearchInp")?.value || "");
-      const machinePrice = parseMoneyInput(document.getElementById("pmhPriceFilterInp")?.value || "");
+      const prodPrice = parseMoneyInput(document.getElementById("pmhPriceFilterInp")?.value || "");
 
-      const filtered = list.filter(p => {
-        if (activePmhGroup !== "ALL" && (p.group || "Khác") !== activePmhGroup) return false;
-        const txt = normVi(`${p.group || ""} ${p.title || ""} ${p.condition || ""} ${p.note || ""}`);
-        if (q && !txt.includes(q)) return false;
-        if (machinePrice > 0) {
-          if (txt.includes("tren 30") && machinePrice <= 30000000) return false;
-          if (txt.includes("tren 20") && machinePrice <= 20000000) return false;
-          if (txt.includes("duoi 5") && machinePrice >= 5000000) return false;
-          if (txt.includes("duoi 10") && !txt.includes("5 den") && machinePrice >= 10000000) return false;
-          if (txt.includes("5 den duoi 10") && (machinePrice < 5000000 || machinePrice >= 10000000)) return false;
-          if (txt.includes("10 den duoi 20") && (machinePrice < 10000000 || machinePrice >= 20000000)) return false;
-          if (txt.includes("20 den") && (machinePrice < 20000000 || machinePrice > 30000000)) return false;
+      const filtered = all.filter(it => {
+        if (activePmhGroup !== "ALL" && (it.group || "Khác") !== activePmhGroup) return false;
+        if (q) {
+          const hay = normVi(`${it.group} ${it.valueStr} ${it.condition} ${it.expiry || ""}`);
+          if (!hay.includes(q)) return false;
+        }
+        if (prodPrice > 0) {
+          const rng = parsePmhPriceRange(it.condition);
+          if (rng && (prodPrice < rng.min || prodPrice > rng.max)) return false;
         }
         return true;
       });
 
-      document.getElementById("pmhListContainer").innerHTML = filtered.map(p => {
-        const remainPrice = machinePrice > 0 ? Math.max(0, machinePrice - (p.value || 0)) : 0;
-        const desc = p.condition || p.title || "";
+      const container = document.getElementById("pmhListContainer");
+      if (!container) return;
+      if (!filtered.length) {
+        container.innerHTML = `<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:12.5px;">Không tìm thấy PMH phù hợp bộ lọc.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(it => {
+        const valNum = Number(it.value || 0);
+        const valStr = it.valueStr || formatVnd(valNum);
+        const remainPrice = (prodPrice > 0 && valNum > 0) ? Math.max(0, prodPrice - valNum) : null;
         return `
-          <div class="kpi-box list-item-opt" style="margin-bottom:8px;">
+          <div class="kpi-box list-item-opt" style="margin-bottom:7px;">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
               <div>
-                <div style="font-weight:900;font-size:14px;color:var(--danger);">${p.valueStr || formatVnd(p.value)} <span class="badge badge-primary" style="margin-left:4px;">${p.group || "PMH"}</span></div>
-                <div style="font-size:12px;margin-top:2px;">${desc}</div>
-                <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">SL còn: <b>${p.qty}</b> ${p.expiry ? `• HSD: ${p.expiry}` : ""}</div>
-                ${machinePrice > 0 ? `<div style="font-size:12px;font-weight:800;color:var(--success);margin-top:3px;">→ Giá máy sau trừ PMH: ${formatVnd(remainPrice)}</div>` : ""}
+                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                  <span class="badge badge-primary">${it.group || "PMH"}</span>
+                  <span style="font-weight:900;font-size:14.5px;color:var(--danger);">${valStr}</span>
+                  <span style="font-size:11px;color:var(--text-muted);">• SL: <b>${it.qty ?? 1}</b></span>
+                </div>
+                <div style="font-size:12.5px;font-weight:600;margin-top:3px;">${it.condition || ""}</div>
+                ${remainPrice !== null ? `<div style="font-size:12px;font-weight:800;color:var(--success);margin-top:3px;">→ Còn lại: ${formatVnd(remainPrice)}</div>` : ""}
+                ${it.expiry ? `<div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">HSD: ${it.expiry}</div>` : ""}
               </div>
-              <button class="btn-xs" style="color:var(--danger);" onclick="deletePmhItem('${p.id}')">✕</button>
-            </div>
-            <div style="display:flex;gap:5px;margin-top:7px;">
-              <button class="btn-xs btn-zalo" onclick="createConsultQuoteZalo('${desc.replace(/'/g, "")}', ${p.value}, ${machinePrice})">📋 Phiếu TV Zalo</button>
+              <div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0;">
+                <button class="btn-xs btn-primary" onclick="sendPmhConsultZalo('${it.id}')">📋 Phiếu TV</button>
+                <button class="btn-xs" style="color:var(--danger);" onclick="deletePmhItem('${it.id}')">✕</button>
+              </div>
             </div>
           </div>
         `;
       }).join("");
     }
 
-    function createConsultQuoteZalo(pmhDesc, pmhVal, machinePrice) {
+    function sendPmhConsultZalo(id) {
+      const it = getPmhList().find(x => x.id === id);
+      if (!it) return;
       const emp = getSelectedEmployee();
-      const priceLine = machinePrice > 0
-        ? `• Giá niêm yết: ${formatVnd(machinePrice)}\n• Ưu đãi PMH (${pmhDesc}): -${formatVnd(pmhVal)}\n• Giá chốt cuối cùng: ${formatVnd(Math.max(0, machinePrice - pmhVal))}`
-        : `• Ưu đãi áp dụng: Giảm ${formatVnd(pmhVal)} (${pmhDesc})`;
-      const msg = `Dạ em ${emp.shortName} (ĐMX Quách Điêu) gửi anh/chị thông tin báo giá tham khảo hôm nay ạ:\n${priceLine}\nAnh/chị cần giữ suất ưu đãi hoặc tư vấn thêm cứ nhắn lại em ngay nhé!`;
-      copyTextQuick(msg);
+      const prodPrice = parseMoneyInput(document.getElementById("pmhPriceFilterInp")?.value || "");
+      const valNum = Number(it.value || 0);
+      const valStr = it.valueStr || formatVnd(valNum);
+      let txt = `🎁 PHIẾU TƯ VẤN ƯU ĐÃI ĐMX QUÁCH ĐIÊU\n• Áp dụng: ${it.condition}\n• Tặng PMH trị giá: ${valStr}`;
+      if (prodPrice > 0 && valNum > 0) {
+        txt += `\n• Giá máy: ${formatVnd(prodPrice)} → Sau trừ PMH chỉ còn: ${formatVnd(Math.max(0, prodPrice - valNum))}`;
+      }
+      txt += `\n• Tư vấn viên hỗ trợ: ${emp.name} (ĐMX Quách Điêu)`;
+      copyTextQuick(txt);
+    }
+
+    function deletePmhItem(id) {
+      const prev = getPmhList();
+      const next = prev.filter(x => x.id !== id);
+      localStorage.setItem(LS_PMH_KEY, JSON.stringify(next));
+      renderPmhList();
+      showToast("🗑️ Đã xóa PMH", () => { localStorage.setItem(LS_PMH_KEY, JSON.stringify(prev)); renderPmhList(); });
     }
 
     function openPmhAddModal() {
       openModal(`
-        <div class="card-hd"><div class="card-title">🎟️ Thêm Mã PMH Mới</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
+        <div class="card-hd"><div class="card-title">🎟️ Thêm Phiếu Mua Hàng Mới</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
         <div style="display:flex;flex-direction:column;gap:8px;">
-          <input id="pmhNewGrp" class="inp" placeholder="Ngành hàng (vd: ICT, Máy Lạnh, Đặc Biệt)" value="Đặc Biệt" />
+          <select id="newPmhGrp" class="sel">
+            <option value="ICT">ICT (Điện thoại / Laptop / Tablet)</option>
+            <option value="Máy Lạnh">Máy Lạnh</option>
+            <option value="Lọc Nước">Lọc Nước</option>
+            <option value="Gia Dụng">Gia Dụng</option>
+            <option value="Đặc Biệt">Đặc Biệt</option>
+          </select>
+          <input id="newPmhVal" class="inp" placeholder="Trị giá PMH (vd: 500.000đ hoặc 500k) *" />
+          <input id="newPmhCond" class="inp" placeholder="Điều kiện áp dụng (vd: Áp dụng máy từ 10 đến 20 triệu) *" />
           <div class="grid-2">
-            <input id="pmhNewVal" class="inp" inputmode="decimal" placeholder="Giá trị giảm (vd: 500k)" />
-            <input id="pmhNewQty" class="inp" inputmode="numeric" placeholder="Số lượng" value="10" />
+            <input id="newPmhQty" type="number" class="inp" value="10" placeholder="Số lượng" />
+            <input id="newPmhExp" class="inp" placeholder="HSD (vd: 31/12/2026)" />
           </div>
-          <input id="pmhNewNote" class="inp" placeholder="Điều kiện áp dụng" />
-          <button class="btn btn-primary" onclick="saveNewPmhItem()">💾 Lưu PMH</button>
+          <button class="btn btn-primary" onclick="saveNewPmhItem()">💾 Lưu Phiếu Mua Hàng</button>
         </div>
       `);
     }
+
     function saveNewPmhItem() {
-      const val = parseMoneyInput(document.getElementById("pmhNewVal").value);
-      const cond = document.getElementById("pmhNewNote").value.trim();
-      if (!val && !cond) return;
+      const rawVal = document.getElementById("newPmhVal")?.value.trim();
+      const cond = document.getElementById("newPmhCond")?.value.trim();
+      if (!rawVal || !cond) { showToast("⚠️ Nhập đủ trị giá và điều kiện PMH"); return; }
+      const valNum = parseMoneyInput(rawVal);
+      const valStr = valNum > 0 ? formatVnd(valNum) : rawVal;
       const list = getPmhList();
       list.unshift({
         id: "pmh_" + Date.now(),
-        group: document.getElementById("pmhNewGrp").value.trim() || "Khác",
-        valueStr: formatVnd(val),
-        value: val,
+        group: document.getElementById("newPmhGrp").value,
+        valueStr: valStr,
+        value: valNum,
         condition: cond,
-        qty: parseInt(document.getElementById("pmhNewQty").value) || 1,
-        expiry: ""
+        qty: parseInt(document.getElementById("newPmhQty").value) || 1,
+        expiry: document.getElementById("newPmhExp").value.trim()
       });
       localStorage.setItem(LS_PMH_KEY, JSON.stringify(list));
       closeModal();
       renderPmhList();
-      showToast("✅ Đã thêm PMH!");
+      showToast("✅ Đã thêm PMH vào kho!");
     }
-    function deletePmhItem(id) {
-      const prev = getPmhList();
-      localStorage.setItem(LS_PMH_KEY, JSON.stringify(prev.filter(x => x.id !== id)));
-      renderPmhList();
-      showToast("🗑️ Đã xóa PMH", () => { localStorage.setItem(LS_PMH_KEY, JSON.stringify(prev)); renderPmhList(); });
+
+    function openPmhAiModal() {
+      openModal(`
+        <div class="card-hd"><div class="card-title">🪄 AI Quét Ảnh Danh Sách PMH</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Chụp màn hình danh sách PMH trên ERP/POS để AI tự động lọc bỏ mã hết lượt & thêm vào kho:</p>
+        <input type="file" id="pmhAiFileInp" accept="image/*" multiple class="inp" />
+        <label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:700;">
+          <input type="checkbox" id="pmhAiReplaceChk" /> Dán đè toàn bộ kho PMH cũ
+        </label>
+        <button class="btn btn-primary" style="width:100%;margin-top:10px;" onclick="runPmhAiScan()">⚡ Quét & Cập Nhật Kho PMH</button>
+      `);
+    }
+
+    async function runPmhAiScan() {
+      const files = Array.from(document.getElementById("pmhAiFileInp")?.files || []);
+      if (!files.length) { showToast("⚠️ Chọn ít nhất 1 ảnh PMH"); return; }
+      const replace = document.getElementById("pmhAiReplaceChk")?.checked;
+      showToast("🪄 AI đang bóc tách danh sách PMH...");
+      try {
+        const imgs = [];
+        for (const f of files) imgs.push(await compressAndSharpenImage(f, 1100, 0.78, false));
+        const prompt = `Đọc danh sách Phiếu Mua Hàng (PMH) trên ảnh (bỏ qua PMH hết lượt/SL=0 hoặc hết hạn). Trả về DUY NHẤT mảng JSON: [{"group":"ICT|Máy Lạnh|Lọc Nước|Gia Dụng|Đặc Biệt","valueStr":"500.000đ","value":500000,"condition":"Điều kiện áp dụng","qty":10,"expiry":""}]`;
+        const raw = await callAiVisionProxy(imgs, prompt);
+        const parsed = extractJsonFromAiText(raw);
+        if (Array.isArray(parsed) && parsed.length) {
+          const mapped = parsed.map((x, i) => ({
+            id: `pmh_ai_${Date.now()}_${i}`,
+            group: x.group || "Đặc Biệt",
+            valueStr: x.valueStr || formatVnd(x.value || 0),
+            value: Number(x.value || parseInt(String(x.valueStr || "0").replace(/\D/g, ""), 10) || 0),
+            condition: x.condition || "",
+            qty: Number(x.qty || 1),
+            expiry: x.expiry || ""
+          }));
+          const finalList = replace ? mapped : [...mapped, ...getPmhList()];
+          localStorage.setItem(LS_PMH_KEY, JSON.stringify(finalList));
+          closeModal();
+          renderPmhList();
+          showToast(`✅ Đã nạp ${mapped.length} PMH từ ảnh!`);
+        } else {
+          showToast("❌ Không đọc được danh sách PMH từ ảnh");
+        }
+      } catch (e) { showToast("❌ Lỗi AI: " + e.message); }
     }
 
     async function syncPmhFromSheet() {
@@ -3480,8 +3837,8 @@ Trả về DUY NHẤT JSON chuẩn:
         const res = await fetch(`${getGasUrl()}?action=getPmh`, { redirect: "follow" });
         const json = await res.json();
         if (json.ok && Array.isArray(json.pmhList) && json.pmhList.length) {
-          const mapped = json.pmhList.map((it, idx) => ({
-            id: it.id || `pmh_sh_${idx}`,
+          const mapped = json.pmhList.map((it, i) => ({
+            id: it.id || `pmh_sh_${i}`,
             group: it.group || "Khác",
             valueStr: it.value || "",
             value: parseInt(String(it.value || "0").replace(/\D/g, ""), 10) || 0,
@@ -3493,82 +3850,253 @@ Trả về DUY NHẤT JSON chuẩn:
           renderPmhList();
           showToast(`✅ Đã đồng bộ ${mapped.length} PMH từ Sheet!`);
         } else {
-          showToast("Sheet chưa có dữ liệu PMH mới, đang giữ kho mặc định.");
+          showToast("Sheet chưa có danh sách PMH mới.");
         }
-      } catch (e) { showToast("❌ Lỗi đồng bộ PMH"); }
+      } catch (e) { showToast("❌ Lỗi tải PMH: " + e.message); }
     }
 
-    function openPmhAiModal() {
-      openModal(`
-        <div class="card-hd"><div class="card-title">🪄 AI Quét Ảnh Danh Sách PMH</div><button class="btn-xs" onclick="closeModal()">✕</button></div>
-        <input type="file" id="pmhAiFileInp" accept="image/*" class="inp" />
-        <button class="btn btn-primary" style="width:100%;margin-top:10px;" onclick="runPmhAiScan()">⚡ Quét & Thêm Vào Kho PMH</button>
-      `);
+    /* --- MÃ QR & POSTER (TỰ ĐỘNG KHÔI PHỤC + SỬA / XÓA TAB) --- */
+    let qrPagesCache = null;
+
+    function normalizeQrPagesList(arr) {
+      if (!Array.isArray(arr)) return [];
+      return arr.map((p, idx) => ({
+        id: p.id || `qr_mig_${idx}_${Date.now()}`,
+        name: (p.name || `Tab QR ${idx + 1}`).trim(),
+        desc: p.desc !== undefined ? p.desc : (p.content || ""),
+        img: p.img || ""
+      }));
     }
-    async function runPmhAiScan() {
-      const file = document.getElementById("pmhAiFileInp")?.files?.[0];
-      if (!file) return;
-      showToast("🪄 AI đang bóc tách PMH...");
-      try {
-        const imgB64 = await compressAndSharpenImage(file, 1100, 0.78, false);
-        const raw = await callAiVisionProxy([imgB64], `Trích xuất danh sách phiếu mua hàng sang mảng JSON: [{"group":"ICT","valueStr":"500.000đ","value":500000,"condition":"Điều kiện áp dụng","qty":1}]`);
-        const arr = extractJsonFromAiText(raw);
-        if (Array.isArray(arr) && arr.length) {
-          const list = getPmhList();
-          arr.forEach((x, i) => list.unshift({ id: "pmh_ai_" + Date.now() + i, ...x }));
-          localStorage.setItem(LS_PMH_KEY, JSON.stringify(list));
-          closeModal();
-          renderPmhList();
-          showToast(`✅ Đã thêm ${arr.length} PMH từ ảnh!`);
-        }
-      } catch (e) { showToast("❌ Lỗi AI: " + e.message); }
+
+    async function initQrStorage() {
+      let fromIdb = null;
+      if (dbStore) {
+        try { fromIdb = await dbStore.getItem("qr_pages_store"); } catch (e) {}
+      }
+      if (Array.isArray(fromIdb) && fromIdb.length) {
+        qrPagesCache = normalizeQrPagesList(fromIdb);
+        return;
+      }
+
+      const rawV53 = localStorage.getItem(LS_QR_KEY);
+      const rawV1 = localStorage.getItem("dmx_qr_pages_v1");
+      let listV53 = [];
+      let listV1 = [];
+      try { if (rawV53) listV53 = normalizeQrPagesList(JSON.parse(rawV53)); } catch (e) {}
+      try { if (rawV1) listV1 = normalizeQrPagesList(JSON.parse(rawV1)); } catch (e) {}
+
+      if (listV1.length) {
+        const merged = [...listV1];
+        const namesSet = new Set(merged.map(x => normVi(x.name)));
+        listV53.forEach(item => {
+          const k = normVi(item.name);
+          const idx = merged.findIndex(x => normVi(x.name) === k);
+          if (idx >= 0) {
+            if (!merged[idx].img && item.img) merged[idx].img = item.img;
+            if (!merged[idx].desc && item.desc) merged[idx].desc = item.desc;
+          } else if (!namesSet.has(k)) {
+            merged.push(item);
+            namesSet.add(k);
+          }
+        });
+        qrPagesCache = merged;
+      } else if (listV53.length) {
+        qrPagesCache = listV53;
+      } else {
+        qrPagesCache = normalizeQrPagesList(DEFAULT_QR_PAGES);
+      }
+      await saveQrPages(qrPagesCache);
     }
 
     function getQrPages() {
-      const raw = localStorage.getItem(LS_QR_KEY);
-      if (!raw) {
-        localStorage.setItem(LS_QR_KEY, JSON.stringify(DEFAULT_QR_PAGES));
-        return DEFAULT_QR_PAGES;
+      if (Array.isArray(qrPagesCache)) return qrPagesCache;
+      const rawV53 = localStorage.getItem(LS_QR_KEY);
+      const rawV1 = localStorage.getItem("dmx_qr_pages_v1");
+      if (rawV53) {
+        try {
+          const parsed = normalizeQrPagesList(JSON.parse(rawV53));
+          if (parsed.length) { qrPagesCache = parsed; return qrPagesCache; }
+        } catch (e) {}
       }
-      return JSON.parse(raw);
+      if (rawV1) {
+        try {
+          const parsed = normalizeQrPagesList(JSON.parse(rawV1));
+          if (parsed.length) { qrPagesCache = parsed; return qrPagesCache; }
+        } catch (e) {}
+      }
+      qrPagesCache = normalizeQrPagesList(DEFAULT_QR_PAGES);
+      return qrPagesCache;
     }
-    function createNewQrTab() {
+
+    async function saveQrPages(pages) {
+      qrPagesCache = normalizeQrPagesList(pages);
+      if (dbStore) {
+        try { await dbStore.setItem("qr_pages_store", qrPagesCache); } catch (e) {}
+      }
+      try {
+        localStorage.setItem(LS_QR_KEY, JSON.stringify(qrPagesCache));
+      } catch (e) {
+        const lite = qrPagesCache.map(p => ({ ...p, img: "" }));
+        try { localStorage.setItem(LS_QR_KEY, JSON.stringify(lite)); } catch (e2) {}
+      }
+    }
+
+    async function createNewQrTab() {
       const name = prompt("Nhập tên tab QR / Poster mới:");
       if (!name || !name.trim()) return;
       const pages = getQrPages();
-      pages.push({ id: "qr_" + Date.now(), name: name.trim(), desc: "Mã QR / Poster khuyến mãi", img: "" });
-      localStorage.setItem(LS_QR_KEY, JSON.stringify(pages));
+      pages.push({ id: "qr_" + Date.now(), name: name.trim(), desc: "", img: "" });
+      await saveQrPages(pages);
       activeQrIdx = pages.length - 1;
       renderQrSection();
+      openQrEditModal(activeQrIdx);
     }
+
+    function openQrEditModal(idx) {
+      const pages = getQrPages();
+      const cur = pages[idx];
+      if (!cur) return;
+      openModal(`
+        <div class="card-hd">
+          <div class="card-title">✏️ Sửa Tab Mã QR / Poster</div>
+          <button class="btn-xs" onclick="closeModal()">✕</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div>
+            <label style="font-size:11px;font-weight:700;color:var(--text-muted);">Tên tab chương trình</label>
+            <input id="qrEditNameInp" class="inp" value="${(cur.name || "").replace(/"/g, "&quot;")}" placeholder="Tên tab (vd: Sim Data 400K)" />
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:700;color:var(--text-muted);">Nội dung / Hướng dẫn quét mã</label>
+            <textarea id="qrEditDescInp" class="txt" rows="4" placeholder="Nhập mô tả ưu đãi, điều kiện áp dụng...">${cur.desc || ""}</textarea>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <label class="btn-xs btn-primary" style="cursor:pointer;">
+              🔄 Thay ảnh mới
+              <input type="file" accept="image/*" style="display:none;" onchange="replaceQrTabImage(event, ${idx})" />
+            </label>
+            ${cur.img ? `<button class="btn-xs" style="color:var(--danger);" onclick="removeQrTabImage(${idx})">🧹 Xóa ảnh hiện tại</button>` : ""}
+          </div>
+          <div class="grid-2" style="margin-top:4px;">
+            <button class="btn-sm btn-danger" onclick="deleteQrTab(${idx})">🗑️ Xóa Tab này</button>
+            <button class="btn-sm btn-primary" onclick="saveQrEditModal(${idx})">💾 Lưu Thay Đổi</button>
+          </div>
+        </div>
+      `);
+    }
+
+    async function saveQrEditModal(idx) {
+      const pages = getQrPages();
+      if (!pages[idx]) return;
+      const newName = document.getElementById("qrEditNameInp")?.value.trim();
+      const newDesc = document.getElementById("qrEditDescInp")?.value || "";
+      if (newName) pages[idx].name = newName;
+      pages[idx].desc = newDesc;
+      await saveQrPages(pages);
+      closeModal();
+      renderQrSection();
+      showToast("✅ Đã lưu thông tin tab QR!");
+    }
+
+    async function replaceQrTabImage(ev, idx) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const pages = getQrPages();
+      if (!pages[idx]) return;
+      const b64 = await compressAndSharpenImage(file, 1100, 0.84, false);
+      pages[idx].img = b64;
+      await saveQrPages(pages);
+      closeModal();
+      renderQrSection();
+      showToast("✅ Đã cập nhật ảnh QR mới!");
+    }
+
+    async function removeQrTabImage(idx) {
+      const pages = getQrPages();
+      if (!pages[idx]) return;
+      pages[idx].img = "";
+      await saveQrPages(pages);
+      closeModal();
+      renderQrSection();
+      showToast("🧹 Đã gỡ ảnh khỏi tab này");
+    }
+
+    async function deleteQrTab(idx) {
+      const prev = [...getQrPages()];
+      if (!prev[idx]) return;
+      const deletedName = prev[idx].name;
+      const next = prev.filter((_, i) => i !== idx);
+      await saveQrPages(next);
+      activeQrIdx = Math.max(0, Math.min(activeQrIdx, next.length - 1));
+      closeModal();
+      renderQrSection();
+      showToast(`🗑️ Đã xóa tab "${deletedName}"`, async () => {
+        await saveQrPages(prev);
+        activeQrIdx = idx;
+        renderQrSection();
+      });
+    }
+
     function renderQrSection() {
       const pages = getQrPages();
+      const tabsRow = document.getElementById("qrTabsRow");
+      const displayBox = document.getElementById("qrDisplayBox");
+      if (!tabsRow || !displayBox) return;
+
+      if (!pages.length) {
+        tabsRow.innerHTML = "";
+        displayBox.innerHTML = `<div style="padding:22px;font-size:12.5px;color:var(--text-muted);">Chưa có tab QR/Poster nào. Bấm <b>+ Tab mới</b> hoặc <b>+ Up Ảnh</b> ở góc trên để tạo.</div>`;
+        return;
+      }
+
       if (activeQrIdx >= pages.length) activeQrIdx = 0;
-      document.getElementById("qrTabsRow").innerHTML = pages.map((p, i) => `
+      tabsRow.innerHTML = pages.map((p, i) => `
         <button class="btn-xs ${i === activeQrIdx ? "btn-primary" : ""}" onclick="activeQrIdx=${i};renderQrSection()">${p.name}</button>
       `).join("");
 
       const cur = pages[activeQrIdx];
-      document.getElementById("qrDisplayBox").innerHTML = `
-        <div style="font-weight:800;font-size:14px;margin-bottom:4px;">${cur.name}</div>
-        <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;white-space:pre-line;text-align:left;background:var(--card);padding:9px;border-radius:10px;border:1px solid var(--border);">${cur.desc || ""}</div>
+      displayBox.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+          <div style="font-weight:800;font-size:14px;text-align:left;">${cur.name}</div>
+          <div style="display:flex;gap:4px;flex-shrink:0;">
+            <button class="btn-xs" onclick="openQrEditModal(${activeQrIdx})">✏️ Sửa</button>
+            <button class="btn-xs" style="color:var(--danger);" onclick="deleteQrTab(${activeQrIdx})">🗑️ Xóa</button>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;white-space:pre-line;text-align:left;background:var(--card);padding:9px;border-radius:10px;border:1px solid var(--border);">${cur.desc || "Chưa có mô tả. Bấm '✏️ Sửa' để thêm nội dung hướng dẫn..."}</div>
         ${cur.img
-          ? `<img src="${cur.img}" style="max-width:240px;width:100%;border-radius:12px;background:#fff;padding:8px;cursor:zoom-in;" onclick="openFullscreenImage('${cur.img}', '${cur.name}')" /><div style="font-size:11px;color:var(--primary);margin-top:6px;">Chạm vào ảnh để phóng to nền trắng cho khách quét</div>`
+          ? `<img src="${cur.img}" style="max-width:260px;width:100%;border-radius:12px;background:#fff;padding:8px;cursor:zoom-in;border:1px solid var(--border);" onclick="openFullscreenImage('${cur.img}', '${(cur.name || "").replace(/'/g, "")}')" /><div style="font-size:11px;color:var(--primary);margin-top:6px;">Chạm vào ảnh để phóng to nền trắng cho khách quét</div>`
           : `<div style="padding:20px;border:1.5px dashed var(--border);border-radius:12px;font-size:12px;color:var(--text-muted);">Chưa tải ảnh QR/Poster cho mục này. Bấm <b>+ Up Ảnh</b> ở góc trên để lưu ảnh.</div>`
         }
       `;
     }
+
     async function handleQrUpload(ev) {
-      const file = ev.target.files?.[0];
-      if (!file) return;
+      const files = Array.from(ev.target.files || []);
+      if (!files.length) return;
       const pages = getQrPages();
-      const b64 = await compressAndSharpenImage(file, 1200, 0.85, false);
-      pages[activeQrIdx].img = b64;
-      localStorage.setItem(LS_QR_KEY, JSON.stringify(pages));
-      renderQrSection();
-      showToast("✅ Đã lưu ảnh QR / Poster!");
+      if (files.length === 1 && pages.length > 0) {
+        const b64 = await compressAndSharpenImage(files[0], 1100, 0.84, false);
+        pages[activeQrIdx].img = b64;
+        await saveQrPages(pages);
+        renderQrSection();
+        showToast(`✅ Đã cập nhật ảnh cho "${pages[activeQrIdx].name}"!`);
+      } else {
+        for (let i = 0; i < files.length; i++) {
+          const f = files[i];
+          const b64 = await compressAndSharpenImage(f, 1100, 0.84, false);
+          const cleanName = f.name.replace(/\.[^.]+$/, "").trim() || `Poster ${pages.length + 1}`;
+          pages.push({ id: `qr_${Date.now()}_${i}`, name: cleanName, desc: "", img: b64 });
+        }
+        await saveQrPages(pages);
+        activeQrIdx = pages.length - 1;
+        renderQrSection();
+        showToast(`✅ Đã thêm ${files.length} tab QR/Poster mới!`);
+      }
+      ev.target.value = "";
     }
 
+    /* --- THAY LÕI LỌC NƯỚC (96 GÓI) --- */
     function setTlViewMode(mode) {
       activeTlView = mode;
       document.getElementById("tlModeQuick").classList.toggle("active", mode === "quick");
@@ -4648,7 +5176,7 @@ Trả về DUY NHẤT JSON chuẩn:
           if (Array.isArray(data.customers)) await saveCrmCustomers(data.customers);
           if (Array.isArray(data.trackedOrders)) await saveTrackedOrders(data.trackedOrders);
           if (Array.isArray(data.pmhList)) localStorage.setItem(LS_PMH_KEY, JSON.stringify(data.pmhList));
-          if (Array.isArray(data.qrPages)) localStorage.setItem(LS_QR_KEY, JSON.stringify(data.qrPages));
+          if (Array.isArray(data.qrPages)) await saveQrPages(data.qrPages);
           if (Array.isArray(data.catalog)) localStorage.setItem(LS_CRM_CATALOG_KEY, JSON.stringify(data.catalog));
           if (Array.isArray(data.contacts)) localStorage.setItem(LS_CRM_CONTACTS_KEY, JSON.stringify(data.contacts));
           if (data.templates) localStorage.setItem(LS_CRM_TEMPLATES_KEY, JSON.stringify(data.templates));
@@ -4850,13 +5378,15 @@ Trả về DUY NHẤT JSON chuẩn:
     }
 
     /* ==================== INITIALIZATION ==================== */
-    function initApp() {
+    async function initApp() {
       const savedTheme = localStorage.getItem(LS_THEME_KEY) || "light";
       const savedPalette = localStorage.getItem(LS_PALETTE_KEY) || "dmx";
       const savedZoom = localStorage.getItem(LS_ZOOM_KEY) || "1";
       document.documentElement.setAttribute("data-theme", savedTheme);
       document.documentElement.setAttribute("data-palette", savedPalette);
       document.documentElement.style.setProperty("--app-zoom", savedZoom);
+
+      await initQrStorage();
 
       const topbar = document.getElementById("mainTopbar");
       if (topbar && window.ResizeObserver) {
