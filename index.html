@@ -2065,19 +2065,24 @@
       showToast("🪄 AI đang đọc ca làm (Ca 1 → Ca 6) của " + emp.name + "...");
 
       const prompt = `Đây là ảnh Bảng Lịch Làm Việc tuần của siêu thị Điện Máy Xanh.
-Quy ước 6 ca trong 1 ngày:
-- Ca 1: 8h - 9h
-- Ca 2: 9h - 12h
-- Ca 3: 12h - 15h
-- Ca 4: 15h - 18h
-- Ca 5: 18h - 21h
-- Ca 6: 21h - 22h
+Cấu trúc bảng: Mỗi ngày (Thứ 2, Thứ 3, Thứ 4, Thứ 5, Thứ 6, Thứ 7, CN) được chia thành ĐÚNG 6 CỘT NHỎ theo thứ tự từ trái sang phải (Cột 1 → Cột 6), tương ứng với 6 ca trong ngày:
+- Cột 1 của ngày = Ca 1 (8h – 9h)
+- Cột 2 của ngày = Ca 2 (9h – 12h)
+- Cột 3 của ngày = Ca 3 (12h – 15h)
+- Cột 4 của ngày = Ca 4 (15h – 18h)
+- Cột 5 của ngày = Ca 5 (18h – 21h)
+- Cột 6 của ngày = Ca 6 (21h – 22h)
+
+Quy tắc đọc bắt buộc:
+- Chỉ nhìn vào vị trí cột từ trái qua phải trong từng ngày (Cột 1 là Ca 1, Cột 2 là Ca 2, Cột 3 là Ca 3, Cột 4 là Ca 4, Cột 5 là Ca 5, Cột 6 là Ca 6). Cột nào có đánh dấu/số (ví dụ số 1, số 3, tô màu...) thì tính là có làm ca tại vị trí cột đó; ô trống/trắng là không làm ca đó.
+- Ví dụ: nếu Thứ 2 có đánh dấu ở Cột 3, Cột 4, Cột 5, Cột 6 (cột 1 và cột 2 trống) thì đó là "Ca 3, 4, 5, 6 (12h-22h)" với "endHour": "22:00". Nếu cả 6 cột đều trống hoặc tô màu nghỉ thì ghi "OFF / Nghỉ".
+
 Hãy tìm dòng của nhân viên "${emp.name}" (hoặc mã "${emp.id}") và trích xuất:
-1. Lịch làm việc từng ngày từ Thứ 2 đến Chủ Nhật ghi rõ các ca trong ngày theo chuẩn 6 ca trên (ví dụ: "Ca 1, 2, 3 (8h-15h)", "Ca 4, 5, 6 (15h-22h)", "Ca 2, 3, 5, 6", hoặc "OFF / Nghỉ") kèm giờ kết thúc ca cuối trong ngày ("endHour": "15:00" hoặc "21:00" hoặc "22:00").
+1. Lịch làm việc từng ngày từ Thứ 2 đến Chủ Nhật theo đúng 6 cột ca trên kèm giờ kết thúc ca cuối trong ngày ("endHour": "09:00", "12:00", "15:00", "18:00", "21:00" hoặc "22:00").
 2. Các ghi chú họp / kiểm kê / roadshow ở phần NOTE phía dưới bảng.
 3. Danh sách tên 3-5 đồng nghiệp làm cùng ca với "${emp.name}" hôm nay.
 Trả về DUY NHẤT JSON chuẩn:
-{"days":[{"day":"Thứ 2","shift":"Ca 1, 2, 3 (8h-15h)","endHour":"15:00"}],"notes":["..."],"coworkers":["..."]}`;
+{"days":[{"day":"Thứ 2","shift":"Ca 3, 4, 5, 6 (12h-22h)","endHour":"22:00"}],"notes":["..."],"coworkers":["..."]}`;
 
       try {
         const resText = await callAiVisionProxy([cur.img], prompt);
