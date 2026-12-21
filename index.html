@@ -1099,12 +1099,12 @@
 
         <div class="card">
           <div class="card-hd">
-            <div class="card-title">☁️ Đồng Bộ Google Sheet & Khôi Phục Dữ Liệu Thật</div>
+            <div class="card-title">☁️ Đồng Bộ Google Sheet & Khôi Phục 39 Khách Gốc</div>
           </div>
           <div class="grid-2">
             <button class="btn-sm btn-primary" onclick="pushCrmToSheet()">⬆️ Đẩy CRM lên Sheet</button>
             <button class="btn-sm" onclick="pullCrmFromSheet()">⬇️ Tải CRM từ Sheet</button>
-            <button class="btn-sm" onclick="restore39Customers()">🔄 Khôi phục từ DMX_CRM_DB</button>
+            <button class="btn-sm" onclick="restore39Customers()">🔄 Nạp lại 39 khách gốc</button>
             <button class="btn-sm btn-accent" onclick="exportAllInOneBackup()">📦 Sao lưu Toàn App</button>
           </div>
         </div>
@@ -1167,7 +1167,7 @@
     const LS_EMP_KEY = "dmx_selected_emp_v1";
     const LS_SALES_CACHE = "dmx_sales_cache_v49";
     const LS_TRACKED_KEY = "dmx_tracked_orders_v1";
-    const LS_CRM_KEY = "dmx_crm_customers_v51";
+    const LS_CRM_KEY = "dmx_crm_customers_v52";
     const LS_PMH_KEY = "dmx_pmh_list_v1";
     const LS_QR_KEY = "dmx_qr_pages_v1";
     const LS_DAILY_TARGET = "dmx_daily_target_v1";
@@ -1178,7 +1178,6 @@
     const LS_PARSED_SHIFT = "dmx_parsed_shift_v1";
 
     const dbStore = window.localforage ? localforage.createInstance({ name: "DMX_QuachDieu_DB_v49" }) : null;
-    const legacyCrmDb = window.localforage ? localforage.createInstance({ name: "DMX_CRM_DB", storeName: "crm_store" }) : null;
 
     /* ==================== SEED DATA: 21 CATEGORIES & EMPLOYEES ==================== */
     const CAT_SHORT_NAMES = {
@@ -1362,33 +1361,74 @@
       };
     }
 
-    /* Không chèn khách mẫu giả lập — luôn đọc từ dữ liệu thật của bạn (IndexedDB DMX_CRM_DB / Google Sheet) */
-    const LEGACY_39_CUSTOMERS = [];
+    /* ==================== 39 KHÁCH HÀNG GỐC CHÍNH XÁC CỦA BẠN ==================== */
+    const RAW_39_CUSTOMERS_JSON = [
+      { "name": "Nguyễn thanh Cao", "title": "Anh", "phone": "0325745789", "address": "Nữ Dân Công", "orders": [{ "group": "Iphone 17 promax 36tr990", "pur": "2026-04-22", "war": "2027-04-25" }, { "group": "Phụ kiện Camera", "pur": "2026-07-17", "war": "2027-07-16" }] },
+      { "name": "Trần Thị Hoàng Hoanh", "title": "Chị", "phone": "0786333108", "address": "C5/6 tổ 7 Nữ Dân Công", "orders": [{ "group": "Máy lạnh Aqua 1hp 8tr290", "pur": "2026-07-18", "war": "2028-07-17" }] },
+      { "name": "Hải", "title": "Anh", "phone": "0376383555", "address": "Mua ở st", "orders": [{ "group": "Đồng hồ thông minh oppo x1(2 cái) 7tr580", "pur": "2026-07-18", "war": "2027-07-18" }, { "group": "Điện thoại Reno15 pro 5g 12-256gb nâu 18tr890", "pur": "2026-07-18", "war": "2027-07-18" }] },
+      { "name": "Trung", "title": "Anh", "phone": "0372475947", "address": "B3/87t Lấp 10", "orders": [{ "group": "Máy giặt panasonic 8.2kg 5tr440", "pur": "2026-07-19", "war": "2028-07-18" }, { "group": "Bếp điện đôi comfee 4tr851", "pur": "2026-07-19", "war": "2028-07-19" }, { "group": "Tivi TCL 55 inch 6tr390", "pur": "2026-07-19", "war": "2028-08-09" }, { "group": "Máy lạnh 2HP SUNHOUSE 12tr790", "pur": "2026-07-19", "war": "2028-07-19" }] },
+      { "name": "Cường", "title": "Anh", "phone": "0326495066", "address": "E13/20B ấp 4?, Phạm Văn Sáng", "orders": [{ "group": "Máy lạnh Daikin 2hp 18tr990", "pur": "2026-07-21", "war": "2028-07-20" }] },
+      { "name": "Trinh", "title": "Chị", "phone": "0365032025", "address": "F1/14A, ấp 14(thới hòa)", "orders": [{ "group": "Máy giặt panasonic 9kg 7tr590", "pur": "2026-07-21", "war": "2028-07-20" }] },
+      { "name": "Dia", "title": "Anh", "phone": "0348870797", "address": "Mua ở siêu thị", "orders": [{ "group": "Điện thoại vivo Y11d 6-128 7tr290", "pur": "2026-07-21", "war": "2027-07-21" }] },
+      { "name": "Hạnh", "title": "Chị", "phone": "0903708439", "address": "Mua tại st", "orders": [{ "group": "Quạt kangaroo 590k", "pur": "2026-07-21", "war": "2027-07-21" }] },
+      { "name": "Huy", "title": "Anh", "phone": "0865922245", "address": "Nguyễn thị sưa", "orders": [{ "group": "Điện thoại vivo y31d 7tr680", "pur": "2026-07-19", "war": "2027-07-19" }, { "group": "Đèn năng lượng mặt trời 250k", "pur": "2026-07-19", "war": "2028-07-18" }, { "group": "Phụ kiện sạc dự phòng", "pur": "2026-07-19", "war": "2027-07-19" }] },
+      { "name": "Thủy", "title": "Chị", "phone": "0979256269", "address": "Lại st", "orders": [{ "group": "3 lốc vi sóng samsung 4tr170(đã cọc 170k)", "pur": "2026-07-27", "war": "2028-08-05" }, { "group": "Máy nước nóng winstar 3tr410", "pur": "2026-07-25", "war": "2028-08-04" }, { "group": "Máy giặt Toshiba 10kg 5tr490", "pur": "2026-07-25", "war": "2028-08-05" }] },
+      { "name": "Thơ", "title": "Cô", "phone": "0908425529", "address": "Đồng nai", "orders": [{ "group": "Máy lạnh LG 1HP 9tr990", "pur": "2026-07-25", "war": "2028-08-15" }] },
+      { "name": "Vũ", "title": "Chị", "phone": "0973285291", "address": "Lấy tại siêu thị", "orders": [{ "group": "Nồi chiên không dầu sunhouse", "pur": "2026-07-24", "war": "2027-08-04", "exVal": "1", "exUnit": "years" }] },
+      { "name": "Mai", "title": "Chị", "phone": "0909000408", "address": "Ở cho nũ dân công hẻm trại hòm ngọc vân", "orders": [{ "group": "Máy lạnh LG 10tr390", "pur": "2026-07-24", "war": "2028-08-05" }] },
+      { "name": "Tuyên", "title": "Chị", "phone": "0938072551", "address": "Lấy tại siêu thị", "orders": [{ "group": "Điện thoại A23 5g", "pur": "2026-07-24", "war": "2027-08-05" }] },
+      { "name": "Thêm", "title": "Anh", "phone": "0976555804", "address": "Mua tại siêu thị", "orders": [{ "group": "Phụ kiện loa mini 790k", "pur": "2026-07-23", "war": "2027-08-02" }] },
+      { "name": "Hồng", "title": "Chị", "phone": "0396427845", "address": "Thới Hòa", "orders": [{ "group": "Máy lạnh nagakawa 1.5hp 11tr990", "pur": "2026-07-23", "war": "2028-08-03", "exVal": "1", "exUnit": "years" }, { "group": "Phụ kiện camera", "pur": "2026-07-23", "war": "2027-07-22" }] },
+      { "name": "Như", "title": "Cô", "phone": "0388863577", "address": "Phạm văn sáng", "orders": [{ "group": "Máy ép chậm sunhouse 1tr690", "pur": "2026-07-27", "war": "2027-07-27" }, { "group": "Tivi 55 inch samsung 15tr390", "pur": "2026-07-27", "war": "2028-07-26" }] },
+      { "name": "Hải", "title": "Anh", "phone": "0903777443", "address": "Lê thị dung", "orders": [{ "group": "Máy lạnh casper 1hp", "pur": "2026-08-04", "war": "2029-08-03", "exVal": "1", "exUnit": "years" }, { "group": "Máy lạnh Casper 1hp", "pur": "2026-07-29", "war": "2029-07-28", "exVal": "1", "exUnit": "years" }] },
+      { "name": "Khoa", "title": "Chị", "phone": "0989162153", "address": "C5/8e Tổ 7 Ấp 16, Nữ Dân Công", "orders": [{ "group": "Loa sumico 250w 8tr5", "pur": "2026-08-03", "war": "2027-08-03" }] },
+      { "name": "Trình", "title": "Anh", "phone": "0967890491", "address": "60 Nguyễn Thị Lắng", "orders": [{ "group": "Máy giặt Aqua 9.5kg 6tr990", "pur": "2026-07-28", "war": "2028-07-27" }] },
+      { "name": "Huynh", "title": "Anh", "phone": "0975222483", "address": "141 Nguyễn thị lẽ", "orders": [{ "group": "Tivi samsung 55 inch 13tr890", "pur": "2026-07-27", "war": "2028-07-26" }, { "group": "Máy lạnh lg 1hp", "pur": "2026-07-27", "war": "2028-07-26", "exVal": "1", "exUnit": "years" }] },
+      { "name": "Phương", "title": "Anh", "phone": "0931400603", "address": "C6/7A Nguyễn Thị Sưa", "orders": [{ "group": "Máy lọc nước sunhouse 6tr690", "pur": "2026-07-31", "war": "2028-07-30" }, { "group": "Điện Thoại Oppo A6 8-128 8tr990", "pur": "2026-07-31", "war": "2027-07-31" }] },
+      { "name": "Phát", "title": "Anh", "phone": "0966300079", "address": "Hẻm 17 Lê Thị Dung", "orders": [{ "group": "Tivi Trưng bày bỏ mẫu hisense 40 inch", "pur": "2026-08-14", "war": "2028-08-13", "cond": "display" }, { "group": "Máy lạnh casper 1.5hp 6tr291", "pur": "2026-07-30", "war": "2028-07-29" }, { "group": "2 Máy lạnh Nagakawa 1hp", "pur": "2026-07-30", "war": "2028-07-29", "exVal": "1", "exUnit": "years" }, { "group": "Máy hút mùi sunhouse 2tr151", "pur": "2026-07-30", "war": "2028-07-29" }, { "group": "Máy giặt toshiba 10kg", "pur": "2026-07-30", "war": "2028-07-29" }] },
+      { "name": "Thắm", "title": "Chị", "phone": "0938057041", "address": "Lấy tại siêu thị", "orders": [{ "group": "Đồng hồ trẻ em", "pur": "2026-07-30", "war": "2027-01-29", "exVal": "6", "exUnit": "months" }, { "group": "Phụ kiện Thẻ nhớ 64gb", "pur": "2026-07-30", "war": "2027-07-30" }] },
+      { "name": "Huệ", "title": "Cô", "phone": "0933412389", "address": "Nữ Dân Công", "orders": [{ "group": "Bình đun siêu tốc sunhouse 430k", "pur": "2026-07-30", "war": "2027-07-30" }, { "group": "Máy lọc nước", "pur": "2026-07-30", "war": "2028-07-29", "exVal": "1", "exUnit": "years" }] },
+      { "name": "Vy", "title": "Anh", "phone": "0901108908", "address": "Lấy tại siêu thị", "orders": [{ "group": "Điện thoại realme 4tr990", "pur": "2026-08-03", "war": "2027-08-02" }] },
+      { "name": "Hà", "title": "Chị", "phone": "0349381657", "address": "Thới Hòa", "orders": [{ "group": "Máy giặt Aqua", "pur": "2026-08-02", "war": "2028-08-01" }] },
+      { "name": "Vũ", "title": "Anh", "phone": "0987156906", "address": "Hẻm vú bò thới hòa", "orders": [{ "group": "Tủ lạnh toshiba 189 lit", "pur": "2026-08-02", "war": "2028-08-01" }] },
+      { "name": "Phố", "title": "Chị", "phone": "0903670036", "address": "Kênh trung ương", "orders": [{ "group": "Tham khảo máy rửa chén", "pur": "2026-08-01", "war": "2026-08-08" }] },
+      { "name": "Thức", "title": "Anh", "phone": "0906797405", "address": "Chợ Thới Hòa", "orders": [{ "group": "Đèn năng lượng mặt trời sl27 30 315k", "pur": "2026-08-01", "war": "2028-07-31" }, { "group": "Phụ kiện adapter baseus", "pur": "2026-08-01", "war": "2027-07-31" }, { "group": "Máy giặt toshiba 10kg", "pur": "2026-08-01", "war": "2028-07-30" }] },
+      { "name": "Bin", "title": "Anh", "phone": "0787699926", "address": "111 tân thới hiệp 21 quận 12", "orders": [{ "group": "Máy sấy electrolux", "pur": "2026-08-04", "war": "2028-08-03", "cond": "display" }] },
+      { "name": "Công", "title": "Anh", "phone": "0369850832", "address": "Bún bò vĩ dạ, Nữ dân công", "orders": [{ "group": "Máy lạnh casper 1hp", "pur": "2026-08-04", "war": "2030-08-03", "exVal": "1", "exUnit": "years" }] },
+      { "name": "Sương", "title": "Chị", "phone": "0333687005", "address": "Lấy tại siêu thị", "orders": [{ "group": "Nồi cơm panasonic 1tr210", "pur": "2026-08-04", "war": "2027-08-03" }] },
+      { "name": "Hạnh", "title": "Anh", "phone": "0987477473", "address": "Liên ấp 234", "orders": [{ "group": "Robot hút bụi", "pur": "2026-08-03", "war": "2028-08-02" }, { "group": "Tủ lạnh hitachi 11tr490", "pur": "2026-08-03", "war": "2028-08-02" }] },
+      { "name": "Tuyền", "title": "Chi", "phone": "0923308702", "address": "Thới Hòa", "orders": [{ "group": "Nồi cơm sunhouse", "pur": "2026-08-03", "war": "2027-08-02", "exVal": "1", "exUnit": "years" }, { "group": "Máy tạo độ ẩm", "pur": "2026-08-03", "war": "2027-08-02" }] },
+      { "name": "Tới", "title": "Anh", "phone": "0978632418", "address": "Nữ dân công", "orders": [{ "group": "Màn hình máy tính 24.5 inch", "pur": "2026-08-08", "war": "2028-08-07" }] },
+      { "name": "Thuận", "title": "Chị", "phone": "0789736809", "address": "Ấp 3a tổ 10", "orders": [{ "group": "Phụ kiện camera ngoài trời", "pur": "2026-08-09", "war": "2027-08-09" }, { "group": "Phụ kiện Camera trong nhà", "pur": "2026-08-09", "war": "2027-08-09" }] },
+      { "name": "Linh", "title": "Chị", "phone": "0968635767", "address": "C19/13b tổ 13 15 ấp 3 đường sư đoàn 9", "orders": [{ "group": "Máy lọc nước karofi x-68", "pur": "2026-08-08", "war": "2028-08-07" }, { "group": "Máy lạnh Toshiba 1.5hp", "pur": "2026-08-18", "war": "2028-08-17" }] },
+      { "name": "Công", "title": "Anh", "phone": "0799329913", "address": "Nữ dân công", "orders": [{ "group": "Máy lạnh Nagakawa 6tr090", "pur": "2026-08-05", "war": "2028-08-04" }] }
+    ];
 
-    function mergeLegacyCrmTables(rawCusts, rawOrders) {
-      const custs = Array.isArray(rawCusts) ? rawCusts.filter(c => c && !c.deletedAt) : [];
-      const ords = Array.isArray(rawOrders) ? rawOrders.filter(o => o && !o.deletedAt) : [];
-      return custs.map(c => {
-        const sal = c.salutation === 'Khác' && c.customSalutation ? c.customSalutation : (c.salutation || '');
-        const fullName = sal && !String(c.name || '').startsWith(sal) ? `${sal} ${c.name}` : (c.name || 'Khách hàng');
-        const existingOrders = Array.isArray(c.orders) && c.orders.length ? c.orders : [];
-        const matchedOrders = ords
-          .filter(o => String(o.customerId) === String(c.id))
-          .map(o => ({
-            id: o.id || ('o_' + Math.random().toString(36).slice(2, 8)),
-            product: o.product || o.productGroup || 'Sản phẩm ĐMX',
-            date: o.date || o.deliveryDate || o.purchaseDate || '',
-            warrantyMonths: o.warrantyMonths || 24,
-            price: o.price || 0,
-            csbhSent: Boolean(o.csbhSent || c.csbhSent)
-          }));
-        return {
-          ...c,
-          name: fullName.trim(),
-          orders: existingOrders.length ? existingOrders : matchedOrders
-        };
-      });
+    function calcWarrantyMonthsFromDates(pur, war) {
+      if (!pur || !war) return 12;
+      const d1 = new Date(pur);
+      const d2 = new Date(war);
+      if (isNaN(d1) || isNaN(d2)) return 12;
+      const months = Math.round((d2 - d1) / (1000 * 60 * 60 * 24 * 30.4));
+      return months > 0 ? months : 12;
     }
+
+    const LEGACY_39_CUSTOMERS = RAW_39_CUSTOMERS_JSON.map((c, idx) => ({
+      id: `leg39_${idx + 1}`,
+      name: `${c.title ? c.title + " " : ""}${c.name}`.trim(),
+      phone: c.phone || "",
+      address: c.address || "",
+      tags: [],
+      orders: (c.orders || []).map((o, oIdx) => ({
+        id: `leg39_o_${idx + 1}_${oIdx + 1}`,
+        product: o.group + (o.cond === "display" ? " [Trưng bày]" : ""),
+        date: o.pur || "2026-07-20",
+        warrantyEnd: o.war || "",
+        warrantyMonths: calcWarrantyMonthsFromDates(o.pur, o.war),
+        cond: o.cond || "new",
+        csbhSent: false
+      }))
+    }));
 
     /* ==================== DEFAULT PMH & QR ==================== */
     const DEFAULT_PMH_LIST = [
@@ -2835,23 +2875,23 @@ Trả về DUY NHẤT JSON chuẩn:
       box.innerHTML = `📐 Diện tích phòng: <b>${area} m²</b> → Gợi ý chuẩn: <b style="color:var(--primary);">${hp}</b>`;
     }
 
-    /* ==================== 5. CRM KHÁCH HÀNG (ĐỌC DỮ LIỆU THẬT TỪ DMX_CRM_DB & GOOGLE SHEET) ==================== */
+    /* ==================== 5. CRM KHÁCH HÀNG (39 KHÁCH HÀNG GỐC CỦA BẠN) ==================== */
     function getCrmCustomers() {
       const raw = localStorage.getItem(LS_CRM_KEY);
-      if (!raw) return [];
+      if (!raw) {
+        localStorage.setItem(LS_CRM_KEY, JSON.stringify(LEGACY_39_CUSTOMERS));
+        return LEGACY_39_CUSTOMERS;
+      }
       try {
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
+        return Array.isArray(parsed) && parsed.length ? parsed : LEGACY_39_CUSTOMERS;
       } catch (e) {
-        return [];
+        return LEGACY_39_CUSTOMERS;
       }
     }
     async function saveCrmCustomers(list) {
       localStorage.setItem(LS_CRM_KEY, JSON.stringify(list));
       if (dbStore) await dbStore.setItem("crm_customers", list);
-      if (legacyCrmDb) {
-        await legacyCrmDb.setItem("crm_customers", list);
-      }
       const cntEl = document.getElementById("crmCustCount");
       if (cntEl) cntEl.textContent = list.length;
     }
@@ -2881,24 +2921,14 @@ Trả về DUY NHẤT JSON chuẩn:
       const tagFilter = document.getElementById("crmTagFilter")?.value || "";
 
       const filtered = list.filter(c => {
-        const matchQ = !q || c.name.toLowerCase().includes(q) || (c.phone || "").includes(q) || (c.orders || []).some(o => o.product.toLowerCase().includes(q));
+        const matchQ = !q || c.name.toLowerCase().includes(q) || (c.phone || "").includes(q) || (c.address || "").toLowerCase().includes(q) || (c.orders || []).some(o => o.product.toLowerCase().includes(q));
         const matchTag = !tagFilter || (c.tags || []).includes(tagFilter);
         return matchQ && matchTag;
       });
 
       const container = document.getElementById("crmCustomersContainer");
       if (!filtered.length) {
-        container.innerHTML = `
-          <div class="card" style="text-align:center;padding:24px 14px;">
-            <div style="font-size:28px;margin-bottom:6px;">👥</div>
-            <div style="font-weight:800;font-size:13.5px;margin-bottom:4px;">${list.length ? "Không tìm thấy khách hàng phù hợp" : "Chưa có danh sách khách hàng trên máy này"}</div>
-            <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">Bấm nút bên dưới để tải danh sách 39 khách hàng thật của bạn từ Google Sheet hoặc bộ nhớ máy cũ:</div>
-            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
-              <button class="btn-sm btn-primary" onclick="pullCrmFromSheet()">⬇️ Tải từ Google Sheet</button>
-              <button class="btn-sm" onclick="restore39Customers()">🔄 Khôi phục từ DMX_CRM_DB</button>
-            </div>
-          </div>
-        `;
+        container.innerHTML = `<div class="card" style="text-align:center;padding:20px;color:var(--text-muted);font-size:12.5px;">Không tìm thấy khách hàng phù hợp.</div>`;
         return;
       }
 
@@ -2917,7 +2947,7 @@ Trả về DUY NHẤT JSON chuẩn:
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
               <div>
                 <div style="font-weight:800;font-size:14px;">${c.name} • <span style="color:var(--primary);">${c.phone}</span></div>
-                <div style="font-size:11.5px;color:var(--text-muted);">${c.address || ""}</div>
+                <div style="font-size:11.5px;color:var(--text-muted);">📍 ${c.address || "Mua tại siêu thị"}</div>
                 ${(c.tags || []).length ? `<div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">${c.tags.map(t => `<span class="badge badge-primary">${t}</span>`).join("")}</div>` : ""}
               </div>
               <div style="display:flex;gap:4px;">
@@ -2930,9 +2960,9 @@ Trả về DUY NHẤT JSON chuẩn:
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 0;font-size:12px;">
                   <div>
                     <div>🛍️ <b>${o.product}</b></div>
-                    <div style="font-size:11px;color:var(--text-muted);">Mua: ${o.date} • BH ${o.warrantyMonths || 24}T</div>
+                    <div style="font-size:11px;color:var(--text-muted);">Mua: ${o.date}${o.warrantyEnd ? ` • Hết BH: ${o.warrantyEnd}` : ` • BH ${o.warrantyMonths || 12}T`}</div>
                   </div>
-                  <button class="btn-xs btn-accent" onclick="exportWarrantyCardImage('${c.name.replace(/'/g, "")}', '${c.phone}', '${o.product.replace(/'/g, "")}', '${o.date}', ${o.warrantyMonths || 24})">🪪 Thẻ BH</button>
+                  <button class="btn-xs btn-accent" onclick="exportWarrantyCardImage('${c.name.replace(/'/g, "")}', '${c.phone}', '${o.product.replace(/'/g, "")}', '${o.date}', ${o.warrantyMonths || 12}, '${o.warrantyEnd || ""}')">🪪 Thẻ BH</button>
                 </div>
               `).join("")}
             </div>
@@ -3031,11 +3061,14 @@ Trả về DUY NHẤT JSON chuẩn:
       });
     }
 
-    function exportWarrantyCardImage(custName, phone, product, buyDate, months) {
+    function exportWarrantyCardImage(custName, phone, product, buyDate, months, fixedWarrantyEnd = "") {
       const emp = getSelectedEmployee();
-      const d = new Date(buyDate || Date.now());
-      d.setMonth(d.getMonth() + (months || 24));
-      const expStr = d.toISOString().slice(0, 10);
+      let expStr = fixedWarrantyEnd;
+      if (!expStr) {
+        const d = new Date(buyDate || Date.now());
+        d.setMonth(d.getMonth() + (months || 12));
+        expStr = d.toISOString().slice(0, 10);
+      }
 
       const canvas = document.createElement("canvas");
       canvas.width = 860;
@@ -3107,7 +3140,7 @@ Trả về DUY NHẤT JSON chuẩn:
       const t = window._crmCalTasks?.[idx];
       if (!t) return;
       const emp = getSelectedEmployee();
-      const msg = `Dạ em ${emp.shortName} bên Điện Máy Xanh Quách Điêu chào anh/chị ${t.name} ạ. Mình sử dụng ${t.product} có ổn định và hài lòng không ạ? Nếu cần hỗ trợ kỹ thuật anh/chị nhắn em nhé!`;
+      const msg = `Dạ em ${emp.shortName} bên Điện Máy Xanh Quách Điêu chào ${t.name} ạ. Mình sử dụng ${t.product} có ổn định và hài lòng không ạ? Nếu cần hỗ trợ kỹ thuật mình nhắn em nhé!`;
       navigator.clipboard?.writeText(msg);
 
       const custs = getCrmCustomers();
@@ -3157,20 +3190,9 @@ Trả về DUY NHẤT JSON chuẩn:
     }
 
     async function restore39Customers() {
-      if (legacyCrmDb) {
-        const [cList, oList] = await Promise.all([
-          legacyCrmDb.getItem("crm_customers"),
-          legacyCrmDb.getItem("crm_orders")
-        ]);
-        if (Array.isArray(cList) && cList.length) {
-          const merged = mergeLegacyCrmTables(cList, oList);
-          await saveCrmCustomers(merged);
-          renderCrmCustomers();
-          showToast(`✅ Đã khôi phục ${merged.length} khách hàng thật từ bộ nhớ máy!`);
-          return;
-        }
-      }
-      await pullTrackedFromSheet();
+      await saveCrmCustomers(LEGACY_39_CUSTOMERS);
+      renderCrmCustomers();
+      showToast("✅ Đã nạp lại đầy đủ 39 khách hàng gốc của bạn!");
     }
 
     function openCrmCustModal() {
@@ -3347,7 +3369,7 @@ Trả về DUY NHẤT JSON chuẩn:
 
     async function exportAllInOneBackup() {
       const bundle = {
-        version: "v51",
+        version: "v52",
         exportedAt: new Date().toISOString(),
         crm: getCrmCustomers(),
         tracked: getTrackedOrders(),
@@ -3470,11 +3492,10 @@ Trả về DUY NHẤT JSON chuẩn:
           renderTrackedOrders();
         }
         if (Array.isArray(json.customers) && json.customers.length) {
-          const mergedCusts = mergeLegacyCrmTables(json.customers, json.orders);
-          await saveCrmCustomers(mergedCusts);
+          await saveCrmCustomers(json.customers);
           renderCrmCustomers();
         }
-        showToast("⬇️ Đã tải dữ liệu thật từ Google Sheet!");
+        showToast("⬇️ Đã tải dữ liệu từ Google Sheet!");
       } catch (e) { showToast("❌ Lỗi tải dữ liệu từ Sheet"); }
     }
     const pushCrmToSheet = pushTrackedToSheet;
@@ -3563,36 +3584,10 @@ Trả về DUY NHẤT JSON chuẩn:
         }).observe(topbar);
       }
 
-      // Khôi phục dữ liệu thật của bạn từ kho DMX_CRM_DB hoặc DMX_QuachDieu_DB_v49
-      let loadedRealCrm = false;
-      if (legacyCrmDb) {
-        try {
-          const [cList, oList] = await Promise.all([
-            legacyCrmDb.getItem("crm_customers"),
-            legacyCrmDb.getItem("crm_orders")
-          ]);
-          if (Array.isArray(cList) && cList.length) {
-            const merged = mergeLegacyCrmTables(cList, oList);
-            localStorage.setItem(LS_CRM_KEY, JSON.stringify(merged));
-            loadedRealCrm = true;
-          }
-        } catch (e) {}
+      // Khởi tạo & bảo vệ 39 khách hàng gốc của bạn
+      if (!localStorage.getItem(LS_CRM_KEY)) {
+        await saveCrmCustomers(LEGACY_39_CUSTOMERS);
       }
-
-      if (!loadedRealCrm && dbStore && !localStorage.getItem(LS_CRM_KEY)) {
-        try {
-          const idbCrm = await dbStore.getItem("crm_customers");
-          if (Array.isArray(idbCrm) && idbCrm.length) {
-            localStorage.setItem(LS_CRM_KEY, JSON.stringify(idbCrm));
-            loadedRealCrm = true;
-          }
-        } catch (e) {}
-      }
-
-      if (!loadedRealCrm && !getCrmCustomers().length) {
-        await pullTrackedFromSheet();
-      }
-
       if (dbStore && !localStorage.getItem(LS_TRACKED_KEY)) {
         const idbTrack = await dbStore.getItem("tracked_orders");
         if (Array.isArray(idbTrack) && idbTrack.length) localStorage.setItem(LS_TRACKED_KEY, JSON.stringify(idbTrack));
