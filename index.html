@@ -81,15 +81,27 @@
       padding: 0;
     }
 
-    html, body {
+    html {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       font-size: 14px;
       line-height: 1.45;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      overflow-x: clip;
+      overflow-y: visible;
+      touch-action: pan-y;
       transition: background-color 0.2s ease, color 0.2s ease;
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
+    }
+
+    .main-wrap {
       zoom: var(--app-zoom);
     }
 
@@ -1268,7 +1280,6 @@
     /* Chuẩn hóa dữ liệu trả về từ Google Apps Script (Code.gs) */
     function normalizeSalesPayload(raw) {
       if (!raw || !raw.store || !Array.isArray(raw.employees)) return raw;
-      // Nếu đã đúng chuẩn frontend rồi thì trả về luôn
       if (typeof raw.store.dtQdAct === "number") return raw;
 
       const sSum = raw.store.summary || {};
@@ -1570,6 +1581,8 @@
       } else {
         searchBar.classList.remove("show");
       }
+
+      window.scrollTo({ top: 0, behavior: "instant" });
 
       if (mod === "care") renderOverview();
       if (mod === "tracking") renderTrackedOrders();
@@ -3317,7 +3330,7 @@ Trả về DUY NHẤT JSON chuẩn:
 
     async function exportAllInOneBackup() {
       const bundle = {
-        version: "v49",
+        version: "v50",
         exportedAt: new Date().toISOString(),
         crm: getCrmCustomers(),
         tracked: getTrackedOrders(),
