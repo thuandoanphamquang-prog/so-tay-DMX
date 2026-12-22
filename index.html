@@ -350,49 +350,6 @@
             <div class="kpi-val tabular-nums" style="color:var(--primary);" id="shiftCountdownTxt">--:--:--</div>
             <div class="kpi-sub">Đếm ngược giờ tan ca</div>
           </div>
-          <div class="kpi-box" style="padding:8px;cursor:pointer;" onclick="switchModule('tracking')">
-            <div class="kpi-lbl">Đơn giao nay</div>
-            <div class="kpi-val tabular-nums" style="font-size:15px;color:#d97706;" id="ovBriefTrack">0 đơn</div>
-          </div>
-          <div class="kpi-box" style="padding:8px;cursor:pointer;" onclick="switchModule('profiles');switchCrmSub('calendar')">
-            <div class="kpi-lbl">CSBH cần gửi</div>
-            <div class="kpi-val tabular-nums" style="font-size:15px;color:var(--success);" id="ovBriefCsbh">0 khách</div>
-          </div>
-        </div>
-        <div id="ovCoworkersLine" style="margin-top:7px;font-size:11.5px;color:var(--text-muted);display:none;"></div>
-      </div>
-
-      <!-- 📅 LỊCH LÀM VIỆC TUẦN -->
-      <div class="card" id="ovScheduleCard">
-        <div class="card-hd">
-          <div class="card-title">📅 Lịch Làm Việc Tuần</div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            <button class="btn-xs btn-accent" onclick="aiParseCurrentSchedule()">🪄 AI Đọc Ca</button>
-            <label class="btn-xs btn-primary" style="cursor:pointer;">
-              📤 Up Lịch Mới
-              <input type="file" accept="image/*" style="display:none;" onchange="handleScheduleUpload(event)" />
-            </label>
-          </div>
-        </div>
-        <div id="scheduleWeekTabs" style="display:flex;gap:5px;margin-bottom:8px;overflow-x:auto;"></div>
-        <div id="scheduleViewerBox" style="text-align:center;background:var(--card-sub);border-radius:11px;padding:8px;border:1px dashed var(--border);">
-          <div style="font-size:12px;color:var(--text-muted);padding:14px 0;">Chưa có ảnh lịch tuần. Bấm <b>📤 Up Lịch Mới</b> để tải bảng phân ca (tự làm nét HD & lưu 3 tuần gần nhất).</div>
-        </div>
-        <div id="scheduleParsedBox" style="display:none;margin-top:9px;padding-top:9px;border-top:1px solid var(--border);"></div>
-      </div>
-
-      <!-- Đếm ngược chốt ca + KPI nhanh -->
-      <div class="card hide-in-customer" id="ovKpiCard">
-        <div class="card-hd">
-          <div class="card-title">⏱️ Tiến Độ & Chốt Ca</div>
-          <button class="btn-xs" onclick="openShiftTimeModal()">✏️ Đổi giờ</button>
-        </div>
-        <div class="grid-2" style="margin-bottom:8px;">
-          <div class="kpi-box">
-            <div class="kpi-lbl">Còn lại tới chốt ca (<span id="shiftTargetLbl">22:00</span>)</div>
-            <div class="kpi-val tabular-nums" style="color:var(--primary);" id="shiftCountdownTxt">--:--:--</div>
-            <div class="kpi-sub" id="shiftAutoNote">Tự động theo ca làm</div>
-          </div>
           <div class="kpi-box" style="cursor:pointer;" onclick="switchModule('sales')">
             <div class="kpi-lbl">Lũy kế DT QĐ tháng</div>
             <div class="kpi-val tabular-nums" id="ovSalesAct">0 Tr</div>
@@ -662,7 +619,8 @@
             <div class="card-title">🚀 Cấu Hình Nhóm Push Sale</div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <button class="btn-xs btn-accent" onclick="exportPushSaleImage()">🖼️ Xuất Ảnh</button>
-              <button class="btn-xs btn-primary" onclick="copyPushSaleText()">📋 Copy Zalo</button>
+              <button class="btn-xs btn-success" onclick="openPushSaleTemplateModal()">📝 Tạo mẫu tin</button>
+              <button class="btn-xs btn-primary" onclick="copyPushSaleText()">📋 Copy nhanh</button>
             </div>
           </div>
           <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
@@ -696,13 +654,13 @@
             </div>
           </div>
 
-          <!-- 3. Khoanh nổi bật nhân viên & chọn màu trên ảnh -->
+          <!-- 3. Tô màu riêng từng nhân viên trên từng bảng nhóm hàng -->
           <div class="kpi-box" style="padding:8px;margin-bottom:8px;background:var(--card-sub);">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-              <b style="font-size:11.5px;">🖍️ Khoanh nổi bật NV trên ảnh:</b>
-              <div id="psHighlightColors" style="display:flex;gap:6px;align-items:center;"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+              <b style="font-size:11.5px;">🖍️ Tô màu từng nhóm hàng (chạm thẳng vào dòng NV trong từng bảng hoặc nút 🖍️ của nhóm đó):</b>
+              <button class="btn-xs" style="min-height:24px;padding:2px 7px;font-size:10px;" onclick="clearAllPsEmpColors()">🧹 Xóa hết màu</button>
             </div>
-            <div id="psHighlightEmpPills" style="display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;"></div>
+            <div id="psHighlightEmpPills" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
           </div>
 
           <div id="pushSaleContainer"></div>
@@ -1763,14 +1721,15 @@
     let simExtras = {};
     let psSelectedCats = [];
     let psSelectedEmps = [];
-    let psHighlightEmpIds = [];
-    let psHighlightColorKey = "yellow";
+    let psCatEmpHighlightMap = {}; // { [catName]: { [empId]: "yellow" | "red" | ... } }
     const PS_HIGHLIGHT_PALETTES = {
       yellow: { name: "Vàng", bg: "#fef08a", stroke: "#eab308", text: "#713f12", dot: "#facc15" },
       red: { name: "Đỏ", bg: "#fee2e2", stroke: "#ef4444", text: "#991b1b", dot: "#ef4444" },
       blue: { name: "Xanh ĐMX", bg: "#dbeafe", stroke: "#2563eb", text: "#1e3a8a", dot: "#2563eb" },
       green: { name: "Xanh Lá", bg: "#dcfce7", stroke: "#16a34a", text: "#14532d", dot: "#16a34a" },
-      orange: { name: "Cam", bg: "#ffedd5", stroke: "#f97316", text: "#7c2d12", dot: "#f97316" }
+      orange: { name: "Cam", bg: "#ffedd5", stroke: "#f97316", text: "#7c2d12", dot: "#f97316" },
+      purple: { name: "Tím", bg: "#f3e8ff", stroke: "#9333ea", text: "#581c87", dot: "#a855f7" },
+      pink: { name: "Hồng", bg: "#fce7f3", stroke: "#db2777", text: "#831843", dot: "#ec4899" }
     };
     let salesHistChartInstance = null;
     let activeLookupSub = "bh";
@@ -2997,23 +2956,35 @@
       const chosenCats = cats.filter(c => psSelectedCats.includes(c.name));
       const remDays = Math.max(1, Number(ds.meta?.remainingDays || 16));
 
-      psHighlightEmpIds = psHighlightEmpIds.filter(id => chosenEmps.some(e => String(e.id) === String(id)));
-      const hlPal = PS_HIGHLIGHT_PALETTES[psHighlightColorKey] || PS_HIGHLIGHT_PALETTES.yellow;
-      const colorRow = document.getElementById("psHighlightColors");
-      if (colorRow) {
-        colorRow.innerHTML = Object.entries(PS_HIGHLIGHT_PALETTES).map(([k, v]) => `
-          <button type="button" title="${v.name}" onclick="psHighlightColorKey='${k}';renderPushSale()" style="width:22px;height:22px;border-radius:50%;background:${v.dot};border:${psHighlightColorKey === k ? "2.5px solid var(--text)" : "1.5px solid rgba(0,0,0,0.2)"};cursor:pointer;transform:${psHighlightColorKey === k ? "scale(1.15)" : "scale(1)"};"></button>
-        `).join("");
-      }
+      Object.keys(psCatEmpHighlightMap).forEach(catKey => {
+        if (!chosenCats.some(c => c.name === catKey)) {
+          delete psCatEmpHighlightMap[catKey];
+        } else {
+          const mapForCat = psCatEmpHighlightMap[catKey] || {};
+          Object.keys(mapForCat).forEach(empKey => {
+            if (!chosenEmps.some(e => String(e.id) === String(empKey))) delete mapForCat[empKey];
+          });
+        }
+      });
+
       const empHlRow = document.getElementById("psHighlightEmpPills");
       if (empHlRow) {
-        empHlRow.innerHTML = chosenEmps.length
-          ? `<button class="btn-xs ${psHighlightEmpIds.length === 0 ? "btn-primary" : ""}" onclick="psHighlightEmpIds=[];renderPushSale()">Không khoanh</button>` +
-            chosenEmps.map(e => {
-              const isHl = psHighlightEmpIds.includes(String(e.id));
-              return `<button class="btn-xs" style="${isHl ? `background:${hlPal.bg};color:${hlPal.text};border:1.5px solid ${hlPal.stroke};font-weight:900;` : ""}" onclick="togglePsHighlightEmp('${e.id}')">${isHl ? "🖍️ " : ""}${e.shortName}</button>`;
-            }).join("")
-          : `<span style="font-size:11px;color:var(--text-muted);">Chọn nhân viên ở trên để khoanh nổi bật</span>`;
+        if (!chosenCats.length || !chosenEmps.length) {
+          empHlRow.innerHTML = `<span style="font-size:11px;color:var(--text-muted);">Chọn ngành hàng và nhân viên ở trên để tô màu</span>`;
+        } else {
+          let totalColored = 0;
+          chosenCats.forEach(sc => {
+            totalColored += Object.keys(psCatEmpHighlightMap[sc.name] || {}).length;
+          });
+          empHlRow.innerHTML = chosenCats.map(sc => {
+            const catMap = psCatEmpHighlightMap[sc.name] || {};
+            const coloredNames = chosenEmps
+              .filter(e => catMap[String(e.id)])
+              .map(e => `${e.shortName} (${PS_HIGHLIGHT_PALETTES[catMap[String(e.id)]]?.name || ""})`);
+            const shortCat = CAT_SHORT_NAMES[sc.name] || sc.name;
+            return `<button class="btn-xs ${coloredNames.length ? "btn-primary" : ""}" onclick="openPsCategoryColorManager('${sc.name.replace(/'/g, "\\'")}')">🖍️ ${shortCat}${coloredNames.length ? `: ${coloredNames.join(", ")}` : ""}</button>`;
+          }).join("") + (totalColored === 0 ? `<span style="font-size:11px;color:var(--text-muted);align-self:center;margin-left:4px;">(Chạm thẳng dòng NV ở bảng dưới để tô nhanh)</span>` : "");
+        }
       }
 
       if (!chosenCats.length || !chosenEmps.length) {
@@ -3032,18 +3003,25 @@
         if (sortBy === "dt_desc") rows.sort((a, b) => b.act - a.act);
         if (sortBy === "gap_desc") rows.sort((a, b) => b.gap - a.gap);
 
+        const catMap = psCatEmpHighlightMap[sc.name] || {};
+        const escapedCat = sc.name.replace(/'/g, "\\'");
+
         return `
           <div style="margin-bottom:10px;">
-            <div style="font-weight:800;font-size:12.5px;color:var(--primary);margin-bottom:4px;">📌 ${sc.name} (ST: ${sc.act}/${sc.tgt} Tr • ${Math.round(sc.projPct * 100)}%)</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+              <div style="font-weight:800;font-size:12.5px;color:var(--primary);">📌 ${sc.name} (ST: ${sc.act}/${sc.tgt} Tr • ${Math.round(sc.projPct * 100)}%)</div>
+              ${Object.keys(catMap).length ? `<button class="btn-xs" style="min-height:24px;padding:1px 7px;font-size:10px;" onclick="clearPsCategoryColors('${escapedCat}')">Xóa màu nhóm</button>` : ""}
+            </div>
             <div class="tbl-wrap">
               <table class="tbl tabular-nums">
                 <thead><tr><th>Nhân viên</th><th>Lũy kế</th><th>Target</th><th>% DK</th><th>Còn thiếu</th><th>Cần/ngày</th></tr></thead>
                 <tbody>
                   ${rows.map((r, i) => {
-                    const isHl = psHighlightEmpIds.includes(String(r.id));
-                    const rowStyle = isHl ? `background:${hlPal.bg};color:${hlPal.text};outline:2px solid ${hlPal.stroke};outline-offset:-2px;` : "";
-                    const cellStyle = isHl ? `background:${hlPal.bg};color:${hlPal.text};` : "";
-                    return `<tr style="${rowStyle}"><td style="${cellStyle}"><b>${i + 1}. ${r.name}${isHl ? " 🖍️" : ""}</b></td><td>${r.act}</td><td>${r.tgt}</td><td><b>${Math.round(r.projPct * 100)}%</b></td><td>${r.gap}</td><td style="color:${isHl ? hlPal.text : (r.gap > 0 ? "var(--danger)" : "var(--success)")};">${r.gap > 0 ? r.daily : "Đạt"}</td></tr>`;
+                    const cKey = catMap[String(r.id)];
+                    const hlPal = cKey ? PS_HIGHLIGHT_PALETTES[cKey] : null;
+                    const rowStyle = hlPal ? `background:${hlPal.bg};color:${hlPal.text};outline:2px solid ${hlPal.stroke};outline-offset:-2px;cursor:pointer;` : "cursor:pointer;";
+                    const cellStyle = hlPal ? `background:${hlPal.bg};color:${hlPal.text};` : "";
+                    return `<tr onclick="openPsEmpColorPicker('${escapedCat}', '${r.id}')" style="${rowStyle}"><td style="${cellStyle}"><b>${i + 1}. ${r.name}${hlPal ? " 🖍️" : ""}</b></td><td>${r.act}</td><td>${r.tgt}</td><td><b>${Math.round(r.projPct * 100)}%</b></td><td>${r.gap}</td><td style="color:${hlPal ? hlPal.text : (r.gap > 0 ? "var(--danger)" : "var(--success)")};">${r.gap > 0 ? r.daily : "Đạt"}</td></tr>`;
                   }).join("")}
                 </tbody>
               </table>
@@ -3053,11 +3031,83 @@
       }).join("");
     }
 
-    function togglePsHighlightEmp(id) {
-      const sid = String(id);
-      if (psHighlightEmpIds.includes(sid)) psHighlightEmpIds = psHighlightEmpIds.filter(x => x !== sid);
-      else psHighlightEmpIds.push(sid);
+    function openPsCategoryColorManager(catName) {
+      const ds = getActiveDataset();
+      const emps = (ds.employees || []).filter(e => psSelectedEmps.includes(String(e.id)));
+      const catMap = psCatEmpHighlightMap[catName] || {};
+      const shortCat = CAT_SHORT_NAMES[catName] || catName;
+      const escapedCat = catName.replace(/'/g, "\\'");
+      openModal(`
+        <div class="card-hd">
+          <div class="card-title">🖍️ Tô Màu Nhóm: ${shortCat}</div>
+          <button class="btn-xs" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Chọn nhân viên trong nhóm <b>${shortCat}</b> để tô màu riêng (không ảnh hưởng các nhóm hàng khác):</p>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">
+          ${emps.map(e => {
+            const cKey = catMap[String(e.id)];
+            const pal = cKey ? PS_HIGHLIGHT_PALETTES[cKey] : null;
+            return `
+              <button onclick="openPsEmpColorPicker('${escapedCat}', '${e.id}')" style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:11px;background:${pal ? pal.bg : "var(--card-sub)"};color:${pal ? pal.text : "var(--text)"};border:1.5px solid ${pal ? pal.stroke : "var(--border)"};font-weight:800;font-size:12.5px;cursor:pointer;">
+                <span>${e.shortName}</span>
+                <span>${pal ? `🖍️ Màu ${pal.name}` : "Chưa tô màu ▸"}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        ${Object.keys(catMap).length ? `<button class="btn" style="width:100%;" onclick="clearPsCategoryColors('${escapedCat}');closeModal()">🧹 Xóa hết màu trong nhóm ${shortCat}</button>` : ""}
+      `);
+    }
+
+    function openPsEmpColorPicker(catName, empId) {
+      const ds = getActiveDataset();
+      const emp = (ds.employees || []).find(e => String(e.id) === String(empId));
+      if (!emp) return;
+      const catMap = psCatEmpHighlightMap[catName] || {};
+      const curKey = catMap[String(empId)] || "";
+      const shortCat = CAT_SHORT_NAMES[catName] || catName;
+      const escapedCat = catName.replace(/'/g, "\\'");
+      openModal(`
+        <div class="card-hd">
+          <div class="card-title">🖍️ ${emp.shortName} • Nhóm ${shortCat}</div>
+          <button class="btn-xs" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Chỉ tô nổi bật <b>${emp.shortName}</b> riêng trong bảng <b>${shortCat}</b>:</p>
+        <div class="grid-2" style="gap:8px;margin-bottom:10px;">
+          ${Object.entries(PS_HIGHLIGHT_PALETTES).map(([k, v]) => `
+            <button onclick="setPsEmpColor('${escapedCat}', '${empId}', '${k}')" style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:${v.bg};color:${v.text};border:2px solid ${curKey === k ? v.text : v.stroke};font-weight:800;font-size:13px;cursor:pointer;">
+              <span style="width:16px;height:16px;border-radius:50%;background:${v.dot};display:inline-block;flex-shrink:0;"></span>
+              <span>${v.name}${curKey === k ? " ✓" : ""}</span>
+            </button>
+          `).join("")}
+        </div>
+        <button class="btn" style="width:100%;" onclick="setPsEmpColor('${escapedCat}', '${empId}', '')">🧹 Bỏ tô màu nhân viên này ở nhóm ${shortCat}</button>
+      `);
+    }
+
+    function setPsEmpColor(catName, empId, colorKey) {
+      const sid = String(empId);
+      if (!psCatEmpHighlightMap[catName]) psCatEmpHighlightMap[catName] = {};
+      if (colorKey && PS_HIGHLIGHT_PALETTES[colorKey]) {
+        psCatEmpHighlightMap[catName][sid] = colorKey;
+      } else {
+        delete psCatEmpHighlightMap[catName][sid];
+        if (!Object.keys(psCatEmpHighlightMap[catName]).length) delete psCatEmpHighlightMap[catName];
+      }
+      closeModal();
       renderPushSale();
+    }
+
+    function clearPsCategoryColors(catName) {
+      delete psCatEmpHighlightMap[catName];
+      renderPushSale();
+      showToast(`🧹 Đã xóa màu tô của nhóm ${CAT_SHORT_NAMES[catName] || catName}`);
+    }
+
+    function clearAllPsEmpColors() {
+      psCatEmpHighlightMap = {};
+      renderPushSale();
+      showToast("🧹 Đã xóa toàn bộ màu tô trên các bảng");
     }
 
     function togglePsCat(catName) {
@@ -3094,8 +3144,7 @@
         title: document.getElementById("psTitleInp")?.value.trim() || "",
         cats: [...psSelectedCats],
         emps: [...psSelectedEmps],
-        hlIds: [...psHighlightEmpIds],
-        hlColor: psHighlightColorKey
+        catHlMap: JSON.parse(JSON.stringify(psCatEmpHighlightMap))
       });
       localStorage.setItem(LS_PS_PRESETS, JSON.stringify(presets));
       renderPsPresetsRow();
@@ -3106,8 +3155,7 @@
       if (!p) return;
       psSelectedCats = p.cats || [];
       psSelectedEmps = p.emps || [];
-      psHighlightEmpIds = p.hlIds || [];
-      if (p.hlColor) psHighlightColorKey = p.hlColor;
+      psCatEmpHighlightMap = p.catHlMap ? JSON.parse(JSON.stringify(p.catHlMap)) : {};
       const tInp = document.getElementById("psTitleInp");
       if (tInp) tInp.value = p.title || "";
       renderPushSale();
@@ -3128,55 +3176,14 @@
         : `<span style="font-size:11px;color:var(--text-muted);">Chưa có mẫu</span>`;
     }
 
-    function copyPushSaleText() {
+    function getPushSaleOrderedBlocks() {
       const ds = getActiveDataset();
       const emps = ds.employees || [];
       const cats = ds.store?.categories || [];
       const chosenEmps = emps.filter(e => psSelectedEmps.includes(String(e.id)));
       const chosenCats = cats.filter(c => psSelectedCats.includes(c.name));
-      if (!chosenCats.length || !chosenEmps.length) { showToast("⚠️ Chọn ngành hàng và nhân viên trước"); return; }
-
       const sortBy = document.getElementById("pushSortSel")?.value || "pct_desc";
-      const title = document.getElementById("psTitleInp")?.value.trim() || `PUSH SALE • ${ds.monthLabel.toUpperCase()}`;
       const remDays = Math.max(1, Number(ds.meta?.remainingDays || 16));
-      const lines = [`🚀 ${title} (Còn ${remDays} ngày)`];
-
-      chosenCats.forEach(sc => {
-        lines.push(`\n📌 ${sc.name} (ST: ${sc.act}/${sc.tgt} Tr - ${Math.round(sc.projPct * 100)}%)`);
-        const rows = chosenEmps.map(e => {
-          const c = (e.categories || []).find(x => x.name === sc.name) || { act: 0, tgt: 0, projPct: 0 };
-          const gap = Math.max(0, Math.round((c.tgt - c.act) * 10) / 10);
-          return { ...c, id: e.id, name: e.shortName, gap, daily: Math.round((gap / remDays) * 10) / 10 };
-        });
-        if (sortBy === "pct_desc") rows.sort((a, b) => b.projPct - a.projPct);
-        if (sortBy === "pct_asc") rows.sort((a, b) => a.projPct - b.projPct);
-        if (sortBy === "dt_desc") rows.sort((a, b) => b.act - a.act);
-        if (sortBy === "gap_desc") rows.sort((a, b) => b.gap - a.gap);
-
-        rows.forEach((r, i) => {
-          const hlMark = psHighlightEmpIds.includes(String(r.id)) ? "👉 " : "";
-          const icon = r.projPct >= 1 ? "✅" : r.projPct >= 0.7 ? "🔥" : "🚨";
-          lines.push(`${hlMark}${i + 1}. ${r.name}: ${r.act}/${r.tgt} (${Math.round(r.projPct * 100)}%) ${icon}${r.gap > 0 ? ` • Cần ${r.daily}/ng` : ""}`);
-        });
-      });
-      copyTextQuick(lines.join("\n"));
-    }
-
-    function exportPushSaleImage() {
-      const ds = getActiveDataset();
-      const emps = ds.employees || [];
-      const cats = ds.store?.categories || [];
-      const chosenEmps = emps.filter(e => psSelectedEmps.includes(String(e.id)));
-      const chosenCats = cats.filter(c => psSelectedCats.includes(c.name));
-      if (!chosenCats.length || !chosenEmps.length) {
-        showToast("⚠️ Hãy chọn ít nhất 1 ngành hàng và 1 nhân viên");
-        return;
-      }
-
-      const sortBy = document.getElementById("pushSortSel")?.value || "pct_desc";
-      const title = document.getElementById("psTitleInp")?.value.trim() || `BÁO CÁO PUSH SALE • ${ds.monthLabel.toUpperCase()}`;
-      const remDays = Math.max(1, Number(ds.meta?.remainingDays || 16));
-      const hlPal = PS_HIGHLIGHT_PALETTES[psHighlightColorKey] || PS_HIGHLIGHT_PALETTES.yellow;
 
       const blocks = chosenCats.map(sc => {
         const rows = chosenEmps.map(e => {
@@ -3190,6 +3197,134 @@
         if (sortBy === "gap_desc") rows.sort((a, b) => b.gap - a.gap);
         return { sc, rows };
       });
+      return { ds, chosenEmps, chosenCats, blocks, remDays };
+    }
+
+    function buildPushSaleMessageByStyle(styleKey) {
+      const { ds, chosenCats, blocks, remDays } = getPushSaleOrderedBlocks();
+      if (!chosenCats.length || !blocks.length) return "";
+      const title = document.getElementById("psTitleInp")?.value.trim() || `PUSH SALE • ${ds.monthLabel.toUpperCase()}`;
+      const timeStr = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+
+      if (styleKey === "urgent_shift") {
+        const lines = [
+          `🔥 [ĐÔN ĐỐC CHẠY SỐ ${timeStr}] ${title}`,
+          `⏳ Thời gian còn ${remDays} ngày — Cả nhà tập trung đẩy mạnh các nhóm hàng trọng điểm nhé!`
+        ];
+        blocks.forEach(({ sc, rows }) => {
+          const catMap = psCatEmpHighlightMap[sc.name] || {};
+          lines.push(`\n📌 ${sc.name} (ST: ${sc.act}/${sc.tgt} Tr • ${Math.round(sc.projPct * 100)}%)`);
+          rows.forEach((r, i) => {
+            const hl = catMap[String(r.id)] ? "👉 " : "";
+            const st = r.projPct >= 1 ? "✅ ĐẠT" : `còn thiếu ${r.gap} Tr (${r.daily}/ngày)`;
+            lines.push(`${hl}${i + 1}. ${r.name}: ${r.act}/${r.tgt} (${Math.round(r.projPct * 100)}%) → ${st}`);
+          });
+        });
+        lines.push(`\n💪 Khách vào quầy nhớ tư vấn kèm & chốt đơn ngay anh chị em ơi!`);
+        return lines.join("\n");
+      }
+
+      if (styleKey === "praise_and_push") {
+        const lines = [
+          `🏆 [CẬP NHẬT THI ĐUA ${timeStr}] ${title}`,
+          `📅 Còn ${remDays} ngày về đích:`
+        ];
+        blocks.forEach(({ sc, rows }) => {
+          const catMap = psCatEmpHighlightMap[sc.name] || {};
+          const topList = rows.filter(r => r.projPct >= 1);
+          const lowList = rows.filter(r => r.projPct < 1);
+          lines.push(`\n🔹 ${sc.name} (ST đạt ${Math.round(sc.projPct * 100)}%)`);
+          if (topList.length) {
+            lines.push(`🌟 Tuyên dương về đích: ${topList.map(r => `${r.name} (${Math.round(r.projPct * 100)}%)`).join(", ")}`);
+          }
+          if (lowList.length) {
+            lines.push(`🚀 Nhóm cần bứt tốc:`);
+            lowList.forEach(r => {
+              const hl = catMap[String(r.id)] ? "👉 " : "• ";
+              lines.push(`${hl}${r.name}: ${r.act}/${r.tgt} (${Math.round(r.projPct * 100)}%) — Cần ${r.daily} Tr/ngày`);
+            });
+          }
+        });
+        return lines.join("\n");
+      }
+
+      if (styleKey === "highlighted_only") {
+        const lines = [`🎯 [NHẮC MỤC TIÊU CÁ NHÂN ${timeStr}] ${title} (Còn ${remDays} ngày)`];
+        blocks.forEach(({ sc, rows }) => {
+          const catMap = psCatEmpHighlightMap[sc.name] || {};
+          const hlIds = Object.keys(catMap);
+          const targetRows = hlIds.length ? rows.filter(r => catMap[String(r.id)]) : rows;
+          if (!targetRows.length) return;
+          lines.push(`\n📌 ${sc.name}:`);
+          targetRows.forEach(r => {
+            lines.push(`👉 ${r.name}: Lũy kế ${r.act}/${r.tgt} (${Math.round(r.projPct * 100)}%) ${r.gap > 0 ? `• Cần thêm ${r.daily} Tr/ngày` : "✅ Đã đạt"}`);
+          });
+        });
+        return lines.join("\n");
+      }
+
+      // Mặc định: Báo cáo bảng chuẩn
+      const lines = [`🚀 ${title} (Còn ${remDays} ngày)`];
+      blocks.forEach(({ sc, rows }) => {
+        const catMap = psCatEmpHighlightMap[sc.name] || {};
+        lines.push(`\n📌 ${sc.name} (ST: ${sc.act}/${sc.tgt} Tr - ${Math.round(sc.projPct * 100)}%)`);
+        rows.forEach((r, i) => {
+          const hlMark = catMap[String(r.id)] ? "👉 " : "";
+          const icon = r.projPct >= 1 ? "✅" : r.projPct >= 0.7 ? "🔥" : "🚨";
+          lines.push(`${hlMark}${i + 1}. ${r.name}: ${r.act}/${r.tgt} (${Math.round(r.projPct * 100)}%) ${icon}${r.gap > 0 ? ` • Cần ${r.daily}/ng` : ""}`);
+        });
+      });
+      return lines.join("\n");
+    }
+
+    function openPushSaleTemplateModal() {
+      const { chosenCats, chosenEmps } = getPushSaleOrderedBlocks();
+      if (!chosenCats.length || !chosenEmps.length) {
+        showToast("⚠️ Chọn ít nhất 1 ngành hàng và 1 nhân viên trước");
+        return;
+      }
+      window._curPsTplStyle = "urgent_shift";
+      const previewTxt = buildPushSaleMessageByStyle("urgent_shift");
+      openModal(`
+        <div class="card-hd">
+          <div class="card-title">📝 Tạo Mẫu Tin Push Sale Theo Bảng</div>
+          <button class="btn-xs" onclick="closeModal()">✕</button>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
+          <button class="btn-xs btn-primary" data-pstpl="urgent_shift" onclick="selectPsTemplateStyle('urgent_shift')">🔥 Đôn đốc cuối ca</button>
+          <button class="btn-xs" data-pstpl="praise_and_push" onclick="selectPsTemplateStyle('praise_and_push')">🏆 Tuyên dương & Nhắc</button>
+          <button class="btn-xs" data-pstpl="highlighted_only" onclick="selectPsTemplateStyle('highlighted_only')">🖍️ Riêng NV đã tô màu</button>
+          <button class="btn-xs" data-pstpl="standard" onclick="selectPsTemplateStyle('standard')">📊 Bảng chuẩn</button>
+        </div>
+        <textarea id="psGeneratedMsgBox" class="txt" rows="10" style="font-size:12.5px;line-height:1.45;">${previewTxt}</textarea>
+        <div style="display:flex;gap:6px;margin-top:9px;">
+          <button class="btn btn-primary" style="flex:1;" onclick="copyTextQuick(document.getElementById('psGeneratedMsgBox').value);closeModal()">📋 Copy Tin Nhắn Gửi Zalo</button>
+        </div>
+      `);
+    }
+
+    function selectPsTemplateStyle(styleKey) {
+      document.querySelectorAll("[data-pstpl]").forEach(b => {
+        b.classList.toggle("btn-primary", b.dataset.pstpl === styleKey);
+      });
+      const box = document.getElementById("psGeneratedMsgBox");
+      if (box) box.value = buildPushSaleMessageByStyle(styleKey);
+    }
+
+    function copyPushSaleText() {
+      const txt = buildPushSaleMessageByStyle("standard");
+      if (!txt) { showToast("⚠️ Chọn ngành hàng và nhân viên trước"); return; }
+      copyTextQuick(txt);
+    }
+
+    function exportPushSaleImage() {
+      const { ds, chosenEmps, chosenCats, blocks, remDays } = getPushSaleOrderedBlocks();
+      if (!chosenCats.length || !chosenEmps.length) {
+        showToast("⚠️ Hãy chọn ít nhất 1 ngành hàng và 1 nhân viên");
+        return;
+      }
+
+      const title = document.getElementById("psTitleInp")?.value.trim() || `BÁO CÁO PUSH SALE • ${ds.monthLabel.toUpperCase()}`;
 
       const W = 940;
       const rowH = 44;
@@ -3264,13 +3399,15 @@
         headers.forEach((h, idx) => ctx.fillText(h, colsX[idx], thY + 24));
 
         let rY = thY + 36;
+        const catMap = psCatEmpHighlightMap[sc.name] || {};
         rows.forEach((r, i) => {
-          const isHl = psHighlightEmpIds.includes(String(r.id));
-          if (i % 2 === 1 && !isHl) {
+          const cKey = catMap[String(r.id)];
+          const hlPal = cKey ? PS_HIGHLIGHT_PALETTES[cKey] : null;
+          if (i % 2 === 1 && !hlPal) {
             ctx.fillStyle = "#f8fafc";
             ctx.fillRect(26, rY, W - 52, rowH);
           }
-          if (isHl) {
+          if (hlPal) {
             ctx.fillStyle = hlPal.bg;
             drawRoundRect(30, rY + 3, W - 60, rowH - 6, 9);
             ctx.fill();
@@ -3279,23 +3416,23 @@
             ctx.stroke();
           }
 
-          ctx.fillStyle = isHl ? hlPal.text : "#0f172a";
-          ctx.font = isHl ? "bold 17px sans-serif" : "17px sans-serif";
+          ctx.fillStyle = hlPal ? hlPal.text : "#0f172a";
+          ctx.font = hlPal ? "bold 17px sans-serif" : "17px sans-serif";
           const singleLineName = `${i + 1}. ${String(r.name || "").replace(/\s+/g, " ").trim()}`;
           ctx.fillText(singleLineName, colsX[0], rY + 28, 285);
           ctx.fillText(`${r.act}`, colsX[1], rY + 28);
           ctx.fillText(`${r.tgt}`, colsX[2], rY + 28);
 
           const pctVal = Math.round(r.projPct * 100);
-          ctx.fillStyle = isHl ? hlPal.text : (pctVal >= 100 ? "#059669" : pctVal >= 50 ? "#d97706" : "#dc2626");
+          ctx.fillStyle = hlPal ? hlPal.text : (pctVal >= 100 ? "#059669" : pctVal >= 50 ? "#d97706" : "#dc2626");
           ctx.font = "bold 18px sans-serif";
           ctx.fillText(`${pctVal}%`, colsX[3], rY + 28);
 
-          ctx.fillStyle = isHl ? hlPal.text : "#334155";
-          ctx.font = isHl ? "bold 17px sans-serif" : "17px sans-serif";
+          ctx.fillStyle = hlPal ? hlPal.text : "#334155";
+          ctx.font = hlPal ? "bold 17px sans-serif" : "17px sans-serif";
           ctx.fillText(`${r.gap}`, colsX[4], rY + 28);
 
-          ctx.fillStyle = isHl ? hlPal.text : (r.gap > 0 ? "#dc2626" : "#059669");
+          ctx.fillStyle = hlPal ? hlPal.text : (r.gap > 0 ? "#dc2626" : "#059669");
           ctx.font = "bold 17px sans-serif";
           ctx.fillText(r.gap > 0 ? `${r.daily}` : "Đạt", colsX[5], rY + 28);
 
