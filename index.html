@@ -364,6 +364,93 @@
         </div>
       </div>
 
+      <!-- 🎯 MỤC TIÊU HÔM NAY (DỜI TỪ ĐỔ SỐ RA TỔNG QUAN) -->
+      <div class="card hide-in-customer" id="ovDailyTargetCard">
+        <div class="card-hd">
+          <div class="card-title">🎯 Mục Tiêu Hôm Nay</div>
+          <div style="display:flex;gap:5px;">
+            <button class="btn-xs" onclick="loadSampleDailyTarget()">Mẫu thử</button>
+            <button class="btn-xs btn-primary" onclick="copyDailyTargetReport()">📋 Copy Báo Cáo</button>
+          </div>
+        </div>
+        <div style="padding:7px 10px;border-radius:9px;background:var(--primary-light);color:var(--primary);font-weight:800;font-size:12px;margin-bottom:8px;" id="dtProgressSummary">
+          Tiến độ mục tiêu ngày: 0/0 chỉ tiêu
+        </div>
+        <textarea id="dailyTargetRawInp" class="txt" rows="4" placeholder="Dán tin nhắn mục tiêu quản lý giao vào đây (vd: 📌Oppo: 10tr, 🎯VSML: 5 gói...)"></textarea>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button class="btn-sm btn-primary" style="flex:1;" onclick="parseDailyTargetText()">⚡ Tạo Bảng Nhập Liệu</button>
+          <button class="btn-sm" onclick="clearDailyTarget()">Xóa</button>
+        </div>
+        <div id="dailyTargetTableCard" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
+          <div class="card-hd" style="margin-bottom:6px;">
+            <div class="card-title" style="font-size:13px;" id="dtHeaderTitle">📊 Bảng Cập Nhật Kết Quả</div>
+            <button class="btn-xs btn-success" onclick="copyDailyTargetReport()">📋 Copy Cuối Ngày</button>
+          </div>
+          <div id="dailyTargetRows"></div>
+        </div>
+      </div>
+
+      <!-- ✅ CHECKLIST VIỆC TRONG CA (DỜI TỪ LỊCH SỬ & SỔ TAY RA TỔNG QUAN) -->
+      <div class="card hide-in-customer" id="ovShiftTodoCard">
+        <div class="card-hd">
+          <div class="card-title">✅ Checklist Việc Trong Ca</div>
+          <button class="btn-xs" onclick="clearDoneShiftTodos()">Xóa việc xong</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <input type="text" id="shiftTodoInp" class="inp" style="min-height:36px;padding:4px 10px;font-size:12.5px;" placeholder="Thêm việc cần làm trong ca..." onkeydown="if(event.key==='Enter')addShiftTodo()" />
+          <button class="btn-xs btn-primary" onclick="addShiftTodo()">+ Thêm</button>
+        </div>
+        <div id="shiftTodoList"></div>
+      </div>
+
+      <!-- 🧮 TÍNH TRẢ GÓP, TIỀN ĐIỆN & CÔNG SUẤT MÁY LẠNH (DỜI TỪ TRA CỨU RA TỔNG QUAN) -->
+      <div class="card" id="ovQuickCalcCard">
+        <div class="card-hd">
+          <div class="card-title">🧮 Tính Trả Góp, Tiền Điện & Máy Lạnh</div>
+          <span class="badge badge-primary">Tư vấn nhanh</span>
+        </div>
+
+        <div style="font-weight:800;font-size:12px;color:var(--primary);margin-bottom:5px;">💳 1. Máy Tính Trả Góp Nhanh (0%)</div>
+        <input type="text" id="instPriceInp" class="inp" inputmode="decimal" placeholder="Nhập giá máy sau giảm (vd: 15.99 hoặc 15990000)..." oninput="calcInstallment()" />
+        <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;">
+          <button class="btn-xs btn-primary" onclick="setInstDownPct(0)">Trả trước 0%</button>
+          <button class="btn-xs" onclick="setInstDownPct(10)">10%</button>
+          <button class="btn-xs" onclick="setInstDownPct(20)">20%</button>
+          <button class="btn-xs" onclick="setInstDownPct(30)">30%</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:6px;align-items:center;">
+          <input type="text" id="instCustomDownInp" class="inp" inputmode="decimal" style="flex:1;" placeholder="Tùy chọn trả trước (vd: 3tr hoặc 25%)" oninput="calcInstallment()" />
+        </div>
+        <div id="instResultBox" style="margin-top:7px;"></div>
+
+        <div style="border-top:1px dashed var(--border);margin:10px 0;padding-top:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <span style="font-weight:800;font-size:12px;color:var(--success);">🔌 2. Máy Tính Tiền Điện Hàng Tháng</span>
+            <span style="font-size:10.5px;color:var(--text-muted);">Thuyết phục Inverter</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label style="font-size:11px;color:var(--text-muted);">Công suất (Watt)</label>
+              <input type="number" id="elecWattInp" class="inp" inputmode="decimal" value="800" oninput="calcMonthlyElec()" />
+            </div>
+            <div>
+              <label style="font-size:11px;color:var(--text-muted);">Giờ dùng mỗi ngày</label>
+              <input type="number" id="elecHoursInp" class="inp" inputmode="decimal" value="8" oninput="calcMonthlyElec()" />
+            </div>
+          </div>
+          <div id="elecResultBox" style="margin-top:7px;padding:8px;border-radius:10px;background:var(--card-sub);font-size:12px;"></div>
+        </div>
+
+        <div style="border-top:1px dashed var(--border);margin-top:10px;padding-top:10px;">
+          <div style="font-weight:800;font-size:12px;color:var(--primary);margin-bottom:5px;">❄️ 3. Tính Công Suất Máy Lạnh Theo Phòng</div>
+          <div class="grid-2">
+            <input type="number" id="acWidthInp" class="inp" inputmode="decimal" placeholder="Rộng (m) vd: 4" oninput="calcAcBtu()" />
+            <input type="number" id="acLenInp" class="inp" inputmode="decimal" placeholder="Dài (m) vd: 5" oninput="calcAcBtu()" />
+          </div>
+          <div id="acResultBox" style="margin-top:7px;font-size:12px;"></div>
+        </div>
+      </div>
+
       <!-- Biểu đồ tổng quan -->
       <div class="card hide-in-customer" id="ovChartCard">
         <div class="card-hd">
@@ -404,15 +491,14 @@
       </div>
     </section>
 
-    <!-- ==================== 3. ĐỔ SỐ & THI ĐUA (SALES — ĐẦY ĐỦ 100%) ==================== -->
+    <!-- ==================== 3. ĐỔ SỐ & THI ĐUA (SALES) ==================== -->
     <section id="mod-sales" class="module-sec">
       <div class="subtabs-bar" id="salesSubTabs">
         <button class="subtab-pill active" data-stab="personal" onclick="switchSalesSub('personal')">📊 Cá nhân</button>
-        <button class="subtab-pill" data-stab="dailytarget" onclick="switchSalesSub('dailytarget')">🎯 Mục tiêu hôm nay</button>
         <button class="subtab-pill" data-stab="store" onclick="switchSalesSub('store')">🏪 Toàn Siêu thị</button>
         <button class="subtab-pill" data-stab="team" onclick="switchSalesSub('team')">🏆 Đồng đội & Vua ngành</button>
         <button class="subtab-pill" data-stab="push" onclick="switchSalesSub('push')">🚀 Push Sale</button>
-        <button class="subtab-pill" data-stab="history" onclick="switchSalesSub('history')">📈 Lịch sử & Sổ tay</button>
+        <button class="subtab-pill" data-stab="history" onclick="switchSalesSub('history')">📈 Lịch sử Auto-Sync</button>
       </div>
 
       <!-- SUB-TAB 1: CÁ NHÂN -->
@@ -524,35 +610,7 @@
         </div>
       </div>
 
-      <!-- SUB-TAB 2: MỤC TIÊU HÔM NAY -->
-      <div id="stab-dailytarget" class="sales-sub" style="display:none;">
-        <div class="card" style="padding:10px 12px;background:var(--primary-light);border-color:rgba(0,70,190,0.3);">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-weight:800;font-size:12.5px;color:var(--primary);" id="dtProgressSummary">Tiến độ mục tiêu ngày: 0/0 chỉ tiêu</span>
-            <button class="btn-xs btn-primary" onclick="copyDailyTargetReport()">📋 Copy Báo Cáo</button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-hd">
-            <div class="card-title">🎯 Nhập Mục Tiêu Quản Lý Giao</div>
-            <button class="btn-xs" onclick="loadSampleDailyTarget()">Mẫu thử</button>
-          </div>
-          <textarea id="dailyTargetRawInp" class="txt" rows="5" placeholder="Dán tin nhắn mục tiêu ngày vào đây (vd: 📌Oppo: 10tr, 🎯VSML: 5 gói...)"></textarea>
-          <div style="display:flex;gap:6px;margin-top:8px;">
-            <button class="btn-sm btn-primary" style="flex:1;" onclick="parseDailyTargetText()">⚡ Tạo Bảng Nhập Liệu</button>
-            <button class="btn-sm" onclick="clearDailyTarget()">Xóa</button>
-          </div>
-        </div>
-        <div class="card" id="dailyTargetTableCard" style="display:none;">
-          <div class="card-hd">
-            <div class="card-title" id="dtHeaderTitle">📊 Bảng Cập Nhật Kết Quả</div>
-            <button class="btn-xs btn-success" onclick="copyDailyTargetReport()">📋 Copy Cuối Ngày</button>
-          </div>
-          <div id="dailyTargetRows"></div>
-        </div>
-      </div>
-
-      <!-- SUB-TAB 3: TOÀN SIÊU THỊ -->
+      <!-- SUB-TAB 2: TOÀN SIÊU THỊ -->
       <div id="stab-store" class="sales-sub" style="display:none;">
         <div class="card">
           <div class="card-hd">
@@ -571,7 +629,7 @@
         </div>
       </div>
 
-      <!-- SUB-TAB 4: ĐỒNG ĐỘI, VUA NGÀNH, SO SÁNH NGÀNH & ĐỐI ĐẦU 1-1 -->
+      <!-- SUB-TAB 3: ĐỒNG ĐỘI, VUA NGÀNH, SO SÁNH NGÀNH & ĐỐI ĐẦU 1-1 -->
       <div id="stab-team" class="sales-sub" style="display:none;">
         <div class="card">
           <div class="card-hd">
@@ -612,7 +670,7 @@
         </div>
       </div>
 
-      <!-- SUB-TAB 5: PUSH SALE -->
+      <!-- SUB-TAB 4: PUSH SALE -->
       <div id="stab-push" class="sales-sub" style="display:none;">
         <div class="card">
           <div class="card-hd">
@@ -667,7 +725,7 @@
         </div>
       </div>
 
-      <!-- SUB-TAB 6: LỊCH SỬ AUTO-SYNC & SỔ TAY CA LÀM -->
+      <!-- SUB-TAB 5: LỊCH SỬ AUTO-SYNC -->
       <div id="stab-history" class="sales-sub" style="display:none;">
         <div class="card">
           <div class="card-hd">
@@ -677,27 +735,6 @@
             <canvas id="salesHistoryChart"></canvas>
           </div>
           <div id="salesHistoryTableWrap"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-hd">
-            <div class="card-title">✅ Checklist Việc Trong Ca & Tính K-Factor</div>
-            <button class="btn-xs" onclick="clearDoneShiftTodos()">Xóa việc xong</button>
-          </div>
-          <div style="display:flex;gap:6px;margin-bottom:8px;">
-            <input type="text" id="shiftTodoInp" class="inp" style="min-height:36px;padding:4px 10px;font-size:12.5px;" placeholder="Thêm việc cần làm trong ca..." onkeydown="if(event.key==='Enter')addShiftTodo()" />
-            <button class="btn-xs btn-primary" onclick="addShiftTodo()">+ Thêm</button>
-          </div>
-          <div id="shiftTodoList" style="margin-bottom:10px;"></div>
-
-          <div class="kpi-box" style="padding:9px;">
-            <div style="font-weight:800;font-size:12px;margin-bottom:6px;">🧮 Tính Nhanh Doanh Thu Quy Đổi (K-Factor)</div>
-            <div style="display:flex;gap:6px;align-items:center;">
-              <input type="number" id="kfDtInp" class="inp" inputmode="decimal" style="width:110px;min-height:36px;padding:4px 8px;" placeholder="DT (Tr)" oninput="calcKFactorBox()" />
-              <input type="number" id="kfMultInp" class="inp" inputmode="decimal" style="width:95px;min-height:36px;padding:4px 8px;" placeholder="Hệ số K" value="1.5" step="0.1" oninput="calcKFactorBox()" />
-              <b id="kfOutTxt" style="color:var(--primary);font-size:13.5px;">= 0.00 Tr QĐ</b>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -710,7 +747,6 @@
         <button class="subtab-pill" data-ltab="pmh" onclick="switchLookupTab('pmh')">🎟️ Tra PMH</button>
         <button class="subtab-pill" data-ltab="qr" onclick="switchLookupTab('qr')">📱 Mã QR & Poster</button>
         <button class="subtab-pill" data-ltab="thayloi" onclick="switchLookupTab('thayloi')">💧 Thay Lõi</button>
-        <button class="subtab-pill" data-ltab="calc" onclick="switchLookupTab('calc')">🧮 Trả Góp & Điện</button>
       </div>
 
       <!-- SUB-TAB: BH THỢ ĐMX -->
@@ -872,55 +908,6 @@
             <span class="badge badge-primary">Tư vấn khách</span>
           </div>
           <div id="filterFunctionList" style="display:flex;flex-direction:column;gap:6px;font-size:12px;"></div>
-        </div>
-      </div>
-
-      <!-- SUB-TAB: TÍNH TRẢ GÓP, TIỀN ĐIỆN & MÁY LẠNH -->
-      <div id="ltab-calc" class="lookup-sub" style="display:none;">
-        <div class="card">
-          <div class="card-hd">
-            <div class="card-title">💳 Máy Tính Trả Góp Nhanh</div>
-          </div>
-          <input type="text" id="instPriceInp" class="inp" inputmode="decimal" placeholder="Nhập giá máy sau giảm (vd: 15.99 hoặc 15990000)..." oninput="calcInstallment()" />
-          <div style="display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;">
-            <button class="btn-xs btn-primary" onclick="setInstDownPct(0)">Trả trước 0%</button>
-            <button class="btn-xs" onclick="setInstDownPct(10)">10%</button>
-            <button class="btn-xs" onclick="setInstDownPct(20)">20%</button>
-            <button class="btn-xs" onclick="setInstDownPct(30)">30%</button>
-          </div>
-          <div style="display:flex;gap:6px;margin-top:7px;align-items:center;">
-            <input type="text" id="instCustomDownInp" class="inp" inputmode="decimal" style="flex:1;" placeholder="Tùy chọn trả trước (vd: 3tr hoặc 25%)" oninput="calcInstallment()" />
-          </div>
-          <div id="instResultBox" style="margin-top:9px;"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-hd">
-            <div class="card-title">🔌 Máy Tính Tiền Điện Hàng Tháng</div>
-            <span class="badge badge-success">Thuyết phục Inverter</span>
-          </div>
-          <div class="grid-2">
-            <div>
-              <label style="font-size:11px;color:var(--text-muted);">Công suất (Watt)</label>
-              <input type="number" id="elecWattInp" class="inp" inputmode="decimal" value="800" oninput="calcMonthlyElec()" />
-            </div>
-            <div>
-              <label style="font-size:11px;color:var(--text-muted);">Giờ dùng mỗi ngày</label>
-              <input type="number" id="elecHoursInp" class="inp" inputmode="decimal" value="8" oninput="calcMonthlyElec()" />
-            </div>
-          </div>
-          <div id="elecResultBox" style="margin-top:8px;padding:9px;border-radius:10px;background:var(--card-sub);font-size:12.5px;"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-hd">
-            <div class="card-title">❄️ Tính Công Suất Máy Lạnh Theo Phòng</div>
-          </div>
-          <div class="grid-2">
-            <input type="number" id="acWidthInp" class="inp" inputmode="decimal" placeholder="Rộng (m) vd: 4" oninput="calcAcBtu()" />
-            <input type="number" id="acLenInp" class="inp" inputmode="decimal" placeholder="Dài (m) vd: 5" oninput="calcAcBtu()" />
-          </div>
-          <div id="acResultBox" style="margin-top:8px;font-size:12.5px;"></div>
         </div>
       </div>
     </section>
@@ -1721,7 +1708,7 @@
     let simExtras = {};
     let psSelectedCats = [];
     let psSelectedEmps = [];
-    let psCatEmpHighlightMap = {}; // { [catName]: { [empId]: "yellow" | "red" | ... } }
+    let psCatEmpHighlightMap = {};
     const PS_HIGHLIGHT_PALETTES = {
       yellow: { name: "Vàng", bg: "#fef08a", stroke: "#eab308", text: "#713f12", dot: "#facc15" },
       red: { name: "Đỏ", bg: "#fee2e2", stroke: "#ef4444", text: "#991b1b", dot: "#ef4444" },
@@ -1856,7 +1843,10 @@
       if (activeModule === "tracking") openTrackModal();
       else if (activeModule === "profiles") openCrmAiModal();
       else if (activeModule === "lookup") openPmhAiModal();
-      else if (activeModule === "sales") { switchModule("sales"); switchSalesSub("dailytarget"); }
+      else if (activeModule === "care") {
+        const el = document.getElementById("ovDailyTargetCard");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      }
       else openTrackModal();
     }
 
@@ -1932,6 +1922,10 @@
 
       updateEventCountdown();
       if (showSched) renderScheduleViewer();
+      renderDailyTargetTable();
+      renderShiftTodos();
+      calcInstallment();
+      calcMonthlyElec();
       renderOverviewChart(emp);
     }
 
@@ -2398,7 +2392,7 @@
       } catch (e) { showToast("❌ Lỗi AI: " + e.message); }
     }
 
-    /* ==================== 3. ĐỔ SỐ & THI ĐUA (ĐẦY ĐỦ 100% 6 PHÂN HỆ) ==================== */
+    /* ==================== 3. ĐỔ SỐ & THI ĐUA ==================== */
     function switchSalesSub(sub) {
       activeSalesSub = sub;
       document.querySelectorAll("#salesSubTabs .subtab-pill").forEach(b => {
@@ -2414,7 +2408,6 @@
     function renderSalesModule() {
       renderMonthSelector();
       if (activeSalesSub === "personal") renderPersonalSales();
-      if (activeSalesSub === "dailytarget") renderDailyTargetTable();
       if (activeSalesSub === "store") renderStoreOverview();
       if (activeSalesSub === "team") renderTeamAndChampions();
       if (activeSalesSub === "push") renderPushSale();
@@ -2743,7 +2736,7 @@
       document.getElementById("dtHeaderTitle").textContent = "📊 " + state.header;
 
       const filled = state.items.filter(i => i.actual && String(i.actual).trim() !== "" && String(i.actual).trim() !== "0").length;
-      sumEl.textContent = `Tiến độ mục tiêu ngày: ${filled}/${state.items.length} chỉ tiêu đã có số`;
+      if (sumEl) sumEl.textContent = `Tiến độ mục tiêu ngày: ${filled}/${state.items.length} chỉ tiêu đã có số`;
 
       rowsEl.innerHTML = state.items.map((it, idx) => `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);">
@@ -2762,7 +2755,8 @@
         state.items[idx].actual = val;
         localStorage.setItem(LS_DAILY_TARGET, JSON.stringify(state));
         const filled = state.items.filter(i => i.actual && i.actual.trim() !== "" && i.actual.trim() !== "0").length;
-        document.getElementById("dtProgressSummary").textContent = `Tiến độ mục tiêu ngày: ${filled}/${state.items.length} chỉ tiêu đã có số`;
+        const sumEl = document.getElementById("dtProgressSummary");
+        if (sumEl) sumEl.textContent = `Tiến độ mục tiêu ngày: ${filled}/${state.items.length} chỉ tiêu đã có số`;
       }
     }
 
@@ -2780,6 +2774,8 @@
       localStorage.removeItem(LS_DAILY_TARGET);
       document.getElementById("dailyTargetRawInp").value = "";
       document.getElementById("dailyTargetTableCard").style.display = "none";
+      const sumEl = document.getElementById("dtProgressSummary");
+      if (sumEl) sumEl.textContent = "Tiến độ mục tiêu ngày: 0/0 chỉ tiêu";
     }
 
     function toggleTeamViewMode() {
@@ -3263,7 +3259,6 @@
         return lines.join("\n");
       }
 
-      // Mặc định: Báo cáo bảng chuẩn
       const lines = [`🚀 ${title} (Còn ${remDays} ngày)`];
       blocks.forEach(({ sc, rows }) => {
         const catMap = psCatEmpHighlightMap[sc.name] || {};
@@ -3514,7 +3509,6 @@
           </table>
         </div>
       `;
-      renderShiftTodos();
     }
 
     function getShiftTodos() {
@@ -3548,12 +3542,6 @@
         ? todos.map((t, i) => `<div onclick="toggleShiftTodo(${i})" style="display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);margin-bottom:5px;cursor:pointer;font-size:12.5px;${t.done ? "text-decoration:line-through;opacity:0.6;" : ""}"><input type="checkbox" ${t.done ? "checked" : ""} style="pointer-events:none;" /><span>${t.text}</span></div>`).join("")
         : `<div style="font-size:11.5px;color:var(--text-muted);">Chưa có ghi chú việc trong ca.</div>`;
     }
-    function calcKFactorBox() {
-      const dt = parseFloat(document.getElementById("kfDtInp")?.value || "0");
-      const k = parseFloat(document.getElementById("kfMultInp")?.value || "1");
-      const out = document.getElementById("kfOutTxt");
-      if (out) out.textContent = `= ${(Math.round(dt * k * 100) / 100).toLocaleString("vi-VN")} Tr QĐ`;
-    }
 
     /* ==================== 4. MODULE TRA CỨU NHANH ==================== */
     function switchLookupTab(tab) {
@@ -3575,7 +3563,6 @@
       if (activeLookupSub === "pmh") renderPmhList();
       if (activeLookupSub === "qr") renderQrSection();
       if (activeLookupSub === "thayloi") renderThayLoiSection();
-      if (activeLookupSub === "calc") { calcInstallment(); calcMonthlyElec(); }
     }
 
     function setBhViewMode(mode) {
@@ -4338,6 +4325,7 @@
       `;
     }
 
+    /* --- MÁY TÍNH TRẢ GÓP, TIỀN ĐIỆN & MÁY LẠNH (HIỂN THỊ TRÊN TỔNG QUAN) --- */
     function setInstDownPct(pct) {
       instDownPct = pct;
       document.getElementById("instCustomDownInp").value = "";
@@ -4400,7 +4388,7 @@
       box.innerHTML = `📐 Diện tích phòng: <b>${area} m²</b> → Gợi ý chuẩn: <b style="color:var(--primary);">${hp}</b>`;
     }
 
-    /* ==================== 5. CRM KHÁCH HÀNG (ĐẦY ĐỦ 100% THÔNG TIN & NGHIỆP VỤ) ==================== */
+    /* ==================== 5. CRM KHÁCH HÀNG ==================== */
     function addDaysIso(isoStr, days) {
       if (!isoStr) return "";
       const [y, m, d] = isoStr.split("-").map(Number);
