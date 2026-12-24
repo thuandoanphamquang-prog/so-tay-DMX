@@ -364,7 +364,7 @@
         </div>
       </div>
 
-      <!-- 🎯 MỤC TIÊU HÔM NAY (DỜI TỪ ĐỔ SỐ RA TỔNG QUAN) -->
+      <!-- 🎯 MỤC TIÊU HÔM NAY -->
       <div class="card hide-in-customer" id="ovDailyTargetCard">
         <div class="card-hd">
           <div class="card-title">🎯 Mục Tiêu Hôm Nay</div>
@@ -390,7 +390,7 @@
         </div>
       </div>
 
-      <!-- ✅ CHECKLIST VIỆC TRONG CA (DỜI TỪ LỊCH SỬ & SỔ TAY RA TỔNG QUAN) -->
+      <!-- ✅ CHECKLIST VIỆC TRONG CA -->
       <div class="card hide-in-customer" id="ovShiftTodoCard">
         <div class="card-hd">
           <div class="card-title">✅ Checklist Việc Trong Ca</div>
@@ -403,7 +403,7 @@
         <div id="shiftTodoList"></div>
       </div>
 
-      <!-- 🧮 TÍNH TRẢ GÓP, TIỀN ĐIỆN & CÔNG SUẤT MÁY LẠNH (DỜI TỪ TRA CỨU RA TỔNG QUAN) -->
+      <!-- 🧮 TÍNH TRẢ GÓP, TIỀN ĐIỆN & CÔNG SUẤT MÁY LẠNH -->
       <div class="card" id="ovQuickCalcCard">
         <div class="card-hd">
           <div class="card-title">🧮 Tính Trả Góp, Tiền Điện & Máy Lạnh</div>
@@ -2711,16 +2711,38 @@
     }
 
     function parseDailyTargetText() {
-      const raw = document.getElementById("dailyTargetRawInp").value.trim();
-      if (!raw) return;
-      const lines = raw.split(/\n+/).map(l => l.trim()).filter(Boolean);
-      const header = lines[0] || "Báo cáo mục tiêu ngày";
+      const raw = document.getElementById("dailyTargetRawInp").value;
+      if (!raw || !raw.trim()) return;
+      const lines = raw.split(/\r?\n/);
       const items = [];
-      lines.forEach(line => {
-        const m = line.match(/^(?:[📌🎯•\-*]|\d+\.)?\s*([^:]+):\s*(.+)$/);
-        if (m) items.push({ name: m[1].trim(), target: m[2].trim(), actual: "" });
+      let header = "Báo cáo mục tiêu ngày";
+
+      lines.forEach((origLine, lineIdx) => {
+        const trimmed = origLine.trim();
+        if (!trimmed) return;
+        const colonIdx = origLine.indexOf(":");
+        if (colonIdx > 0) {
+          const leftPart = origLine.slice(0, colonIdx);
+          const rightPart = origLine.slice(colonIdx + 1);
+          const targetVal = rightPart.trim();
+          const leadingSpaces = rightPart.match(/^\s*/)[0];
+          const displayLabel = leftPart.trim();
+          if (targetVal) {
+            items.push({
+              lineIdx,
+              leftPart,
+              leadingSpaces,
+              displayLabel,
+              target: targetVal,
+              actual: ""
+            });
+          }
+        } else if (items.length === 0 && header === "Báo cáo mục tiêu ngày") {
+          header = trimmed;
+        }
       });
-      localStorage.setItem(LS_DAILY_TARGET, JSON.stringify({ header, items }));
+
+      localStorage.setItem(LS_DAILY_TARGET, JSON.stringify({ rawText: raw, header, items }));
       renderDailyTargetTable();
     }
 
@@ -2741,7 +2763,7 @@
       rowsEl.innerHTML = state.items.map((it, idx) => `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);">
           <div style="flex:1;min-width:0;">
-            <div style="font-weight:800;font-size:12.5px;">${it.name}</div>
+            <div style="font-weight:800;font-size:12.5px;">${it.displayLabel || ((it.prefix || "") + (it.name || ""))}</div>
             <div style="font-size:11px;color:var(--text-muted);">Giao: <b>${it.target}</b></div>
           </div>
           <input type="text" class="inp" style="width:115px;min-height:36px;padding:4px 9px;font-size:12.5px;text-align:right;" placeholder="/0" value="${it.actual || ""}" oninput="updateDailyTargetActual(${idx}, this.value)" />
@@ -2762,11 +2784,27 @@
 
     function copyDailyTargetReport() {
       const state = JSON.parse(localStorage.getItem(LS_DAILY_TARGET) || "{}");
-      if (!state.items) return;
-      const out = [`📊 BÁO CÁO KẾT QUẢ - ${state.header}`];
+      if (!state.items || !state.items.length) return;
+
+      if (typeof state.rawText === "string" && state.rawText.trim()) {
+        const lines = state.rawText.split(/\r?\n/);
+        state.items.forEach(it => {
+          if (typeof it.lineIdx === "number" && lines[it.lineIdx] !== undefined) {
+            const act = (it.actual || "").trim() || "0";
+            lines[it.lineIdx] = `${it.leftPart}:${it.leadingSpaces || " "}${act}/${it.target}`;
+          }
+        });
+        copyTextQuick(lines.join("\n"));
+        return;
+      }
+
+      const out = Array.isArray(state.headerLines) && state.headerLines.length
+        ? [...state.headerLines]
+        : [state.header || "Báo cáo mục tiêu ngày"];
       state.items.forEach(it => {
         const act = (it.actual || "").trim() || "0";
-        out.push(`• ${it.name}: ${act}/${it.target}`);
+        const pfx = it.prefix !== undefined ? it.prefix : "• ";
+        out.push(`${pfx}${it.name}: ${act}/${it.target}`);
       });
       copyTextQuick(out.join("\n"));
     }
