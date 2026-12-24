@@ -1,4 +1,4 @@
-const CACHE_NAME = "dmx-quach-dieu-v74";
+const CACHE_NAME = "dmx-quach-dieu-v76";
 const ASSETS = [
   "./",
   "./index.html",
